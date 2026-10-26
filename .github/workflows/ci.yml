@@ -57,6 +57,7 @@ jobs:
       - name: Complete stages 0–4 compatibility gate
         working-directory: ont-sdk
         env:
+          ONT_VM_CONTRACT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-vm-contracts.json
           ONT_NODE_CLIENT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-node-client.json
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
@@ -71,6 +72,7 @@ jobs:
           name: compatibility-${{ matrix.runner }}
           include-hidden-files: true
           path: |
+            ont-sdk/.tools/swift-vm-contracts.json
             ont-sdk/.tools/swift-node-client.json
             ont-sdk/.tools/swift-http-wire.json
             ont-sdk/.tools/http-client.*/server.log

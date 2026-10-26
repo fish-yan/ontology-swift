@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 5,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: bounded HTTP, typed node queries, explicit broadcast/pre-execution and monotonic block wait implemented; SDK aggregates and common contract services pending",
+  "status": "in progress: HTTP, typed node services and NeoVM/WASM contract services implemented; SDK aggregates and native asset/OEP4 services pending",
   "implementedSDKAPIs": [
     {
       "file": "client/rpc.go",
@@ -213,6 +213,60 @@
       "name": "CrossStatesLeafHashes",
       "swift": "CrossStateLeafHashes",
       "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeCancellationDiscardsLateQueriesAndPreservesDispatchedBroadcastHash"
+    },
+    {
+      "file": "neovm_contract.go",
+      "name": "NeoVMContract",
+      "swift": "NeoVMContract",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "neovm_contract.go",
+      "name": "NeoVMContract.NewDeployNeoVMCodeTransaction",
+      "swift": "NeoVMContract.deployment(code:metadata:gasPrice:gasLimit:nonce:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "neovm_contract.go",
+      "name": "NeoVMContract.DeployNeoVMSmartContract",
+      "swift": "NeoVMContract.deploy(code:metadata:gasPrice:gasLimit:signer:nonce:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "neovm_contract.go",
+      "name": "NeoVMContract.InvokeNeoVMContract",
+      "swift": "NeoVMContract.invoke(contract:parameters:gasPrice:gasLimit:signers:nonce:policy:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "neovm_contract.go",
+      "name": "NeoVMContract.PreExecInvokeNeoVMContract",
+      "swift": "NeoVMContract.preExecute(contract:parameters:nonce:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "wasmvm_contract.go",
+      "name": "WasmVMContract",
+      "swift": "WasmVMContract",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "wasmvm_contract.go",
+      "name": "WasmVMContract.DeployWasmVMSmartContract",
+      "swift": "WasmVMContract.deploy(code:metadata:gasPrice:gasLimit:signer:nonce:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "wasmvm_contract.go",
+      "name": "WasmVMContract.InvokeWasmVMSmartContract",
+      "swift": "WasmVMContract.invoke(contract:method:parameters:gasPrice:gasLimit:signers:nonce:policy:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
+    },
+    {
+      "file": "wasmvm_contract.go",
+      "name": "WasmVMContract.PreExecInvokeWasmVMContract",
+      "swift": "WasmVMContract.preExecute(contract:method:parameters:nonce:)",
+      "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
     }
   ]
 }

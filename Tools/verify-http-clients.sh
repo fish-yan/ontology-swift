@@ -1,5 +1,5 @@
 #!/bin/bash
-# Local-only HTTP gate; never contact a blockchain node or use real assets.
+# Local-only HTTP / VM service increment; no blockchain node or real assets.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
@@ -26,10 +26,12 @@ assert urlparse(url).hostname=='127.0.0.1'
 print(url)
 PY
 )"
+export ONT_VM_CONTRACT_RECORDS="$root/.tools/swift-vm-contracts.json"
 export ONT_NODE_CLIENT_RECORDS="$root/.tools/swift-node-client.json"
 export ONT_HTTP_WIRE_RECORDS="$root/.tools/swift-http-wire.json"
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./httpwire -verify ../../Tests/OntMigrationTests/Fixtures/http-wire.json
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./nodeclient -verify ../../Tests/OntMigrationTests/Fixtures/node-client.json
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./vmcontracts -verify ../../Tests/OntMigrationTests/Fixtures/vm-contracts.json
 swift_bin="${ONT_SWIFT:-swift}"
 if [[ "${1:-}" == "--after-stage4" ]]; then
     "$swift_bin" test --filter urlSessionTransportExercisesActualLoopbackHTTP
@@ -39,6 +41,7 @@ else
 fi
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./httpwire -verify-swift ../../.tools/swift-http-wire.json
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./nodeclient -verify-swift ../../.tools/swift-node-client.json
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./vmcontracts -verify-swift ../../.tools/swift-vm-contracts.json
 "$swift_bin" format lint --strict --recursive Sources Tests/OntMigrationTests
 if [[ "${1:-}" == "--after-stage4" ]]; then exit 0; fi
 xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build

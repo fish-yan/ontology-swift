@@ -5403,7 +5403,9 @@
     "kind": "type",
     "name": "NeoVMContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NeoVMContract",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "neovm_contract.go",
@@ -5411,7 +5413,9 @@
     "kind": "function",
     "name": "NeoVMContract.NewDeployNeoVMCodeTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NeoVMContract.deployment(code:metadata:gasPrice:gasLimit:nonce:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "neovm_contract.go",
@@ -5419,7 +5423,9 @@
     "kind": "function",
     "name": "NeoVMContract.DeployNeoVMSmartContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NeoVMContract.deploy(code:metadata:gasPrice:gasLimit:signer:nonce:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "neovm_contract.go",
@@ -5437,7 +5443,9 @@
     "kind": "function",
     "name": "NeoVMContract.InvokeNeoVMContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NeoVMContract.invoke(contract:parameters:gasPrice:gasLimit:signers:nonce:policy:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "neovm_contract.go",
@@ -5445,7 +5453,9 @@
     "kind": "function",
     "name": "NeoVMContract.PreExecInvokeNeoVMContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NeoVMContract.preExecute(contract:parameters:nonce:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "oep4/oep4.go",
@@ -6751,7 +6761,9 @@
     "kind": "type",
     "name": "WasmVMContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WasmVMContract",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "wasmvm_contract.go",
@@ -6759,7 +6771,9 @@
     "kind": "function",
     "name": "WasmVMContract.DeployWasmVMSmartContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WasmVMContract.deploy(code:metadata:gasPrice:gasLimit:signer:nonce:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "wasmvm_contract.go",
@@ -6777,7 +6791,9 @@
     "kind": "function",
     "name": "WasmVMContract.InvokeWasmVMSmartContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WasmVMContract.invoke(contract:method:parameters:gasPrice:gasLimit:signers:nonce:policy:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   },
   {
     "file": "wasmvm_contract.go",
@@ -6785,6 +6801,8 @@
     "kind": "function",
     "name": "WasmVMContract.PreExecInvokeWasmVMContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WasmVMContract.preExecute(contract:method:parameters:nonce:)",
+    "test": "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts; vmServiceFailuresDoNotDispatchOrRetry; vmServiceUsesSelectedSigningDomainAndFinalizesExtraSignersBeforeSigning"
   }
 ]

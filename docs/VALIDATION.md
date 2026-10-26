@@ -356,3 +356,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - CI 增加 ONT_NODE_CLIENT_RECORDS 与输出归档，沿用阶段 4 的完整测试输出，不重复高开销 KDF。--after-stage4 本地复用路径的本轮结果见 `.tools/stage5-node-ci-path.log`，远端 CI 未运行。
 - 新增 26 项声明映射，累计 314/770；逐项核对全部 770 个 API 身份与 46 个原 Go 测试未丢失，阶段 4 既有映射保留。主类型/工厂聚合和合约服务仍 pending。此为阶段 5 增量，不是阶段 5 验收。
 - 没有新增 iOS 网络 runtime、iOS 16 实际运行、真机、节点接纳或共识结果；阶段 6–9 与最终发布门槛保持待完成。
+
+
+## 阶段 5：NeoVM/WASM 部署、调用与预执行服务（2026-10-27，阶段未验收）
+
+- 新增 OntContracts.NeoVMContract / WasmVMContract：同步 invocation/deployment 返回不可变草稿，异步 preExecute 构造零 gas 交易，invoke/deploy 才显式签名与广播。支持 TransactionSigner、可选编码限制、明确 nonce、payer/ExtraSigners 和节点选定的签名域；不要求导出私钥，不隐式重试。
+- Go vmcontracts 导出器复用 contract-parameters.json 全部 18 组 NeoVM/WASM 输入（包括原 TestUnexportFields），实际调用公开构造/预执行函数，httptest 捕获请求；nonce 明确归一。6 组部署覆盖空、Unicode/NUL、非 UTF-8 元数据及对应 VM 标志；WASM 使用锁定 SDK 原 OEP4.wasm。Go 验证实际 Swift 的全部 24 笔签名交易，比较 unsigned、预执行 bytes、payer/ExtraSigners 后 unsigned/hash，执行签名授权和 payload 静态验证；没有执行合约或联网到节点。
+- 最初无 export 的 WASM 测试占位模块被 Go payload 检查拒绝；已改为 SDK 原 OEP4.wasm 并保留完整验证，没有放宽为只验签。该中间失败不作为已通过证据。
+- 新增两个 Go 非法部署探针：253 字节 name 使两个 convenience wrapper 忽略构造 error，nil transaction panic；Swift 先抛 invalidDeployment。错误路径测试覆盖签名拒绝、空 signer、编码/代码上限、取消前拒绝、节点失败单次派发及预执行错误；Layer2 签名域与重复 signer 去重也通过。
+- 最终完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-vm-gate.log`：主包报告 112 项（111 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；既有 HTTP、151 条类型化结果及新增 18 调用/6 部署的固定/实际输出 Go 核对、严格格式检查全部通过；当前 Xcode 下两个 generic iOS Simulator 构建成功，自有代码无编译/并发警告，上游 BigInt 清单既有诊断保留。
+- CI 新增 ONT_VM_CONTRACT_RECORDS 与实际输出归档；本地 --after-stage4 复用路径记录见 `.tools/stage5-vm-ci-path.log`，远端 CI 未运行。共享测试参数类型仅调整测试 target 的可见性，没有修改生产参数编码。
+- 新增 9 项声明映射，累计 323/770；NeoVM/WASM 的 11 项公开声明映射闭合（另 2 项构造此前阶段 4 已实现）。原 770 项 API 身份及 46 个 Go 测试保留。SDK 聚合、ONT/ONG/OEP4 与后续阶段仍 pending。
+- 没有实际部署、真实节点广播接纳、VM 执行、iOS 网络 runtime、iOS 16 实际运行或真机证据。本轮不构成完整阶段 5 验收或发布验收。

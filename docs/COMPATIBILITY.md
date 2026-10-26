@@ -190,3 +190,10 @@ NodeClient 沿用 Go 查询/预执行的响应语义；合约完整 payload 拒�
 等待使用单调时钟、正 Duration 和可取消的结构化 deadline；初次及在途查询计入总超时。0 blockCount 仍表示默认两块；轮询失败忽略，初次失败传播。拒绝非正 timeout/interval；不复刻 Go 最少等待一整秒及高度回退导致 UInt32 下溢的假成功。Swift 的精确截止不承诺在截止时再发最后一次查询。
 
 新增 Go 查询 fixture 明确标注 null 区块计数下溢和合约尾随数据的拒绝差异；预执行 Gas 与事件数字保持无损。没有把 proof 查询结果升级为可信证明验证，后者仍属于阶段 9。
+
+
+## NeoVM/WASM 服务（阶段 5 进行中）
+
+invocation/deployment 仅同步构造，preExecute/invoke/deploy 才显式联网。invoke/deploy 使用 TransactionSigner 及节点明确的签名域，完整确定 payer/ExtraSigners 后签名，保留广播错误 hash，不重试。Go 参数为空时的编码、WASM method 第一参数、元数据原始字节及对应 VM 标志保持一致。needStorage 在 Go 未使用，Swift 不保留该无效开关。
+
+Go 的两个部署 convenience wrapper 均覆盖了构造返回的 error，并把 nil transaction 传入 SignToTransaction；固定探针以 253 字节名称实测 panic。Swift 先构造有效 DeploymentMetadata/ContractDeployment 并传播错误；不会把该 panic 当作兼容要求。WASM 部署仅包装二进制，完整 VM 执行与共识不属于本 SDK；使用原 Go OEP4.wasm 通过静态 payload 反验，不代表实际链上部署通过。

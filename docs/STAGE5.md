@@ -1,6 +1,6 @@
 # 阶段 5：网络与常用合约（进行中）
 
-阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播和出块等待；SDK 聚合、ONT/ONG V1/V2、OEP4 及合约部署/调用服务仍待完成，不能将当前增量视为阶段 5 验收。
+阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待和 NeoVM/WASM 合约服务；SDK 聚合、ONT/ONG V1/V2 和 OEP4 服务仍待完成，不能将当前增量视为阶段 5 验收。
 
 ## HTTP 配置与传输
 
@@ -34,7 +34,7 @@ bash Tools/verify-http-clients.sh
 
 门禁创建独立回环服务，退出时只停止自己的 PID，保留日志；运行完整主包/扩展测试、Go 固定/实际输出比较、格式和两个 generic iOS Simulator 构建。CI 先运行阶段 0–4 统一门禁，再用 --after-stage4 复用其实际输出，只补跑真实 URLSession 测试，避免重复高开销 KDF。
 
-累计 35 个客户端声明映射见 client-coverage.json，总覆盖 314/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
+累计 44 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 323/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
 
 当前没有真实区块链节点、网络共识、交易广播、iOS HTTP runtime 或真机结果。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。完整阶段 5 和最终发布门槛不变。
 
@@ -67,3 +67,26 @@ waitForBlocks 接受正 timeout/pollInterval 和可注入 NodeClock，默认等�
 node-client.json 由 Go 实际 ClientMgr + httptest 导出 151 条响应，包含全部类型化读取、预执行及发送；复用 core/transaction-draft 固定数据，新增 scalar/null/非法输入和 Unicode SimpleFold 字段。逐项比较 Swift RPC 结果，并覆盖 REST 支持的服务；生成实际 Swift 投影交回 Go 比较接受状态与字段/字节/hash。投影只比较已知语义字段，将缺省列表规范为空数组；未知字段另由核心模型保留测试覆盖。已知 eventList 浮点丢失样本继续留在 core.json 独立验证，未用修正后的结果冒充原 Go 输出。预执行投影递归比较布尔值与字节转换，包括非法 hex，不使用 Go ResultItem 的空 JSON 对象作为结果证据。
 
 等待测试使用可控单调时钟，覆盖回退、暂时失败、UInt32.max、截止、初次失败、在途请求取消和时钟 waiter 清理；广播覆盖正确/错误 hash、网络超时、取消前/后、签名域不符、显式未验证提交以及预执行标记。当前尚无真实节点接纳或 iOS 网络 runtime 证据。
+
+
+## NeoVM / WASM 合约服务
+
+OntContracts 的 NeoVMContract 和 WasmVMContract 都是不可变 Sendable 值，持有已选好的 NodeClient 和可选参数限制。invocation/deployment 同步返回 TransactionDraft，不签名、不读取私钥、不联网；preExecute 显式构造零 gasPrice/gasLimit 交易并预执行；invoke/deploy 显式签名后广播。signers 顺序决定 payer 与 ExtraSigners，列表在首次签名前固定，签名域取自 node.signingDomain。仅接收 TransactionSigner 协议，不要求导出私钥；取消、签名失败和编码错误会在广播前返回，派发后的失败沿用 BroadcastFailure。
+
+部署接收 Data 与 DeploymentMetadata，Hex 字符串可由调用方先显式解码。VM 标志固定为对应服务的 NeoVM=1 / WASM=3；NeoVM 的 Go NewDeployNeoVMCodeTransaction 即使传入另一个 VM 的 DeployCode，也会重新编码为 NeoVM，测试已覆盖。Go needStorage 参数没有使用，Swift 不增加无效开关。WASM method 使用 Data 保留 Go 任意字节字符串，普通文字传入 Data("transfer".utf8)。元数据仍保留非 UTF-8 原始字节。
+
+vm-contracts.json 复用 contract-parameters.json 的全部 18 组 NeoVM/WASM 参数（包括原 Go TestUnexportFields），从实际公开构造函数及本地 httptest 预执行请求导出固定字节，明确将随机/时间 nonce 归一到已记录值。6 组部署覆盖两个 VM 的空、Unicode/NUL 与非 UTF-8 元数据；WASM 二进制来自锁定 Go SDK 的 OEP4.wasm。NeoVM 使用公开部署构造函数，WASM 使用其 convenience wrapper 同样调用的固定协议构造函数，未为生成 Go 签名调用成功部署路径。
+
+Go 根据固定测试账户 1/2 的地址计算 payer/ExtraSigners 后的 unsigned/hash，Swift 显式服务测试捕获实际发送的签名交易，交回 Go 检查完整 unsigned 前缀、hash、签名授权与 payload 验证。签名字节本身不要求相等。两个非法部署探针在 Go convenience wrapper 中复现超长名称后忽略构造错误导致的 nil transaction panic；Swift 的元数据构造和服务传播 throws，不尝试签名或发送。
+
+```swift
+let contracts = NeoVMContract(node: node)
+let draft = try contracts.invocation(
+    contract: contractAddress,
+    parameters: [.string("balanceOf"), .array([.address(owner)])],
+    gasPrice: 0, gasLimit: 0)
+let estimate = try await node.preExecute(draft)
+// 发送必须显式调用 contracts.invoke 或自行签名后 node.broadcast。
+```
+
+测试另覆盖参数字节上限、WASM code 超限、签名拒绝、空签名者、取消前拒绝、节点拒绝单次派发、预执行错误传播、Layer2 签名域和去重后的 ExtraSigners。构造函数接受的是部署数据，不执行或模拟 VM；Go 反验中的 WASM 模块静态校验也不证明链上执行结果。没有访问真实节点，没有发起实际部署或使用资产。

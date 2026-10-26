@@ -5,7 +5,7 @@ import OntContracts
 import OntCore
 import Testing
 
-private struct ContractParameterVectors: Decodable {
+struct ContractParameterVectors: Decodable {
     struct Parameter: Decodable {
         let kind: String
         let value: String?
