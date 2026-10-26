@@ -49,8 +49,16 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 
 ## 剩余范围
 
-- 普通/多签地址的 RIPEMD160、排序规则、WIF、助记词及 Go P256 HD 派生。
+- 普通/多签地址的 RIPEMD160、排序规则、助记词及 Go P256 HD 派生。
 - 完整 Account / protected key / helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。
 
 当前仅按用户要求使用当前 Xcode 工具链验证；不提前开始阶段 3。
+
+## WIF
+
+`PrivateKey(wif:)` 导入 Ontology 的 ECDSA P256 WIF；`exportWIF()` 显式导出。它使用 `0x80 || scalar32 || 0x01` 的 Base58Check 编码；字符串本身没有曲线标识。secp256k1、Ethereum、Ed25519 和其他 descriptor 均不能调用此导出接口。钱包的密码加密和持久化入口仍留在阶段 3。
+
+`wif.json` 直接复用 ontology-crypto v1.2.2 `keypair/wif_test.go` 的原始标量和字符串，同时加入固定 scalar 1 / P256 阶减 1，由锁定 Go 导出。每条记录保留数据来源；`Tools/verify-wif.sh` 验证全部字段与完整集合，并让 Go 的 `WIF2Key`、`GetP256KeyPairFromWIF` 验证互通。正常验证不更新 fixture。
+
+Swift 拒绝截断、无效字符、空白、超长输入、错误校验和、错误版本字节/压缩标记，以及零或越界 scalar。非法 scalar 统一报告 `invalidPrivateKey`，格式问题报告 `invalidWIF`。这修复了 Go 中遗漏的头部校验与短输入可能 panic 的问题，差异记录见 `COMPATIBILITY.md`。测试和工具仅含公开测试私钥。

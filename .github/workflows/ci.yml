@@ -49,6 +49,9 @@ jobs:
       - name: Extended crypto production interoperability
         working-directory: ont-sdk
         run: bash Tools/verify-crypto-extra.sh
+      - name: WIF production interoperability
+        working-directory: ont-sdk
+        run: bash Tools/verify-wif.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -60,3 +63,4 @@ jobs:
             ont-sdk/.tools/extra-signatures.json
             ont-sdk/.tools/native-crypto-signatures.json
             ont-sdk/.tools/production-extra-signatures.json
+            ont-sdk/.tools/swift-wif.json

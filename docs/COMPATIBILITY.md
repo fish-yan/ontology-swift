@@ -18,6 +18,7 @@
 - ExtraSigners 必须在签名前固定，多账户集合与多签地址分别处理。
 - 凭证签名依赖 Go JSON 的字段顺序、省略和转义规则；JWT Header/Payload 使用标准 Base64。后续不能直接用通用 JWT 库替代。
 - Layer2 只验证指定版本证明；state root 的可信性由调用方提供。
+- WIF 严格限定为 ECDSA P256，版本 0x80、32 字节 scalar、压缩标记 0x01。Go `WIF2Key` 没有检查版本和标记；SDK 钱包使用的 `GetP256KeyPairFromWIF` 还遗漏长度检查，短输入可能 panic。Swift 修复这些非法输入行为，同时保留上游原始有效向量和两个 scalar 边界的完全一致输出。
 
 ## 用户提供的 OntSwift 参考
 

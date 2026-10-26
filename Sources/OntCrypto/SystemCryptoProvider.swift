@@ -46,6 +46,15 @@ struct SystemCryptoProvider: CryptoProvider {
     }
 
     func publicKey(for privateKey: Data, descriptor: KeyDescriptor) throws -> Data {
+        do {
+            return try derivePublicKey(for: privateKey, descriptor: descriptor)
+        } catch is CryptoKitError {
+            // Keep invalid scalar errors consistent across native and extension backends.
+            throw CryptoError.invalidPrivateKey
+        }
+    }
+
+    private func derivePublicKey(for privateKey: Data, descriptor: KeyDescriptor) throws -> Data {
         switch descriptor.curve {
         case .p256: return try P256.Signing.PrivateKey(rawRepresentation: privateKey).publicKey.compressedRepresentation
         case .p384: return try P384.Signing.PrivateKey(rawRepresentation: privateKey).publicKey.compressedRepresentation

@@ -17,7 +17,8 @@
     "SHA2/SHA3 combinations on native NIST/secp256k1 curves",
     "Explicit message and Ethereum digest inputs; Sendable immutable provider context",
     "OpenSSL P224 and SM2 key generation/codecs and signing; RIPEMD160/SM3 digests",
-    "Go-compatible ECDSA on SM2 curve via narrowly scoped OpenSSL compatibility API"
+    "Go-compatible ECDSA on SM2 curve via narrowly scoped OpenSSL compatibility API",
+    "Strict compressed ECDSA P256 WIF import/export; original Go test and deterministic boundary scalars"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
@@ -25,11 +26,13 @@
     "frozenGoSignatures": 82,
     "nativeBidirectionalSignatures": 45,
     "goRejectedSigningFamilies": 4,
-    "extensionBidirectionalSignatures": 37
+    "extensionBidirectionalSignatures": 37,
+    "wifFixture": "Tests/OntMigrationTests/Fixtures/wif.json",
+    "wifBidirectionalRecords": 3
   },
   "remaining": [
     "RIPEMD160-based ordinary and multisignature addresses, public key ordering",
-    "WIF, mnemonic and HD derivation",
+    "Mnemonic and HD derivation",
     "Complete Account and key/protected-key helper mappings and Go interop",
     "Stage 2 full acceptance; minimum compiler/runtime/device release checks"
   ]

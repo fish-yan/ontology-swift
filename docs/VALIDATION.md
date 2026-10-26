@@ -159,3 +159,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 阶段 2 仍未验收：RIPEMD160 普通/多签地址、WIF、助记词/HD 和完整 Account / protected-key 映射待完成。未进入阶段 3。Swift 6.1 配套环境、iOS 16 运行、真机和网络验证仍未新增证据。
 
 日志：`.tools/stage2-extra-gate.log`、`.tools/stage2-native-regression.log`、`.tools/stage2-extra-ios-build.log`，均退出码 0。`Tools/verify-stage1.sh` 全量回归也以 0 退出（`.tools/stage2-extra-regression.log`），包含原 base/extra 反向验证、Go AST 覆盖比对、格式检查和主包 iOS 目标构建。
+
+## 阶段 2：WIF（2026-10-27）
+
+- 新增 `PrivateKey(wif:)` / `exportWIF()`，仅支持 Go 的压缩 ECDSA P256 格式。导出明确返回明文密钥字符串，不自动保存文件或加入钱包。
+- `wif.json` 的一组标量/字符串直接复用 ontology-crypto `TestKey2WIF` / `TestWIF2Key`；另两组为固定 scalar 1 和 P256 阶减 1 的 Go 导出边界。`Tools/GoFixtures/wif` 的普通验证会重新计算确定性规格并检查完整集合，不重写 fixture；同时测试 `WIF2Key` 与 SDK 使用的 `GetP256KeyPairFromWIF`。
+- 正式 Swift API 的导入私钥、公钥编码与导出 WIF 全部匹配 3 组 Go 向量。Swift 导出记录由 Go 验证通过。新测试覆盖全部字符串截断位置、校验和、非法字符/空白/超长输入、错误版本/压缩标记/长度、零及越界私钥和其他 descriptor 导出拒绝。
+- 边界测试发现 CryptoKit 的非法 scalar 会直接抛出后端错误；现由 native provider 映射为 `CryptoError.invalidPrivateKey`，与扩展 provider 一致。Go 缺失头部和短输入检查的差异已记录，没有将非法输入行为照搬到 Swift。
+- `Tools/verify-wif.sh` 通过，主包 40 项测试通过；native 45 组、extra 37 组正式反向验签回归通过，扩展 5 项测试通过。`Tools/verify-stage1.sh` 全量回归及主包 generic iOS Simulator 构建通过。格式、shell 语法和 diff 检查通过。
+- 阶段 2 仍未完成：普通/多签地址与排序、助记词/HD、完整 Account 和 protected-key 映射待完成。阶段 3 钱包 WIF 导入及 Keychain 未实现。未新增 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 或网络验证声明。
+
+日志：`.tools/stage2-wif-gate.log`、`.tools/stage2-wif-native.log`、`.tools/stage2-wif-extra.log`、`.tools/stage2-wif-regression.log`，均通过。

@@ -1,0 +1,26 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "vectors": [
+    {
+      "id": "original",
+      "source": "ontology-crypto v1.2.2/keypair/wif_test.go TestKey2WIF and TestWIF2Key; original fixed data",
+      "privateHex": "46358132e7d8dd2bfc65748e95dc3a36384f6c3d592c1dd578708e8da219d7d4",
+      "publicHex": "025f2ebf54d4c20e2d71f62e16d77ae27433ba2ba9d9cfeec39d179f0b52a8e764",
+      "wif": "KyaBriGFNXzaWf8Y7S1HxaCr1EhhFypdZYPdLJuFPqqW2d9cEtHw"
+    },
+    {
+      "id": "one",
+      "source": "derived boundary: fixed scalar 1 exported by pinned Go",
+      "privateHex": "0000000000000000000000000000000000000000000000000000000000000001",
+      "publicHex": "036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "wif": "KwDiBf89QgGbjEhKnhXJuH7LrciVrZi3qYjgd9M7rFU73sVHnoWn"
+    },
+    {
+      "id": "last",
+      "source": "derived boundary: P256 order minus 1 exported by pinned Go",
+      "privateHex": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632550",
+      "publicHex": "026b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "wif": "L5oLkpTjY46rqSKhcp5HVyDZ21S5uy3BQxhUxuyTwGY4A3eobKrc"
+    }
+  ]
+}
