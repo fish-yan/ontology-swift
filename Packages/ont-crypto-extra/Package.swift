@@ -10,13 +10,15 @@ let package = Package(
         .package(url: "https://github.com/krzyzanowskim/OpenSSL-Package.git", exact: "3.6.5000"),
     ],
     targets: [
+        .target(name: "COpenSSLBridge", dependencies: [.product(name: "OpenSSL", package: "OpenSSL-Package")]),
         .target(
             name: "CryptoProbeSupport", dependencies: [.product(name: "OpenSSL", package: "OpenSSL-Package")],
             path: "Tests/CryptoProbeSupport"),
         .target(
             name: "OntCryptoExtra",
             dependencies: [
-                .product(name: "OntCore", package: "ont-sdk"), .product(name: "OntCrypto", package: "ont-sdk"),
+                "COpenSSLBridge", .product(name: "OntCore", package: "ont-sdk"),
+                .product(name: "OntCrypto", package: "ont-sdk"),
                 .product(name: "OpenSSL", package: "OpenSSL-Package"),
             ]),
         .testTarget(

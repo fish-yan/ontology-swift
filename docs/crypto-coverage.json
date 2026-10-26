@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 2,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress; production native primitives implemented, extension and account features pending",
+  "status": "in progress; native and OpenSSL production primitives implemented, account features pending",
   "implementedSDKAPIs": [
     {
       "file": "account.go",
@@ -15,18 +15,19 @@
     "Canonical public/private key codecs; CryptoKit NIST and Ed25519 operations",
     "swift-secp256k1 compact recovery and Ethereum signing/verification",
     "SHA2/SHA3 combinations on native NIST/secp256k1 curves",
-    "Explicit message and Ethereum digest inputs; Sendable immutable provider context"
+    "Explicit message and Ethereum digest inputs; Sendable immutable provider context",
+    "OpenSSL P224 and SM2 key generation/codecs and signing; RIPEMD160/SM3 digests",
+    "Go-compatible ECDSA on SM2 curve via narrowly scoped OpenSSL compatibility API"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
     "keyRecords": 10,
     "frozenGoSignatures": 82,
     "nativeBidirectionalSignatures": 45,
-    "remainingExtensionSignatures": 37,
-    "goRejectedSigningFamilies": 4
+    "goRejectedSigningFamilies": 4,
+    "extensionBidirectionalSignatures": 37
   },
   "remaining": [
-    "Production OpenSSL provider: P224, SM2, RIPEMD160, remaining EC combinations",
     "RIPEMD160-based ordinary and multisignature addresses, public key ordering",
     "WIF, mnemonic and HD derivation",
     "Complete Account and key/protected-key helper mappings and Go interop",

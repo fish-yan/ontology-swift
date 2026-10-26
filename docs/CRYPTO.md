@@ -1,6 +1,6 @@
 # 阶段 2 Crypto API 状态
 
-状态：进行中。正式 native 原语可用，不代表整个 Account、钱包或交易 API 已完成。
+状态：进行中。正式 native 和 OpenSSL 原语可用，不代表整个 Account、钱包或交易 API 已完成。
 
 ## 已实现与互通证据
 
@@ -14,7 +14,28 @@ CryptoContext 为 Sendable 不可变 provider 列表。内置 provider 优先处
 bash Tools/verify-crypto-native.sh
 ```
 
-目前 45 组 native 签名双向验证通过，剩余 37 组是生产扩展的待验收项。Go 验证工具要求完整分组、无重复、所有元数据与冻结规格一致，并实际验证 Swift 输出。它同时比较确定性密钥编码及签名规格，不能用修改分组/删除场景制造通过。
+目前 45 组 native 和 37 组生产扩展签名双向验证通过。Go 验证工具要求完整分组、无重复、所有元数据与冻结规格一致，并实际验证 Swift 输出。它同时比较确定性密钥编码及签名规格，不能用修改分组/删除场景制造通过。
+
+## OpenSSL 扩展
+
+```swift
+import OntCrypto
+import OntCryptoExtra
+
+let context = CryptoContext(additionalProviders: [OpenSSLProvider()])
+let key = try PrivateKey.generate(descriptor: .sm2, context: context)
+let signature = try key.sign(.message(Data("message".utf8)))
+```
+
+`OpenSSLProvider` 使用锁定的正式 OpenSSL 3.6.5000 XCFramework。P224/SM2 曲线点、密钥生成、RIPEMD160 和 SM3 均调用 OpenSSL。ECDSA 接受已计算的摘要，SM2 接受原消息，并由 EVP 计算身份绑定摘要；不会重复计算 ECDSA 摘要。空 SM2 ID 使用 Go 相同的默认 ID，序列化仍保留空 ID。自定义 ID 不允许 NUL，最长 8191 字节。
+
+OpenSSL 3 的 EC key manager 明确拒绝导入 SM2 命名曲线，而 Go 支持在 SM2 曲线上使用普通 ECDSA。仅这一组合调用 OpenSSL 保留的 `EC_KEY` / `ECDSA_do_sign` / `ECDSA_do_verify` 兼容 API；该 helper 局部关闭弃用诊断并有固定 Go 矩阵保护。其余签名走 EVP，不更改曲线参数，也不实现自己的椭圆曲线或 ECDSA。这一兼容路径需要在升级 OpenSSL 时持续回归；不能改为 SM2 签名来替代其协议行为。依据：[OpenSSL 3.6 EC key manager](https://github.com/openssl/openssl/blob/openssl-3.6.0/providers/implementations/keymgmt/ec_kmgmt.c) 的 `common_check_sm2` / `common_import`。
+
+```sh
+bash Tools/verify-crypto-extra.sh
+```
+
+该门禁比较两个包的共享 fixture、验证全部 Go 样本、测试正式 Swift provider，再由 Go 验证完整 37 组扩展签名。额外覆盖密钥生成、非法 scalar/曲线点、ID 篡改、摘要固定向量以及 32 个并发签名任务。每次操作使用独立 C handle；未运行 Thread Sanitizer。
 
 ## secp256k1 桥接
 
@@ -28,7 +49,6 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 
 ## 剩余范围
 
-- 生产 OpenSSL provider：P224、SM2、RIPEMD160 及其余 EC 组合。既有 test-only C probe 不是该 provider。
 - 普通/多签地址的 RIPEMD160、排序规则、WIF、助记词及 Go P256 HD 派生。
 - 完整 Account / protected key / helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。

@@ -4,104 +4,104 @@
     "goName": "SHA224withECDSA",
     "defaultCurve": "P224",
     "backend": "OntCryptoExtra/OpenSSL",
-    "businessImplementation": "partial: native curves support this digest; default P224 requires production extra provider",
-    "note": "default P224 dependency probe is not production provider acceptance"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 1,
     "goName": "SHA256withECDSA",
     "defaultCurve": "P256",
     "backend": "CryptoKit",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 2,
     "goName": "SHA384withECDSA",
     "defaultCurve": "P384",
     "backend": "CryptoKit",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 3,
     "goName": "SHA512withECDSA",
     "defaultCurve": "P521",
     "backend": "CryptoKit",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 4,
     "goName": "SHA3-224withECDSA",
     "defaultCurve": "P224",
     "backend": "OntCryptoExtra/OpenSSL",
-    "businessImplementation": "partial: native curves support this digest; default P224 requires production extra provider",
-    "note": "default P224 dependency probe is not production provider acceptance"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 5,
     "goName": "SHA3-256withECDSA",
     "defaultCurve": "P256",
     "backend": "CryptoKit + CryptoSwift",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 6,
     "goName": "SHA3-384withECDSA",
     "defaultCurve": "P384",
     "backend": "CryptoKit + CryptoSwift",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 7,
     "goName": "SHA3-512withECDSA",
     "defaultCurve": "P521",
     "backend": "CryptoKit + CryptoSwift",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 8,
     "goName": "RIPEMD160withECDSA",
     "defaultCurve": "P256",
     "backend": "OntCryptoExtra/OpenSSL",
-    "businessImplementation": "pending: signature codec present; production extra provider still required",
-    "note": "dependency probe only for this default combination"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 9,
     "goName": "SM3withSM2",
     "defaultCurve": "SM2",
     "backend": "OntCryptoExtra/OpenSSL",
-    "businessImplementation": "pending: signature codec present; production extra provider still required",
-    "note": "dependency probe only for this default combination"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 10,
     "goName": "SHA512withEdDSA",
     "defaultCurve": "Ed25519",
     "backend": "CryptoKit",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 11,
     "goName": "KECCAK256WithECDSA",
     "defaultCurve": "secp256k1",
     "backend": "CryptoSwift + swift-secp256k1",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   },
   {
     "scheme": 1,
     "goName": "SHA256withECDSA",
     "curve": "secp256k1",
     "backend": "swift-secp256k1",
-    "businessImplementation": "partial: production native key/signature primitives; full Account features pending",
+    "businessImplementation": "partial: production key/signature primitives; full Account features pending",
     "probe": "bidirectional Go interop passed",
-    "note": "production Go/Swift matrix verified for native curves; extension, address, WIF and HD acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; address, WIF, mnemonic and HD acceptance remain pending"
   }
 ]

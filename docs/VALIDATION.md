@@ -148,3 +148,14 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-native-gate.log`。详细编码和 C 桥接边界见 `CRYPTO.md`。
 
 最终验证：`.tools/stage2-native-gate.log` 退出码 0（10 个 Go 密钥编码、82 个 Go 签名、38 项主包测试、45 组正式 native 反向验签）；`.tools/stage2-regression.log` 退出码 0（原 base/extra 双向探针、AST/格式与 iOS 目标构建）。C 桥接使用 `clang -Wall -Wextra -Werror -fsyntax-only` 检查通过。远端 CI 已配置 native 门禁但未声称执行通过；未增加最低 Swift/iOS 运行与真机验证声明。
+
+## 阶段 2：正式 OpenSSL provider（2026-10-27）
+
+- `OntCryptoExtra.OpenSSLProvider` 实现 P224、SM2 的密钥生成、编码校验和全部已冻结的 EC 摘要/签名组合，并提供 RIPEMD160 / SM3。通过不可变 CryptoContext 显式注入，默认 CryptoKit 和 swift-secp256k1 路径保持优先。
+- 正式 XCFramework 上的 5 项扩展测试通过：验签全部 82 个 Go 样本，生成完整 37 组扩展签名，Go 全部接受。测试另含生成密钥、零/越界 scalar、离曲线公钥、SM2 ID 边界/篡改、摘要向量与 32 个并发操作。
+- OpenSSL 3 EVP EC 导入拒绝 SM2 曲线；仅 Go 允许的“SM2 曲线 ECDSA”组合调用上游兼容接口。局部弃用诊断例外、原因及升级回归要求见 `CRYPTO.md`，没有自行实现 EC/ECDSA 或修改曲线参数。
+- 默认加密回归：38 项主包测试通过，Go 接受 45 组正式 native 签名。当前 Xcode 的 `ont-crypto-extra` generic iOS Simulator 构建通过，无编译警告/错误。扩展 Swift 格式检查及 C 的 Wall/Wextra/Werror 语法检查通过；C 单独语法检查使用本机 Homebrew 头文件，正式验签与 iOS 构建均使用锁定 XCFramework。
+- 新增 `Tools/verify-crypto-extra.sh` 和 CI 门禁，比较共享 fixture 并要求完整扩展分组。远端 CI 未运行。本机 SwiftPM 输出仍包含第三方 BigInt 清单的旧 watchOS 目标弃用警告。
+- 阶段 2 仍未验收：RIPEMD160 普通/多签地址、WIF、助记词/HD 和完整 Account / protected-key 映射待完成。未进入阶段 3。Swift 6.1 配套环境、iOS 16 运行、真机和网络验证仍未新增证据。
+
+日志：`.tools/stage2-extra-gate.log`、`.tools/stage2-native-regression.log`、`.tools/stage2-extra-ios-build.log`，均退出码 0。`Tools/verify-stage1.sh` 全量回归也以 0 退出（`.tools/stage2-extra-regression.log`），包含原 base/extra 反向验证、Go AST 覆盖比对、格式检查和主包 iOS 目标构建。
