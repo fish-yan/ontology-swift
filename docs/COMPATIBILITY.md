@@ -84,3 +84,15 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 - `MerkleProofResponse` 和 `CrossStatesProofResponse` 只表示服务端返回的证明数据；不宣称执行了证明验证、认证 state root 或节点共识。
 
 模型 fixtures 共 46 组（26 组 Go 接受、20 组 Go 拒绝），来自固定输入运行锁定 SDK 的查询解析函数；未连接节点。测试同时比较 Go 属性预期并验证 Swift 未丢失输入中的未知字段和精度。
+
+
+## 基础值类型与阶段核对
+
+- 转账记录合并为 `TransferRecord` 的四种类型别名；UInt64 与可空 BigInt 分开，sender 表达委托语义。构造和解码均保留 Go 的数据范围；业务层尚未进行余额、负金额可用性或交易有效性检查。
+- Go common.Address 的 JSON 数组行为（短数组补零、超过 20 项忽略）在转账记录适配中保留；`Address(wireBytes:)` 仍严格要求二进制长度 20。
+- 读取后重新编码保留原 JSON 的未知字段；使用结构化构造器产生的值与 Go struct 的 JSON 语义一致，不承诺对象键顺序相同。
+- UInt64 词法转换拒绝负号，包括 `-0`，与 Go 的 typed integer decoder 一致；有符号 Int64 支持完整范围。版本/跨链消息字符串、存储字节及 Hash256 响应有 Go 直接对照。
+- 原生资产常量已按实际 `GetAssetAddress` 结果修正。注意 native wire 地址 `0000…0001` 的显示 hex 是 `0100…0000`，不能混用。
+- 不复制 SDK 中未被使用的可变交易版本全局变量；Swift 暴露不可变的 `ProtocolConstants.transactionVersion`。
+
+`GoInventory` 原先默认把共享 utils/common 文件中的未分类声明放在阶段 1。已按真实功能依赖修正完成阶段，保留全部 770 个声明及未完成状态。尤其 `GetBlock` 的完整语义依赖阶段 2 的公钥验证及阶段 4 的交易脚本/RLP 解析；本阶段只完成 Core 原始结构格式，不将该 SDK 方法标为实现。阶段路由修正不会减少最终功能覆盖要求。

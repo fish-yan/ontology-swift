@@ -337,7 +337,67 @@
     }
   ],
   "classification": "original TestBigInt pairs plus fixed boundary cases derived from upstream protocol scenarios",
+  "globalParameters": [
+    {
+      "accepted": true,
+      "json": "{\"Key\":\"key\",\"Value\":\"123\",\"extra\":true}",
+      "key": "key",
+      "value": "123"
+    },
+    {
+      "accepted": true,
+      "json": "{}",
+      "key": "",
+      "value": ""
+    },
+    {
+      "accepted": true,
+      "json": "null",
+      "key": "",
+      "value": ""
+    },
+    {
+      "accepted": true,
+      "json": "{\"key\":null,\"VALUE\":null}",
+      "key": "",
+      "value": ""
+    },
+    {
+      "accepted": false,
+      "json": "{\"Key\":1}"
+    }
+  ],
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "hashStrings": [
+    {
+      "accepted": true,
+      "goJSON": "{\"Hash\":\"\",\"Height\":0,\"Transactions\":null}",
+      "json": "{}"
+    },
+    {
+      "accepted": true,
+      "goJSON": "{\"Hash\":\"\",\"Height\":0,\"Transactions\":null}",
+      "json": "null"
+    },
+    {
+      "accepted": true,
+      "goJSON": "{\"Hash\":\"bad\",\"Height\":1,\"Transactions\":[\"\",\"x\"]}",
+      "json": "{\"Hash\":\"bad\",\"Height\":1,\"Transactions\":[null,\"x\"],\"extra\":true}"
+    },
+    {
+      "accepted": true,
+      "goJSON": "{\"Hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"Height\":0,\"Transactions\":[]}",
+      "json": "{\"Hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"Transactions\":[]}"
+    },
+    {
+      "accepted": false,
+      "json": "{\"Hash\":1}"
+    },
+    {
+      "accepted": false,
+      "json": "{\"Height\":-1}"
+    }
+  ],
   "hashes": [
     {
       "doubleSHA256Hex": "5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456",
@@ -625,6 +685,45 @@
       ],
       "rootHex": "7103b24c5c9272330d6ca77f0fc4b260d3ec805a3d103e13ffd0a6f2292ee632",
       "source": "fixed leaves processed by pinned common.ComputeMerkleRoot"
+    }
+  ],
+  "nativeAssets": [
+    {
+      "accepted": true,
+      "symbol": "ONT",
+      "wireHex": "0000000000000000000000000000000000000001"
+    },
+    {
+      "accepted": true,
+      "symbol": "ont",
+      "wireHex": "0000000000000000000000000000000000000001"
+    },
+    {
+      "accepted": true,
+      "symbol": "oNt",
+      "wireHex": "0000000000000000000000000000000000000001"
+    },
+    {
+      "accepted": true,
+      "symbol": "ONG",
+      "wireHex": "0000000000000000000000000000000000000002"
+    },
+    {
+      "accepted": true,
+      "symbol": "ong",
+      "wireHex": "0000000000000000000000000000000000000002"
+    },
+    {
+      "accepted": false,
+      "symbol": "btc"
+    },
+    {
+      "accepted": false,
+      "symbol": " ONT"
+    },
+    {
+      "accepted": false,
+      "symbol": ""
     }
   ],
   "neoDecodings": [
@@ -991,8 +1090,1324 @@
       "wireHex": "00d368f86601860246139ca80082520894030000000000000000000000000000000000000004808198a002c22b51f0cd23756094deae8cd04044edeae0bf513f0de5e4581853d0cfc89fa015246a07a6c826a4d552fbed32267cabcbea1c39dca4af591b970086b69a70f2"
     }
   ],
+  "responseValues": [
+    {
+      "accepted": true,
+      "expected": "",
+      "family": "version",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "",
+      "family": "version",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "Ontology",
+      "family": "version",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "aabb",
+      "family": "version",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0101010101010101010101010101010101010101010101010101010101010101",
+      "family": "version",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "version",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "uint32",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "uint32",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "4294967295",
+      "family": "uint32",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint32",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "uint64",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "uint64",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "4294967295",
+      "family": "uint64",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "4294967296",
+      "family": "uint64",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "18446744073709551615",
+      "family": "uint64",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "9223372036854775807",
+      "family": "uint64",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "uint64",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "int64",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "int64",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0",
+      "family": "int64",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "-1",
+      "family": "int64",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "4294967295",
+      "family": "int64",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "4294967296",
+      "family": "int64",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "-9223372036854775808",
+      "family": "int64",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "9223372036854775807",
+      "family": "int64",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "int64",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0101010101010101010101010101010101010101010101010101010101010101",
+      "family": "hash",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "hash",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "",
+      "family": "storage",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "",
+      "family": "storage",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "aabb",
+      "family": "storage",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0101010101010101010101010101010101010101010101010101010101010101",
+      "family": "storage",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "storage",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "",
+      "family": "crossChainMessage",
+      "json": "null",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "-0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "-1",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "1.0",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "1e2",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "4294967295",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "4294967296",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "18446744073709551615",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "18446744073709551616",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "-9223372036854775808",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "9223372036854775807",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "",
+      "family": "crossChainMessage",
+      "json": "\"\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "Ontology",
+      "family": "crossChainMessage",
+      "json": "\"Ontology\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "aabb",
+      "family": "crossChainMessage",
+      "json": "\"aabb\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": true,
+      "expected": "0101010101010101010101010101010101010101010101010101010101010101",
+      "family": "crossChainMessage",
+      "json": "\"0101010101010101010101010101010101010101010101010101010101010101\"",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "true",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    },
+    {
+      "accepted": false,
+      "family": "crossChainMessage",
+      "json": "[]",
+      "source": "fixed input evaluated by SDK scalar query parsing helpers"
+    }
+  ],
   "schemaVersion": 1,
   "source": "ontology common/address_test.go, bigint_test.go, zero_copy_source_test.go, uint256_test.go, merkle_tree.go and core/types/header_test.go",
+  "transferRecords": [
+    {
+      "accepted": true,
+      "family": "info",
+      "goJSON": "{\"From\":\"source\",\"To\":\"target\",\"Value\":18446744073709551615}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "info",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "info",
+      "goJSON": "{\"From\":\"source\",\"To\":\"target\",\"Value\":0}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "info",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "info",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "info",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "info",
+      "goJSON": "{\"From\":\"\",\"To\":\"\",\"Value\":0}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "info",
+      "goJSON": "{\"From\":\"\",\"To\":\"\",\"Value\":0}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "info",
+      "json": "{\"From\":[1]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "info",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "infoV2",
+      "goJSON": "{\"From\":\"source\",\"To\":\"target\",\"Value\":18446744073709551615}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "infoV2",
+      "goJSON": "{\"From\":\"source\",\"To\":\"target\",\"Value\":340282366920938463463374607431768211455}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "infoV2",
+      "goJSON": "{\"From\":\"source\",\"To\":\"target\",\"Value\":null}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "infoV2",
+      "goJSON": "{\"From\":\"source\",\"To\":\"target\",\"Value\":-1}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "infoV2",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "infoV2",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "infoV2",
+      "goJSON": "{\"From\":\"\",\"To\":\"\",\"Value\":null}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "infoV2",
+      "goJSON": "{\"From\":\"\",\"To\":\"\",\"Value\":null}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "infoV2",
+      "json": "{\"From\":[1]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "infoV2",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfo",
+      "goJSON": "{\"Sender\":\"sender\",\"From\":\"source\",\"To\":\"target\",\"Value\":18446744073709551615}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfo",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfo",
+      "goJSON": "{\"Sender\":\"sender\",\"From\":\"source\",\"To\":\"target\",\"Value\":0}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfo",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfo",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfo",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfo",
+      "goJSON": "{\"Sender\":\"\",\"From\":\"\",\"To\":\"\",\"Value\":0}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfo",
+      "goJSON": "{\"Sender\":\"\",\"From\":\"\",\"To\":\"\",\"Value\":0}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfo",
+      "json": "{\"From\":[1]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfo",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfoV2",
+      "goJSON": "{\"Sender\":\"sender\",\"From\":\"source\",\"To\":\"target\",\"Value\":18446744073709551615}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfoV2",
+      "goJSON": "{\"Sender\":\"sender\",\"From\":\"source\",\"To\":\"target\",\"Value\":340282366920938463463374607431768211455}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfoV2",
+      "goJSON": "{\"Sender\":\"sender\",\"From\":\"source\",\"To\":\"target\",\"Value\":null}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfoV2",
+      "goJSON": "{\"Sender\":\"sender\",\"From\":\"source\",\"To\":\"target\",\"Value\":-1}",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfoV2",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfoV2",
+      "json": "{\"From\":\"source\",\"To\":\"target\",\"Sender\":\"sender\",\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfoV2",
+      "goJSON": "{\"Sender\":\"\",\"From\":\"\",\"To\":\"\",\"Value\":null}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedInfoV2",
+      "goJSON": "{\"Sender\":\"\",\"From\":\"\",\"To\":\"\",\"Value\":null}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfoV2",
+      "json": "{\"From\":[1]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedInfoV2",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "state",
+      "goJSON": "{\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":18446744073709551615}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "state",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "state",
+      "goJSON": "{\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "state",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "state",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "state",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "state",
+      "goJSON": "{\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "state",
+      "goJSON": "{\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "state",
+      "json": "{\"From\":\"not an array\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "state",
+      "goJSON": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":18446744073709551615}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":340282366920938463463374607431768211455}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":-1}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "stateV2",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "stateV2",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "stateV2",
+      "json": "{\"From\":\"not an array\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "stateV2",
+      "goJSON": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedState",
+      "goJSON": "{\"Sender\":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":18446744073709551615}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedState",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedState",
+      "goJSON": "{\"Sender\":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedState",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedState",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedState",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedState",
+      "goJSON": "{\"Sender\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedState",
+      "goJSON": "{\"Sender\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedState",
+      "json": "{\"From\":\"not an array\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedState",
+      "goJSON": "{\"Sender\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":0}",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":18446744073709551615}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":18446744073709551615}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":340282366920938463463374607431768211455}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":340282366920938463463374607431768211455}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":null}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":-1}",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":-1}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedStateV2",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":\"1\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedStateV2",
+      "json": "{\"From\":[1,2],\"To\":[3],\"Sender\":[4],\"unknown\":true,\"Value\":1e2}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "{}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "null",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": false,
+      "family": "delegatedStateV2",
+      "json": "{\"From\":\"not an array\"}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    },
+    {
+      "accepted": true,
+      "family": "delegatedStateV2",
+      "goJSON": "{\"Sender\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],\"To\":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"Value\":null}",
+      "json": "{\"From\":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,\"ignored\"]}",
+      "source": "fixed input decoded and marshaled by SDK common transfer structs"
+    }
+  ],
   "varUInts": [
     {
       "decimal": "0",

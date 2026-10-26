@@ -66,6 +66,26 @@ public struct BlockTransactionHashes: JSONModel, Equatable {
     }
 }
 
+/// The unvalidated string representation is useful when retaining server metadata.
+public struct BlockTransactionHashStrings: JSONModel, Equatable {
+    public let hash: String
+    public let height: UInt32
+    public let transactions: [String]
+    public let jsonValue: JSONValue
+
+    public init(jsonValue: JSONValue) throws {
+        let fields = try JSONFields(jsonValue)
+        hash = try fields.string("Hash")
+        height = try fields.integer("Height", as: UInt32.self)
+        transactions = try fields.strings("Transactions")
+        self.jsonValue = jsonValue
+    }
+
+    public func validated() throws -> BlockTransactionHashes {
+        try BlockTransactionHashes(jsonValue: jsonValue)
+    }
+}
+
 public struct MempoolStateItem: JSONModel, Equatable {
     public let height: UInt32
     public let validatorType: Int64

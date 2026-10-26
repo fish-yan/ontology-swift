@@ -3,8 +3,8 @@ import Foundation
 /// An Ontology address. Hex display uses reversed wire bytes; Base58 uses wire bytes.
 public struct Address: Hashable, Sendable, CustomStringConvertible {
     public static let zero = Address(uncheckedBytes: Data(repeating: 0, count: 20))
-    public static let ont = Address(uncheckedBytes: Data([1] + [UInt8](repeating: 0, count: 19)))
-    public static let ong = Address(uncheckedBytes: Data([2] + [UInt8](repeating: 0, count: 19)))
+    public static let ont = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [1]))
+    public static let ong = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [2]))
     public let wireBytes: Data
 
     public init(wireBytes: Data) throws {

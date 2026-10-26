@@ -2,7 +2,7 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-**阶段 0 已通过当前 Xcode 下的本机验收，阶段 1 正在实现 OntCore：已提供地址、二进制编码、NeoVM 整数、哈希、Merkle 根、原始区块头及区块体、无损 JSON、预执行结果及事件/查询结果模型。尚未提供钱包、交易、网络或合约业务 API，不能用于生产钱包。**
+**阶段 0、阶段 1 的基础格式已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；阶段 2–9 尚待完成。尚未提供正式密钥、钱包、交易构造、网络或合约业务 API，不能用于生产钱包。**
 
 ## 包
 
@@ -16,7 +16,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 
 ```sh
 swift test
-bash Tools/verify-stage0.sh
+bash Tools/verify-stage1.sh
 ```
 
 完整互通验证需要 Go 1.23+，以及同级的锁定 `ontology-go-sdk` 源码。工具优先使用 `.tools/go/bin/go`，否则使用 PATH 中的 Go。工具链和下载缓存不纳入版本控制。
@@ -40,4 +40,4 @@ let value = try reader.readVarUInt()
 try reader.requireEnd()
 ```
 
-`RawBlockHeader`、`RawTransaction`、`RawBlock` 提供结构解析、哈希与交易 Merkle 根校验，不认证共识节点或交易签名；EIP155 的 RLP、发送者和 chain ID 语义尚未验证。阶段 1 尚未验收；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。
+`RawBlockHeader`、`RawTransaction`、`RawBlock` 提供结构解析、哈希与交易 Merkle 根校验，不认证共识节点或交易签名；EIP155 的 RLP、发送者和 chain ID 语义尚未验证。阶段 1 基础格式验收见 [docs/STAGE1.md](docs/STAGE1.md)；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。

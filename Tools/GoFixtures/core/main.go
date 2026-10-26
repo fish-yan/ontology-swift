@@ -263,6 +263,11 @@ func main() {
 	}
 	data["preExecutionPrecisionDifference"] = map[string]any{"json": precisionJSON, "observedGoGas": strconv.FormatUint(precision.Gas, 10), "expectedSwiftGas": "9007199254740993", "classification": "intentional fix: Go intermediary float64 loses integer precision"}
 	data["chainResults"] = chainResultVectors()
+	data["transferRecords"] = transferVectors()
+	data["responseValues"] = responseValueVectors()
+	data["globalParameters"] = parameterVectors()
+	data["nativeAssets"] = assetVectors()
+	data["hashStrings"] = hashStringVectors()
 	encoded, err := json.MarshalIndent(data, "", "  ")
 	check(err)
 	check(os.MkdirAll(filepath.Dir(*output), 0755))

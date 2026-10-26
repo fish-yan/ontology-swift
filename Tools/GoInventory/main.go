@@ -91,6 +91,39 @@ func stage(path string) int {
 		return 1
 	}
 }
+
+// File-based guesses are insufficient for shared utility files. Assign these
+// declarations to the phase that supplies their complete production semantics;
+// foundational wire support can exist earlier without claiming API completion.
+func declarationStage(path, name string) int {
+	if path == "common/define.go" {
+		if name == "LAYER2_SYSTEM_ID" || name == "Layer2StoreProof" {
+			return 9
+		}
+		if strings.HasPrefix(name, "WS_SUBSCRIBE_ACTION_") {
+			return 7
+		}
+	}
+	if path == "utils/api.go" {
+		switch name {
+		case "GetLayer2Block", "GetLayer2StoreProof":
+			return 9
+		case "GetBlock", "GetTransaction", "GetSmartContract":
+			return 4
+		}
+	}
+	if path == "utils/utils.go" {
+		switch name {
+		case "GetContractAddress", "HasAlreadySig", "PubKeysEqual":
+			return 2
+		case "IsFileExist":
+			return 3
+		case "TransactionFromHexString":
+			return 4
+		}
+	}
+	return stage(path)
+}
 func main() {
 	source := flag.String("source", "../ontology-go-sdk", "Go checkout")
 	output := flag.String("output", "docs", "inventory directory")
@@ -118,7 +151,7 @@ func main() {
 		}
 		testFile := strings.HasSuffix(path, "_test.go")
 		add := func(kind, name string, pos token.Pos) {
-			e := entry{File: relative, Line: set.Position(pos).Line, Kind: kind, Name: name, Stage: stage(relative), Status: "pending"}
+			e := entry{File: relative, Line: set.Position(pos).Line, Kind: kind, Name: name, Stage: declarationStage(relative, name), Status: "pending"}
 			if testFile {
 				tests = append(tests, e)
 			} else {

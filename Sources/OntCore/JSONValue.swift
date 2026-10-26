@@ -59,6 +59,7 @@ public struct JSONNumber: Equatable, Hashable, Sendable, CustomStringConvertible
         guard !rawValue.contains("."), !rawValue.contains("e"), !rawValue.contains("E") else {
             throw JSONValueError.invalidNumber
         }
+        guard T.isSigned || !rawValue.hasPrefix("-") else { throw JSONValueError.numberOutOfRange }
         guard let value = T(rawValue, radix: 10) else { throw JSONValueError.numberOutOfRange }
         return value
     }

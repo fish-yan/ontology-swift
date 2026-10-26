@@ -37,12 +37,9 @@ jobs:
           swift --version
           xcodebuild -version
           go version
-      - name: Offline compatibility and reverse signature verification
+      - name: Foundational protocol gate and iOS deployment build
         working-directory: ont-sdk
-        run: bash Tools/verify-stage0.sh
-      - name: iOS minimum deployment build
-        working-directory: ont-sdk
-        run: xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build
+        run: bash Tools/verify-stage1.sh
       - name: Extended crypto iOS build
         working-directory: ont-sdk/Packages/ont-crypto-extra
         run: xcodebuild -scheme ont-crypto-extra -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../.tools/ExtraDerivedData CODE_SIGNING_ALLOWED=NO build

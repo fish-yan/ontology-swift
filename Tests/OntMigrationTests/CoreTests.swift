@@ -21,8 +21,8 @@ import Testing
     for vector in fixture.invalidAddresses {
         #expect(throws: (any Error).self) { try Address(base58: vector.base58) }
     }
-    #expect(Address.ont.hex == String(repeating: "0", count: 39) + "1")
-    #expect(Address.ong.hex == String(repeating: "0", count: 39) + "2")
+    #expect(Address.ont.hex == "01" + String(repeating: "0", count: 38))
+    #expect(Address.ong.hex == "02" + String(repeating: "0", count: 38))
     #expect(throws: EncodingError.self) { try Address(base58: "") }
     #expect(throws: EncodingError.self) { try Address(base58: String(repeating: "1", count: 2049)) }
     #expect(throws: EncodingError.invalidAddressVersion) {
@@ -254,7 +254,8 @@ import Testing
     bad = native
     // Fixed Go envelope: header 42 bytes, InvokeCode 2 bytes, ExtraSigners count 1 byte.
     bad[45] = 1  // replaces extra signer {2} with payer {1}
-    #expect(throws: TransactionDecodingError.duplicateSigner(.ont)) { try RawTransaction(serialized: bad) }
+    let payer = try Address(wireBytes: Data([1] + [UInt8](repeating: 0, count: 19)))
+    #expect(throws: TransactionDecodingError.duplicateSigner(payer)) { try RawTransaction(serialized: bad) }
     bad = try Hex.decode(vectors[2].wireHex)
     bad[44] = 255  // DeployCode's VM flag, after the one-byte code
     #expect(throws: TransactionDecodingError.invalidDeployment) { try RawTransaction(serialized: bad) }

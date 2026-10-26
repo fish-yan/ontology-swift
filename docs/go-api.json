@@ -2341,14 +2341,16 @@
     "kind": "var",
     "name": "VERSION_TRANSACTION",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ProtocolConstants.transactionVersion",
+    "test": "parameterAndAssetValuesMatchGoAndRetainUnknownFields"
   },
   {
     "file": "common/define.go",
     "line": 32,
     "kind": "var",
     "name": "LAYER2_SYSTEM_ID",
-    "stage": 1,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -2356,7 +2358,7 @@
     "line": 36,
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_BLOCK",
-    "stage": 1,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2364,7 +2366,7 @@
     "line": 37,
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_EVENT_NOTIFY",
-    "stage": 1,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2372,7 +2374,7 @@
     "line": 38,
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_EVENT_LOG",
-    "stage": 1,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2380,7 +2382,7 @@
     "line": 39,
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_BLOCK_TX_HASH",
-    "stage": 1,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2389,7 +2391,9 @@
     "kind": "type",
     "name": "StateInfo",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransferInfo",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2397,7 +2401,9 @@
     "kind": "type",
     "name": "StateInfoV2",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransferInfoV2",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2405,7 +2411,9 @@
     "kind": "type",
     "name": "TransferFromInfo",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransferInfo.init(json:delegated:true:limits:)",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2413,7 +2421,9 @@
     "kind": "type",
     "name": "TransferFromInfoV2",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransferInfoV2.init(json:delegated:true:limits:)",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2551,7 +2561,9 @@
     "kind": "type",
     "name": "BlockTxHashesStr",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "BlockTransactionHashStrings",
+    "test": "hashStringRecordsRemainUnvalidatedUntilRequested"
   },
   {
     "file": "common/define.go",
@@ -2589,14 +2601,16 @@
     "kind": "type",
     "name": "GlobalParam",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParameter",
+    "test": "parameterAndAssetValuesMatchGoAndRetainUnknownFields"
   },
   {
     "file": "common/define.go",
     "line": 298,
     "kind": "type",
     "name": "Layer2StoreProof",
-    "stage": 1,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -2605,7 +2619,9 @@
     "kind": "type",
     "name": "TransferState",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransfer",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2613,7 +2629,9 @@
     "kind": "type",
     "name": "TransferFrom",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransfer.init(json:delegated:true:limits:)",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2621,7 +2639,9 @@
     "kind": "type",
     "name": "TransferStateV2",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransferV2",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "common/define.go",
@@ -2629,7 +2649,9 @@
     "kind": "type",
     "name": "TransferFromStateV2",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TokenTransferV2.init(json:delegated:true:limits:)",
+    "test": "transferRecordsMatchAllEightGoStructShapes"
   },
   {
     "file": "cred.go",
@@ -5429,14 +5451,16 @@
     "kind": "function",
     "name": "GetVersion",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.string(from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
     "line": 42,
     "kind": "function",
     "name": "GetBlock",
-    "stage": 1,
+    "stage": 4,
     "status": "pending"
   },
   {
@@ -5444,7 +5468,7 @@
     "line": 55,
     "kind": "function",
     "name": "GetLayer2Block",
-    "stage": 1,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -5453,7 +5477,9 @@
     "kind": "function",
     "name": "GetUint32",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.integer(UInt32.self,from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
@@ -5461,7 +5487,9 @@
     "kind": "function",
     "name": "GetUint64",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.integer(UInt64.self,from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
@@ -5469,7 +5497,9 @@
     "kind": "function",
     "name": "GetInt",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.integer(Int64.self,from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
@@ -5477,14 +5507,16 @@
     "kind": "function",
     "name": "GetUint256",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.hash(from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
     "line": 108,
     "kind": "function",
     "name": "GetTransaction",
-    "stage": 1,
+    "stage": 4,
     "status": "pending"
   },
   {
@@ -5493,7 +5525,9 @@
     "kind": "function",
     "name": "GetStorage",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.bytes(from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
@@ -5530,7 +5564,7 @@
     "line": 162,
     "kind": "function",
     "name": "GetSmartContract",
-    "stage": 1,
+    "stage": 4,
     "status": "pending"
   },
   {
@@ -5559,7 +5593,9 @@
     "kind": "function",
     "name": "GetCrossChainMsg",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ResponseValue.string(from:limits:)",
+    "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
   },
   {
     "file": "utils/api.go",
@@ -5596,7 +5632,7 @@
     "line": 261,
     "kind": "function",
     "name": "GetLayer2StoreProof",
-    "stage": 1,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -5668,7 +5704,7 @@
     "line": 35,
     "kind": "function",
     "name": "TransactionFromHexString",
-    "stage": 1,
+    "stage": 4,
     "status": "pending"
   },
   {
@@ -5726,7 +5762,7 @@
     "line": 63,
     "kind": "function",
     "name": "GetContractAddress",
-    "stage": 1,
+    "stage": 2,
     "status": "pending"
   },
   {
@@ -5735,14 +5771,16 @@
     "kind": "function",
     "name": "GetAssetAddress",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeAsset.init(symbol:) / NativeAsset.address",
+    "test": "parameterAndAssetValuesMatchGoAndRetainUnknownFields"
   },
   {
     "file": "utils/utils.go",
     "line": 85,
     "kind": "function",
     "name": "IsFileExist",
-    "stage": 1,
+    "stage": 3,
     "status": "pending"
   },
   {
@@ -5750,7 +5788,7 @@
     "line": 90,
     "kind": "function",
     "name": "HasAlreadySig",
-    "stage": 1,
+    "stage": 2,
     "status": "pending"
   },
   {
@@ -5758,7 +5796,7 @@
     "line": 100,
     "kind": "function",
     "name": "PubKeysEqual",
-    "stage": 1,
+    "stage": 2,
     "status": "pending"
   },
   {

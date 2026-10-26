@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
   "stage": 1,
-  "status": "in progress",
+  "status": "accepted on current Xcode for foundational formats; full crypto/transaction semantics remain in their feature stages",
   "implementedSDKAPIs": [
     {
       "file": "utils/utils.go",
@@ -177,6 +177,120 @@
       "name": "GetMemPoolTxCount",
       "swift": "MempoolTransactionCount.init(json:limits:)",
       "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "VERSION_TRANSACTION",
+      "swift": "ProtocolConstants.transactionVersion",
+      "test": "parameterAndAssetValuesMatchGoAndRetainUnknownFields"
+    },
+    {
+      "file": "common/define.go",
+      "name": "StateInfo",
+      "swift": "TokenTransferInfo",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "StateInfoV2",
+      "swift": "TokenTransferInfoV2",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "TransferFromInfo",
+      "swift": "TokenTransferInfo.init(json:delegated:true:limits:)",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "TransferFromInfoV2",
+      "swift": "TokenTransferInfoV2.init(json:delegated:true:limits:)",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "TransferState",
+      "swift": "TokenTransfer",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "TransferStateV2",
+      "swift": "TokenTransferV2",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "TransferFrom",
+      "swift": "TokenTransfer.init(json:delegated:true:limits:)",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "TransferFromStateV2",
+      "swift": "TokenTransferV2.init(json:delegated:true:limits:)",
+      "test": "transferRecordsMatchAllEightGoStructShapes"
+    },
+    {
+      "file": "common/define.go",
+      "name": "GlobalParam",
+      "swift": "GlobalParameter",
+      "test": "parameterAndAssetValuesMatchGoAndRetainUnknownFields"
+    },
+    {
+      "file": "common/define.go",
+      "name": "BlockTxHashesStr",
+      "swift": "BlockTransactionHashStrings",
+      "test": "hashStringRecordsRemainUnvalidatedUntilRequested"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "GetAssetAddress",
+      "swift": "NativeAsset.init(symbol:) / NativeAsset.address",
+      "test": "parameterAndAssetValuesMatchGoAndRetainUnknownFields"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetVersion",
+      "swift": "ResponseValue.string(from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetUint32",
+      "swift": "ResponseValue.integer(UInt32.self,from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetUint64",
+      "swift": "ResponseValue.integer(UInt64.self,from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetInt",
+      "swift": "ResponseValue.integer(Int64.self,from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetUint256",
+      "swift": "ResponseValue.hash(from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetStorage",
+      "swift": "ResponseValue.bytes(from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetCrossChainMsg",
+      "swift": "ResponseValue.string(from:limits:)",
+      "test": "responseScalarsMatchPinnedGoAtAllNumericBoundaries"
     }
   ],
   "protocolSupport": [
@@ -229,13 +343,18 @@
       "go": "SDK event, block transaction hashes, mempool and proof query result parsing",
       "swift": "JSONModel / SmartContractEvent / ContractNotification / ContractLog / BlockTransactionHashes / MempoolTransactionState / MempoolTransactionCount / MerkleProofResponse / CrossStatesProofResponse",
       "status": "response parsing implemented; proof verification and consensus authentication not implied"
+    },
+    {
+      "go": "SDK transfer value structs, scalar results, GlobalParam, native asset lookup",
+      "swift": "TransferRecord / ResponseValue / GlobalParameter / NativeAsset",
+      "status": "implemented; Go fixed-array JSON and optional BigInt rules preserved"
     }
   ],
   "remaining": [
-    "Remaining transfer/global parameter value models and primitive response helpers; review inferred API stage routing",
-    "Typed public keys and full Header authentication in the crypto stage",
-    "GetContractAddress and RIPEMD160-based script hashing in the crypto stage",
-    "Full transaction payload, verification-script and EIP155 semantic validation in the transaction stage"
+    "Full GetBlock/GetTransaction and deployment parsing semantics remain pending in stage 4; raw envelopes alone do not satisfy those SDK APIs",
+    "Typed keys, header authentication, script hashing and signature helpers remain pending in stage 2",
+    "Wallet existence/storage helpers remain pending in stage 3 using Keychain",
+    "WebSocket action identifiers and Layer2 types remain pending in their originally planned feature phases"
   ],
   "validationBoundary": "Host tests and current Xcode generic iOS Simulator build only; iOS 16 runtime, Swift 6.1 environment and device checks remain pending"
 }
