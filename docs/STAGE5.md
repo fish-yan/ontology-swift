@@ -1,6 +1,6 @@
 # 阶段 5：网络与常用合约（进行中）
 
-阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 聚合和 OEP4 服务仍待完成，不能将当前增量视为阶段 5 验收。
+阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 聚合及阶段覆盖审计仍待完成，不能将当前增量视为阶段 5 验收。
 
 ## HTTP 配置与传输
 
@@ -34,7 +34,7 @@ bash Tools/verify-http-clients.sh
 
 门禁创建独立回环服务，退出时只停止自己的 PID，保留日志；运行完整主包/扩展测试、Go 固定/实际输出比较、格式和两个 generic iOS Simulator 构建。CI 先运行阶段 0–4 统一门禁，再用 --after-stage4 复用其实际输出，只补跑真实 URLSession 测试，避免重复高开销 KDF。
 
-累计 106 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 385/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
+累计 125 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 404/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
 
 当前没有真实区块链节点、网络共识、交易广播、iOS HTTP runtime 或真机结果。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。完整阶段 5 和最终发布门槛不变。
 
@@ -118,4 +118,33 @@ let draft = try ong.transferDraft(
     gasPrice: 500, gasLimit: 20_000)
 let simulation = try await node.preExecute(draft)
 // 确认后显式调用 ong.transfer，或自行签名再广播。
+```
+
+
+## OEP4 服务与事件
+
+OEP4Contract(address:node:) 使用已实现的 NeoVMContract，提供 transfer/approve/transferFrom、批量和对应多签发送；另提供纯同步 draft，构造不会联网。OEP4Transfer 把批量 from/to/amount 放进同一值，消除 Go 并行数组长度不一致的问题；批量发送要求每个 from 都有对应 TransactionSigner，重复 from 可以共享 signer，不支持专用多签批量封装。独立 payer 可选，省略时由操作 signer 支付。所有金额为 BigInt 基本单位，不使用浮点或自动缩放。
+
+多签入口收集完整公钥组，检查 2...16 成员和阈值，用组地址作为付款人与脚本中的操作角色；在签名前冻结这些字段，使用 PartiallySignedTransaction 按组追加签名并最终验证完整授权。组成员由 signers 确定，与 Go 的 accounts 列表一致，按输入顺序请求每位签名者；实际脚本公钥按协议排序。支持 node.signingDomain，不需要私钥导出。
+
+修复 Go Oep4.MultiSignTransferFrom 的确定错误：原函数向 NeoVM 构造器传入 approve 与四个委托转账参数，Swift 使用 transferFrom。Go fixture 通过 AST 直接读取原函数中的方法名，保留其原始错误 unsigned bytes，同时由同版 Go NeoVM 构造器生成正确的协议预期；不把修正结果冒充原 wrapper 的输出。
+
+name/symbol 同时提供 UTF-8 String 和保留任意 Go 字符串字节的 Data 入口。decimals、totalSupply、balance 均返回 BigInt，对齐 OEP4 的原类型；decimals 不套用原生资产的 UInt8 范围。typed 查询拒绝 State!=1 和缺失 Result，通用 NeoVM 预执行仍保留全部状态。
+
+OEP4TransferEvent(notification:) 读取 Go 的四个 hex 字符串：名称原始字节、from/to 地址原始字节、NeoVM 小端整数金额。该底层入口保留任意名称；name 要求 UTF-8，nameBytes 始终可用，description 对齐原 String 的正常文本格式（非法 UTF-8 仅作替换显示，原字节不变）。OEP4Contract.transferEvents 只返回合约地址正确且名称为 transfer 的记录，跳过 null、畸形通知和错误地址，不再将 approve 等事件误作转账。事件数据解析本身不证明交易执行成功或节点可信。
+
+oep4-contracts.json 复用原 TestOep4 的 scriptHash（Go AST 提取）、金额 1000、gasPrice=2500/gasLimit=500000，以及已有原测试公开密钥；新增 -1/2^200、独立 payer、2/2 和 1/3 多签。39 组交易由公开 NeoVM 构造器产生固定 unsigned，并由 Go 设置签名者计算最终 unsigned/hash；没有调用成功的 Go 签名发送 convenience wrapper 来重采样签名。Swift 捕获实际签名交易，再由 Go 检查签名授权、payload、完整 unsigned 前缀和 hash。
+
+55 个查询使用 Go 原 OEP4 公共方法 + httptest，复用原生资产 fixture 的 11 种响应；Go 接受 35 项，Swift 接受 30 项，五项差异为拒绝失败 State，五项 missing Result 的 Go panic 改为错误。15 个事件场景直接调用 Go FetchTx/FetchBlock，保留原 Go 结果/接受与 panic 状态及 Swift 目标，覆盖原测试地址字节、匹配/错误合约、非 transfer 名称、NULL、畸形输入与跨区块聚合。Go 反验逐项核对 Swift 查询 bytes/值和事件金额、地址、名称、描述。
+
+额外测试覆盖非法阈值、超过 16 成员、重复成员不足阈值、缺失批量 signer、空批次、拒签、取消、资源上限、派发后超时 hash、原始事件字节、UTF-8 错误、无效合约地址不得匹配零地址，以及 Layer2 多签。所有发送与事件查询均在本地测试后端，没有实际合约调用或资产操作。
+
+```swift
+let token = OEP4Contract(address: tokenAddress, node: node)
+let balance = try await token.balance(of: owner)
+let draft = try token.transferDraft(
+    from: owner, to: recipient, amount: 1000,
+    gasPrice: 2500, gasLimit: 500_000)
+// 调用方显式决定预执行、签名与广播。
+let simulation = try await node.preExecute(draft)
 ```

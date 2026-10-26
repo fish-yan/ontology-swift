@@ -380,3 +380,16 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - CI 增加两份原生资产 Swift 实际输出并合并交给 Go 核对；本地 --after-stage4 复用路径日志 `.tools/stage5-native-ci-path.log`，远端 CI 未运行。
 - 新增 62 项声明映射，累计 385/770；ONT/ONG 的全部 60 项公开声明及两个通用原生网络方法映射闭合。原 770 个 API 身份、46 个 Go 测试及既有阶段 4 映射保持不变；SDK 聚合和 OEP4 仍 pending，完整阶段 5 未验收。
 - 无真实转账、授权或 ONG 提取；离线验签与构造不证明合约会接受负金额或满足全部执行授权，也不证明余额、节点接纳或共识。iOS 16 runtime、真机、实际网络运行和最终发布检查仍待完成。
+
+
+## 阶段 5：OEP4 全部接口与事件语义（2026-10-27，阶段未验收）
+
+- 新增 OEP4Contract、OEP4Transfer 与 OEP4TransferEvent：纯同步 draft，显式单签/多签、批量、预执行式查询及交易/区块事件读取。输入 amount 和查询 decimals/供应量/余额均为 BigInt，未对 OEP4 decimals 套用原生 UInt8 限制；文本可取原始 Data。signers 只需 TransactionSigner，支持独立 payer、组地址付款、Layer2 域与取消，不要求导出私钥。
+- Go oep4contracts 工具从原 TestOep4 提取 scriptHash，复用原金额/fees、已有公开测试密钥与 11 种响应；AST 读取真实 wrapper 的方法名，公开 NeoVM 构造器生成 39 组确定性 unsigned、组地址、最终 unsigned/hash。6 组 MultiSignTransferFrom 固定保存原 approve 错误字节，并用 transferFrom 构造器产生修正协议预期。未调用成功的原签名 convenience wrapper 重采样签名。
+- Swift 实际 39 笔签名交易交回 Go 检查完整 unsigned 前缀、hash、签名授权及 payload；55 个查询实际调用 Go 原公开方法 + httptest 捕获请求，比较 Swift 零 gas bytes/接受与返回值。Go 接受 35、Swift 接受 30；五项 State=0 的成功转换在 Swift 拒绝，另五项 missing Result 的 Go panic 改为错误。
+- 15 组事件使用 Go FetchTx/FetchBlock 公共接口，覆盖原测试 from 地址、正常/错误合约、非 transfer/二进制名称、空事件/通知/区块成员、错误状态形状和区块聚合。保留 Go 原始结果与三项 panic，Swift 跳过空值和畸形通知，只返回 transfer 名称；底层四 hex 字符串解析仍保留任意原名称。实际事件名称字节、地址、金额和正常 String 描述均交回 Go 核对。无效合约字符串不得匹配零地址另有 Swift 测试。
+- 初次固定重导出因 Go 非法 UTF-8 描述在 JSON 编码后替换、内存值仍含原始字节而比较失败。导出器现在仅对显示 description 做与 JSON 相同的编码往返归一，原 nameHex 保留；冻结 JSON 未被放宽或改写，通过原文件重复验证及 Swift 输出反验。
+- 三项新增测试还覆盖空批次、批量缺失 signer、非法阈值/17 成员、重复成员不足阈值、拒签、取消、参数上限、超时 hash 保留/单次派发、UTF-8 与原始字节、Layer2 多签及跨域拒绝。公开签名便利服务不模拟合约执行，低层事件解析也不认证执行成功。
+- 最终完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-oep4-gate.log`：主包报告 119 项（118 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；HTTP、节点、VM、原生 token、OEP4 固定与实际输出 Go 核验、严格格式检查和两个当前 Xcode generic iOS Simulator 构建通过。自有代码无编译/并发警告，只有上游 BigInt 清单既有诊断。
+- CI 新增 ONT_OEP4_RECORDS 与实际输出归档；本地 --after-stage4 路径记录在 `.tools/stage5-oep4-ci-path.log`，远端 CI 未运行。新增 19 项映射，OEP4 全部声明闭合，累计 404/770；全部 API 身份、46 个原 Go 测试及既有阶段 4 映射保持不变。
+- Go 对照源码仍为干净的 7be3a87。阶段 5 尚需 SDK 聚合和阶段覆盖审计，不提前进入阶段 6。无真实 OEP4 调用、资产、节点接纳/共识、iOS 网络 runtime、iOS 16 实际运行或真机证据，最终发布仍待完成。

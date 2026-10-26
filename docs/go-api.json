@@ -5587,7 +5587,9 @@
     "kind": "type",
     "name": "Oep4",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5595,7 +5597,9 @@
     "kind": "function",
     "name": "NewOep4",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.init(address:node:parameterLimits:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5603,7 +5607,9 @@
     "kind": "function",
     "name": "Oep4.Name",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.name(nonce:) / nameBytes(nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5611,7 +5617,9 @@
     "kind": "function",
     "name": "Oep4.Symbol",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.symbol(nonce:) / symbolBytes(nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5619,7 +5627,9 @@
     "kind": "function",
     "name": "Oep4.Decimals",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.decimals(nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5627,7 +5637,9 @@
     "kind": "function",
     "name": "Oep4.TotalSupply",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.totalSupply(nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5635,7 +5647,9 @@
     "kind": "function",
     "name": "Oep4.BalanceOf",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.balance(of:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5643,7 +5657,9 @@
     "kind": "function",
     "name": "Oep4.Transfer",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.transfer(from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5651,7 +5667,9 @@
     "kind": "function",
     "name": "Oep4.MultiSignTransfer",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.multisignTransfer(signers:threshold:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5659,7 +5677,9 @@
     "kind": "function",
     "name": "Oep4.TransferMulti",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.multiTransfer(_:signers:gasPrice:gasLimit:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5667,7 +5687,9 @@
     "kind": "function",
     "name": "Oep4.Approve",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.approve(owner:spender:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5675,7 +5697,9 @@
     "kind": "function",
     "name": "Oep4.MultiSignApprove",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.multisignApprove(signers:threshold:spender:amount:gasPrice:gasLimit:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5683,7 +5707,9 @@
     "kind": "function",
     "name": "Oep4.TransferFrom",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.transferFrom(spender:from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5691,7 +5717,9 @@
     "kind": "function",
     "name": "Oep4.MultiSignTransferFrom",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.multisignTransferFrom(signers:threshold:from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5699,7 +5727,9 @@
     "kind": "function",
     "name": "Oep4.FetchTxTransferEvent",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.transferEvents(transaction:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/oep4.go",
@@ -5707,7 +5737,9 @@
     "kind": "function",
     "name": "Oep4.FetchBlockTransferEvent",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Contract.transferEvents(blockHeight:)",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/types.go",
@@ -5715,7 +5747,9 @@
     "kind": "type",
     "name": "State",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4Transfer",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/types.go",
@@ -5723,7 +5757,9 @@
     "kind": "type",
     "name": "Oep4TransferEvent",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4TransferEvent",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "oep4/types.go",
@@ -5731,7 +5767,9 @@
     "kind": "function",
     "name": "Oep4TransferEvent.String",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OEP4TransferEvent.description",
+    "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
   },
   {
     "file": "ont_sdk.go",

@@ -206,3 +206,12 @@ Go 的两个部署 convenience wrapper 均覆盖了构造返回的 error，并�
 Go typed 查询对 negative/overflow 调用 big.Int.Uint64()/byte 会取绝对值低位或截断；Swift 的 V1 结果及 decimals 要求精确可表示，拒绝这些输入。资产 typed 查询拒绝 State!=1，missing Result 返回 missingResult，修复 Go 错误解释失败状态和 nil pointer panic；通用预执行仍返回全部状态。nameBytes/symbolBytes 兼容任意 Go 字符串字节，name/symbol 对非法 UTF-8 报错。
 
 58 个实际构造和 286 个查询固定向量保留 Go 原始接受、panic 和数值结果；56 项成功语义差异为上述严格拒绝，另 26 项 Go panic 改为错误。签名授权与请求字节通过 Go 核验，不等于原生合约执行或链上交易接纳。
+
+
+## OEP4 服务（阶段 5 进行中）
+
+OEP4 合约方法使用 [method, arguments-array] 的 NeoVM 编码，transferMulti 的 State 是有序结构数组；金额及 decimals 等查询均保留 BigInt。独立 payer、多签组地址/阈值、完整 signers 在签名前确定，广播不重试。批量值替代 Go 并行数组，并验证每个 from 的 signer 存在；不提供专用多签 transferMulti。
+
+Go MultiSignTransferFrom 确实构造 approve，Swift 改为 transferFrom；fixture 保留 AST 读取的原始错误 unsigned，并使用同版 Go 协议构造器生成修正预期。五个查询缺失 Result 时 Go panic，Swift 返回 missingResult；五个失败 State 的 Go 成功转换在 Swift 拒绝。OEP4 decimals 保留 BigInt，未错误套用原生 token 的 UInt8 范围。
+
+底层事件形状解析保留任意名称和非 UTF-8 名称字节；transferEvents 查询只返回 transfer 名称，避免将 Go 误返回的 approve 等事件作转账。跳过 null event/notification 和畸形状态；非法 ContractAddress 不因 Go 忽略错误后得到零地址而被匹配。正常事件名称、地址、金额及 String 描述与 Go 一致；description 的非法 UTF-8 仅作替换显示，原 nameBytes 保留。事件结果不表示已认证执行/共识。
