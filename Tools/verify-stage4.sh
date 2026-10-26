@@ -27,13 +27,13 @@ review=json.loads(Path('docs/stage4-api-responsibilities.json').read_text())['re
 assert len(review)==8
 for item in review:
     matches=[e for e in entries if (e['file'],e['name'])==(item['file'],item['name'])]
-    assert len(matches)==1 and matches[0]['stage']==item['stage'] and matches[0]['status']==item['status']
+    assert len(matches)==1 and matches[0]['stage']==item['stage'] and (matches[0]['status']=='implemented' if item['status']=='implemented' else matches[0]['status'] in ['pending','implemented'])
 assert sum(item['status']=='pending' for item in review)==6
 assert len(entries)==770 and len(phase)==23, (len(entries),len(phase))
 assert all(e['status']=='implemented' and e.get('swiftAPI') and e.get('test') for e in phase), 'Incomplete phase 4 mapping'
-assert sum(e['status']=='implemented' for e in entries)==279, 'Unexpected coverage count'
+assert sum(e['status']=='implemented' for e in entries)>=279, 'Lost previously mapped coverage'
 result=json.loads(Path('.tools/keychain-host-verified.json').read_text())
 assert result['summary']['failedTests']==0 and result['summary']['skippedTests']==0
 assert result['summary']['passedTests']>=28
-print('Stage 4 local gate passed: 23 phase declarations, 279/770 mapped, hosted simulator transaction and Keychain tests passed; minimum compiler/runtime/device release checks remain pending')
+print(f"Stage 4 local gate passed: 23 phase declarations, {sum(e['status']=='implemented' for e in entries)}/770 mapped, hosted simulator transaction and Keychain tests passed; minimum compiler/runtime/device release checks remain pending")
 PY

@@ -175,3 +175,9 @@ Swift 补齐 Go 固定尾偏移在 version >15 时的失败、合法 PUSHDATA �
 Go Ethereum core 只接受 legacy 交易，nonce / gas / wei 单位限制保持一致；Swift 仅实现 flat 九字段 RLP 和成熟 secp recovery，不扩展为 EVM SDK。普通 Ethereum verify 按 Go 忽略恢复位，新增 recovery API 则严格使用 v 并要求 low-s，两者不可互换。
 
 实测 pinned NewPragueSigner(0) panic，因此原 SDK 的 Homestead / chain-zero 入口和 EIP SigHashForChain(0) 不可用。Swift 的对应行为由同版 go-ethereum EIP155Signer 参考验证，保留原 Go panic 记录，不伪称其原接口通过。原 SDK GetTxData(EIP155) 返回错误；Swift 保留合法 EIP155 序列化结果。chain ID 校验改为每次调用显式配置，避免共享全局状态。
+
+## HTTP 原始客户端（阶段 5 进行中）
+
+Swift 用不可变构造与可注入 HTTPTransport 替代 Go 客户端的可变地址/http.Client setter，必须显式给出 http(s) URL。完整 21 个读取操作、RPC/REST 请求字段和不支持的 REST 操作保留；UUID 前缀自动 ID 与 Go 顺序字符串不同，但仍是协议允许的字符串，可显式指定。
+
+Swift 增加 HTTP 状态、RPC ID、缺失 result、歧义大小写字段、大小上限和取消检查；Go 会忽略部分这些错误。RPC count=0 不再下溢。REST action/version 等已知字符串字段保持 Go 类型校验，null error/desc 使用零值；数字通过 JSONValue 保持 UInt64/任意整数精度。默认不重定向、不缓存、不保存 cookies/credentials、不做 SDK 层重试，避免发送语义被隐式改变。高层广播超时/hash 处理仍 pending。

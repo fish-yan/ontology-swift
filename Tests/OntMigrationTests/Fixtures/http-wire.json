@@ -1,0 +1,1177 @@
+{
+  "source": "derived local httptest captures of pinned SDK ClientMgr RPC/REST methods and public transaction-draft.json; not original network-test outputs; envelope error/status/id/alias boundaries are added cases; no node, signing or asset use",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "hashHex": "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+  "addressHex": "14131211100f0e0d0c0b0a090807060504030201",
+  "transactionHex": "00d100000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "wires": [
+    {
+      "id": "version",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getversion",
+            "params": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getnetworkid",
+            "params": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblockcount",
+            "params": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getbestblockhash",
+            "params": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "block-height",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblock",
+            "params": [
+              4294967295
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "block-hash",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblock",
+            "params": [
+              "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "block-info",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblock",
+            "params": [
+              7,
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "block-hash-height",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblockhash",
+            "params": [
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "transaction",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getrawtransaction",
+            "params": [
+              "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "transaction-height",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblockheightbytxhash",
+            "params": [
+              "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "block-transactions",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getblocktxsbyheight",
+            "params": [
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getcontractstate",
+            "params": [
+              "14131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getstorage",
+            "params": [
+              "14131211100f0e0d0c0b0a090807060504030201",
+              "00ff01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "storage-empty",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getstorage",
+            "params": [
+              "14131211100f0e0d0c0b0a090807060504030201",
+              ""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getsmartcodeevent",
+            "params": [
+              "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "events-block",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getsmartcodeevent",
+            "params": [
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "merkle",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getmerkleproof",
+            "params": [
+              "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-proof",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getcrossstatesproof",
+            "params": [
+              7,
+              "00ff01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-leaves",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getcrossstatesleafhashes",
+            "params": [
+              42.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cross-message",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getcrosschainmsg",
+            "params": [
+              7
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mempool-state",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getmempooltxstate",
+            "params": [
+              "201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "mempool-count",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getmempooltxcount",
+            "params": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "store-proof",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getstoreproof",
+            "params": [
+              "00ff01"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pre-execute",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "sendrawtransaction",
+            "params": [
+              "00d100000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              1
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "backend": "rpc",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "sendrawtransaction",
+            "params": [
+              "00d100000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/version",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/networkid",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/height",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "best",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/height",
+          "query": "",
+          "contentType": "",
+          "body": null
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/block/hash/7",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "block-height",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/details/height/4294967295",
+          "query": "raw=1",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "block-hash",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/details/hash/201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+          "query": "raw=1",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "block-info",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/details/height/7",
+          "query": "raw=0",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "block-hash-height",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/hash/7",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "transaction",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/transaction/201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+          "query": "raw=1",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "transaction-height",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/height/txhash/201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "block-transactions",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/transactions/height/7",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "contract",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/contract/14131211100f0e0d0c0b0a090807060504030201",
+          "query": "raw=1",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/storage/14131211100f0e0d0c0b0a090807060504030201/00ff01",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "storage-empty",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/storage/14131211100f0e0d0c0b0a090807060504030201/",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "events",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/smartcode/event/txhash/201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "events-block",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/smartcode/event/transactions/7",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "merkle",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/merkleproof/201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "cross-proof",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": []
+    },
+    {
+      "id": "cross-leaves",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": []
+    },
+    {
+      "id": "cross-message",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": []
+    },
+    {
+      "id": "mempool-state",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/mempool/txstate/201f1e1d1c1b1a191817161514131211100f0e0d0c0b0a090807060504030201",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "mempool-count",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/mempool/txcount",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "store-proof",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/storeproof/00ff01",
+          "query": "",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "pre-execute",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/v1/transaction",
+          "query": "preExec=1",
+          "contentType": "application/json",
+          "body": {
+            "Action": "sendrawtransaction",
+            "Version": "1.0.0",
+            "Type": 0,
+            "Data": "00d100000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "submit",
+      "backend": "rest",
+      "baseSuffix": "",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/api/v1/transaction",
+          "query": "",
+          "contentType": "application/json",
+          "body": {
+            "Action": "sendrawtransaction",
+            "Version": "1.0.0",
+            "Type": 0,
+            "Data": "00d100000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "backend": "rpc",
+      "baseSuffix": "/prefix?token=a+b",
+      "requests": [
+        {
+          "method": "POST",
+          "path": "/prefix",
+          "query": "token=a+b",
+          "contentType": "application/json",
+          "body": {
+            "jsonrpc": "2.0",
+            "id": "1",
+            "method": "getversion",
+            "params": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "version",
+      "backend": "rest",
+      "baseSuffix": "/prefix?token=a+b",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/version",
+          "query": "token=a+b",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "block-height",
+      "backend": "rest",
+      "baseSuffix": "/prefix?token=a+b",
+      "requests": [
+        {
+          "method": "GET",
+          "path": "/api/v1/block/details/height/4294967295",
+          "query": "raw=1",
+          "contentType": "",
+          "body": null
+        }
+      ]
+    }
+  ],
+  "responses": [
+    {
+      "id": "rpc/success",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"desc\":\"SUCCESS\",\"result\":{\"amount\":18446744073709551615}}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "{\"amount\":18446744073709551615}"
+    },
+    {
+      "id": "rpc/uppercase",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"Id\":\"1\",\"Error\":0,\"Desc\":\"SUCCESS\",\"Result\":[null,1,\"x\"]}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "[null,1,\"x\"]"
+    },
+    {
+      "id": "rpc/null-result",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":null,\"desc\":null,\"result\":null}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "null"
+    },
+    {
+      "id": "rpc/remote",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":44004,\"desc\":\"missing\",\"result\":{\"detail\":\"x\"}}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rpc/remote-no-result",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":44004,\"desc\":\"missing\"}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rpc/http-failure",
+      "backend": "rpc",
+      "status": 503,
+      "body": "{\"id\":\"1\",\"error\":0,\"result\":\"wrong-success\"}",
+      "goValid": true,
+      "swiftValid": false,
+      "resultJSON": "\"wrong-success\""
+    },
+    {
+      "id": "rpc/missing-result",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0}",
+      "goValid": true,
+      "swiftValid": false
+    },
+    {
+      "id": "rpc/null-envelope",
+      "backend": "rpc",
+      "status": 200,
+      "body": "null",
+      "goValid": true,
+      "swiftValid": false
+    },
+    {
+      "id": "rpc/duplicate-alias",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"Error\":0,\"result\":1}",
+      "goValid": true,
+      "swiftValid": false,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rpc/wrong-id",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"wrong\",\"error\":0,\"result\":1}",
+      "goValid": true,
+      "swiftValid": false,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rpc/missing-id",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"error\":0,\"result\":1}",
+      "goValid": true,
+      "swiftValid": false,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rpc/invalid-action",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"result\":1,\"action\":3}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rpc/invalid-version",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"result\":1,\"version\":3}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rpc/invalid-json",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rpc/error-overflow",
+      "backend": "rpc",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":9223372036854775808,\"result\":1}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/success",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"desc\":\"SUCCESS\",\"result\":{\"amount\":18446744073709551615}}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "{\"amount\":18446744073709551615}"
+    },
+    {
+      "id": "rest/uppercase",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"Id\":\"1\",\"Error\":0,\"Desc\":\"SUCCESS\",\"Result\":[null,1,\"x\"]}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "[null,1,\"x\"]"
+    },
+    {
+      "id": "rest/null-result",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":null,\"desc\":null,\"result\":null}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "null"
+    },
+    {
+      "id": "rest/remote",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":44004,\"desc\":\"missing\",\"result\":{\"detail\":\"x\"}}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/remote-no-result",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":44004,\"desc\":\"missing\"}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/http-failure",
+      "backend": "rest",
+      "status": 503,
+      "body": "{\"id\":\"1\",\"error\":0,\"result\":\"wrong-success\"}",
+      "goValid": true,
+      "swiftValid": false,
+      "resultJSON": "\"wrong-success\""
+    },
+    {
+      "id": "rest/missing-result",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0}",
+      "goValid": true,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/null-envelope",
+      "backend": "rest",
+      "status": 200,
+      "body": "null",
+      "goValid": true,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/duplicate-alias",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"Error\":0,\"result\":1}",
+      "goValid": true,
+      "swiftValid": false,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rest/wrong-id",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"wrong\",\"error\":0,\"result\":1}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rest/missing-id",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"error\":0,\"result\":1}",
+      "goValid": true,
+      "swiftValid": true,
+      "resultJSON": "1"
+    },
+    {
+      "id": "rest/invalid-action",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"result\":1,\"action\":3}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/invalid-version",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":0,\"result\":1,\"version\":3}",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/invalid-json",
+      "backend": "rest",
+      "status": 200,
+      "body": "{",
+      "goValid": false,
+      "swiftValid": false
+    },
+    {
+      "id": "rest/error-overflow",
+      "backend": "rest",
+      "status": 200,
+      "body": "{\"id\":\"1\",\"error\":9223372036854775808,\"result\":1}",
+      "goValid": false,
+      "swiftValid": false
+    }
+  ]
+}

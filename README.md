@@ -2,7 +2,7 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-**阶段 0–4 已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；已提供密钥/签名、地址/多签、WIF、助记词、P256 HD 私有/公开派生、Account/加密 AccountData 和异步 signer；已提供完整 Go 钱包文档、Keychain 钱包 actor、账户/身份管理与改密/导入导出，并完成当前模拟器上的真实 Keychain 验证；交易与脚本本机验收通过（不可变草稿、类型化参数、单签/多签、有限模式解析和 Go helper，20 项模拟器交易测试），网络及合约业务 API 尚未完成，最低运行时和真机验收仍待完成，不能用于生产钱包。**
+**阶段 0–4 已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；已提供密钥/签名、地址/多签、WIF、助记词、P256 HD 私有/公开派生、Account/加密 AccountData 和异步 signer；已提供完整 Go 钱包文档、Keychain 钱包 actor、账户/身份管理与改密/导入导出，并完成当前模拟器上的真实 Keychain 验证；交易与脚本本机验收通过（不可变草稿、类型化参数、单签/多签、有限模式解析和 Go helper，20 项模拟器交易测试），已提供 RPC/REST 原始操作和受限 HTTP 传输，高层网络及合约业务 API 尚未完成，最低运行时和真机验收仍待完成，不能用于生产钱包。**
 
 ## 包
 
@@ -71,3 +71,6 @@ func signInvocation(code: Data, signer: any TransactionSigner) async throws -> S
 多账户传入多个 signer；多签地址先创建 `VerificationProgram(publicKeys:threshold:)`，再通过草稿 `settingSignerAddresses` 固定全部签名组，逐次调用 `PartiallySignedTransaction.addingSignature(using:for:)`。收齐门限后 `finalized()` 返回不可变 SignedTransaction。外部 signer 只需提供公钥、方案和签名，不要求导出私钥。
 
 上述操作不广播。标准 witness 支持主链及显式 Layer2 签名域；任意 VM 脚本执行和 EIP155 签名语义不属于此入口。阶段 4 已提供 NeoVM/原生/WASM 类型化参数及有限模式原生转账 Payload / 事件解析；已补齐交易/块 RPC helper 和 legacy EIP155 读取；当前工具链完整阶段验收已通过，详见 [STAGE4.md](docs/STAGE4.md)。
+
+
+HTTP 增量使用 `RPCClient(endpoint:transport:limits:)` / `RESTClient`，通过 `NodeQueryClient.query` 发起读取。返回无损 JSONValue，storeProof 仅为查询，不验证证明。低层提交必须显式调用且选择 preExecute；高层广播与等待尚待完成。完整操作、兼容差异及回环测试见 [STAGE5.md](docs/STAGE5.md)。

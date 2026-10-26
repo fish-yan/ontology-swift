@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "stage": 5,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "in progress: HTTP transports and complete raw query operation interface; typed client manager, broadcasting service, wait, aggregates and contract services pending",
+  "implementedSDKAPIs": [
+    {
+      "file": "client/rpc.go",
+      "name": "RpcClient",
+      "swift": "RPCClient",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rpc.go",
+      "name": "NewRpcClient",
+      "swift": "RPCClient.init(endpoint:transport:limits:)",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rpc.go",
+      "name": "RpcClient.SetAddress",
+      "swift": "RPCClient.init(endpoint:transport:limits:) immutable endpoint configuration",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rpc.go",
+      "name": "RpcClient.SetHttpClient",
+      "swift": "RPCClient.init(endpoint:transport:limits:) with any HTTPTransport",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rest.go",
+      "name": "RestClient",
+      "swift": "RESTClient",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rest.go",
+      "name": "NewRestClient",
+      "swift": "RESTClient.init(endpoint:transport:limits:)",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rest.go",
+      "name": "RestClient.SetAddress",
+      "swift": "RESTClient.init(endpoint:transport:limits:) immutable endpoint configuration",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/rest.go",
+      "name": "RestClient.SetHttpClient",
+      "swift": "RESTClient.init(endpoint:transport:limits:) with any HTTPTransport",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/define.go",
+      "name": "OntologyClient",
+      "swift": "NodeQueryClient / NodeQuery read operations and explicit submit(serializedTransaction:preExecute:)",
+      "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; urlSessionTransportExercisesActualLoopbackHTTP"
+    }
+  ]
+}

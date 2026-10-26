@@ -1,0 +1,45 @@
+#!/bin/bash
+# Local-only HTTP gate; never contact a blockchain node or use real assets.
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+case "${1:-}" in
+    ""|--after-stage4) ;;
+    *) echo "Usage: $0 [--after-stage4]" >&2; exit 2 ;;
+esac
+mkdir -p .tools
+run_dir="$(mktemp -d "$root/.tools/http-client.XXXXXX")"
+python3 Tools/http-test-server.py --ready-file "$run_dir/ready.json" > "$run_dir/server.log" 2>&1 &
+server_pid=$!
+cleanup() { kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; }
+trap cleanup EXIT
+for attempt in {1..50}; do
+    if [[ -f "$run_dir/ready.json" ]]; then break; fi
+    kill -0 "$server_pid"
+    sleep 0.1
+done
+export ONT_HTTP_TEST_URL="$(python3 - "$run_dir/ready.json" <<'PY'
+import json,sys
+from urllib.parse import urlparse
+url=json.load(open(sys.argv[1]))['url']
+assert urlparse(url).hostname=='127.0.0.1'
+print(url)
+PY
+)"
+export ONT_HTTP_WIRE_RECORDS="$root/.tools/swift-http-wire.json"
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./httpwire -verify ../../Tests/OntMigrationTests/Fixtures/http-wire.json
+swift_bin="${ONT_SWIFT:-swift}"
+if [[ "${1:-}" == "--after-stage4" ]]; then
+    "$swift_bin" test --filter urlSessionTransportExercisesActualLoopbackHTTP
+else
+    "$swift_bin" test
+    "$swift_bin" test --package-path Packages/ont-crypto-extra
+fi
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./httpwire -verify-swift ../../.tools/swift-http-wire.json
+"$swift_bin" format lint --strict --recursive Sources Tests/OntMigrationTests
+if [[ "${1:-}" == "--after-stage4" ]]; then exit 0; fi
+xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build
+(
+    cd Packages/ont-crypto-extra
+    xcodebuild -scheme ont-crypto-extra -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../.tools/ExtraDerivedData CODE_SIGNING_ALLOWED=NO build
+)

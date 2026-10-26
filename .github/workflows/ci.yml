@@ -57,8 +57,12 @@ jobs:
       - name: Complete stages 0–4 compatibility gate
         working-directory: ont-sdk
         env:
+          ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: bash Tools/verify-stage4.sh "$ONT_TEST_SIMULATOR_UDID"
+      - name: Local HTTP increment verification (stage 5 in progress)
+        working-directory: ont-sdk
+        run: bash Tools/verify-http-clients.sh --after-stage4
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -66,6 +70,8 @@ jobs:
           name: compatibility-${{ matrix.runner }}
           include-hidden-files: true
           path: |
+            ont-sdk/.tools/swift-http-wire.json
+            ont-sdk/.tools/http-client.*/server.log
             ont-sdk/.tools/swift-signatures.json
             ont-sdk/.tools/extra-signatures.json
             ont-sdk/.tools/native-crypto-signatures.json

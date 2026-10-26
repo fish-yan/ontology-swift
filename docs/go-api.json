@@ -1495,7 +1495,9 @@
     "kind": "type",
     "name": "OntologyClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeQueryClient / NodeQuery read operations and explicit submit(serializedTransaction:preExecute:)",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/define.go",
@@ -2271,7 +2273,9 @@
     "kind": "type",
     "name": "RestClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTClient",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rest.go",
@@ -2279,7 +2283,9 @@
     "kind": "function",
     "name": "NewRestClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTClient.init(endpoint:transport:limits:)",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rest.go",
@@ -2287,7 +2293,9 @@
     "kind": "function",
     "name": "RestClient.SetAddress",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTClient.init(endpoint:transport:limits:) immutable endpoint configuration",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rest.go",
@@ -2295,7 +2303,9 @@
     "kind": "function",
     "name": "RestClient.SetHttpClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTClient.init(endpoint:transport:limits:) with any HTTPTransport",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rpc.go",
@@ -2303,7 +2313,9 @@
     "kind": "type",
     "name": "RpcClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCClient",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rpc.go",
@@ -2311,7 +2323,9 @@
     "kind": "function",
     "name": "NewRpcClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCClient.init(endpoint:transport:limits:)",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rpc.go",
@@ -2319,7 +2333,9 @@
     "kind": "function",
     "name": "RpcClient.SetAddress",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCClient.init(endpoint:transport:limits:) immutable endpoint configuration",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/rpc.go",
@@ -2327,7 +2343,9 @@
     "kind": "function",
     "name": "RpcClient.SetHttpClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCClient.init(endpoint:transport:limits:) with any HTTPTransport",
+    "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; httpRequestIDsAreUniqueUnderConcurrentCopiesAndErrorsNeverRetry; httpClientLimitsAndEncodingRejectAmbiguity; httpCancellationDiscardsLateResponsesAndAvoidsUndispatchedCalls; urlSessionTransportExercisesActualLoopbackHTTP"
   },
   {
     "file": "client/ws.go",

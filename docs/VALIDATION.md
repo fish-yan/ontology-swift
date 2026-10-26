@@ -333,3 +333,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 在 iOS 27.1 App 测试宿主额外运行原始 20 项原生交易测试；连同既有 8 项 Keychain/钱包测试共 28 项，xcresult 核对实际设备身份、测试名、零跳过/失败/运行警告及 Mach-O entitlement。SwiftPM 主机报告 96 项（95 项实际通过、普通宿主 Keychain 跳过 1 项），扩展 16 项实际通过。
 - 验收历史快照含 source SHA256 与完整宿主摘要，见 validation/stage4-local-acceptance.json；职责及明确验证边界见 STAGE4-AUDIT.md。新增宿主资源桥接仅在测试 target，不影响三个生产 Package。
 - 本地阶段 4 接受，不等于发布：Swift 6.1、iOS 16 runtime、真机、节点/共识及后续 5–9 功能仍待完成。没有真实资产转账/部署/撤销，未运行远端 CI。
+
+
+## 阶段 5：RPC/REST 原始 HTTP 操作与受限传输（2026-10-27，阶段未验收）
+
+- 完成 HTTPTransport 注入、URLSession bounded streaming、不可变 RPCClient/RESTClient 与 NodeQueryClient 的全部 21 个读取操作及显式预执行/原始提交格式。默认 300 秒、限制字节、禁用重定向/cookie/credential/cache，无 SDK 层重试；actor 管理并发 ID，编码/派发前及响应后检查取消。高层 ClientMgr、广播已知 hash 错误、等待和合约服务仍 pending。
+- 锁定 Go 通过 httptest 抓取 53 个操作 / 30 个响应场景；Swift 实际方法/path/query/JSON body 和 10 个有效无损响应交回 Go 比较通过。记录大小写/空值、缺失/错误 ID、HTTP 状态、字段别名与类型等 Go 行为，新增严格拒绝和 count=0 下溢修复。
+- 真实 Foundation URLSession 仅连接 127.0.0.1 临时端口，成功、307 不跟随、503 单次发送、资源超时、Content-Length/EOF-stream 字节上限及请求次数测试通过。其余四项覆盖全部 query/submit 线格式、并发 100 ID、取消前/中、编码与资源错误。没有节点或资产操作。
+- 最终 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-http-gate.log`：主包报告 101 项（100 项实际通过、普通宿主真实 Keychain 默认跳过 1 项），扩展包 16 项实际通过；新 Go HTTP 固定/实际输出核对、格式和两个当前 Xcode generic iOS Simulator 构建通过。自有代码无编译/并发警告，仅有上游 BigInt manifest 既有诊断。
+- CI 复用路径 `--after-stage4` 也实际通过，日志 `.tools/stage5-http-ci-path.log`；它只补跑 live loopback 测试并核对已有实际输出，不代替主包完整回归。独立脚本和最初探针的任务私有 server 均已停止，日志保留。
+- 九个公开声明新增映射，累计 288/770，46 个原 Go 测试仍保留。阶段 4 脚本改为检查已验收覆盖不回退，允许后续阶段新增实现；历史 279/770 和 source-hash 报告保持不变。远端 CI 尚未运行。
+- 本轮没有 HTTP iOS runtime、真机、真实节点、广播接纳或最终发布证据；阶段 5 和后续 6–9 仍未完成。
