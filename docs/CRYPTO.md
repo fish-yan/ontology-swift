@@ -49,7 +49,7 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 
 ## 剩余范围
 
-- 助记词及 Go P256 HD 派生。
+- BIP44 coin 常量目录映射、公开 HD 节点派生能力与完整覆盖审计。
 - 完整 Account / protected key / helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。
 
@@ -74,3 +74,24 @@ Swift 拒绝截断、无效字符、空白、超长输入、错误校验和、�
 默认 HASH160 使用固定 Bitcoin Core RIPEMD160 子集，详情见 `DEPENDENCIES.md`。默认 context 也能计算 RIPEMD160 摘要并在 native 曲线上执行相应 ECDSA；已有 45/37 签名分组保持原冻结规格，37 组中包含的 RIPEMD160 native 曲线现在无需扩展也可计算。
 
 `Tools/verify-addresses.sh` 比较两个包的共享 fixture 与测试适配器，再由 Go 核对 Swift 导出的全部 16 个公钥/地址、6 个多签场景、12 个 RIPEMD160 输入和 4 个合约代码地址。另直接复用 `keypair/publist_test.go` 的原始 `TestSort` 七个公钥与期待顺序。场景包含反向点相同 X、混合算法/曲线、16 钥边界、重复密钥、输入排列变化与 Ethereum 特殊地址，不接触节点或资产。
+
+## 助记词与 P256 HD
+
+`Mnemonic` 提供 English BIP39 熵/词组互转、校验、系统随机生成和显式种子导出。支持 128/160/192/224/256 位熵，默认 128 位与 Go SDK 相同。词组输入要求小写英语单词、单空格分隔、12/15/18/21/24 词并通过校验和；不静默修改词组。词表从锁定的 Go 依赖提取，保留 MIT 许可证和校验值，并在载入时验证 SHA256。状态为不可变 Sendable 值，描述和 Mirror 不暴露词组/熵。
+
+```swift
+let mnemonic = try Mnemonic.generate()
+let key = try HDPrivateKey.ontology(mnemonic: mnemonic, index: 0)
+let privateKey = try key.exportPrivateKey()
+let address = try privateKey.publicKey.address()
+```
+
+`HDPrivateKey` 使用 CryptoKit HMAC-SHA512、CryptoSwift PBKDF2、BigInt 的 scalar 相加/模运算和 CryptoKit P256 公钥原语。主密钥 HMAC 标签是 `Nist256p1 seed`。`HDPath.ontology(index:)` 为 `m/44'/1024'/0'/0/index`，SDK 兼容入口固定空 passphrase；UInt32 index 的高位与 Go 一样可以指定 hardened 地址。`.bip44(coin:account:chain:address:)` 接收含 hardened 位的原始 Go 索引。`derived(at:)` 相对于当前父节点应用这些索引，与 Go 的 master-key 方法一致。
+
+Go fork 对 IL 先与父 scalar 相加取模，再校验结果；IL >= N 不触发 BIP32 标准的跳过/重试，零结果仍抛错。Swift 保留此规则。深度最多 255，溢出会抛错，修复 Go 深度字节回绕问题。扩展私钥可导入/导出；公钥、chain code、父指纹、深度、child index 与公有 xpub 序列化可用。xprv/xpub 使用 Go 的版本前缀，但节点属于 P256，调用方不能只凭前缀推断曲线。公开 HD 父节点的子派生仍待实现和验收，不据此声明整个 BIP32 API 完成。
+
+Go SDK `GetPrivateKeyFromMnemonicCodesStrBip44` 对任何非空原字符串调用未经校验的 `NewSeed`。`HDPrivateKey.ontology(goMnemonic:index:)` 显式保留这个恢复入口：不自动去空白，不检查 BIP39 校验和，空 passphrase。标准使用应传入已验证的 `Mnemonic`。Go 的 passphrase PBKDF2 使用原始 UTF-8，不做 NFKD，Swift 种子导出也保留此行为，组合/分解 Unicode 的差异已有固定向量。
+
+`HDPrivateKey` 描述/Mirror 隐藏 scalar 和 chain code。私钥、xprv、chain code 和种子均通过显式 export 返回；这些值只在内存中使用，不自动写文件或加入钱包。不承诺 Swift 内存副本绝对清零，也不宣称 BigInt 的 HD scalar 运算恒定时间。当前同步原语供构造使用；阶段 3 的钱包和签名服务仍须通过受控工作队列处理高开销派生。
+
+`Tools/verify-hd.sh` 检查完整 12 组 phrase/entropy/seed 和 108 个 HD 节点，包括原始 Go `TestGenerateMemory` 的四个私钥、不同熵长度、Unicode passphrase、普通/hardened child、UInt32 最大索引、元数据、xprv/xpub 与地址；Go 核对实际 Swift 输出。测试另覆盖 checksum、路径、depth 255、无效扩展格式、IL=N、零子密钥和显示脱敏。正常验证不会重写 fixture。

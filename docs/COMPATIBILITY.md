@@ -19,6 +19,8 @@
 - 凭证签名依赖 Go JSON 的字段顺序、省略和转义规则；JWT Header/Payload 使用标准 Base64。后续不能直接用通用 JWT 库替代。
 - Layer2 只验证指定版本证明；state root 的可信性由调用方提供。
 - WIF 严格限定为 ECDSA P256，版本 0x80、32 字节 scalar、压缩标记 0x01。Go `WIF2Key` 没有检查版本和标记；SDK 钱包使用的 `GetP256KeyPairFromWIF` 还遗漏长度检查，短输入可能 panic。Swift 修复这些非法输入行为，同时保留上游原始有效向量和两个 scalar 边界的完全一致输出。
+- Go SDK 的旧 mnemonic 派生入口仅拒绝空字符串，使用原字符串 UTF-8 与空 passphrase；Swift 的 `HDPrivateKey.ontology(goMnemonic:index:)` 保留该恢复行为。`Mnemonic` 为显式严格校验入口，拒绝错误校验和和非规范空白；不会将修改过的词组用于恢复。
+- Go BIP39 不进行 passphrase NFKD；Go 的 P256 BIP32 私钥 child 先对 IL+parent 取模而不因 IL>=N 跳过索引。Swift 保留这些派生规则；深度超过 255 时抛错，修复 Go 的 byte 回绕。扩展 key 的 xprv/xpub 前缀沿用 Go，不能据此前缀当作 secp256k1 节点。
 
 ## 用户提供的 OntSwift 参考
 

@@ -4,6 +4,12 @@ public enum CryptoError: Error, Equatable, Sendable {
     case invalidKeyEncoding
     case invalidWIF
     case invalidMultisignature
+    case invalidMnemonic
+    case invalidEntropy
+    case invalidDerivationPath
+    case invalidDerivedKey
+    case invalidExtendedKey
+    case derivationDepthExceeded
     case invalidPrivateKey
     case invalidPublicKey
     case invalidSignature

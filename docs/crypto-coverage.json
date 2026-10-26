@@ -27,6 +27,36 @@
       "name": "GetContractAddress",
       "swift": "Address.init(contractCodeHex:)",
       "test": "nativeAddressesAndKeyOrderingMatchGo"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.GenerateMnemonicCodesStr",
+      "swift": "Mnemonic.generate().exportPhrase()",
+      "test": "mnemonicGenerationAndStrictValidation"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.GetPrivateKeyFromMnemonicCodesStrBip44",
+      "swift": "HDPrivateKey.ontology(goMnemonic:index:).exportPrivateKey().exportRawRepresentation()",
+      "test": "mnemonicAndP256HDMatchPinnedGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "NewKeyFromMnemonic",
+      "swift": "HDPrivateKey.init(mnemonic:).derived(at: .bip44(coin:account:chain:address:))",
+      "test": "mnemonicAndP256HDMatchPinnedGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "NewKeyFromMasterKey",
+      "swift": "HDPrivateKey.derived(at: .bip44(coin:account:chain:address:))",
+      "test": "mnemonicAndP256HDMatchPinnedGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "Purpose",
+      "swift": "HDPath.bip44Purpose",
+      "test": "hdPathLimitsAndRareGoChildRules"
     }
   ],
   "protocolSupport": [
@@ -38,7 +68,8 @@
     "Go-compatible ECDSA on SM2 curve via narrowly scoped OpenSSL compatibility API",
     "Strict compressed ECDSA P256 WIF import/export; original Go test and deterministic boundary scalars",
     "Default RIPEMD160 from unmodified release-pinned Bitcoin Core v28.0 primitive",
-    "Single-key, contract, multisignature and bookkeeper addresses; exact Go algorithm/curve/X/Y public key ordering"
+    "Single-key, contract, multisignature and bookkeeper addresses; exact Go algorithm/curve/X/Y public key ordering",
+    "Source-pinned English BIP39 entropy/checksum/seed and P256 Nist256p1 HD private derivation; Go-compatible extended private/public serialization"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
@@ -53,11 +84,15 @@
     "addressKeyRecords": 16,
     "multisignatureRecords": 6,
     "ripemd160Vectors": 12,
-    "originalGoSortTests": 1
+    "originalGoSortTests": 1,
+    "hdFixture": "Tests/OntMigrationTests/Fixtures/hd.json",
+    "mnemonicRecords": 12,
+    "hdNodeRecords": 108
   },
   "remaining": [
-    "Mnemonic and HD derivation",
     "Complete Account and key/protected-key helper mappings and Go interop",
-    "Stage 2 full acceptance; minimum compiler/runtime/device release checks"
+    "Stage 2 full acceptance; minimum compiler/runtime/device release checks",
+    "BIP44 coin constant catalog mappings; full stage 2 coverage audit",
+    "Public HD node child derivation and verification"
   ]
 }

@@ -1,0 +1,1901 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "vectors": [
+    {
+      "source": "derived deterministic entropy bytes 00..n from pinned go-bip39",
+      "phrase": "abandon amount liar amount expire adjust cage candy arch gather drum buyer",
+      "canonical": true,
+      "entropyHex": "000102030405060708090a0b0c0d0e0f",
+      "passphrase": "",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "89fbdb6f434e67f79f7be7612c6c8e67945abdbd35b38ed7e8c873ec96f0339e",
+          "publicHex": "034c04807b0ec56b6b94f50bb1378c7cfae95f4bfe6374d3511df79bd0e1d1ef45",
+          "chainCodeHex": "6ef17bee370a94e05243984fc6ead0fc723540e592c56af8910841077e8c2d5d",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K3ARPkSyDP6JeD3EVRBo7bcre2mKnpKmNs5VtTcdnoguhM5TXmrq1T3yTaz5JF93M249W3VApqA8LEPZ7Cyhd1rAV6DQCS4t",
+          "xpub": "xpub661MyMwAqRbcFeVrrUWDkEFNm54ypeWxxqnEq9jQNfJMjsq319x3MVEBCMxkYmNWKMow82EQ43Siww7wdXS1QMm2jHjPxhWnMaVdMHbBsyw",
+          "address": "AbqABf1WheAAdBKqzzno4FN2sYzwnJR2Uv"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "7af776c6e831a7810513c888f790098312f44402788ba2b73f686500521cf724",
+          "publicHex": "02ea22dcffda6bfa50c937d1c0bc3cc1252491a6aae187d6b7b7ad948ce5296e5c",
+          "chainCodeHex": "a4c0f910727e3576798094dc7bf1e30bfba7a35f36df2cf147b5d0c0f00c1541",
+          "fingerprintHex": "2d422eb4",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9uESVGsehMSq5ERAMBrmR5rYb7PSXyxcpYtnNPZTDV6UNftMSzDP71isSJA4EzVyNKFrGhcUzhvRwFoB7kcmxRau9KwRrpPAmzmiwAgR93T",
+          "xpub": "xpub68DntnQYXj18HiVdTDPmnDoH99DvwSgUBmpPAmy4mpdTFUDVzXXdep3MHa2nMrxdvSukZhBewxvYUf94R5WjDZwAe4rx6S8t6e4xMwthDm2",
+          "address": "AeZhsXyFGJKuvfTTnrT4yhvVpWx1MEYyaG"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "aedc9154f1c6de9235c6300c779ed41b75aa5c401440c780480c60ce7f45217b",
+          "publicHex": "0201cbfd2d429e43e535c0ca199108e691872b7855ee1bf19b406928b043d63b0d",
+          "chainCodeHex": "97af71d30e3cfab350fac6b525321d9123d325774db13eb4f75221b7ac776561",
+          "fingerprintHex": "2d422eb4",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9uESVGso31yoFPAFDJ3a2mRTyZbNiyvp4Lf8cZcpZm7bsgQTDZReWUQakV864PiGPNL4wQMY7GvRZqgdDTYwatJeZuCB9HAGLUE9eA7aqJz",
+          "xpub": "xpub68DntnQgsPY6TsEiKKaaPuNCXbRs8SefRZajQx2S86eakUjbm6ju4Gj4biqdo2J9zhhxm1CnUxEU2bqH5jzNC1uQMAJcCHNX6ZAp2zrkc94",
+          "address": "AMbLADPU7UqCYGJidQavxHvYhsEsz9hgAz"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "3601a4ce64d33e9a059b6f358d34b1a85ab8af219fdbf120a3242f2db8fddd4c",
+          "publicHex": "022a5bc2ede431fa44c19e5ecac18ba88d196aa9a3316fc16b30d49021ab8b8d66",
+          "chainCodeHex": "5e30833ca2df8da4afbfdc72bf2fe452f9b059bbbc9849a3118fdb94416e726a",
+          "fingerprintHex": "ced1717d",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA3wreS5SjTGzEZFakCm7eyS4g4bnAQutCRDMBgdG4ybqKCvCd8AwiihrQ2Cj1gBDcWD4dB4hTV17TYSo3RvDUERxchibEcZSJn5rxpsJpi7",
+          "xpub": "xpub6GwD3wcLZpqHT3L3rEJ827NoE6SGZsdjZe8wz52sdK8pC1FMAfVCGX2LFH9MvThsK5CMkdaistMsaV4n9sYonYRR1i3iyix6BuWuNiyHZRx",
+          "address": "AKnpoVophSQuTrnmS6Rr7Kdz3vGxCrDGSK"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "057dd9b226fa29436d61ee0e326c9e8b158bc3006a3e5399ebe74dc6054e58e2",
+          "publicHex": "022e7fb48b26f325885c1489c2e7d6d13c5b209b86a5bf5a349eebf75fb7f1b62a",
+          "chainCodeHex": "259830b46a706952d03ca088d851c83fc2bd760ab3bf75c382016a39233b1c19",
+          "fingerprintHex": "ced1717d",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA3wreS5SjTGzGYQ59NQNuZLNowZxwes9B6T6RUQDAAVSnyBo7BAZjkdfxooVTF5hFhYFDDgXDtmqUvcgVc1uKT3Dwhrc3NGWDdKnngxns6e",
+          "xpub": "xpub6GwD3wcLZpqHV2UYFPwPGhH7MyQTM7azYKNhDropiW2RfmWweiUpHYx9p59KNSCZegffsDwrkG3CihytHLdjeGKooiTAMeUXHcnwTovZQN7",
+          "address": "APQ2dNeuySWmY7umpiC5UKA9n6NscEJAGj"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "4b9927311dbe9b87616702edeaa83b954fcd9249482684e298080ba57a9e4bfd",
+          "publicHex": "03463d60a866eb3c7c1679b7ce4ca9fcf8010caf663e4da7ce23e44a97447b4b1f",
+          "chainCodeHex": "4c9a1c2467ff8384d9754700b9ec8c8ceba8b92880f923dd1aad1ab3b1a5ddf5",
+          "fingerprintHex": "ced1717d",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA3wreS5SjTGzKUkVMGfTFr8HJ7Jw44GEaFUHxUp51isc3aXtc3jjTKxjBbVYhB3hfBXJdi9TKocXQc1nZxUybuDk6ozv44gvstVoxnSsaZP",
+          "xpub": "xpub6GwD3wcLZpqHXxpxTJCTcz51r99RTWz5wUPtksDga4QavNs39b3z18HD2tRhSFsv2UN4yAZpApiMFFTQUJshXHNgkh4YrdA9b8tghSNZThP",
+          "address": "APk9QNf7JPZFPnwpDxQQEV5qu9Gf4euDkz"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "4290bd6d08502fcc8938ff6b193b5d4887d46f9f88466af4c313e98672adbe17",
+          "publicHex": "022dcc845fad8addeda7f2c3df8709ac1c9fa3dc87011165c96702d19eb0ffc297",
+          "chainCodeHex": "792bc85e8c0d90c66427c735b05015d946292cb32dc4a56b43ad312905324dfd",
+          "fingerprintHex": "ced1717d",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA3wreS5SjTGzNUKB4qhdaj91Mgfo3ti82UvPJ6uz5ZyC3DQcD9ndphvDYM2wx3UeDnUnZVQu4DyjorV5pKuVQncNWTdvMMu3F1jPJF6VLh1",
+          "xpub": "xpub6GwD3wcLZpqHaxPeAsEdws5juiWHTMRyPhqz6VKbduWAv1jkkh6tNWEhPbuZwT8Vxrn2yTA4pj6fDqSMd5ZPZrNWAd6CsUCNo5dTTNmYfbc",
+          "address": "AJgriZUqpnfVaRwPNk9USmeyFvveA6wP9Y"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "fa50241902e52a92bed0578d177da940d12f5c0b43ae8646d345efeb3f35e2ea",
+          "publicHex": "0270f9295b53ea9948bb81cbcadb6cf527994444586d335c55b13684af824f6fe3",
+          "chainCodeHex": "07d066db1825ecb21281d9cd46a6e4ebefc65a1f29a59cf25a0c961ea8b3ecec",
+          "fingerprintHex": "ced1717d",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA3wreS5b57oxPyfTpM7nhLRJBNZr35RhqNV3cPUfv7YVpi2gNX5TicVK571HMsph1J18GWpfKdpwmruGD8tAcsJVyqnFci8Q4tGtMcT7Zwd",
+          "xpub": "xpub6GwD3wcUuVNFcTjvvNeo4UN2jQQLSY9ZCbQeQmtHUT5UhWMpv4PiGQonvLzZeEsEbCAASY7Ve1385E6Rwy5yWVQLTSWGVBdYH66siHWqaPS",
+          "address": "AMv8t5rDnQr7PkCiKPUTm3FSJiVGshtavZ"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "ced5358eef0324c9ca46376300feab3399f0f3c3f414bd3c88354cde005c81ca",
+          "publicHex": "037d73ba479f3d0f87239bbfb95f19de982ca81fc591c98736809129b0383b1c21",
+          "chainCodeHex": "4b37fa2e8619e4963517512c7be7ca314941a3fe9769f49d367c19e76d0f188d",
+          "fingerprintHex": "ced1717d",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA3wreS5jQnLvYP3nP2ug4QDEEJHzsNQH3PXt2urXGtn3tMuNtytqhYYAtapnUPGdFxFGDEWfHnirNfQY6L7PHXigmZ3vatEpk1WaRoWuYF8",
+          "xpub": "xpub6GwD3wcdF9uDks8FV4SgRY9xnL8VGq88QcTUqJG8qEK2mAEXSXD6FLrejsBTL15Ef2JqDix9Fmfv4iviX3q44UBwZ9oJmDuvvUknVfmA3nX",
+          "address": "APxdkjnsFzuCVMVp1bzKAukiVhMzyyUAmz"
+        }
+      ]
+    },
+    {
+      "source": "derived deterministic entropy bytes 00..n from pinned go-bip39",
+      "phrase": "abandon amount liar amount expire adjust cage candy arch gather drum bullet absurd math exhibit",
+      "canonical": true,
+      "entropyHex": "000102030405060708090a0b0c0d0e0f10111213",
+      "passphrase": "",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "cdb188fd21f28f01bb09fe57e0b5fa4db3f0a960fc3251c0ee456cfa543a49a0",
+          "publicHex": "031c7ce902103cebc67c9bb4619dd519e22d09b729cf47d79f2a8695f6b90f0c51",
+          "chainCodeHex": "559164be60877244a342028da52c8c2867b858557666a6bd1308f1c3b4c027c3",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K2umX5enY7PGQwGA6gYyoXw3k9GXvmWQNiS6Gzbfneuh4wYYiHw2sPbtGaFgD91ekaPocQoSgwTLGN5WDct2kyrALJmMN4dB",
+          "xpub": "xpub661MyMwAqRbcFPqzBgKYUXD9VHzb61heu9yLwewYKqwMbERRY8z3Ci1YnpBBS4MUbyznr9bMr8SXdeimHJVcSrVUE3mXYm9PgMMsPJo6AaD",
+          "address": "ANdGtegBJvhykBDDvmNqCejVtGEoy8GM5Q"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "88a25ce02d32f80df76269b7eaa104816388bc24bc54b946df01de14aa4b6b97",
+          "publicHex": "026c692ebba202ada4a43f9b87cfedb1a8d5491e61357b0ce950ce379e28f016a5",
+          "chainCodeHex": "b67fdec5da4af41d1b4e2accf0ed38bc9ce0337e4248c4b9b74dbabc95587ce3",
+          "fingerprintHex": "f036ba1d",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9vfYxGMVL1o13f9wwzXQW2fm86XS4LHMnkbUsBuERrq316SLLjprY56mqVBZBqq3yMWjDuJ9hbFyRPVMABQAcD4TiHnsDFfqsAJ8MYrJbBr",
+          "xpub": "xpub69euMmtPAPMJG9ER424QsAcVg8MvTo1D9yX5faJqzCN1stmUtH975sRFgjzthfZ6pU8UVQkJ4vKWswCkms9fvYDahb5YYta4fgFBdyW7FKB",
+          "address": "ARh4ne5AgouBQEnEAgvzAxREN8rfnqnMPy"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "7154105be58d4606ea6017e44720c59d6f1bc634f1464a16a3aca5fead6f5d32",
+          "publicHex": "026add7c1230fec30ec558a9178bbf0625ece2110630e31808d322cc4c9bfbbdff",
+          "chainCodeHex": "5f536a5660916de6e92cadd96661f7bf4da9505597c6d1737445b2bc0adfb845",
+          "fingerprintHex": "f036ba1d",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9vfYxGMdfgKyD576Sw3mWyt1eJzwX9SYoKbdFvLmpea27MG2MyCHHdKDuXYi6S56RfvZbAoJJm2U1iRivGfPoYj9oSdExibGg2PeH19UQvC",
+          "xpub": "xpub69euMmtXW3tGRZBZYxamt7pkCLqRvcAQAYXE4JkPNz6zz9bAuWWXqRdhknXdSdfEfL5V8UuipogUqyEd6RM7iA2pgzVJkAm4adEJreUJRcS",
+          "address": "AbKwrV5R6eVkW1bc8YPp8FyKQhy3NVd1dH"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "a91064febc7c88bfe567b28251cb5d75c4477779db94ea24c77efc1cb6fc2e18",
+          "publicHex": "028c88ad61b2c70b354f103d4658afebebbd0c2dc3bfa9d69269986cee2d50bd38",
+          "chainCodeHex": "2b89ce3b570423fdea02aaa76e2eed7a508e1ae730f0d15a64e267419992dbb5",
+          "fingerprintHex": "c159b4d9",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA3r7eFuh8oNNsNzGn1GDNr79LPQmTaZspEii8uzhrRUhMabNjQvX5RPtLgTQdwYEMS9mXCXwspPySRyMc1woUKnpKwkdkfFXQ43Qo6eFbiJ",
+          "xpub": "xpub6GqU3mSayAvg5s4jt2oDjz3stRFFs3HjBTeJwJQKQm1gENvXGxEmdDiNBwGcKFZmFu3fnW1GkHqFv6NMBhExGSupcRaRkhvqkfuAFRiXjhH",
+          "address": "AZNgFG2EQveJhsabkc1P1honUM9LTEbNtZ"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "3035705951144b2d8c884e6a70f7dc642cb16e6e422e7b7afa0374ceffdc62f3",
+          "publicHex": "03d08696fa9436d9620597441cae95a701b03d416cbd4bca69e8c7bc77cb7eebcd",
+          "chainCodeHex": "71d79b6c28a1c4fbdf4d7020b2a3c1d4bfdd025bae34dbb6fc462948f01d8e67",
+          "fingerprintHex": "c159b4d9",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA3r7eFuh8oNNvdQsZ2BED13QH5wBoR2dU83ujiKAYxZfjTkXntQmFvsRcyvv3oZ3qcrU1uuABx6zwpY1np1jC7cz1ZWmUrCfGNEn1NiQSCR",
+          "xpub": "xpub6GqU3mSayAvg97VLf3iEa8z8q7mgCskUqLyWY6in7J6ecG5gLRj1ojBuUJ82kTXvLtAe55SWVNwUGNAEcY2NMTYkFFHF43H9KwApYnvSTdr",
+          "address": "ALpWFUCYLY4iWJn1ucB9pyFHCF3TRNtXKP"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "be318fa653694ea3255c9d66047ed5c855a20a87645928bb6058c81e182ff39c",
+          "publicHex": "03ae81a9f6cc7fd7cd877a2035eab1d631dcbd3e6e1b84ea2a311ca27ba8e5dbdf",
+          "chainCodeHex": "396e5f5588391a4f2901f6555cd1477942e58c55eaae71ee595838d91c40f806",
+          "fingerprintHex": "c159b4d9",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA3r7eFuh8oNNxcfXFoM4Wb1YCNFhgT6R1wcBBmvWYHBGpcmwcHH7kYo4UGNcdrT9ywxfY7tHzKV4X7DJGDTjzLPrWhPMaSyRVZEaBj9yGcH",
+          "xpub": "xpub6GqU3mSayAvgB6jzMpt4sixGkQ6C5upGPAXmzAL86ciFhR769pbNJM7YKZEDYnNvRm5a14nkJAwa2ppnowxUU7RxmeaQNq8LEXhXcykrdP9",
+          "address": "AQYhy58BETSd6otNSuMKqqDpdfdDUZi3XF"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "37828e4baa684fee0f9c8c09e7f1e3bc33bdf8cb78940198e8798761c0d52212",
+          "publicHex": "03af720ddfc4f41a18f8b3f2d823ce1b3680b2cd0ca3acbfa50797e5511a70bfdd",
+          "chainCodeHex": "543061858b3b2c90d33673c3a2d6339598bb4614725d0d22706ce1a406b9844d",
+          "fingerprintHex": "c159b4d9",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA3r7eFuh8oNP1Rwg1KuBHwoSMSFF5hLS9S1dgmEj48vYQfVbxadgnwMaXJhydtgFvKRF1ozKkJcuyvtq7CuEz9FBz2h3kN4ncTtSRaechyw",
+          "xpub": "xpub6GqU3mSayAvgDv297MSBf5kAuU5jVA4HWewEV9eLcUTXHTpkW7wwLjg4NcbJr83GdAaNib1vZKvE8jXiFiA55oRhr6EaGZemqFqySGPFo6e",
+          "address": "AaS2kduZNeFsC66EMMudLMNHc8jUs2bjQ8"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "3cd4fb007de9d7d681d733e4daed1366ee02a22eeadd50edd964524e80b490c2",
+          "publicHex": "03ae03ed20d320064c6603b27c60fce8e07acc78d0aef336d8fb24abadc6f3881c",
+          "chainCodeHex": "f54f7ff1803e554bfcfa0d7ee695f5e1a2f6cd13ca7d64be4fa200ec8e2f4652",
+          "fingerprintHex": "c159b4d9",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA3r7eFuqUTuM5fnpZkGykZjDejjPqNRCszbGEQNKp3XmGzYN2n9zXAK3wnX8mZ2toJbKnVEPe5oJnVKQWptW2n9drkWyB3KKyHGACmbmiAm",
+          "xpub": "xpub6GqU3mSjJqTeJ9sHfmoz7hfxCmZtEq94FDWs2nmwNP4k9nsWaKUF4xdXo6MVWF66sxG1khm1qcepLVMm3ZE9bQHuxmUPNGgH16m56hBttQJ",
+          "address": "AHR1Cu3EVuVYM8c1X38LoRmrEGDRC54YYw"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "5a8c2a9815dad7de8f2181ebbf4e48d3840bdcff85dabe6ed78501547347efa4",
+          "publicHex": "02b63e6639334831339d7cf64fe6c3d2a73338d2af3acff20eff6c361519c20c61",
+          "chainCodeHex": "874a9242dec6f26791e08c40d3bc33e9f29406f14474cf704a05e222a411eabb",
+          "fingerprintHex": "c159b4d9",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA3r7eFuyp8SKCJir1fq5a324wBtWW1bC4BPcZ7A8JrdyyhKAwiHSuMPq7bPK2KDKrswgssN1TGkufK1iXmeyTWx5xTnxSuagXD68TJkPp7t",
+          "xpub": "xpub6GqU3mSseVzcQnoK7hN5wAxoVDizuUK3RQKDMVZjsCAxrVeKVFbhT9iJxs7TiraLBv6bepWtv2QSjQXozJ3rP61PkgMtXiq6A1WdHqMoGQj",
+          "address": "AXAEd9EeLu6vM15Ub5k6dwnRuPRcTTx2uY"
+        }
+      ]
+    },
+    {
+      "source": "derived deterministic entropy bytes 00..n from pinned go-bip39",
+      "phrase": "abandon amount liar amount expire adjust cage candy arch gather drum bullet absurd math era live bid rib",
+      "canonical": true,
+      "entropyHex": "000102030405060708090a0b0c0d0e0f1011121314151617",
+      "passphrase": "",
+      "seedHex": "334f46ce7abfb4385945cc641e0fedec08c778f0a1c5e22fc9892e0cdc22ad0ed353793d8634ab20b8c92d83d82664c48e313257d212b9136b7eb255e2a9be10",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "b14c0723d686dd875a12535c92c2046708f1a1b0fc473aa6419638e9fe2243e5",
+          "publicHex": "03f7d767078c38e8f8868f3e232c220e2943040a38375307f7d8fe4df6ad4ca225",
+          "chainCodeHex": "c66d9ca1c3ec978530a9f943edfe4e39f3641ff14e28808d61b4794b0bde50e9",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K42wSiZhAQkXAoHDo2T1Cyai6A5VCxfNaMSqeaGBYz84zRvjaCA8KRoCw1gBzN4JPtYFdPkEtHSyfNNyq49E5E2on2dr1TzP",
+          "xpub": "xpub661MyMwAqRbcGX1upbEAmtTuMK4HRuj4LodgxTtpWzuZEFAo7oVoXvPUHEF9msbAoiiBxuipWfTsLmdegUHLe58uC92xiymkop3brNPNxYZ",
+          "address": "AG7G1Kg6YbgkWThGsEDLPoA968bBgoULNm"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "75da8385139a2844a895b1e054db59a012bb55b7b7d0c3940cfd71b7b8978f9b",
+          "publicHex": "03fe1dd88a7a54c28ee647b96b7c02e1020a59539136c8cdb3ed87bd8620f588a6",
+          "chainCodeHex": "a9dd86a72a9169356c107baf4558feeeb1ac12ebe198df21b2d6fcf9a51c1307",
+          "fingerprintHex": "69b159a0",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9ugCnYe1EuiQWBfR6aRCCjpUvWjY1kyFBcuy9ZZKQ9FoPwojefNzDetFZ4Rwqza3qBqr7QQLuoEmZtkyVMF5Gav28t3a7h2SRcspQhyTKTf",
+          "xpub": "xpub68fZC4Au5HGhifjtCbxCZsmDUYa2RDh6YqqZwwxvxUnnGk8tCChEmTCjQNSU7uP88nh4TyJ7wXg686M5PHD81N1RtxXWi5cmb6dWfUXRfLP",
+          "address": "AWJ62sqtLbUPjTdbbW5kVUtcVoKvQ7pWn1"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "fa0664e212d9c0193abf01b3ce69dffccedd68aa4ac347a56ec9e7365a326333",
+          "publicHex": "03915c8e391a4b065ea792fe2b03976c8098872e23b481e7be9082069a4ed2dc27",
+          "chainCodeHex": "74c9e1b985257c3025025eb5a91683396f66c9fa903587f8fa4ebebaa647d695",
+          "fingerprintHex": "69b159a0",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9ugCnYe9aaFNfwJYFy4mcL5gFWzMrk3xetJe6JCZF1LqafWyf1ZiZ3W6o8Au4UrrJsj9pNeK5xCyFEiu84JYBWCbFkTReDSxW8YzLyc1B8h",
+          "xpub": "xpub68fZC4B3QwoftRP1MzbmyU2QoYprGCmp27EEtgcAoLspTTr8CYsy6qpaeQMKC7TXTkq9ZAfZWj8h1qbB56hkVvqDkDTV5T8ZRP2nzeyyaDp",
+          "address": "AZJpibYSVAwWxoSkGEu48JVhWQTKjCkXuN"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "711f61e8408133336813a6296474d8110a5aecf848cae2b19823a48d2f7cd7c5",
+          "publicHex": "025d3baa332cc24b32c0d4bcecf6727816a7631383c45595bad6e3ccbe656f7438",
+          "chainCodeHex": "6a5b613c27f5a76c9b16f8c22f6bb06bf884c5ad2bc8fa7c91e1b26fe476cfe0",
+          "fingerprintHex": "1aa01554",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA2d3CPATfjcf8TCdcAwUTmQZyyJf8Drz3k18hBK84sPpcTmrXKSLEfQPmr64EFJx3sKGzDGSbjLH6ux1d5udboU9kEfFxiwy5WDRdg8VFBr",
+          "xpub": "xpub6FcPbthMW7AxLwH6iCUUpuMJY199XgaqQxvjVZijdCvoVG714rkanTisd6y4cvK7HCjwRmddGzQeysZViCEXZ3M2JeA4mB8xWxnoHTKTsyd",
+          "address": "AXMAyzkb4iS6xwUKfCP6xEGTwViAb85LUz"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "11a2abe328c35140b248376a373da87380024f91d760916504ea5d61dd6697b4",
+          "publicHex": "038b03038e09665d24a8e963f825bdda549d600fbe07efd3801f21f8b0c705a3c7",
+          "chainCodeHex": "d6aa121065dcc0455362a2a838116064c00081c6ff69ca98a2b4eaae0e7f70fe",
+          "fingerprintHex": "1aa01554",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA2d3CPATfjcfC5a3hE4rDPCfV67vxSci3HBDJfK1W3vzD9TZ4LdCXt4Na4U3dhf5amDYoUiAT4WTx57Nk8o36LXCBUbeE5KbGmhzxy93LwV",
+          "xpub": "xpub6FcPbthMW7AxQZeWoFbraX9Q37xRMuLZQW6p73id4PTy5wnhbswT5gNrRNN1eX6KfGNfjL3o92eReNwbfddQ3NC9cUmhKjuLXribgZVgYXm",
+          "address": "AT32fAqEVkQUTwdK92RZUDzqPXczM7cz23"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "2457ed8cc4afeadcee90750d0ac4476e6cfdfd9d62a716316c86103adaea06b7",
+          "publicHex": "03f9ae49dd0238e40bd5a262bef1fa483a619947962c78192ed7fd9b8127684af1",
+          "chainCodeHex": "8f981e2bf493c2f4f1e4f65a900710c2fc3a63cc0c3d5864d293120f7c84d98a",
+          "fingerprintHex": "1aa01554",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA2d3CPATfjcfDvMjadXepB9m3z4F3yuKCTuCBzX7Vg5nq8qcGdWhmeTsWz1gULqjKTshXf94mQridPrH9LtMZdoCDurA9MZv7kMShhBsVv3",
+          "xpub": "xpub6FcPbthMW7AxSQSCgf4fBK6Vc1tjTSdAZgpnzNvj41cmhwAkpApxKSnMNJc9WMMXWeBVkpQeCceEUrbHuRqUFbTNXCew6ia8H1cFFW9jaYH",
+          "address": "ASjDfmzNNNCRj7wx628ZxZpMEdsEsBduok"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "fbb31faa8e060e3f3e0930ba5e5acabb552b0a60c4169e95fba7c1bd330d954e",
+          "publicHex": "03a621ca055883f8ae10e208a5a19a6044e0492199b5c3f2bc5b0983357a2bd61f",
+          "chainCodeHex": "c9784e9e9c6de6bdbb98a03d229fc9853b2f0db5d75be3cd2d725b91b246f99e",
+          "fingerprintHex": "1aa01554",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA2d3CPATfjcfH3c67syNvm5Su8xs5FowuMnmZK41geCf8ViiLJ3vvtUGdKSJeYN8RjFqpkAQbcfJS4htXiBPeW3vRW7RE1rYV4WyXe5doo7",
+          "xpub": "xpub6FcPbthMW7AxVXgZDuWPHu2BTAoMUiXoGaiNMhTdEyje1J3rsqNBUgnkUbm8Z6Pa2LUBCiDvVnjLJ8YtMD57jhcsHf6egFEgY3qbrQcQcuf",
+          "address": "AMkuHLyV44xwedufs4NyM6mm4YX21wdHbP"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "1b06e58cbdf145fe39fb67055e0f051c90334cf0026d3adcc94c03d965f1a7f2",
+          "publicHex": "0222cec58a3cecb33e147580536c66a6398a74a78e6f2f3e02c7a9e7fab1bcb2f1",
+          "chainCodeHex": "116292a4f5f6018023daefaf5198e34b1f40fe203576ecb5541188d7daebede0",
+          "fingerprintHex": "1aa01554",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA2d3CPAc1Q9dHr7Yvuk1p3yWGUT1gbbKksk2LynkZHtcB8Q6RtPHoTsP18LWKxjkevL3bNYucUQD1qLmVoLV4mUcVQYgSp4TBjcEtooFXGX",
+          "xpub": "xpub6FcPbthVqmhvWLC22wH2BBvEpWHW64KB86fd9NCN7dRb3vjEyRhYMGBrrPRhX3o315hvnMHTfsefctitk6BRJa7Lt6mMFXch8cjAHcn367y",
+          "address": "Ad8PPrNdQxnAD4KrLysW7aRa8jM3MWF7YW"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "e092ac23c6e27685bcf21d5db7baa7455df4dc4bfa4f759ab61bc106a422ffce",
+          "publicHex": "02fa3b4c6094b94d1df6c2c9eebfb87a7e800b9e25a134c22e37ea09a39b9dc660",
+          "chainCodeHex": "3d95f61408d36502c5aa29f7a30474a41d506015d44b23ce81ce3491ccb9e3e3",
+          "fingerprintHex": "1aa01554",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA2d3CPAkM4gbS26j3oopJLWJe2GtX9einYzAa5f3qhPAZnzXtpDmBWTVnpDCY49XeBvXNnooAiyv17vngPF8HqAQe46W7Rmut61yFpSRJqY",
+          "xpub": "xpub6FcPbtheBSEteWBC9qLpfUT3C47NvcNa9mumNU4fQ2v9SbKgSMY1jJmye5SGPsjdptVe7AzqjePDBW2T8qofLrntEWwT3gXhteAXKRo5NQf",
+          "address": "Abvh3sb6fYmJqyqjYNL7Kk8mMvGHKD5mn7"
+        }
+      ]
+    },
+    {
+      "source": "derived deterministic entropy bytes 00..n from pinned go-bip39",
+      "phrase": "abandon amount liar amount expire adjust cage candy arch gather drum bullet absurd math era live bid rhythm alien crouch saddle",
+      "canonical": true,
+      "entropyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b",
+      "passphrase": "",
+      "seedHex": "7ab9c1dd402609b43e6e672bc5f760705becf3b7e85678ae8318bd651042c11f5f6a65971157f861af25f624117443ce4ce6260c6592a9b091b260b850d5033d",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "655446038c1e7c9792dd38f1683ffedee91661557ec803743a90b4bb7a440f53",
+          "publicHex": "02049bf54d2a369526594899d116cbe9e88a6267fe3ce79bbbffcb9fafb4b18b37",
+          "chainCodeHex": "1444f6a2cbd30235c3ba5f26089b1039ce50dd853a65c2c4b7e25008d5ebb3e1",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K2G4Xx6q1s87vCUZSz9XSA5Y9XBpbj9j1w8EftSpumtxFG93XhxDjHDAh1JGY8zY9jeWjmmhUdEH13BGd2HihrcUiURYVG8n",
+          "xpub": "xpub661MyMwAqRbcEk9148N2EG4ekWPwPcFHXJTkKaEDHVFzovZpRz9AKhGj7PLhZq2JbKk71LZpHzUBAXypscyY3mcSquFZnwhHAfhDRsrE9cY",
+          "address": "AVchYxVWNRT3Dr1TV81buUdSLpfKwDTUNf"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "627c5349a663e8bcb645e068e71ee9dac4ecd46a666a0f02a1ebf95a6c82ea6f",
+          "publicHex": "03b00fa3233a817c7d70ce03efd0eb4f2c92bb6177ccf8f1a3cfbe21e3a69c54b9",
+          "chainCodeHex": "4928a49e3bf9c48a2e0381d9103b6e6241b6d5c3c7cea6c826c099235adb1ecf",
+          "fingerprintHex": "96faeff9",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9v1WZfYakYVC25CwwZG19dY5VMMdZxwbLsejdV9Z52xzkg1NMYZfcmH4wAMmneTaq6K8F62gaDXZxn8XrBmA6ERsDLfnTgW5PNBbgyJKdhw",
+          "xpub": "xpub68zryB5Uav3VEZHR3ao1WmUp3PC7yRfSi6aLRsZAdNVydULWu5svAZbYnTvSy2Dvyzz58mm4ueQ2KrAVhdtjN7968nHMyq8iBz4S9o7Y13G",
+          "address": "AcsiBuhHbnvU9kgMFZghS2SneoowfgRHB7"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "ae7aa3527a2d6545cf5aa713a4d5fb2c7d9f0833d59685eac2704ef7ec52b211",
+          "publicHex": "02c6f22edccd02d6839853761c690e13f580c1b0f2c1dbde067947da3835426f91",
+          "chainCodeHex": "8d13d753f551ec6d0e8bc259741c5e817da69953f857316b6fe0dc12deb3ad81",
+          "fingerprintHex": "96faeff9",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9v1WZfYj6D2AD2iToE626KbMPUGkFefzieyjV7ncibpFRCYjrH9knspYMY7NFauynADzpM29jM7ULCopHfLJUegXMMHPjYZaFZxAxebyyen",
+          "xpub": "xpub68zryB5cvaaTRWnvuFd2TTY5wW7Ef7Pr5suLHWCEGwMEHzstPpU1Lg92CoKufqBGgVs4gPSYzsvr9Mg2gyWsSFxLFQe4Qd94TE25U788iUK",
+          "address": "AXToKFj7JsruHzLm46w7JfNVpeMwYq6Cbk"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "d5f9900829f2f461d0929ed2e2622f43427a548cd1f2ef57514dc00e09597645",
+          "publicHex": "029c5593c88e57c8568efb94aad1ac5ae10de5bb604b55107822df7babd9a93024",
+          "chainCodeHex": "85f1610e76326d1990e0ce32390905aea8860f3b4ff10d049cd670603e1328e9",
+          "fingerprintHex": "ecd5e77b",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA4AergLtTodmjYsFuCVS2a4wqmRLYaDt24ShaLwy7X7vRdEiZ6vUdw45BynE8x3QGHj4dg65e2cfFTnSspkRLr85nJ4TqHrQoookAtBvSzj",
+          "xpub": "xpub6HA1GBsnJBC4x2wj1E2SPi1gPoFpx2wjPHNJNjMafreuJRZs6eEjBjNZ3ENcEEXADRyZcZ3a6ii96D95z5K2NUCSj8b8gARgd2K53AtwL2Q",
+          "address": "AJipRE9TXEEyBhrTWvVy8zjZ72QwwdTit4"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "de0e60bd22abf9e2784fe29933995860a57e6472088e3bc8188cabda8a7dcebb",
+          "publicHex": "024208291dce6aa8b1d157930e63abf4f7e16667d06f5fd27d6055852604c0ac84",
+          "chainCodeHex": "4d8bc6e75170d97932be96a7c766c0ddddd3f75484eeaaa3877ac555fbd10f48",
+          "fingerprintHex": "ecd5e77b",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA4AergLtTodmmY8PAh9FBJzq9wWUiUd437uKN1cBkUypygkPg2gf34Bwkq1w1uCqUtxy5odRbxU3yUdNHdGBvkkcjUrAU8FtNVopJuQt3fT",
+          "xpub": "xpub6HA1GBsnJBC4z2CrGigFYSwZhyLy7wLuQLpvAQ1oJpWorV5YDZzuarWRc4rz2YR9TdfDFcFMnVzFN5NxFD7136zSzhXFiEVctYjJGhxAdNp",
+          "address": "AJktrNrQc4TYJCYmou2o2UjGrbm5hoF1kC"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "9596bbf4a27231a3dbdab032c49aec121a0af3946fb5836f33285b3132bc2c6b",
+          "publicHex": "023c81e6008f4cb9ced727fcd1d5841e9967bb77f8fb371cd20bab12dfbd482f97",
+          "chainCodeHex": "c8538a6a5408f35ffbd3879de62c0507ae58b39a9dbfb6ca966cb29085ccc9a2",
+          "fingerprintHex": "ecd5e77b",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA4AergLtTodmqJrXYDpj9MbjgSB5eJgW77fabXRsAskwQhoBu3yXzoDUwkNRq1dBDQg4dFRc8kd4bLvJ2kcSk9tY7dcuDqsM2GN4vXPuPH9",
+          "xpub": "xpub6HA1GBsnJBC53nvzeFMjWVYUEU1a3mQMULbBPuqUjDHvHW8LSbHnYbXxnzixohxekBYXasHoXwYbzChvCG84xU9eFRsw5epcdEWLoewZw9o",
+          "address": "ATF1u54cXgFCCumfhevjXfpDqYDxiZi4Gr"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "9ac9e36c1ae86a643460c2cc27b0c4059407f07b99a436aa2c5d0fb4836b70a6",
+          "publicHex": "029cf2bcf909b186dd5be904b1130372f731f68ba0a418f31ab3e86ba8602a7939",
+          "chainCodeHex": "18d3ce3dfe4b9623f40e2aa10484682e3a300345b0dde95bfe983b9d1dc1fa37",
+          "fingerprintHex": "ecd5e77b",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA4AergLtTodmr7Lg7SqcQfKtzDSSHnUSeFMy6bT45egTtdLApn9HY96eXkbGPS7jpiijGhvueABM5T57bYuYMwRTEVJCYHZR9ycyEBQC1Ar",
+          "xpub": "xpub6HA1GBsnJBC54bR9DUNcmoGdYFGvhFCJ1UHZtyrfdzDSmRfKNKTY5wR8P1dyzYXLTtvWp9YE62aBaH1LErAZ5yQRSdRK7z5MiXqbsVQnJKD",
+          "address": "AGMox9sWTWj6FnsDYGCsquQGyn7KASoFiu"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "1c021c7a86b6734702a6f496676edad12032beb147b2db20855a42a06de1d783",
+          "publicHex": "023fd55b6c6fa57a95c5aabb8b3c1dc0946f4c0fc531c63bc50779d39178c0f88d",
+          "chainCodeHex": "f1bc18fde66a2fe3898fbdd6d17a5bafe8b94a3b7d49177853136d713da3bd76",
+          "fingerprintHex": "ecd5e77b",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA4AergM2oUAjvuQCwqYG219BgfRmp2HcpSpkoWVWAi4vuHWZ63B7ygaPcqLDfjSu1deNsRLLcCWhwwRcPYNmJ8WfCrVqmcTxy1r1SsKt6R5",
+          "xpub": "xpub6HA1GBsvdqj39PUg3s5GP95vEhGGDV1UBfkMbtu7j3bun5qhdaVNXUtsU6dmDXUwpXtPY6FuBkwD4k1U3uKTiyHE3MCardNABjK8BQiEr1C",
+          "address": "Adatjq6rrS46T9M8tbSQbg2zmWFHMJ1BcZ"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "235733cc99ba4c05356e221766534aaca34043ac0c1a537c9713d789d9ab2b70",
+          "publicHex": "02a19a51f31f47b660dd7dfb50e33e89d2344f009c941e293bf120c637d876c638",
+          "chainCodeHex": "20e868ee68a9f647bbb5621c9ab3bb05937a3200d84411f0f946fd6820589240",
+          "fingerprintHex": "ecd5e77b",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA4AergMB98hi2ZGxTfrXWojAW7m7FBb8XPpfW52cV7e4gupbhz28eh7nSxA3FuFwzchijtHSdr5w9CZ2tFzwLzjxqMa7wsuXtpaa1dWuW8L",
+          "xpub": "xpub6HA1GBt4yWG1F3MRZhPXswfu49bbeeJytckGJTSE3TB3Zi9kFXLPCVSGJE9Qu22UasDcd3MjcdVrBZwraH2tLFjxcHyw83wsqadwoB22iqk",
+          "address": "AdDSEaigoQMm6JYCdQpFDrsvJiF8KWqMie"
+        }
+      ]
+    },
+    {
+      "source": "derived deterministic entropy bytes 00..n from pinned go-bip39",
+      "phrase": "abandon amount liar amount expire adjust cage candy arch gather drum bullet absurd math era live bid rhythm alien crouch range attend journey unaware",
+      "canonical": true,
+      "entropyHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "passphrase": "",
+      "seedHex": "0a6d060f6242aece4b074e48e7d8166f792a9b2bb7b295fa5ac289eda7647290c3d80e7436d6e9e34e72769c06f6582192d0b57ae4a97e9e24c8972a770a57d9",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "d65090b13b517ac98f6214a25853893577e73c728c13a26e79fd1cd5b1ed5328",
+          "publicHex": "026351e746dce38b956c045a8be8a9101aec981bfe6df2089fb2d909539cd3f6c2",
+          "chainCodeHex": "be93a4fe9bd33881a10ef250c7bc438f60a2381585cb85a73ef605cf2c4b2458",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K3xQUyuxpmWibbpCzFHKMQm23o3fXgF8giPKiEjAKaXowGBLmxUKi7vNruW63x9wKzvnyLEVCLTN2RWvEssQFvnebZ4fxXNw",
+          "xpub": "xpub661MyMwAqRbcGSUx5wVq8efL9r3Uek3CmywebS59EaffbBernGUa8L8R7RVu1f5QvMnWVk1zPcap3KaRThU5qoAo7hHCARNSGs14S5dLCb2",
+          "address": "AXCRqtijZtxoztDpBf5DhmwuPJXjTaWMG6"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "f2eeea1415131321455e8b9327c379aefd7e97f5af961e4c2f11206628c55306",
+          "publicHex": "03174bb08387dce06574f29f9af95a5f7db77ba63d9790626f674555223ab37166",
+          "chainCodeHex": "36324a61f27d9d09076b2648e13e86fc53a920197657579a69c6b1654abfd638",
+          "fingerprintHex": "a660f2fc",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9v85Jm9Lc8DPqrJ9kQKDaZAwgj7BtsVWy4HWW7GqkZSNjpxZDbLs9nZchvgcRkNqzCMMUhW7Xq5fuEuvi88MNmG7xn6xwJBPMRmFH71QzUr",
+          "xpub": "xpub697RiGgESVmh4LNcrRrDwh7gEkwgJLDNLHD7JVgTJtyMcdHhm8f7hat6ZBzPhTS4dMMt1EUE8RV3Fpt4Gr76pCHh2Vt7cXACcVLRRcPHyud",
+          "address": "AUcQ4ZcWtGeHdAhRnvyKKGuJU878FUx26u"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "9c1367241420256b54e3cf05a0f0e4f67cebeb86174fae1c74b6c74c923a63d3",
+          "publicHex": "02557576ea66a11a5ad9332406731e34629e7261bbdf250f33ab32ebe0d0cfbb56",
+          "chainCodeHex": "72a5e473784e8a7449a5425a7e9e683e5b45dedefe53921f1535f08a5b0eb87b",
+          "fingerprintHex": "a660f2fc",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9v85Jm9UwnkN2jVaKDgsqkVGBDWMeGAApKjW73uFVYRssaJDWMDQfYgz7cqP9voZXGWaF1EnJYY2oU6hL7bdgRDL73RszpfnCg82FwANxVF",
+          "xpub": "xpub697RiGgNnAJfFDa3RFDtCtRzjFLr3it2BYf6uSJs3sxrkNdN3tXfDM1TxsL3nHkyEqjNxRQkViZ3WtA8b96t8hKD9Xdw1CFeRBB3CUxRinw",
+          "address": "AbrPGJ8f3Uw1uXwt1NXgp31JN9p5GbDdmT"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "568a1a45b1b54f8e0b82e1943e1e7a2ec6aab8cc15d614c138c91500bfe72a30",
+          "publicHex": "03904da6bfbbc84ddabb999fadccaf027ca679ef1e0d2acda094baf6a48d63decd",
+          "chainCodeHex": "bbd0163498900b600c6c33a5eca05590a6e9c492951573ec4bfe89ee2fd584c9",
+          "fingerprintHex": "e9b8d6aa",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA49KsXaFaX4utpxhLqznFzQiui3Z3jSzieh5SbvdhoW8ckJow5aQGs8BWqS8v8ZSeeKqsa1xUKfynSPp6mJbTJYGodX2XKYpaTCTGAjYREh",
+          "xpub": "xpub6H8gH379QtdD7K3ASsXnd8MTTjt3TCAr5scgEzLFG937VYdxUctepfSfN8r632BJDaxMoW2tKtGMothCfaxjeYYsR7DUCDXLAiy2Fs1cZvb",
+          "address": "Af2qjnivnxNX2GVcQWfPhcDEL6iq7uvj3S"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "1000b44467eca09769daf0701375391b89a450571452e9cda897eca9d4a257c3",
+          "publicHex": "02a534715b581aadd83a66f8092bb1303edcc48794f4fda63aa0e85aec49ee57e0",
+          "chainCodeHex": "9017b1caa73f38a0ddaf8b63cbc96f216b0e26a2841bb0cd705ca19b7cccb00d",
+          "fingerprintHex": "e9b8d6aa",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA49KsXaFaX4uvwYPRsYL5f115yMESWQHKmQvY3cMonw1dY3o4crduGxvnuM3SCDttqBVf3GiCFHUyH9bCRFqfxvfmcFCqw8iVCxXYyrwqNT",
+          "xpub": "xpub6H8gH379QtdD9RcrXu5LSnwje1Biqy88gzLXLS1yN8TzWLNwcAAtT5HQeBWX3YjE9vWTMoyB4e6gfvD3gouJK4pJYZhrg5rpswXumoT58eZ",
+          "address": "AYrTyLUsXWSPaN8b8tJQhV4kfxMKknjCcJ"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "3576a04dc8e1674239db12cecea6c5a977be3a76877aee9b86a059f181fb849f",
+          "publicHex": "0238bf633f5bbece2e930abe959610c20b3de9a72aac6f348d9725296a348df760",
+          "chainCodeHex": "977c54a8cc4ebedba11ccf49275e8fbb4847f2c6d3beef36bf91346b0aa16974",
+          "fingerprintHex": "e9b8d6aa",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA49KsXaFaX4uyZdyPEYvTWKkYCtaSbnGcqnuWtJY1kBqeHhBRYys8fMwVMURnG7gFdXWmKdhcUayfrpBdtcH8Py7Dp4SVMLBaY21uvMcfw1",
+          "xpub": "xpub6H8gH379QtdDC3iSVG5vpeGV6Ej4r4W7z4iWKGi9a5ipX62Ky6J7gTgRLcXe7arWjyTuct9NJDn7MLm9tJated3rDF2TQfQU7zHPnNudPCL",
+          "address": "AUeKddcLxXHxxia63p3Jz3wMpGGbQpMtzq"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "75b8a5981e7b3fd3be437af3f4c48b90850ac2acda9523974e7725b2e5eed513",
+          "publicHex": "032081d7d5adc88bec942c6fcd141816149af0da49c2ddfa45a5709022ecd1890a",
+          "chainCodeHex": "6717f5ecfda23a8060fc28984c43fa6083af6c3dca433af4946eab62e09c16d6",
+          "fingerprintHex": "e9b8d6aa",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA49KsXaFaX4v1dXCL5aKVPgWCW8ApQSWoeneyFWSz1in8k1xLS136ft113VjXUVSp3RxXGWmC1w2LQiYkDdJrweeb3J5PvSNWBJUwirtFyz",
+          "xpub": "xpub6H8gH379QtdDE7bfS77KrXdEkXxfDsANAsiFmdv4YMFm1YM6syKHeUCUrKpiTx3ymasfsDZBo1V13XfVqCBYb69xgf35YKm8fE2fJWBfozY",
+          "address": "AJeCx8c4CUiE8sL7oV4zmYYqsYunNeRG18"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "35f7ca9617df4994be1ece6631ccf7b23a7acf2ae291553e90d19abce1848634",
+          "publicHex": "0334e5a16119c096a3e13b01ff50f29c9909a4a9c4384dd6f90699b9b339669945",
+          "chainCodeHex": "8fa7aa3ece344f0537b0e84c28c5d2de8ee136d0c98f69f671cd963337029c3e",
+          "fingerprintHex": "e9b8d6aa",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA49KsXaPvBbt4fkXiQXhEQSAUBYebDSRgUE9sw5sxP4jpbsCW1vrXRsHFTrzC49G1V4JUqPAENJnSag8jcMa8aXvwhjVzgjx6Bc2LBpuoUf",
+          "xpub": "xpub6H8gH37HkZABH9pzpS4hbYNu2DP8zgAH3h9kgKVVWibihQCM3ZF75EBm6kq2THsREEzA2RHJgrou7psxsJg8jDRA3ophYsR43T3EpZ9bEa9",
+          "address": "AYuu1XaoYmDeJrxLBcDbAJt563nnseotaE"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "311499fa6e46da115183cb1e264aab274d69ed3337631960f942467e2bb24421",
+          "publicHex": "0241ea85950a05b219623bbdbecc65eb0db1fb81f0cbda303b200aa605df9bef8e",
+          "chainCodeHex": "689303961a607bc89f855e67953c37dd4e2ad4ff82dd46411cf1ce7086e4ea96",
+          "fingerprintHex": "e9b8d6aa",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA49KsXaYFr8rC1eSHAY3vKTb2RbqKENCUCyLzgC6b8VmF8dYhoPJWrwfi3WdWSzT6Rt43A4KBtpaB6HhX9U9o9ZeJguZMDLYgqh7ocnwRj4",
+          "xpub": "xpub6H8gH37S6Dh9QViuPC54HTQKaTSKih63qRtwo4bi9U2k7vxhFLhZ4fG9ZJfozcJ6eZwbgnyvfykU2SmuBsU4EmV2mTmabE9goDkp4VPdbcQ",
+          "address": "AcaRHt2PWAE8px1x8duyW63NhEvaJ4D6K6"
+        }
+      ]
+    },
+    {
+      "source": "ont_sdk_test.go TestGenerateMemory; original fixed phrase/private keys",
+      "phrase": "ecology cricket napkin scrap board purpose picnic toe bean heart coast retire",
+      "canonical": true,
+      "entropyHex": "46066e4be0b18b5ce90f1c138d48b35b",
+      "passphrase": "",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "49b354994bd6abf7f47949f217dab1f6685e975404915951dbaf65eac3a16242",
+          "publicHex": "028a9fc4658e033bf6c7f5bc462ca393c12ff43f6734e8ee3453d8edbfbd401537",
+          "chainCodeHex": "1dbb424c8d320a095561b4c275d4e3fc1b16ed0097732b857960279ef07858ac",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K2MXSTHHBDxzNQZ4har7Wh6p1tHhUxk3fEa82V6qFDC8hk5rKTv5TiLtvhW5yC6zyGX8tHdSaUVXcPWPpYePfLUYBrK6x3VN",
+          "xpub": "xpub661MyMwAqRbcEqbuZJpBb6w6xauBzJqN4Kjcgg76X5ae7NTB2e9VkzTBbMNgHvk7zqBCgHdWDjday9GnthZyahZQrbR1nRaypsqWFEdLD91",
+          "address": "AMgKZt8w4xfBBTTmEcKcYSrzeQQLs77ckz"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "dc5caa91639f8869bd4113d11e3abdac2511842d6b5b42c20b32c3786f191a30",
+          "publicHex": "038b28757df8cbc606709f565bf6f926dc4e294d75980067eb352bfdc43025bfaf",
+          "chainCodeHex": "8050944a270a170b93c0f38226c661634ba94be5078a274987431f106e5b184e",
+          "fingerprintHex": "25865e03",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9uB9GNnwNr2dcowLjmEYGq5Qqid74wjtF5TsKGBTEJfecNtxBiTziW3ngYXvzYtJEJ7Q7qrVMmG2N4rPxnh269EqonkLbibtu1b1Wnu4cwg",
+          "xpub": "xpub68AVftKqDDavqJ1oqnmYdy29PkTbUQTjcJPU7eb4neCdVBE6jFnFGJNGXptgNBRJoV7qk4AexvJ5MHeyrTqk6g7V7kCVL2Ne2KouXp7cFiT",
+          "address": "AVGLcBQfdwucuVEkWjSDP1bhqoUXCiWkSG"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "56804f5dce390a74097239957ce22661b0bf90bd3e8d9080023eae8130fd002f",
+          "publicHex": "03534d8a3e88cf4d2b74f608474da7d4493fb01e19cb1572c3aa1ba084fb020288",
+          "chainCodeHex": "f4401de57651dc55300ef1f7423665a2544a114274cc88e21e463ef582978d4e",
+          "fingerprintHex": "25865e03",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9uB9GNo5iWZbpFB3Voif31uvBbnKKjdVYyEhnvppcgHbzm5CAd7YAvoz3Gr7nK39fSzvpubMqNCKNJsQifpX1vz4HR7jSpTswUCZn7uXs8H",
+          "xpub": "xpub68AVftKyYt7u2jFWbqFfQ9rejdcojCMLvCAJbKESB1pasZQLiARnij8TtZoDhmVgBD5uGJ3uWKbbSTt6CGLGyjZ7J9h9msX3bpDnBYJSMy1",
+          "address": "AYHGBp7BBzEXXJcVtLWtYZznGU64sudgZm"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "915f5df65c75afe3293ed613970a1661b0b28d0cb711f21c489d8785977df0cd",
+          "publicHex": "020b534e7673209656d712520b6d6b94bd6c1fab8b8e0f018c0420d2495cdd1c1d",
+          "chainCodeHex": "75c7902cd3df945b3e8567a0ed7e14ca457b76b396b0e7dec2ec70e04cf7f9fc",
+          "fingerprintHex": "e7f727d3",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA48aSQjduwWWpRVQBYcTMY4vWcQjo5Joa5cngJjXhfftoPkkcgw8ekQ6rqJePPNHEL6VzAaMBRHWBkZr93SUEkJjakV8DYVgbnLfZQxgPGe",
+          "xpub": "xpub6H7vqvGXkK4p2uZsHa9Tig1f4eFECY2ewJYPUh99G1CsgC5uAEFPCYiai5KNmvG58juUrvCv1uB8AsGBojLzi8eNevbN4c7FvZvz6ngp9yA",
+          "address": "Ae3f3Ub9bdxbjBgTh6itU2BvwRmHz4BxDh"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "dbf1090889ba8b19aa01fa31c8b1ce29828bd2fa664afd95cc62e6055b74e112",
+          "publicHex": "035c0e6cdb63b44d21cd4a16ae2ae79fbb95268796aa677e939f4386647b22625c",
+          "chainCodeHex": "1f4769423894fd80c60b02b3ba45ec1292bd3671e93fe300770e686d3f493c91",
+          "fingerprintHex": "e7f727d3",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA48aSQjduwWWr7NHkfY3SYN4oUn2G1Nrjn7FFMvNbwNUx1vNFCGBN9J1cGMHv6Xyw28xF7N24NQd5fvPXxHxjLGTtDrZkG4pcCk7Gy6tKhS",
+          "xpub": "xpub6H7vqvGXkK4p4bSkrh53ogJoMWcWfU6i712r3kKzAGuTppFWnjaRuwcVTYMUswKXakKrxwaEbdDYgUSsvV88352e3JrzH69w8pw7HmngCrE",
+          "address": "AdhBQz1rFXSjLwBWEk5wVeTbfdjNMwu6NU"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "1487a8e53e4f4e2e1991781bcd14b3d334d3b2965cb48c976b234da29d7cf242",
+          "publicHex": "02dac0ea7ef3a0fe4da39ce4116c4622aa035d7705398803bfeff603a57f4aaf85",
+          "chainCodeHex": "857cb6eb97695db0752513c772e3e67b9a1d7fb51f4e4c8d73037b4e1fc18dc5",
+          "fingerprintHex": "e7f727d3",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA48aSQjduwWWugDRxEriSKm9dxYcCbPhEyt87vdCsw2edowHaUJNKi3rikG9Jj3z1Vo7osRePsH9nNKxYcEo1a85huLCBKqBbLCFAVJVNvT",
+          "xpub": "xpub6H7vqvGXkK4p8AHu4GPioThtBzP6c47YcCoivK2pSGZdWcGS81ccsWNLa2oD75zCmsqpDfL3nbi6UADuzQrr1okedzXbWSmKBe9VX8AsfH8",
+          "address": "AJrAWaaVpUjnZb6qvDvS7bv5CKzUTf8mKC"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "79f85da015f079469c6e04aa0fc23523187d0f72c29450073d858ddeed272617",
+          "publicHex": "02730b0ffb4f3ff8573d7b5c89f350fea67dbfb7ea7a9eb8ec03a321d1c0665e37",
+          "chainCodeHex": "b79ba756a3398753e63d2d76a5215022134ae9a4030297d1f5ec8f3e37ebe3c5",
+          "fingerprintHex": "e7f727d3",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA48aSQjduwWWxiz4K4KUerbTjaEjr8DYGFjb5ziM36tCpCJUzXRNWxFBoAS5yBaofh9foTkxrHWh313ZVHz3PMj7HpAhgWQAJfofakjrC9s",
+          "xpub": "xpub6H7vqvGXkK4pBD4XR5rV1zYCHc5EFawPdUfBtP7xbSRBgzddY4jd4kZfeRQoUJJXvHiEbKbJHvhZ9s5bo2B4DNRBYz1dVdrbAZ7oeNY5x5B",
+          "address": "AbRXKHaRxcb9H7rnawygSD8n6KoMwFKYtD"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "43389cd10ea2d2ae2e1512e7ff62ea244c0aa45ebfc96013694a796c53a31c6e",
+          "publicHex": "028ca4fd2c78af354f8586da6991cd28942608d30928134fe5ec0132ab83366ab3",
+          "chainCodeHex": "9570a9baef151737476b919dbfb8846d521414b9529e5574b2877a05b74de197",
+          "fingerprintHex": "e7f727d3",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA48aSQjnFc3V124YzzYg8p9d3tiaKoYGxYEV83CpcSdgorSKNBGBBsYwQPudLjUFzxhwJDY6Ep6HzMvtKHybNawgXPZhHaEmC3rdXNDcHGe",
+          "xpub": "xpub6H7vqvGg5ybnDW92725gVx6MbvZ4jGG8KmA5vRcSAnAfgemTuiaRjfsRFfVjHRF9AD4iJeBv1X7qqS2hZTea2A76ZLa4zHSJ1NFSQbrxEbA",
+          "address": "ARiRbXzupTEsmipjpCWz32zTQ5VvWgH7gS"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "66cb915750b16c76de9588faacfd90d9fd1ccb6a85de4aa3bb0c546e7326cfb2",
+          "publicHex": "02de14ecc48a2a0a85f2653cdc17338d958ccbe8cdc0b9d9a8776eb7adb78364cf",
+          "chainCodeHex": "51335ea86bc04ff723f3e3901458754e98bd4c1ffea7bc47743a62faaf5ac5db",
+          "fingerprintHex": "e7f727d3",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA48aSQjvbGaT857sUcDYVk1tZZr3Y9gqjhmdGznk58vaBFaEw4WWQBmW5A7THjmbbByL7QagSWwdTBsyxCjZ8onMaHXjirvvomN9BCw5VaJ",
+          "xpub": "xpub6H7vqvGpRe8kLZCLadkYrsxd7bgXwcQh6vhE5PCMdUTZ43uPUbpkwz5yvS3kkEnPu54DvzFxbX9xdW4J3YRX7gV5Uew7uhHre95fD89qgjC",
+          "address": "ARAiiztbAsWQ9NhJVmT2mzVo84nMUWxLS9"
+        }
+      ]
+    },
+    {
+      "source": "derived raw UTF8 passphrase cases; Go does not apply NFKD",
+      "phrase": "ecology cricket napkin scrap board purpose picnic toe bean heart coast retire",
+      "canonical": true,
+      "entropyHex": "46066e4be0b18b5ce90f1c138d48b35b",
+      "passphrase": "TREZOR",
+      "seedHex": "b6ec5d2ceee8b440b41a43bd28dfe0881a6a8eeb860bc03a9db7292783de71d548c81155d959def2238bd1a92f2bbbead6a0429869cbfa2f99217add8f122e06",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "3ff63dbec8b8255e42ba3197516e81911a2372540b82157f6eeaa4fb5e3cc301",
+          "publicHex": "037c37046c917a80c6bbfa20d6399ec5365341769306d408605de9db8f25fc2cba",
+          "chainCodeHex": "baec0d7230078c006f0bb50a31ce4f3a2133b388bc02b7239025077eb84f491f",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K3vJ5fMLYbzoSvovhkY9wPU3XHzjfGm58NWmz6m7exRcGqCwm7z6m5VwzAAXeXVmRS1AzHqEKMFS1YP2JBxV5qEo8AyAbXAD",
+          "xpub": "xpub661MyMwAqRbcGQNYmNsYy8kBUqmC9zsnkgy86P9Gq6c7FK78eJRuWDvkgWNopfDREivmXar4Q9PmVFkwwbX3gbdBm1QZeV8YDYJon7oQy8r",
+          "address": "AVGp2qkE8m6Fgr3SeY9PuyNfnpCiK1bnAC"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "7218d303e2be967ee82396408533dbe124a84bd14653d631e25c3a11d564810d",
+          "publicHex": "02eaa192fc81d9ed9c65305df93d6207085652e5ba3d55c34aff37e35ab93515c0",
+          "chainCodeHex": "17fb756a6462ba64b011db8f9659d028cff2ee22bda263f7766bc85698b4bebd",
+          "fingerprintHex": "85b38fb7",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9ut9KyNyxvaWapo6Y21RFZrTaSSU7oYLeuHQCt4mvVVDrMrNChL4WPouYfzyG7juj6xwm2HQAj5V55xxUgureqf6DXNsJCLXz9nKSad4cUg",
+          "xpub": "xpub68sVjUusoJ8ooJsZe3YRchoC8UGxXGGC28D11GUPUq2CjABWkEeK4C8PPwwpb21MztKU3M4A2xUXWhqp1DoEEfgzYx2iUQjksrMT5QbNUAW",
+          "address": "ASQVCxNQjmNL7zW3sjNGV6ErVKWxhMHVea"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "322f25b4732f0211d111ec36ab7cbb6960daab711a4b5148ed0000a39df7b2d4",
+          "publicHex": "024fadc43809df5b92172663ee0de9abd16a3113bca2f474e42526d646f3e9915c",
+          "chainCodeHex": "9c32ba17583ebddc1ff61802965599dd934d86f69706d1ae8e43ac6d1b45f38c",
+          "fingerprintHex": "85b38fb7",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9ut9KyP8Jb7UnRS4FSjUjEF53uxspNZuA9DU3PyQ3NRGJ3TA7uJoV12DyKJSKN5ZsVhRhCjz7cRUdUYXK6qVDqvgRjJMKWHboB6vfzQFboJ",
+          "xpub": "xpub68sVjUv28xfmzuWXMUGV6NBobwoNDqHkXN94qnP1bhxFAqnJfSd42oLhpaZCADASKvHCxWcmbH3qaJhjZQmyw9TVxv7GCUQD3uqTCb3hqqp",
+          "address": "AaBfa3sECynGcYJ6PqPUFhb5XsSTwiBg54"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "24b92f7680b828f8f9cb46ee654e7e23ad2d03f48d6978b60a5948df2fb1c7af",
+          "publicHex": "022807bec22f921d198be22168deb7d10423c45e3c275a86e44d18079ce533ba0a",
+          "chainCodeHex": "a07523b72a7c4fa66567fc26d363ad35627e8e631f9c534a2e01263cf6097d68",
+          "fingerprintHex": "7de5e154",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA3MMp8SAKjK2XP4NjWQXRZUUYEUGF29tNNbNgqW9MewbBW8z7aUVHTKZsX2v3cWXFt6yu2ku35NMwxPstFGDCC61EmAy7GkMzbkRrP9X1XH",
+          "xpub": "xpub6GLiDdy4A6sKjs8qqXwXnhRD6GJkeUsjjbWyVDukuzUa4JU8f7njqFe3in68xVVBprQ31xBjtu6SBLECkLc6AWru5EdJehqqEkpPEirSgqp",
+          "address": "ALXfj3MRbMbvrNzWuAjGS87NoEHNgVPVrJ"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "7015cba46913754c6cc5dea7390420d1924a9eadec88354829e6dd98022e67cb",
+          "publicHex": "03f7b8091f01f2476b319d737fc8edd9435f7e5fe5518b6ade3b1ab95c92e09e60",
+          "chainCodeHex": "b995430d548aa02062b528ee46aedea1ed307de5426762bbf9d390518672abc3",
+          "fingerprintHex": "7de5e154",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA3MMp8SAKjK2aBPrYRsG18EoSmZAoesYL7NGcn3Bxyznqot7GkMcrp35D1K1yaESGNiQTdHUvmkrJ1xZGhSyLjJJy8GdcF6u1RFmeakJjhF",
+          "xpub": "xpub6GLiDdy4A6sKnfUKeTQGNGBXzoPfD7bPhLHsRASoXKXmicDFpHfsQcMZ4KKGBCyZRaJLL9akXye94Jc9rebnaZC43wgHGCC57WoWt2MJ9Hr",
+          "address": "Aaqav1PF2uaxjHsex3H4idMio6fMHgk94u"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "52d79d7179329214a6253611526924e303a312b3bbb395c4d890f8df4070b426",
+          "publicHex": "033ec346284f63eed941942b54fc921a031ec3d34d419ab3035d1d80085096995e",
+          "chainCodeHex": "6d33661fd8b245d196edec8ce8f8bfe9fdf1f248f5c0aa8776ba006a0aab34e1",
+          "fingerprintHex": "7de5e154",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA3MMp8SAKjK2by7dMph4wWUKwnyJYGCgN6U3hp1Ugz1wkdJUZ65hEfkktFmbNDjq2vRLebjRqGnPS1G8Zw2JfmRYfopSarCLCKhcGzdahqm",
+          "xpub": "xpub6GLiDdy4A6sKpTC6TrE5JeR4VponwivXjKPeWCR6FKYvdRdd6dPwnU5EjYbG5jJ1SKSMP8DHVSD5AKeHxLbqEiqNFAWnYep9QEgp2PcuAmX",
+          "address": "ANbqsjpLXpTf64xAPkuzxyVVccPSPjQSMr"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "341cb7f280ae3feedf13459a4c11ec18781b102a42021133be6f12481b8493e8",
+          "publicHex": "0306e64a872f5b52db19151d325b36b7d9448fbeca4e596f0bd4c48b2dd84c6774",
+          "chainCodeHex": "2eb80f26aea7baf42417c9412585dd8afef4e73a51fa331b28d5e6cc73f2b8a7",
+          "fingerprintHex": "7de5e154",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA3MMp8SAKjK2dtrxS8udxYDaQEYcyd8tZfjAxWSyfJJjteQu3vUyJgSjoY87mp7cPrdVyJWDXbp6mxNM99NVYKPP3vA82LZEV3iv22ZFeZq",
+          "xpub": "xpub6GLiDdy4A6sKrNwRYASeKgAJxGP7P5rjvtemktrbDdqimSk3bToDrUmDepkiVkbW6njNVpaXL1Q4Aj55op3fjHbusXsjpEmwdMvUNbNFtSo",
+          "address": "Ab3yatKAuSR9mnZqnbtG7tbinF6N1adMDn"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "6bb392169dccda2d59210d74ac484d38f1e70bee40b571fd05507578fc8c54b6",
+          "publicHex": "034cae749cea65fa0f264058cd122d424b41c54a554f16b7035b4b62160ab34041",
+          "chainCodeHex": "e5b8f7a04e476712ecbebb1c8d7ae4402b043007cfcffc1517ff3307b6139a82",
+          "fingerprintHex": "7de5e154",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA3MMp8SJfPqziMLyf7HqK3gUNA8ZfV4ptQ4J1mHaUaReF8bhCPX7ne5b2YpmyA8yGLbQySRiAaj5795qnMpmt68ctwDWGfBiX9op7CpSPcS",
+          "xpub": "xpub6GLiDdyCVmQHvqRSm8pqgBdCvBy44wngFcytp9hC2uxd7vvqjvqNLSQ4sqZdDvsVck6MqSuh7y2vDFFGQk1S62Q3kuZnctu4h5AduGnfzd9",
+          "address": "AXtjW6t7LatjrtvQETqPmhuX1uQHj7aG3c"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "0474c58a0533cb6a653fef3d6aef25707402d070f62b573ac87e3c565c39c663",
+          "publicHex": "022f8cf67f25fd6806ffc6de52b3a60b76e632f29c52c76ea885ca9e1799c662e7",
+          "chainCodeHex": "1efb74bf0fa652103651b756b705712f1bdbac80bebaaff705b2906862b7136d",
+          "fingerprintHex": "7de5e154",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA3MMp8ST14Nxp73YrqMvETfgq2ftnmfrJEadVgnjXAHHSf6RyfmcnFBLGJ3snBnxtf1fWUWe2Tp4985eR6bRaNzv5y2xVyF4iHDYPzbCNDp",
+          "xpub": "xpub6GLiDdyLqRwG2b81xrtvbbcRP4WPCEPhfTWEJ5CM5VpGKTRaXD5sL3Vp7ZQd1i4LYy6LU2uovwHjGMm8cAL1AFQL4yzp3kCTnhkLaAnyXo7",
+          "address": "APkgJjotFuhNyjtDh4MdzAUk85dJRnRFYL"
+        }
+      ]
+    },
+    {
+      "source": "derived raw UTF8 passphrase cases; Go does not apply NFKD",
+      "phrase": "ecology cricket napkin scrap board purpose picnic toe bean heart coast retire",
+      "canonical": true,
+      "entropyHex": "46066e4be0b18b5ce90f1c138d48b35b",
+      "passphrase": "é",
+      "seedHex": "035205fa8ecac5c162b372b7eb6c6c2a215636fc18574b58ea0ed89e006f79cd92e39fd2b8e2d50e710c02e4cb2e6bdd9897fe9ddb4fcffcf5cd287377f6e6c2",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "2f79e6622c745fe84f8636fd88f7e0e1009b5154250435ad3205cce1b2c8330c",
+          "publicHex": "02f32015b2143b457e7182ba431170ba970081a9257f54cc2123266bca7eae44ee",
+          "chainCodeHex": "9c94b71e55ebf73068ffa2ebd99184838af50eebe92b79b1f5d49c98e59aa32f",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K3cmti32QYFKSeZb4vdn3sSeXH395SL2BFa131Bgadvzzx2afEfQTqbjbq5xGbqiAWyBUmip6EotCC9y2KyjDibiEmGbZEod",
+          "xpub": "xpub661MyMwAqRbcG6rMp4ZQuPGBCbRZL6VuEfa85RYgzfZA8NLBYizqBjKUoK6bGpfZEBrgZJPJH6QcYT1oVzxw9xjuEaUKf27nU6XQ8dNR8Lm",
+          "address": "ALouCvdzLVLgWnuKir4tGbKF2yBnVK6Vih"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "c3b9d1aa410478ee4a36e07d45561f2edcce27fd3a2a59fb0d040415028c3e85",
+          "publicHex": "0226a8d877f792df63a92e7312531351d8f1dd794b66d5159e445dce59aa99e9f6",
+          "chainCodeHex": "6377559fc6b1b08ba940ceddb081a88043673891afda9846285d78a2c0940c0b",
+          "fingerprintHex": "f07ca2d8",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9vffhttJn1ivAe1487QaoqyTtpYfm4Q7TUxYEMyHoZeiDN6TxWScLUgpvhstMDyb6tTskWXwLpxSht6BhHRx5U33NyqjWowTpD8zw5Y35kY",
+          "xpub": "xpub69f27QRCcPHDP85XE8wbAyvCSrPAAX7xpht92kNuMuBh6ARcW3krtH1JmwiUk5vF91HFNBPGiN9R5mWGtrsAQ8Zrcdu7R44nK77tSVgE7se",
+          "address": "AHHE1p8FyMcRtUDiAnc8ubhZqub7L9v95A"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "f93f14b7001ab46a2814fba151ccadd391ce88dc01ce86dc7bd2ded429aee626",
+          "publicHex": "03c6df8eafd35197dce41db821f7eb8c89bc42c670acb95f98d9d7f85503583e9b",
+          "chainCodeHex": "9975c9215022ea2f9a26d99d371ffb6fb2a36ffa48c167eca3ad466fdaa9b854",
+          "fingerprintHex": "f07ca2d8",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9vffhttT7gFtMTUCVoAkLTZRwruf9prF11MXZ8TGxFK5qYeYUnYchhM22swGZPxw2gsyveug5MXYLAK7HwHpMJ3Zh8HLQtE5pe1uirqPZ1W",
+          "xpub": "xpub69f27QRLx3pBZwYfbphkhbWAVtk9ZHa6NEH8MWrtWar4iLyh2KrsFVfVtAXbTqovAazdmQdEyr5AL584M2RzNvmY8AB9Lk81EaBDQPHJSBU",
+          "address": "Aack5UHkdJsbNtEXyUbmd1DDKjk667DK8J"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "60ca8e5cad2788b9450f9eaaa7fc81d56179a9bb5739939b1397923412e95b15",
+          "publicHex": "033c475082cf685cf9594b5a00df93333d30955b975c2d51129fae512b37b1655d",
+          "chainCodeHex": "5e84fbafdb0275e67d87e214242398a120a2ccf008e6f9579b2b86d8a3bb77b2",
+          "fingerprintHex": "48fd4273",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA2xobM7h1NBBU4Qz2JyrtfAE3iwC3Gqe7MFy2o68tofMCQLNReG76QJmk3sogYzA7JLouZR9vEqnfmp1gqiYJr1EB1bBHQBoT5BZvfW5Pk5",
+          "xpub": "xpub6Fx9zreaqjjUgYVT8LWsFo6xbkmgSjZVUaBZqBVkT9CL5CfWyBaMeCdFbLaEdjq9p41FyWZMNRLMMvhE75YKCVF6KKdMXcG4EJFyuMn3JsG",
+          "address": "Aahh7MiebyoFoj2gFpUeoUxtDjimhHywm5"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "4bfee8f3ee9206524ae0f7a90107f02191a2f8ae09f03a99ed16684d32410780",
+          "publicHex": "0245801100a862c86816a1ba46bd287a6f9d06b633180e020f0622d9a508df6bc5",
+          "chainCodeHex": "4dce60d72dd2373f933278dad695427de27bdb452d558ec3a72858610b505219",
+          "fingerprintHex": "48fd4273",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA2xobM7h1NBBWSbCHQjcCmws2JWW22JH1QBgXQpifgXz4hvUwuNAtDwzeyHyUJ6BSg1s6fjiz1qcNkAAgj9tYb6VYNGrmuWtyDf7DuuU2po",
+          "xpub": "xpub6Fx9zreaqjjUivffPSGcZutbaLLzRV28Nd7HKoELE24xwWFdVSgRS2GUWEGszfgg4N3oVwEh5qCMWFwaj3Np5TeqxRub1eNWkoL6UpoN9jC",
+          "address": "AJgKcXkemP3vXCjfzXempztJxko1foEKgq"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "f5303ac169bd45c36d0c12e056b597f436c6d9221284e9eee831db2521e09d2b",
+          "publicHex": "02fd7802d16cddcfbe50383bf04c9d476c52c8fc0eecd6e7c07b746f1fd84627a7",
+          "chainCodeHex": "d9aa58574f2a2973b5b36866dd29fdd046201b9ef17c8a54909f3fda2f6ed536",
+          "fingerprintHex": "48fd4273",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA2xobM7h1NBBaPBMA2ZD16144ua9qbwNVEGztFis3tW3YMgAuWQ7Whab34kV2Mviu4tjooZjgtBEJUZd9LN849iSxmGEaf6ChFR9YNEsRcn",
+          "xpub": "xpub6Fx9zreaqjjUnsFpG46DNDwncwQeF4fDrTCbge8UcE32RA1KT3iN4Vu4tKqtyg3Sc449K1VpFzHcLE3vDWAK2KnsSwcxB1ghSk6Bk91JZq5",
+          "address": "ALMb2fHtszDNL3UhSXnNPmufxWJ5nn6nvE"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "0c4235cab785f976e02f8ff8c5a122e15b3d5858cce23e77a4dd37924077e36c",
+          "publicHex": "0304bf32d1feb6c3e0bd9c0e294761a6ed3062b344fbf34bd3de76ee19dcccaace",
+          "chainCodeHex": "0e9a6c19964c1cda87d50919bdaa4850bcee2f3cae9c4a9b3103ae1b793230ab",
+          "fingerprintHex": "48fd4273",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA2xobM7h1NBBaukM1mnQ7JNb93qrhYCpD5VcRLzEh3C8opytMRLKoDtRJ4bCmLvbFqMrbwUYqzVKiJecW8wn2eCaBPLNMtDN2WFuaBhv9iq",
+          "xpub": "xpub6Fx9zreaqjjUoPpp7oKQUSKKh5gM6zvfaJRDDjPrFNj7gdK2txeaM2Cu9MWQWJ4EVXaPLHcVNWG1jLDyctFhepRqUHt8tXNWruGDjCwrA1c",
+          "address": "AP5Lg85gGJnDta5v69aTcHgAeyw8t9c9bq"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "64dc35be3247df5f62b9b02c4c6eea2fa7cbf10e66be0dbdcabf120281387907",
+          "publicHex": "03ddea231237b65374a7e2933330d49ccf27780c99cb4f477bcad97aab169cfff3",
+          "chainCodeHex": "fe952752e419afe2fd7a162e1fe384efd7f9941462c204c497a1bc7e6bae6d31",
+          "fingerprintHex": "48fd4273",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA2xobM7qM2i9fw8cDLrHFUPgWtmT7v6bBtpnwsMwzobs63jckvdS69u2eEaAaQAvsqTM2BZNsJEDUPpcXdaWPR5LPVnHpfq3yC1cLxm1fYr",
+          "xpub": "xpub6Fx9zrejBQGStRD5KNPHccLR4vbwXNpSZ7kPkFmZZ98qxr4mJTwgdxDWVYTzNG66i6YhqLTJxDuQYTdthuic6oEN65oJfNq4u5cL91yrzH9",
+          "address": "AUYkEXDVzd2cqWGDqBrr3ppGQXaSyVaudq"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "8692ddecd9ec3198146449fc5b9dd192e832b5198e9c3ad85a367c4f44e9b49e",
+          "publicHex": "0395d26383fd2f68723f5c0b131b998ca81e9839bbbcae3c223f2484cadddcf3f2",
+          "chainCodeHex": "38cdf29ede6466542d200d4e640c1b3f4f2770f209bc7e2ad403837b82d7c019",
+          "fingerprintHex": "48fd4273",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA2xobM7yghF7mhPQPnRXesVPmZ1ebwR9NwkHBJ7GZhf5xWc2bN9twDHKAt4BwoEa99PwE3VhCbD7z8Tigu9ARFWi1BpSoRbP61zzB582Qw1",
+          "xpub": "xpub6Fx9zresX4oQzBTsVoxY21S8Kar91Q8zkAfsygWt83C4qJwB8uU9V1bo2B9R4GRPg3G38HAycvFC25V4mYReeG1DAotSWerjCs9JtPyWQ4P",
+          "address": "ANMnhnCW76KTDEdzh9WhfwZ7NiyVZDygwZ"
+        }
+      ]
+    },
+    {
+      "source": "derived raw UTF8 passphrase cases; Go does not apply NFKD",
+      "phrase": "ecology cricket napkin scrap board purpose picnic toe bean heart coast retire",
+      "canonical": true,
+      "entropyHex": "46066e4be0b18b5ce90f1c138d48b35b",
+      "passphrase": "é",
+      "seedHex": "2c9618b146fb3c35c6a5f3fdfeff48f778958298b35424a0987bd43c8d9f673bf8db0edfed0510ef96f8a246ecf45565bd9e26d558a9b25db0d37ed616cccaf2",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "a456d38f6018ac25b710705819633e0037dfdbef0594737faec6d2d243bbb94c",
+          "publicHex": "023f6f8edf5ef118e5855249e596069f48cb1659e29e5ae9b174f1171bc379ccc1",
+          "chainCodeHex": "69938c33b4554686466446536ff202aceddd19dd778f33ba91aaf5042f0cffd4",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K37KeFS54epJn12wS25cANJhNyKEqgnzdzfUcbkbHfGp4twv3uoEz4wFXBdyiSfcqX98yyVcgqwrJP6mvmwRP4QPLz5mt5fz",
+          "xpub": "xpub661MyMwAqRbcFbQ7MTc51xFWZ4mvRYL1jXcymheTF8XcsTom9HuYD58YkCBNupMC4m3nCBxGdFb7Eg6q7T24AV763mD7JLnL29pphTr8fL1",
+          "address": "ASNAP7rRjM36oCwwQ8m1mByt7BoyQ4AFZ5"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "e7335c00f06ea21fecea0401e3f7692a88439540bffdf2068a77418c7cad8213",
+          "publicHex": "030d8be717454ec00f981cdab2f82a56f590eff3f26de5b8b635bd62ac99aad964",
+          "chainCodeHex": "e403a702522ac909336979c79cf7d0eadd9483c316fd5371c84656b60b9698dc",
+          "fingerprintHex": "116f8d40",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9u2aYPoETFf3bFBGkYvZfp936JPCyoraePiLeW3cgqjYzChDwmj3greJBLhZcS5tssVF3UkGD6FxQi8q9sq42RBn2RSB2ddbpqAh788Z1hr",
+          "xpub": "xpub681vwuL8HdDLojFjraTa2x5meLDhPGaS1cdwStTEFBGXs12NVK3JEexn2c2DYiR8C9t6VTHE49T52NSVv1CQc8ycuu8wGDsnF99nzobLVTD",
+          "address": "AGw253ZBfdWw448E3wFJo8kuWPifXB2f2C"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "d73e25949ffe0586cf4d3155caf23211c414bb091cf52cc72332522c437b2f99",
+          "publicHex": "035f6c7aaadb58c1978c1166f369b67f2fc28c3ff00dccd75356b2e36ba31ca886",
+          "chainCodeHex": "a4aeced28cf8bb5df20e37ed8f54515348949a5287a89e0dfc49091c57c181a2",
+          "fingerprintHex": "116f8d40",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9u2aYPoNnvC1kttwkzztcVbHDyAp2eDDrC1jgrixFc989hx9vHeqY3tEscRwEpDhpoWufRVxjspkEaJ19oZVfUGdJD9dw6NH7fUveffMsgu",
+          "xpub": "xpub681vwuLGdHkJyNyQs2XtydY1n11JS6w5DQwLVF8Zowg72WHJTpy65rCiitVgExpKRgCs6pJda7bKM7CqveGQNVYM6bb6ZgYPUjxZXGmjTPk",
+          "address": "Ad9A8VBc6fdXt7oZW2Vq4qgPfWJnHuYUHz"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "3e17fa9e8bb7cff277149cf76f436c7aa74c727eac0b1b1ee2cd3090d52ed876",
+          "publicHex": "02be3a3e5fcbe4f2baffec8d773b4a44759e2763ddb507341f73b4e436b53829b9",
+          "chainCodeHex": "98ff6aa75e4caa05551fba4b2eedc7b1d2a7d1f8ffd1da49771961d33a3e9102",
+          "fingerprintHex": "c836ad09",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA3u3Ln2U255X2YRHd4Y2RUzQhvZVaeST4p58D63uBum5wgnrywuDVmcpixtWrqpZfFBqSWvMG2hk7n3b49STBh36x68fSuYimZJWV7D3wXi",
+          "xpub": "xpub6GtPkHZMrSdpF2Vkj652ncw9FxPyz7AJS2zj1UTWkFJ4pV81XVDU3ZwJaEtiJtre9EZxP5YgRgwyk1HJGdVvGJbwQhQV9ph8rJnf8AEBTLc",
+          "address": "AZYVsGD2pVuS55o4e8MPTkAkzVJEkf2gAX"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "ddcbd17946a68f5cd4760e2c5addce918f615c77c7ca9443a47eac803c75ffe0",
+          "publicHex": "038bf3bd94bff9fe8f9fa167912581dc32257590a2835870792d756b3b52292d71",
+          "chainCodeHex": "2d7f3860f2bd627309b0e4d6b78e1b404da2d5b3806b7d6608268839e26ea6a8",
+          "fingerprintHex": "c836ad09",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA3u3Ln2U255X42AqVY2fgfwMnS2MDNpSaChmU27sJZHAgLMg5ctQ66uSCob98SCW7XQXigjSQoGB4VTWpdrZ9ExYJXeVWxxPjhznCzMpyyo",
+          "xpub": "xpub6GtPkHZMrSdpGWFJbZZg3ot6LTrqcqYHwRdNGQXUrtp9Z8gpdACeduDv45wc9i4dYt1sVYnFWmLk6JPoxjnrafhmT4cwFMhqV5vjtHWBiwo",
+          "address": "AdR491KR8UZnL8QzizgrbwXiR44yp71c3f"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "a8201f0731ac1fa66f72e86fee849a307636d8b158c8ec9b9dc858f5bd5600d2",
+          "publicHex": "03b9a9b49fb86e1267ce0dc68141f949a47c9ec569d1a07e69e6a4318e3cda9974",
+          "chainCodeHex": "165982585f085de734f3ea33c606c37cfdd359260d14d611e09485093badf132",
+          "fingerprintHex": "c836ad09",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA3u3Ln2U255X6LdZRhevg2EuLke6CCeX9WBfp2PTAq2bV8cgsC9B47xRrbzoph59qar3qSLVQ8yWSgpq8k3e5eQP88PrEZwXF31Wwv8uTMk",
+          "xpub": "xpub6GtPkHZMrSdpJpi2XjBw3ABdtnUabfNNWj7GcQo4jAZaMvwqQjTRbvGuhu73Qqnd6osqH8FiwaPpc6mws55rp7T3AxG7tNQhteBVHfmCBB6",
+          "address": "ATLW5kMfo8Qj53DERUJqMCNdkzxeLsNhh2"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "0a4dcbe5fdf6a56fb85c152f617581b322bdf690c01f55823f977c31da434c8f",
+          "publicHex": "021cfbb44bc7f90fd3887d39feaf4f512c66a08959dd6d4731e381b7a2c175656b",
+          "chainCodeHex": "de29ded3af265571917fbff8c2ca1fc860373f9422ef4edb66a2b02d2084dbf8",
+          "fingerprintHex": "c836ad09",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA3u3Ln2U255XAsqihqHQDrX6DPuYTJrTmCz2kk56XFuHKMnyDs5oDjxNeP9ihN52QdPNz1CBs1EWZvewGEqmmakRdGuqiWgiH88n5twcd44",
+          "xpub": "xpub6GtPkHZMrSdpPMvBorpQazTpmRk2rmaK8RudZ8Ui5bSGCA87mQQ3mYGrVeKiH2WqqsygL497nwNrhrk3koACfUWxtpDKik3y7jUNBmQNAFk",
+          "address": "APY4KNVPhCXmEZye8ZpqgULXavQ8MiLeie"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "e231c9b88570933d3f7fce8743661c047dc0c2bfbacc3c3e60d1087bd1c8b8fb",
+          "publicHex": "02e0df69d4c92d92d57378c6f894c1b4acdf0815f562a877c2280fa108c26fee51",
+          "chainCodeHex": "8234edd858405b1f1ca53a82e529e7bb6399a7e834844ff3f5e7594c6a128d71",
+          "fingerprintHex": "c836ad09",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA3u3Ln2cMjcVCbYk8qA3pfS5C3DoWVhPZdPKmanFyCZXexSABomojTvM3SkreWV4Vbw41pBsp9xN9r97RJYSf5jXxV5c2iMhzwjCU6SypPP",
+          "xpub": "xpub6GtPkHZWC7AnR5dDErh4BoNok54HuxREvrJvZyBsXY6WXkmJjM64HGEpthn3Ktr9ePn4WF669dRwQGtdsmmajfLT54Uw3VrHu8SExDNF9xJ",
+          "address": "AThtRuQe5QLkn3V3uXNsRGfJNqtsnVZENM"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "49ec14077d27cc5a7fcc6946348e113a4a3931c80247ea0622c510a22d4e738e",
+          "publicHex": "031108d953e036e7ac56d9aca13f83430c2ab6d4032d9a6b578ed189d523d4b356",
+          "chainCodeHex": "94d5b6b48df31ee23dab24d88975b3d33c5cf65a00519694fe0707e5a65735cc",
+          "fingerprintHex": "c836ad09",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA3u3Ln2khQ9TLWmSHhzUL9WYy14s7cuEzSAJrpqepTsdrqp3ArLRPYqpxwx7nzacqzuWCktpajmmynjmY5pKMPpM9655Tcfm2RXfTdAhkNL",
+          "xpub": "xpub6GtPkHZeXmhkYzquPjXUhHTHX2uMX5d6Mf5ufDFGNoQcje9BiPefwMAJpEVaJ2vsCtqriQeMFwyCHH328ewZzH5Pv8Dorm6eqUc5K1dLsqV",
+          "address": "AW5qrEeC3v6wfungxH6RVveerfv283utxc"
+        }
+      ]
+    },
+    {
+      "source": "derived SDK unchecked recovery compatibility cases",
+      "phrase": "not a mnemonic",
+      "canonical": false,
+      "entropyHex": "",
+      "passphrase": "",
+      "seedHex": "1f2b6051602bd7d29c841a433d5390a12ed8e680517acea34affdf7ea44bf6c8591ca369c2b17be9061b9c4ae847f923c696cbf7b0cf9c744d45622cdea01ff0",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "a935390b6267131e8fd0bab4dbad48703e64c54b4754d3bbcf60c46ab4c0d8c9",
+          "publicHex": "038c68f8ecc5e41a3864d472f53d5fd56692819c3080c2a45abb65773495e3e4ea",
+          "chainCodeHex": "f4afc0565ff4892ae4133c7741f5ff96b5c05b7cf53ce0af12c525f25ef7066c",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K4VejUnq3iCE8Dra5oEi85us6iJShubtifbDmr1sTXJUAgiqxXGrShtLXx6feT83tHTujKwonQXHV8BomzGkbFRSFaHYYe6b",
+          "xpub": "xpub661MyMwAqRbcGyjCapN45LArmtQaChRyT8nhWgrKTwRhYPYvPZBi56neY1bnYCVRnbgaoQPex8aFzmshd5qqsWLMav4i3ABGqnNSjx6XKj6",
+          "address": "AMKkpQAPtwUVGRmXTVbmTs7jSRkpgVEMmo"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "99e73e37c4030e38f07d4706bbed7405f8273a02788697638666434d3d6bd9f6",
+          "publicHex": "03ee4801d6c0d0bf76e94c4d2cc8154bdf2fa6068b027160d154ea2259422fe1f0",
+          "chainCodeHex": "77dc958e27e82c18b0f4c2e735688740f642a9a4b4a723c3e3f258e7fb44bdac",
+          "fingerprintHex": "e0846cd6",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9vYrqnwWJMyAU37fd7UL6XzzPZzEPueuKM4Njo2hczUTTFA9j4J1mHXUeUPBffPKg6Btee7QVtaz7KWuuzqkT1b38CKmfjsZgKoJueMndjP",
+          "xpub": "xpub69YDFJUQ8jXTgXC8j91LTfwiwbpioNNkgZyyYBSKBL1SL3VJGbcGK5qxVmzrcEMqjNDh2zfASdxr2Wqp9Szfvz4y6xv2foMvRyARVoig4ry",
+          "address": "AXQiyifozRzMtZKhXWLxnYEDNUE67HRXC4"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "f1ce4fe556891116b01f189d7da07ebb1972eaa4256b663b58da2951e82435a4",
+          "publicHex": "03cf4fc2656c26fffe1538b6255d98f321f4d5e2d35e63d700fb7b1039ffbce3f4",
+          "chainCodeHex": "c560788e5582f22c645fd317dc8ac11383e36536fac363a0a139e2f3a4a705c1",
+          "fingerprintHex": "e0846cd6",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9vYrqnwee2W8f6AaxbUj5E51bG78Hu3rgtMhiYMrBStL1UjEpT9eBSijfjdodzkhU3vCyqB2Sc8AVWX7viRANzhGTWMy7EQxND2eaHr4JXF",
+          "xpub": "xpub69YDFJUYUQ4RsaF44d1jSN1k9HwchMmi47HJWvmTjnRJtH4PMzTtjF3DX2M89PCDiAz1amaC4aH2Z3KiymtBqBxFDGsvtHQYcfdNMcEMASr",
+          "address": "ALykQj65gKd6pbDADB6c2wxqSKtHNULXBB"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "5331536554144046fdcf17ca06af92d3804f3593880296afea7a832f13758b7e",
+          "publicHex": "02c167732572378c9903dde3daf906b0d4762771001bc9cbd94aa63b879ec45198",
+          "chainCodeHex": "625ed377e56c4319993031c487a699147a0c214b87c058f528a507c104639e1c",
+          "fingerprintHex": "3a7e4afc",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA2rdAZazM1oXkmHvWtK5uUGyaUx79bfCD4NwJ4tHi8tdg86yrVj67TunVWZqbdY6JQy3qoKEHknEwfWvuunKRYHwsbVA9ribMwCFw13c2AK",
+          "xpub": "xpub6Fqya57tBPMpyFNPcur6GcDi8WnbZ4P3aHJY6THuGURcYvS8Q33LfGEGLnS9F2zBZ5wKsF16CgkKN315DJBuvohQSZoNJK8T6GeE2u8W42W",
+          "address": "AQKRMGHd2GcGzodXNeFaoEnV3D1H5M2PUC"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "aaab0b339429fdc10451860e01a25cf0d672d3e80e99c49289960a37c1fa61de",
+          "publicHex": "03ae01087401eb55887de72bf1528207249b470f541ba5a9a72f99d87a58bab898",
+          "chainCodeHex": "1f4fe34d7d2f93a08e50f8ff11606796a3c0546120e4c53da7f1b55aed12b709",
+          "fingerprintHex": "3a7e4afc",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA2rdAZazM1oXnePySZfjQcKMgFRdkeYTXNmfkBZYJotspA5xHP7WU6cs5hs8aRuqkNPeENdajPdRaZ34krEihoyys4EQXncRiN83rNybyAc",
+          "xpub": "xpub6Fqya57tBPMq18USYbCjmkG6EHG8A7GJtbhGYZy9s9RrgxR6pvRm1twLvzs7QY8GiDhBZ9mycvYQETicAL4CDgTDdeDcWiiTj6uPsCBaVHo",
+          "address": "AWnnzehVgEHoVAEKcdB3ZEy1ycjc2ETmtA"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "95c1564adb82d5a74cebf9733f31e353198e60fb9b32d2d3e5fcedb6adf8798a",
+          "publicHex": "0315d72ea9d147211bd15619d0717ef2ebffa63d4ea593e1cad6f51b1ed58637a6",
+          "chainCodeHex": "1172ba02a525432155b988a1cf4f189f71e66fa5c74359cc52562990d9809743",
+          "fingerprintHex": "3a7e4afc",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA2rdAZazM1oXq4DcksNPj87yETXg7Had7Eh2Dnt6tKiMqAQt2kp2W3wbwRCSwd8UCjtLZWR3XFMR4HkncJWEUmo823Z3Mt1bPsLHRy4FWra",
+          "xpub": "xpub6Fqya57tBPMq3YJ5rtuQ6G4hnVNAWkJUUTcd2BHiSfFLhxk2aJ8H3rG5nhCd9oT86j1DjfVf8UqioxbWkxkPEM5yerHdaCAamiu57qVpys9",
+          "address": "AM9F1mCKAxqsMeqCGVRT4G2GsNyABLz9xV"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "53915db5410b0cbd1c7e8ce0bd6e2a51d7c462992e1c9dc570f18ef1c14eeca4",
+          "publicHex": "024fc843aefdc52821bf3908ce89bd9dd51e2386d4cf95ee56eb14944d17457b30",
+          "chainCodeHex": "1a50073ce0eeef7d6e31327aa885bdc8862b674115580ffe8b6b90760742afa4",
+          "fingerprintHex": "3a7e4afc",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA2rdAZazM1oXshAUsLEhMrPhPLF1fnqF62pHE5kWfBYyeVwwiRJuWrprNFaHvpDN8DdyEoYnCwvYAsq7qqmLS2f8S1U5jQjCyw9766KJAxw",
+          "xpub": "xpub6Fqya57tBPMq6BEwyMmhizLRwN5W5FZ6TFjt2UA8DX5xXJH6FxdA4f9LDWaPg2xSnTWkpLoWnGrQkN8vGY9P98Fis3zoCBuY2b9oBWepbgi",
+          "address": "AbdGgXvyzuwhgxAba5o54VZxm89b8rjrEC"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "38b2410526010828db674f9ec53dfa6e868b210250afbc223d7741705496fb7c",
+          "publicHex": "0352366daf5e2f090943bac6637b7cbfa2cbd9f3d2035d6c8bf1726e9732a59c86",
+          "chainCodeHex": "71c4c535b9cf0c9e11c30920f19195a821eae84781c4a41f936e72138cf9c6b2",
+          "fingerprintHex": "3a7e4afc",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA2rdAZb8ggLVwCUR6XuptSvG31wq2j3QTzvyMEtD5sNJH2f1wJ2QQ5Ti2aHkhU1uTYTjcedk3jxRdJaiEzodyBHeMdGD4b2hviig4ivGXWd",
+          "xpub": "xpub6Fqya582X3to9gYtCZSqFarzb3nKSBmFqDra9dHpeCuH9pzAUqLewsnBssTW6Zmgo3mB45P4QXbSD43gdhfMgUrVrx7CG2C1dsuH5gWAzCK",
+          "address": "ARTmxwCY4GLkNPQN17wZd1xssEKgZvTmkh"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "dc484ffbe296b67467757fee1a27f8eb7ca0315ce44ca62b871306e7b681839d",
+          "publicHex": "0399c7d2a1fea0fbade643e4f4c3ac0b54274fb1f10ff5494be2077818fed878ec",
+          "chainCodeHex": "978fa46fd7374118cb540c660944700a8cc81e0b67ba66aef02506720f2ac7b6",
+          "fingerprintHex": "3a7e4afc",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA2rdAZbH2LsU5JkxthaXFGWuk3PWGv1X2ot9Cj4o6D6zRzz3NbLBLSR4KgEYVG5ieeRjwkAZgd2m5WRdEkxkQ1dG658MwWPsF8DCFLmNKyn",
+          "xpub": "xpub6Fqya58AriRmHnqRzj7XcQTeJ5DzgNjNQ2ok17UQeYdyJoKBv8eRtEjYAxhmQQhHGiHQhbSFJn56XH16spDRyF2pEkDT3brwnNvE4AGeRWS",
+          "address": "ASokHGVT8H3rZXHae37ZgbeBfg3AojwvcC"
+        }
+      ]
+    },
+    {
+      "source": "derived SDK unchecked recovery compatibility cases",
+      "phrase": " ecology cricket napkin scrap board purpose picnic toe bean heart coast retire ",
+      "canonical": false,
+      "entropyHex": "",
+      "passphrase": "",
+      "seedHex": "3b9845baacf0ebb0bf68e726128f9c649c4ee67267a0c0c093ed42f0f017e1b4717dd8dc8d6522f6921157ba5bae063496102f8e1520df37103d3535e38a5b74",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "a8e5b3e989790a7233568daa720354ef518233b09fc6e770a41843d82290ffaf",
+          "publicHex": "02bf2825be67a4968cda847db775a27d28d4bc8e36709bba3773b963b227b8b1dc",
+          "chainCodeHex": "b24d4f6c418d4d05e395b7bbe6adaf7f0a16041d8378d8a9c73da14c80f06a9d",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K3qKNng5Nxk9nykCkQkd27tUCavvGXD8rTDm4o52tHBJS1sESUQrUV5VLYVmF39KZyv2aTXeCJf2CZwweFrXQwDgyvWQBjdW",
+          "xpub": "xpub661MyMwAqRbcGKPqthcPKt6XXn3EpDLsV7PoPKKt5YfqL26DLcM8pycus8S1WHid1fgswzREWxqKexxJMG4WkdDDq98EvTKy8QBjxJjaHhF",
+          "address": "ARcZs2ipGTQVSHejzKTeSSnPFBQQF38vdM"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "abfb98cd6825c110ff0fd706c4e9d6e3784f49faa9b8580bef67bd709899e845",
+          "publicHex": "03d52a32cce68d2bde9f8f8a2d292700b33c31f4750d3873f75757834c0f9cd450",
+          "chainCodeHex": "458ff77cc2421be44c3f2b7b31ded7b8c1a8fe8f65d381309450c5ea2d31583d",
+          "fingerprintHex": "bebfa73f",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9vJTsu3Rz9F9avmWARVjoDsr41HR5oHSYjyKy71Nxm8ud7wPkmbMzy6qZUMmK1TyVmubejpbHzPfJhy7GpAqQX56KgFmiALPicrxNAruYzD",
+          "xpub": "xpub69HpHQaKpWoSoQqyGT2kAMpac37uVG1HuxtvmVQzX6ftVvGYJJucYmRKQmeQsPgq6ek6jpBRCs3eBFcfrKAHP1hUKZADggxj6dS3iFsY2Uc",
+          "address": "AS15Us9eorweBDtVeR2pLGd3pYn5mGQbHe"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "ad59f0e0720324d2309d7cfa8d54710da4fd0e6274e65fba93d6852423c8479e",
+          "publicHex": "03ad7b76ff3b6dc4c2c81ec267a2274c061f5a98f23b7729ad91c9212046abcab5",
+          "chainCodeHex": "b709b7580a6f2ba9070a27f4c483abcd39327f76d412d717ce17937914fa4763",
+          "fingerprintHex": "bebfa73f",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9vJTsu3aKon7nLap4LKwV6qB3usnD4pZ66sHG3dwzLgV748C1aDuGp8xi3RXSzewuZQom4BfpNqe3Jc48NhsN3RDkQmtz2mbLF1fNi6xtP6",
+          "xpub": "xpub69HpHQaUABLQzpfHAMrwrEmubwiGcXYQTKnt4S3ZYgDTyrTLZ7Y9pcTSZLQ6QsmjDTYU7xKftKzNazkcF3m3dduiizPcgyyCSs1ovHQX4aR",
+          "address": "AMtjz3M4ahqs9EY1GjcZpRLoWXGPkvoUi8"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "db1249ab1dcc88142d9acca20ebb0b925ed065ba0a397aac2822f16b8a036fa1",
+          "publicHex": "0294f9612f0189aa4a115eb6cda2f195adca5782c4db1952df6570456dfbfe8272",
+          "chainCodeHex": "ef80a674766f9483a25f9ed286d4c07b4e696fa4a3d8acac7a210a07f0c1213a",
+          "fingerprintHex": "e808c837",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA48c99ryGLiDCBfCrfPMidhuiALmAhTqQiSbs6Vb5pr81fm8KG54u5JST2EobFthCFa8uiS41kqXZ56W4MW8FAbiKBsypDy5rED9VcF4nzD",
+          "xpub": "xpub6H7xYfPs6iGWQfjfxgvN5meeGCBFaABgmwNCfUuCeAP6tU6GroPKSscvJGjhVVj8UDxtH6tpnbsCrfo5amiMdX9JvMrrJnPpAsRbJ2VH6MM",
+          "address": "ANi19M5W19smQ1zr9hH2tM1wxuM44r86wx"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "1c5edc3b3c4a64bb87bc3e868a666575bad89a0134f59f0b6ab7be5e96318dee",
+          "publicHex": "02cb9b971565f518a40b43bfd814222cb207c481999710c1e25caf748008520fe4",
+          "chainCodeHex": "4314d4f693b7f54555aee9e554220b3f9e04b648fb6265d55ed18c335ca51519",
+          "fingerprintHex": "e808c837",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA48c99ryGLiDD1vSBY3pC6JBvJJRBBb6ft5crN6fcSoJ2x6rgTqV88STkYu9z7nGGt2nBfYUWihkirmMFSnWKurmeA6JDA36pSAsT9B3uvp",
+          "xpub": "xpub6H7xYfPs6iGWRVzuHZapZEEvUL8uaeJx371DekWHAnLGukS1E19jfvkwbqG6dLnF9YekF8LP52nQsWTha6jLb4NoWpaLoRfpKdjUQqdgsSB",
+          "address": "ANbPCNCDuRgYwqBymegQDBnJuRxRHYgicN"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "9670f450bcd165d963c47a42a3ab9785242272427c26c1394fcb576111f54ea9",
+          "publicHex": "0297bbd519c6aab15d3bd5dd21de60fedc19206df0c1d9b2634ca9d55faa704228",
+          "chainCodeHex": "357bd0ecf82d1e15857dd2edcb5b287edb48c35b94639dbb62c6a76af1b2bb56",
+          "fingerprintHex": "e808c837",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA48c99ryGLiDFRtzbARDuwyamnT2bG2k4xDNMZktLaJhWGuYb5yV84FoHwu8L8NfJX7x8B2hjfjDYiVxbXhyH3GysfNWpxtYxTgCV2a6hpG",
+          "xpub": "xpub6H7xYfPs6iGWTuyThBxEH5vKKpHWzikbSB8y9xAVtuqgP5Eh8dHjfraH9CwTndq4jjYHGdSN1NRS3gcsTajw6iTmKr61tVgvb9z2SJXWPVB",
+          "address": "AYjWH4jPtonzrduRhnrYmjw3LCMMQUZCQN"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "c1b4730fed37fe1f3dd5978e821f4a7821805bad432fae56c9b4861cc664ef99",
+          "publicHex": "03f4409b004abc27979039b7509d8e2be3619f733e2510316bad63d55f6e25f07f",
+          "chainCodeHex": "3cad4f3b2aceb9385904358170d5c2246c06f5b8174ca653e0c7072c575efd34",
+          "fingerprintHex": "e808c837",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA48c99ryGLiDJ3stUDJ6vyiwe6b3o5jSADmJgb3sGRLuEfsrW8qQ3VJQkAmMRbBZhdQM8yeztXUjSmhQkY1HhrsnLqk7fsput4CYYQu3cxk",
+          "xpub": "xpub6H7xYfPs6iGWWXxMaEq7J7fgC8RYCYTHXSguUyTUpkst7UD13g9ebHctbU88DBeK596RTu6e2oxRLFwTGmWjDZrnrcATBsLVDZ3Ttsi63J7",
+          "address": "Ab9nHsmaMJsbuwmdmi85RcJiKVjWxiCHZt"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "61c96281b353cc78e9f6f161e96c466e52ec814ffcdc6f53cadd8575d32e3565",
+          "publicHex": "03f19d479f51109b4823bb1f5cef039ea846299cb763a0a3a3bff545f687faf254",
+          "chainCodeHex": "1d1d9d86ec9fcb0947b5ba4f36dc41b29b4cc2b8aa7a24799fcce5cff4adaffa",
+          "fingerprintHex": "e808c837",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA48c99s7c1FBLNTgdzdynxQ469WJ4yDBKxsC3sSAwedSvrfTYHTugvvDW5zVnNa2H5BhPy7CV1hFFzxyDMQvVsiPTHUANR6xtwtDphWHmaC",
+          "xpub": "xpub6H7xYfQ1SNoUYrY9k2AzA6LneBLnURw2hBnnrFqnVzARoezc5pnAEjEhMQ4MHdMcRLeKzHqEJSJDyh2wPEPEx3UidMxgRFynXKUhKGxH9SB",
+          "address": "ASfGLcQSdwFnZ4XgDW12gfv55jtcyd4bjL"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "7389cc038e737d4ef839b12313d38a94508d908edde85bf329961d2f2f2f0261",
+          "publicHex": "025b4ac631a735271361cb844c15d90e715505fe946d23b693787861041266f356",
+          "chainCodeHex": "87799203f86f88fe607166eeaa60b5a9c7efd209f2f09dbb4ef35963a7d9a055",
+          "fingerprintHex": "e808c837",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA48c99sFwfn9VALg8WduDk1ztJg56U2btEUSLBBkfVqQSjeW34BrpV4T1awNCQeUCUReTTC9H9gT8f515x33eNGtLmwCQxRNo6T81hqrbFP",
+          "xpub": "xpub6H7xYfQ9n3LSheR9EYAuasxjSLWZVvkTFTQ38ZbNDqNPKXyeabW7NHNvrqnTJYk7x5Xa2m5zeUH3RGPEWUADekEbdYHdNxvp8Uc6ZbDhNtB",
+          "address": "AeqdJmEttE71UFUvQwBnLPk4t9X3KZAS1B"
+        }
+      ]
+    },
+    {
+      "source": "derived SDK unchecked recovery compatibility cases",
+      "phrase": "ecology  cricket napkin scrap board purpose picnic toe bean heart coast retire",
+      "canonical": false,
+      "entropyHex": "",
+      "passphrase": "",
+      "seedHex": "7a3dcca4896aa76b4c1d9b672b813a087ddd7bafe50ce0269f29ba5bfe607a5398f27970f9670a7eb82d3f840369f3ce6e2aad2ee2d36de5590a333c5a2d34a9",
+      "nodes": [
+        {
+          "path": [],
+          "privateHex": "080394f6a00e5b7f862bf28c95a3e99bd9c1783c0343178b517f5a349535f2d7",
+          "publicHex": "02be29689d80d8fda35db9eb8563f4806a454e83734b0371eceaf5b4ba33b632c7",
+          "chainCodeHex": "1ae2e2f47f101ffa1f00bd3b21709b8b004a802f749187b34eb20958da2bba33",
+          "fingerprintHex": "00000000",
+          "depth": 0,
+          "childIndex": 0,
+          "xprv": "xprv9s21ZrQH143K2Kt9XVJ5MA8p6necRujyHZp1Ue87hsRdC8aVq46JDAWMx4xP3zfVWxj7yHTmahRx1oAEspD1kN3UFKFfNToaKSHnuJDNQ21",
+          "xpub": "xpub661MyMwAqRbcEoxcdWq5iJ5YepV6qNTpenjcH2XjGCxc4vueNbQYkxpqoMNNDQ4hDuA3jCRvtqqCPtrkpZyQvdswZebsLJMF3cbCSRPeoiF",
+          "address": "AGJJFfLAX7PTjgdpPRHhpFUVdsfY7WEBRn"
+        },
+        {
+          "path": [
+            0
+          ],
+          "privateHex": "60af083a9914085390e3fba06f527c7a590d9710a1b1e263f9fe451b63189ec3",
+          "publicHex": "028f48dd59c3bc6465cda043764fd57bb3e9ce3ac8696546dd8134b1bb3518417d",
+          "chainCodeHex": "56192d02f852ae7ba55cc15e6159c657fa7f52a2c826771a389d70bdde20504f",
+          "fingerprintHex": "ff2a28ce",
+          "depth": 1,
+          "childIndex": 0,
+          "xprv": "xprv9vmvdVNTC5kqtxYg3YDAj8brXFZak1CsJb88s5RrufRXEencqek4TCvhXdCN82CdMAHcs5cbEqVfVPMEART1HVALnscm4y5yX3AWCrcWmFU",
+          "xpub": "xpub69mH2zuM2TK97Sd99ZkB6GYb5HQ59Tvifp3jfTqUTzxW7T7mPC4K11FBNtaevQQChmeoB5XEmFDPBJwjDoXhuD1tyKsWZzNnpDirSAtRgXV",
+          "address": "AHfWU3LLrevJmGMaUwSbS8W8daP1X9XghS"
+        },
+        {
+          "path": [
+            2147483648
+          ],
+          "privateHex": "facd835b7d5184171cfd01214f59cd15421cf074cae2222e693c08b4addfdcae",
+          "publicHex": "038c83cf8d4086a52048dc32181a3ef6b40f081553af39b56c1c63e8aeeab48d2a",
+          "chainCodeHex": "0cbdae2f1494616e55e836ed54809c2c4500f55bf54558700fa0d57526808487",
+          "fingerprintHex": "ff2a28ce",
+          "depth": 1,
+          "childIndex": 2147483648,
+          "xprv": "xprv9vmvdVNbXkHp4WUZAzmseCZi2Fnn62bbHdskko3fV5UYoBmdMrz1Huww1ThuWGcKpqQ9J8HJQuU5Vzut6G2dqwpZ6wB6PkTtVwAs7QAtsbY",
+          "xpub": "xpub69mH2zuVN7r7GzZ2H2Jt1LWSaHdGVVKSeroMZBTH3R1Xfz6muQJFqiGQrjqqy53PUv7a1abjjwr2FhqcsqiTtEWLFdEdziqKzY6XmwqkzBQ",
+          "address": "AN8bsbxzcx1z57jfPS6c6yD4nQo5q7sJBn"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            0
+          ],
+          "privateHex": "e53adb24970dd51e2eb8197b514afd424cf7c97799f493c2d918da2346e1770e",
+          "publicHex": "02c630150d5deb02a007c01f1a00f5354102d110872285c3799b20c583f2ca3de0",
+          "chainCodeHex": "630eaa05a7559455ceadee3b38daec811fb637d2ebe61c6374766ac9fa3f622a",
+          "fingerprintHex": "5927046b",
+          "depth": 5,
+          "childIndex": 0,
+          "xprv": "xprvA35hF1YZWYeZ1bSXY1LX8tWAtFnZXNGFuRkwzk9gmih8NKHKMQYevbHKLwhjBFbMRxqvYFY9mtn2iZoTxTqUbZ2LLSfmb27JVVfFfJhi4Cd",
+          "xpub": "xpub6G53eX5TLvCrE5Wze2sXW2SuSHd3vpz7GegYo8ZJL4E7F7cTtwruUPboCCVph3ViLL6agiDZoqLVXzaRCB9k75XaTFN5p6xYSXvBWHgSE7f",
+          "address": "AZbarhm8qdSXQn2fCt5QDiKFuKb68n9BJc"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            1
+          ],
+          "privateHex": "1de310b4d5728a178d4bf291fd89f32aeb5c06ddc334b2a230886e225768ca45",
+          "publicHex": "038edeb30a99d8f9fbaf6d1dd3a2b5d27620cc76739696b4f3993595f8b35641aa",
+          "chainCodeHex": "7376ec2c55cfdce1005cf916ef34165469801d9ee2bb92081ae4286bb44aba36",
+          "fingerprintHex": "5927046b",
+          "depth": 5,
+          "childIndex": 1,
+          "xprv": "xprvA35hF1YZWYeZ4Jk1r1Ani3PHDQtGTMpDwxxzCdAEUfuQ4JNbXfJA6wJjtESH1akeLfK1TvEuMDgHJ21nYmWqfc9qJ5F1Vmir5SesrW1Rvs8",
+          "xpub": "xpub6G53eX5TLvCrGnpUx2ho5BL1mSikrpY5KBtb11Zr31SNw6hk5CcQejdDjYGYdKYiHnZ2MV7D9pq9FvstUvfPUyvUkDSsBUHWp3EH3YVx3MY",
+          "address": "ALxcq67nKBA37R6DfMKeLdFWzdhuYeKcJG"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2
+          ],
+          "privateHex": "843d6f5d14405c1d8db2519ecdd6b76ea024f17f8605e578f42f09917c1e4885",
+          "publicHex": "02ca8dd7c847a72266348265c64c671a866e07017780f1b10703f47c0de7e7dcdc",
+          "chainCodeHex": "4e7b167c3bf70ee6913dc0d934b8e1c1a54c0f8585918943fbdcfc00047d4429",
+          "fingerprintHex": "5927046b",
+          "depth": 5,
+          "childIndex": 2,
+          "xprv": "xprvA35hF1YZWYeZ6VDKxqBqR1nto5MxUMDxZyi4hcLe6KEdndEP7rBSbezkB3bybaTU8vebixU8MVAeWuYrRkUQ22Xp3BVFhjwQVqy4cSYG8yX",
+          "xpub": "xpub6G53eX5TLvCrJyHo4riqn9jdM7CSsowowCdfVzkFeemcfRZXfPVh9TKE2KAi7ojfocZweacAvwZgyixrmSJU8vrPFhxKGz4MWQV53RkAsSF",
+          "address": "AbvLCrGyZaUCdrgxfV3412v8tneeipmMwk"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            3
+          ],
+          "privateHex": "0aa90fb703b262ef4878899dce7e5d240394446122cd94e805435d9c5f83c967",
+          "publicHex": "03da978657eb9020c067d2f08b803be5c3ddc71a65c52b7be02394bc1ef3c0393b",
+          "chainCodeHex": "c5552dea9b1fe0c9f592bea4fed830c91400ba63182665166e521d1cf8c05bf6",
+          "fingerprintHex": "5927046b",
+          "depth": 5,
+          "childIndex": 3,
+          "xprv": "xprvA35hF1YZWYeZADfuF1cnLg5Mg9DndmvYhX2kCb5urq8HNvhinXjeqUy7vGMmHntAF9gkHmZ7TYk45CWhhqmi57pM2zkXmGxHjnNCL5oXeLh",
+          "xpub": "xpub6G53eX5TLvCrNhkNM39nhp26EB4H3EeQ4jxLzyVXRAfGFj2sL53uPHHbmaurEryRRQpEQqHpN3ygEw1w8X9drqEaHAPHFccgwsmtPbbuzVk",
+          "address": "AcL1x5QiMhoHyLVvuLyPB4UpG3iZAXgjhS"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            2147483648
+          ],
+          "privateHex": "a37f999b4193a2e38f86fa31564fec2d75fcf934a377ce877cf577e198cf0786",
+          "publicHex": "039625936d608c39e2ea516cf8c045b23a650ac413edbfc0a025a6168d8d363e42",
+          "chainCodeHex": "1574a6f4151b82847b406e82bc7dcb3e85034d60b145deec87e9efbb56af5759",
+          "fingerprintHex": "5927046b",
+          "depth": 5,
+          "childIndex": 2147483648,
+          "xprv": "xprvA35hF1YhrDBXB6vG7wYiEL2ujeN63N6QhKiGNdoCSc1JbXdoh4fHRDv7Lx5NmmdH7bx9jE5KLSTsi43K6PhK5mWdcHZAQiimcAaAGMwccFa",
+          "xpub": "xpub6G53eX5bgajpPazjDy5ibTyeHgCaSppG4YdsB2CozwYHUKxxEbyXy2EbCEx1LjQYxp7tmGbxdiKNP7Uwwn79uoJ72C9VrGyHaqnFAgbmgVG",
+          "address": "AJB1Zn5gT9pnJfvm2wYiMXN8oqq9etudqF"
+        },
+        {
+          "path": [
+            2147483692,
+            2147484672,
+            2147483648,
+            0,
+            4294967295
+          ],
+          "privateHex": "211b0a17b200540f2544700e8f21234aeadefcc2bf5fac5d2aa451ff342ea9b5",
+          "publicHex": "02f3be8d7b4f08aa8b2de5035302ce3b72ea979cec38e483a69027b21ce42a866e",
+          "chainCodeHex": "da71e51f6832f8f62a173bd23f3a4b333292bb0e3bcf22fabd817a681b854b23",
+          "fingerprintHex": "5927046b",
+          "depth": 5,
+          "childIndex": 4294967295,
+          "xprv": "xprvA35hF1YrBsiVLo8eB9Eg4imsXLkVxjGBGEcq4mXwCw4oWmtst4mYa2EvuS1LaeBJQpM6Cma2AEqwQskwAuNXYDjLnsi3YqoxCd8kzjmVBXU",
+          "xpub": "xpub6G53eX5k2FGnZHD7HAmgRric5NazNBz2dTYRs9wYmGbnPaE2Rc5o7pZQkidsWKg5KX8opgNx3VF9TShBZLg3m9m11Q7QWNy1PjSUUTYDtCL",
+          "address": "AHFz9eeWAXjhfWVw6F2evJo7sY958VxEZx"
+        }
+      ]
+    }
+  ]
+}

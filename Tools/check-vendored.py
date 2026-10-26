@@ -1,4 +1,4 @@
-"""Check the unmodified, release-pinned Bitcoin Core hash primitive subset."""
+"""Check source-pinned third-party primitive and wordlist data."""
 import hashlib
 import json
 from pathlib import Path
@@ -16,4 +16,4 @@ for dependency in baseline:
     for name, expected in dependency['files'].items():
         assert metadata['files'][name] == expected, f'Vendor metadata mismatch: {name}'
         assert hashlib.sha256((directory / name).read_bytes()).hexdigest() == expected, f'Vendor source changed: {name}'
-print('Release-pinned Bitcoin Core RIPEMD160 sources and MIT license verified')
+print('Source-pinned primitive sources, wordlists and licenses verified')

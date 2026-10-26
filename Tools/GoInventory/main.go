@@ -96,7 +96,7 @@ func stage(path string) int {
 // declarations to the phase that supplies their complete production semantics;
 // foundational wire support can exist earlier without claiming API completion.
 func declarationStage(path, name string) int {
-	if path == "ont_sdk.go" && (name == "OntologySdk.GetMultiAddr" || name == "OntologySdk.GetAdddrByPubKey") {
+	if path == "ont_sdk.go" && (name == "OntologySdk.GetMultiAddr" || name == "OntologySdk.GetAdddrByPubKey" || name == "OntologySdk.GenerateMnemonicCodesStr" || name == "OntologySdk.GetPrivateKeyFromMnemonicCodesStrBip44") {
 		return 2
 	}
 	if path == "common/define.go" {

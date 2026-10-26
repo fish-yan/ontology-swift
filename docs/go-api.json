@@ -167,7 +167,9 @@
     "kind": "const",
     "name": "Purpose",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDPath.bip44Purpose",
+    "test": "hdPathLimitsAndRareGoChildRules"
   },
   {
     "file": "bip44/bip44.go",
@@ -927,7 +929,9 @@
     "kind": "function",
     "name": "NewKeyFromMnemonic",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDPrivateKey.init(mnemonic:).derived(at: .bip44(coin:account:chain:address:))",
+    "test": "mnemonicAndP256HDMatchPinnedGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -935,7 +939,9 @@
     "kind": "function",
     "name": "NewKeyFromMasterKey",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDPrivateKey.derived(at: .bip44(coin:account:chain:address:))",
+    "test": "mnemonicAndP256HDMatchPinnedGo"
   },
   {
     "file": "client/client.go",
@@ -5316,16 +5322,20 @@
     "line": 570,
     "kind": "function",
     "name": "OntologySdk.GenerateMnemonicCodesStr",
-    "stage": 4,
-    "status": "pending"
+    "stage": 2,
+    "status": "implemented",
+    "swiftAPI": "Mnemonic.generate().exportPhrase()",
+    "test": "mnemonicGenerationAndStrictValidation"
   },
   {
     "file": "ont_sdk.go",
     "line": 578,
     "kind": "function",
     "name": "OntologySdk.GetPrivateKeyFromMnemonicCodesStrBip44",
-    "stage": 4,
-    "status": "pending"
+    "stage": 2,
+    "status": "implemented",
+    "swiftAPI": "HDPrivateKey.ontology(goMnemonic:index:).exportPrivateKey().exportRawRepresentation()",
+    "test": "mnemonicAndP256HDMatchPinnedGo"
   },
   {
     "file": "ont_sdk.go",

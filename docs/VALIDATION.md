@@ -182,3 +182,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络验证仍待执行。
 
 日志：`.tools/stage2-address-gate.log`、`.tools/stage2-address-regression.log`、`.tools/stage2-address-extra-ios.log`、`.tools/stage2-address-native-gate.log`、`.tools/stage2-address-crypto-extra-gate.log`，均退出码 0。
+
+## 阶段 2：助记词与 P256 HD 私钥派生（2026-10-27）
+
+- 新增 `Mnemonic`、`HDPath` 和 `HDPrivateKey`。BIP39 支持全部五种熵长度、校验、系统随机生成和显式种子导出；HD 使用 Go 的 `Nist256p1 seed`、P256、raw UInt32 child 索引、metadata、xprv 导入/导出与 xpub 序列化。曲线原语仍使用 CryptoKit，scalar 加法/取模使用已有 BigInt，HMAC/PBKDF2 使用成熟原语。
+- 英语词表直接提取自已锁定的 Go 依赖，许可证、来源版本和两个文件 SHA256 加入依赖基准；CI/阶段 0 与运行时加载均校验。没有新增浮动依赖。普通类型描述和 Mirror 隐藏词组、熵、scalar 与 chain code。
+- `Tools/verify-hd.sh` 退出码 0：12 组 phrase/entropy/seed、108 个完整 HD 节点全部与 Go 一致；Go 核对实际 Swift 输出。包含原始 SDK `TestGenerateMemory` 的固定词组与四个期待私钥，其他案例标记为派生数据。覆盖全部熵长度、原始 Unicode passphrase、普通/hardened child、UInt32 最大索引、父指纹、地址、xprv/xpub 和旧 SDK 未校验字符串入口。
+- Go 的非空原始 mnemonic 恢复入口明确保留，另提供严格校验的 Mnemonic 类型。保留 Go 子私钥 IL 相加取模规则；新增 IL=N、零结果、格式/校验和错误、深度 255 与显示脱敏测试。Go depth 溢出回绕在 Swift 中改为报错。公开 HD 父节点的子派生尚未实现，不声明整个 BIP32 迁移完成。
+- 主包 45 项、扩展包 6 项测试通过；阶段 0/1 回归、源码/词表校验、覆盖 AST 比对、Go 5+7 原探针反向验签与两个包 generic iOS Simulator 构建通过。自有 Swift 格式、shell 语法及 diff 检查通过。SwiftPM 仍有既有第三方 BigInt 清单弃用警告；iOS 构建无新增编译警告/错误。
+- SDK 实现声明映射累计 57 / 770。阶段 2 尚有公开 HD 子派生、coin 常量目录、Account/protected-key 和 helper 映射及最终审计；阶段 3 未开始。最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络验证没有新增结果。
+
+日志：`.tools/stage2-hd-gate.log`、`.tools/stage2-hd-regression.log`、`.tools/stage2-hd-extra-ios.log`，均退出码 0。

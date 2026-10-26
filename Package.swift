@@ -36,9 +36,11 @@ let package = Package(
         .target(
             name: "OntCrypto",
             dependencies: [
+                .product(name: "BigInt", package: "BigInt"),
                 "OntCore", "CSecpBridge", .product(name: "CryptoSwift", package: "CryptoSwift"),
                 .product(name: "P256K", package: "swift-secp256k1"),
-            ]),
+            ], exclude: ["Wordlist/COPYING", "Wordlist/UPSTREAM.json"],
+            resources: [.copy("Wordlist/english.txt")]),
         .target(name: "OntWallet", dependencies: ["OntCore", "OntCrypto"]),
         .target(name: "OntClient", dependencies: ["OntCore"]),
         .target(name: "OntContracts", dependencies: ["OntCore", "OntCrypto", "OntClient"]),

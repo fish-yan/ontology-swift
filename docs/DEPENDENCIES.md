@@ -10,6 +10,7 @@
 | CryptoKit | 系统框架 | P256/P384/P521、Ed25519 和 SHA2；最低系统保持 iOS 16 |
 | [OpenSSL-Package](https://github.com/krzyzanowskim/OpenSSL-Package) | 3.6.5000 | 可选 `OntCryptoExtra`，P224/SM2、SM3 和摘要互验 |
 | [Bitcoin Core](https://github.com/bitcoin/bitcoin/tree/v28.0/src/crypto) | v28.0，`110183746150428e6385880c79f8c5733b1361ba` | 主包 RIPEMD160 的最小源码子集 |
+| [go-bip39 英语词表](https://github.com/tyler-smith/go-bip39/tree/dbb3b84ba2ef) | SDK 锁定的 `v1.0.1-0.20181017060643-dbb3b84ba2ef` | 仅提取英语词表数据及 MIT 许可证；不移植 Go 加密实现 |
 
 ## RIPEMD160 子集
 
@@ -20,3 +21,5 @@ CryptoKit 与目前锁定的 CryptoSwift 不提供 RIPEMD160。主包的普通/�
 自有 `hash.cpp` 仅桥接输入/输出缓冲区并调用上游 hasher，局部栈对象按调用创建。目标使用 C++20，编译时将上游类名映射为 `OntBitcoinRIPEMD160`，避免与宿主其他 Bitcoin Core 子集的符号重名；该映射不改动算法源文件。Swift API 与并发边界不暴露 C++ 类型，不需要 Swift C++ interoperability。通过 Go 的块边界、百万字节及地址向量验证；当前 Xcode 的两种 iOS Simulator 架构构建另见 `VALIDATION.md`。
 
 许可证以各上游仓库和随包文件为准；不以本文件替代第三方许可证。
+
+`Sources/OntCrypto/Wordlist` 固定英语词表数据和许可证的 SHA256，同样由 `check-vendored.py` 验证。SwiftPM 只将 `english.txt` 作为 OntCrypto 资源；首次载入时再次验证摘要、2048 个唯一单词及索引。BIP39/HD 的摘要、HMAC、PBKDF2 和公钥运算使用上表成熟原语，未新增浮动分支或加密依赖。
