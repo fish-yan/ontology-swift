@@ -1,12 +1,12 @@
 # 阶段 4：交易与脚本（进行中）
 
-当前只完成不可变交易草稿、标准线格式信封、部署载荷和基础 NeoVM 编码器。没有完成单签/多签服务、完整类型化参数和有限模式 Payload 解析，不将可解析的 witness 当成合法签名或授权，也不接受阶段 4 已完成的结论。
+已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。完整类型化参数、有限模式 Payload 解析和全阶段审计仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
 
 ## 草稿与信封
 
 - `OntClient.TransactionDraft` 保存 nonce、gas price/limit、payer、ExtraSigners 和类型化 payload。NeoVM/WASM invoke 与 deploy 共用标准头；version 固定 0。`invokeNeo` 默认使用系统随机 nonce，固定输入允许显式传入 nonce。
 - `settingSignerAddresses` 按输入顺序保留第一个 payer，并去重其余地址，最多 15 个 ExtraSigners。构造器拒绝原始重复项；`settingPayer` 返回新草稿并拒绝与 ExtraSigners 重复，不产生 Go 废弃 setter 可生成的无效交易。
-- 草稿字段和 unsignedBytes 不可变。修改必须构造新草稿，不能通过修改字段保留原签名。后续 SignedTransaction 将绑定签名与固定草稿；目前不提供假定已签名的类型。
+- 草稿字段和 unsignedBytes 不可变。修改必须构造新草稿，不能通过修改字段保留原签名。SignedTransaction 绑定签名与固定草稿，不允许保留旧签名编辑原交易。
 - `TransactionEnvelope` 保存草稿和 `RawTransactionWitness` 的 invocation/verification 原始字节，只保证帧格式与上限。它不验证 witness 程序、签名或完整授权；尚未映射 Go GetMutableTx/GetTxData 的完整语义。
 - 完整标准交易最多 1 MiB、16 个 witnesses，复制脚本前先检查剩余预算。解析拒绝非规范 VarUint、截断和尾随字节。Ethereum 不走标准草稿路径，显式返回 separate-semantics 错误；已有 RawTransaction 的 opaque EIP155 路径保持独立，不扩展为完整 EVM SDK。
 - 普通 hash 是 double SHA256(unsigned)。`signingHash(chainID:)` 对照 core SigHashForChain：chain 0 等于交易 hash；其他链为 sha256(sha256(unsigned) || UInt32LE(chainID))。这里是协议原语，不代表 Layer2 客户端/证明已完成。
@@ -37,4 +37,24 @@ CI 复用阶段 3 的完整回归生成实际输出，再调用 `--verify-output
 
 ## 后续工作
 
-完整 witness 程序解析和验证、单签/多签/多账户签名、不可变已签名交易、外部 TransactionSigner、签名后修改规则、原生/NeoVM/WASM 类型化参数、有限模式 Payload 解析、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
+原生/NeoVM/WASM 类型化参数、有限模式 Payload 解析、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
+
+## 不可变签名与外部签名器
+
+- `VerificationProgram` 解析标准 CHECKSIG / CHECKMULTISIG，不执行任意 VM 程序。保留导入的非最短 push 编码与公钥顺序；地址按 Go 的公钥规范化和多签排序规则计算。Ethereum 单签保留特殊地址规则。
+- `TransactionWitness` 只保证结构；`PartiallySignedTransaction` 验证全部现有签名，允许缺少门限成员或声明组；`SignedTransaction` 要求每组满足门限且 payer / ExtraSigners 均完成授权。解析未签名数据或部分签名请使用相应较低层类型。
+- 单签、多账户签名与多签组都使用 `TransactionSigner`，不读取私钥。`addingSignature` 等待外部签名器后重新检查取消，并验证返回的方案、公钥和当前签名 hash；失败丢弃结果，原值不变。已签名成员重复调用不会再次调用签名器。
+- `signAll` 与 Go SignAllToTransaction 对应，先固定完整 payer / ExtraSigners 再签名。`addingSignature` 要求调用方预声明全部签名组，不复制 Go 首签时修改交易的隐式行为。不同多签门限使用不同地址，不能仅以公钥集合识别组。
+- 离线合并只接受相同草稿、签名域和声明策略；同一成员的随机签名保留左侧结果，不重复计入门限。不同组、未声明 signer、陈旧 hash 和无效签名均拒绝。序列化不包含签名域，调用方必须显式选择 `.ontology` / `.layer2`，不能根据交易字节猜测。
+- `ExtraSignerPolicy.declared` 要求实际签名组与声明集合一致；`.legacy` 不允许 ExtraSigners，要求 payer 签名但允许额外签名组。账本是否激活 ExtraSigners 由调用方提供，SDK 不从离线数据推断。
+- 完整授权只描述密码学验证，不代表 VM 执行、gas / nonce 检查、节点接纳或广播结果。GetTxData / GetMutableTx 等更宽入口仍保持 pending，不能用严格 SignedTransaction 替代其未签名及 opaque EIP155 语义。
+
+`transaction-signing.json` 明确标记为派生固定输入，复用 cryptography.json 的全部 76 个密钥 / 方案组合，并补充 P256 固定测试私钥：25 个密钥、169 个交易记录。主链及 Layer2 各验证全部方案，包含多账户、payer + 多签组、混合 P256/P224/SM2、2/3、16/16、不同门限同成员、非最短脚本、部分签名及非法尾随签名。随机 EC/SM2 签名只由显式 `-output` 导出；正常校验不重新采样。
+
+Go 主链验证调用实际 `validation.VerifyTransaction`；Layer2 调用 Go core 的链域验签并核对声明集合。Swift 反向输出还逐项绑定每个签名的方案、公钥、顺序、组门限和全部导入字节，避免只依赖 Go 对前 m 个签名的宽松检查。106 个原生及 60 个扩展的有效 Swift 结果均交回 Go，另有 3 个非法或部分场景。
+
+```sh
+bash Tools/verify-transaction-signing.sh
+```
+
+该增量门禁运行主包及扩展完整测试、固定 Go 数据校验、实际 Swift 签名反验、格式检查及两个当前工具链的 generic iOS Simulator 构建；CI 复用阶段 3 全量测试输出后执行 `--verify-outputs`。没有节点广播、真机或 iOS 16 runtime 验证。新增三个签名 API 映射后累计 261 / 770；其余阶段范围保持不变。

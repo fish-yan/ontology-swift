@@ -5669,7 +5669,9 @@
     "kind": "function",
     "name": "OntologySdk.SignAllToTransaction",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.signAll(using:domain:policy:)",
+    "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
   },
   {
     "file": "ont_sdk.go",
@@ -5677,7 +5679,9 @@
     "kind": "function",
     "name": "OntologySdk.SignToTransaction",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "PartiallySignedTransaction.addingSignature(using:for:) (single-key group; declarations fixed before signing)",
+    "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
   },
   {
     "file": "ont_sdk.go",
@@ -5685,7 +5689,9 @@
     "kind": "function",
     "name": "OntologySdk.MultiSignToTransaction",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "PartiallySignedTransaction.addingSignature(using:for:) with VerificationProgram(publicKeys:threshold:)",
+    "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
   },
   {
     "file": "ont_sdk.go",

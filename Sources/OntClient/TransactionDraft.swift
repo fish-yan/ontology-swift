@@ -5,6 +5,16 @@ public enum TransactionError: Error, Equatable, Sendable {
     case emptySignerSet
     case tooManySigners
     case tooManyWitnesses
+    case invalidWitnessProgram
+    case invalidTransactionSignature
+    case signerNotInGroup
+    case duplicateSignature
+    case undeclaredSigner(Address)
+    case missingSigner(Address)
+    case duplicateWitness(Address)
+    case insufficientSignatures(required: Int, actual: Int)
+    case mismatchedSigningContext
+    case extraSignersNotEnabled
     case ethereumEnvelopeRequiresSeparateSemantics
 }
 

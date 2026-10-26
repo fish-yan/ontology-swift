@@ -281,3 +281,13 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 主包完整回归报告 80 项（79 项实际通过、1 项真实 Keychain 在普通宿主默认跳过）、当前 Xcode generic iOS Simulator 编译通过。最终增加 Go SetPayer / 原始 signer 输入正向对照后 4 项定向测试、Go 复核再次通过；未重复无变化的高开销回归。
 - 本轮 SDK 源码只增加值类型和聚合导出，既有钱包/加密实现保持原逻辑。新增 4 个公开声明映射，累计 258 / 770。签名服务、witness 校验、完整参数和有限模式解析仍待完成，不标记阶段 4 验收。
 - `.tools/stage4-draft-gate.log`、`.tools/stage4-draft-final-tests.log`、`.tools/stage4-draft-output-gate.log` 为证据。未新增 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 或网络结果。
+
+
+## 阶段 4：单签、多签与不可变授权（2026-10-27，阶段未验收）
+
+- 新增 VerificationProgram、TransactionWitness、PartiallySignedTransaction、SignedTransaction 及外部 signer 流程；分离结构解析、部分签名与完整授权，payer / ExtraSigners 先固定再签名，支持主链 / Layer2 签名域和显式 legacy 账本策略。
+- 169 个冻结 Go 交易记录复用全部 76 个密钥 / 方案组合，并补充 25 个固定密钥及多账户、多签、混合算法、不同门限、取消、恶意 signer 和非法输入边界。正常校验不重新采样签名。
+- 完整 `bash Tools/verify-transaction-signing.sh` 退出码 0（`.tools/stage4-signing-gate.log`）。主包报告 86 项（85 项实际通过，真实 Keychain 在普通宿主按既有条件跳过 1 项），OpenSSL 扩展 15 项实际通过。106 个原生和 60 个扩展 Swift 有效交易均经 Go 实际授权验证及每个签名的方案/公钥/顺序核对，导入的完整原始字节保持一致。
+- 两个当前 Xcode generic iOS Simulator 构建通过，包含 arm64 / x86_64、iOS 16 deployment target；这不等于 iOS 16 runtime 或真机测试。自有代码格式检查和 Swift 6 编译通过，仅有既有上游 BigInt manifest 的 watchOS 弃用诊断。
+- 累计 261 / 770 公开声明有实现与证据映射。Go 的无效尾随签名、重复成员计数和同成员不同门限误合并已用固定反例复现并记录；Swift 明确拒绝或修正。任意 VM 执行、EIP155 完整语义、节点接纳和广播不由此门禁证明。
+- CI 已加入实际签名输出和反向验证，但本地仓库无 remote，未执行远端 CI。本轮没有新增真实 Keychain、真机或节点运行结果；阶段 3 的历史验收不被重写。类型化参数、有限模式 Payload 解析及完整阶段审计仍待完成。

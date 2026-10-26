@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 4,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: immutable drafts, deployment codec and primitive script encoders only; witness signing, typed parameters and complete phase audit pending",
+  "status": "in progress: drafts, deployment, primitive scripts and witness signing implemented; typed parameters, finite payload parsing and complete phase audit pending",
   "implementedSDKAPIs": [
     {
       "file": "ont_sdk.go",
@@ -27,6 +27,24 @@
       "name": "GetSmartContract",
       "swift": "ContractDeployment.decodeRPCResult(_:limits:)",
       "test": "transactionDraftsAndScriptsMatchPinnedGo; deploymentMetadataAndReaderFailuresStayLosslessAndAtomic"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.SignAllToTransaction",
+      "swift": "TransactionDraft.signAll(using:domain:policy:)",
+      "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.SignToTransaction",
+      "swift": "PartiallySignedTransaction.addingSignature(using:for:) (single-key group; declarations fixed before signing)",
+      "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.MultiSignToTransaction",
+      "swift": "PartiallySignedTransaction.addingSignature(using:for:) with VerificationProgram(publicKeys:threshold:)",
+      "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
     }
   ]
 }

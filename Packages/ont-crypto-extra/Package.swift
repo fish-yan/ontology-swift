@@ -23,7 +23,10 @@ let package = Package(
             ]),
         .testTarget(
             name: "OntCryptoExtraTests",
-            dependencies: ["OntCryptoExtra", "CryptoProbeSupport", .product(name: "OntWallet", package: "ont-sdk")],
+            dependencies: [
+                "OntCryptoExtra", "CryptoProbeSupport", .product(name: "OntWallet", package: "ont-sdk"),
+                .product(name: "OntClient", package: "ont-sdk"),
+            ],
             resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]

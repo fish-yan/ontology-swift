@@ -42,7 +42,8 @@ let package = Package(
             ], exclude: ["Wordlist/COPYING", "Wordlist/UPSTREAM.json"],
             resources: [.copy("Wordlist/english.txt")]),
         .target(name: "OntWallet", dependencies: ["OntCore", "OntCrypto"]),
-        .target(name: "OntClient", dependencies: ["OntCore"]),
+        .target(
+            name: "OntClient", dependencies: ["OntCore", "OntCrypto", .product(name: "BigInt", package: "BigInt")]),
         .target(name: "OntContracts", dependencies: ["OntCore", "OntCrypto", "OntClient"]),
         .target(name: "OntCredentials", dependencies: ["OntCore", "OntCrypto", "OntClient", "OntContracts"]),
         .target(

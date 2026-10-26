@@ -141,3 +141,12 @@ Go utils.IsFileExist 直接使用 Foundation.FileManager.fileExists(atPath:)，8
 Go ParamsBuilder 与 ProgramBuilder 在整数 16、字节串长度 75 的输出不同，Swift NeoScriptEncoding 明确保留两种编码。参数空字节串保持 PUSH0，程序空 push 返回错误而非 Go panic。部署元数据保留 Go string 的原始字节（含非 UTF-8），不依赖 String 解码后重编码。
 
 TransactionDraft 的 payer/ExtraSigners 在无签名的不可变值上编辑；重复输入去重保留顺序，原始重复 signer 拒绝，最多 15 extras。废弃的 Go SetPayer 可能生成 payer 与 extra 重复的无效交易，Swift 提前报错。GetSmartContract 的 JSON hex 路径拒绝 Go helper 忽略的尾随数据。TransactionEnvelope 仅表示有界帧结构，尚不保证 witness/签名/授权，不映射完整 GetMutableTx/GetTxData。
+
+
+## 交易签名的输入修正（阶段 4 进行中）
+
+Go 主链验证在多签到达 m 后可以忽略后续无效签名，也可让重复公钥与重复签名补足门限。已冻结两个实际被 Go 接受的反例；Swift 验证所有提供的签名，重复规范公钥不能重复计数，不将这些输入认定为 SignedTransaction。
+
+Go SDK MultiSignToTransaction 合并组时只比较公钥，忽略 m，导致相同成员的 1/2 与 2/2 被错误合并。测试先复现 SDK 错误，再用 Go 协议原语生成两个独立组并通过节点验证。Swift 以包含门限的组地址定位，保留两个声明与 witness。
+
+Swift 预先固定 payer / ExtraSigners；不会在首签调用中偷偷更新草稿。签名域和账本声明策略由调用方提供。已签名结果只允许取值、验证、序列化；编辑字段需创建新草稿并重新签名。原始信封保持不验证授权的较低层语义。
