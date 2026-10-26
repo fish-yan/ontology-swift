@@ -5591,7 +5591,9 @@
     "kind": "function",
     "name": "ParseNativeTxPayload",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferPayload.init(serializedTransaction:format:.v1,limits:)",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5599,7 +5601,9 @@
     "kind": "function",
     "name": "ParseNativeTxPayloadV2",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferPayload.init(serializedTransaction:format:.v2,limits:)",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5607,7 +5611,9 @@
     "kind": "function",
     "name": "ParsePayload",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferPayload.init(script:format:.v1,limits:)",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5615,7 +5621,9 @@
     "kind": "function",
     "name": "ParsePayloadV2",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferPayload.init(script:format:.v2,limits:)",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5711,7 +5719,9 @@
     "kind": "type",
     "name": "TransferEvent",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferEvent(format:.v1); UInt64 range checked; encoded() Go model compatible",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5719,7 +5729,9 @@
     "kind": "function",
     "name": "OntologySdk.ParseNativeTransferEvent",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferEvent.init(notification:format:.v1,maximumIntegerDigits:)",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5727,7 +5739,9 @@
     "kind": "type",
     "name": "TransferEventV2",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferEvent(format:.v2); arbitrary BigInt without Go helper Int64 limitation",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",
@@ -5735,7 +5749,9 @@
     "kind": "function",
     "name": "OntologySdk.ParseNativeTransferEventV2",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTransferEvent.init(notification:format:.v2,maximumIntegerDigits:)",
+    "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
   },
   {
     "file": "ont_sdk.go",

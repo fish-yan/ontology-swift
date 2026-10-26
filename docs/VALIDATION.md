@@ -301,3 +301,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 本轮同时修正签名 fixture adapter 中嵌套可选上下文引起的 #require 宏警告，先提取非可选方案再构造 Account；最终编译无此自有警告，仅有既有 BigInt manifest watchOS 弃用诊断。
 - Go AST 重新生成并比较通过，共 770 个声明 / 46 个上游测试，264 个声明映射完成。三项通用离线调用构造按职责从文件默认猜测改归阶段 4，合约业务和网络接口仍在原后续阶段，不移除任何范围。
 - 本轮未新增节点、真机或最低 iOS 16 runtime 结果；阶段 4 尚需有限模式 Payload 解析和完整验收。CI 已加入参数输出反验，尚未远端运行。
+
+
+## 阶段 4：有限模式原生转账 Payload / 事件（2026-10-27，阶段未验收）
+
+- NativeTransferPayload 识别 transfer / transferFrom / transferV2 / transferFromV2，检查固定结构语法、PACK 数量、地址、UInt8 版本、SYSCALL 与 EOF，不执行 VM。V1 严格 UInt64，V2 保留 BigInt；输出显式使用 Go 的脚本顺序。完整交易入口补齐 TransactionWitnessLayout，区分结构检查、部分签名与实际授权。
+- 冻结 81 个 Payload/交易和 17 个事件场景；通过 Go AST 提取原 TestParsePayload script，复用原账户键/金额及 TestNewOntologySdk 原事件；网络用例的已知金额配确定账户并标为派生输入，没有执行网络测试。
+- 用 Go 实测确认错误 SYSCALL、错误数组数量和 V1 溢出仍可被其 helper 接受，Swift 拒绝。补齐 Go 遗漏的版本 >15、合法 PUSHDATA、空列表及 V2 PUSHM1。4 个实际 witness 场景验证允许无效签名字节和空部分签名，但拒绝错误程序/指令。Go 结构解析不等于授权，这一点在 Swift 保持一致。
+- NativeTransferEvent 无损读取数字，V2 whole × 10^9 + fraction，避免 Double 和不必要的 Int64 上限；保留 Go 对有符号整数的算术，不将未知事件方字符串认证为地址。实际 JSON 输出由 Go 两种事件模型解码核对，含 V2 超出 Int64 的金额。
+- 最终 `bash Tools/verify-native-payload.sh` 退出码 0，日志 `.tools/stage4-payload-gate.log`。主包报告 91 项（90 项实际通过、普通宿主真实 Keychain 跳过 1 项），扩展包 15 项实际通过；Go 核对 76 个有效 Swift Payload / 7 个事件、事件模型 JSON 往返，已有 22 个参数和 106/60 个签名实际结果反验继续通过。
+- 两个当前 Xcode generic iOS Simulator 构建通过（arm64 / x86_64、iOS 16 deployment target），自有代码格式及 Swift 6 编译通过；仅有既有 BigInt manifest 弃用诊断。没有新增 iOS 16 runtime、真机、节点或广播证据。
+- 8 个声明新增映射，累计 272 / 770，46 个原 SDK 测试清单保留；AST 重新生成比较通过。其余交易 helper、完整阶段审计和后续 5–9 阶段未完成。CI 已加入实际结果反验，但未远端执行。

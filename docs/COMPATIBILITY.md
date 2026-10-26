@@ -157,3 +157,12 @@ Swift 预先固定 payer / ExtraSigners；不会在首签调用中偷偷更新�
 Swift 用显式枚举及有序结构体字段代替 Go interface{} / reflect，完整保留 NeoVM 数组倒序、结构体顺序和参数编码器的整数 16 差异。Go 的 native SDK wrapper 对空列表补空串，此行为在 Swift 原生调用入口保留。WASM 区分 byte 与 I128，金额使用 BigInt，无浮点中间值；I128 溢出按 Go 返回错误。
 
 字符串参数使用 UTF-8，方法名保留 Data 入口以支持 Go 非 UTF-8 string。WASM string / []byte 采用相同 VarBytes 格式；NeoVM string / []byte 采用相同 push 格式，因此原始无效 UTF-8 数据可通过 bytes 表达，无须有损 String 往返。Swift 增加可收紧的深度、值数和总字节限制，不复制 Go 无界递归和反射 panic。
+
+
+## 有限模式 Payload / 事件解析的修正（阶段 4 进行中）
+
+固定数据复现 Go ParsePayload 忽略错误 SYSCALL 和错误 PACK 数量、V1 金额被 Uint64 截断的情况。Swift 拒绝这些输入，检查每个结构 opcode 和 EOF；不把任意相似尾部当作原生转账。
+
+Swift 补齐 Go 固定尾偏移在 version >15 时的失败、合法 PUSHDATA 别名、空 packed 列表和 V2 PUSHM1。V2 保留负整数仅表示读取脚本，不证明合约会执行。批量结果显式使用脚本顺序，对齐 Go 输出，与构造的数组顺序相反。
+
+交易 Payload 入口检查 witness 的结构，允许未验证的签名字节和部分签名，与 Go 读取语义一致；SignedTransaction 才检查全部签名及授权。V2 通知 whole/fraction 采用 BigInt 算术，修复 Go helper 的 Int64 上限，实际 JSON 仍由 Go 的 BigInt 事件模型接受；V1 保留 UInt64 上限。所有通知字符串视作生产者提供的数据，不新增信任声明。

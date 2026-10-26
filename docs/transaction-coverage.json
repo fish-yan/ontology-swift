@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 4,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: drafts, deployment, scripts, witness signing and typed NeoVM/native/WASM parameters implemented; finite payload parsing and complete phase audit pending",
+  "status": "in progress: drafts, deployment, script encoding, signing, typed parameters, finite native-transfer payload/event parsing implemented; remaining transaction helpers and complete phase audit pending",
   "implementedSDKAPIs": [
     {
       "file": "ont_sdk.go",
@@ -63,6 +63,54 @@
       "name": "WasmVMContract.NewInvokeWasmVmTransaction",
       "swift": "TransactionDraft.invokeWasm(contract:method:parameters:gasPrice:gasLimit:nonce:limits:)",
       "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "ParsePayload",
+      "swift": "NativeTransferPayload.init(script:format:.v1,limits:)",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "ParsePayloadV2",
+      "swift": "NativeTransferPayload.init(script:format:.v2,limits:)",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "ParseNativeTxPayload",
+      "swift": "NativeTransferPayload.init(serializedTransaction:format:.v1,limits:)",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "ParseNativeTxPayloadV2",
+      "swift": "NativeTransferPayload.init(serializedTransaction:format:.v2,limits:)",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "TransferEvent",
+      "swift": "NativeTransferEvent(format:.v1); UInt64 range checked; encoded() Go model compatible",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "TransferEventV2",
+      "swift": "NativeTransferEvent(format:.v2); arbitrary BigInt without Go helper Int64 limitation",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.ParseNativeTransferEvent",
+      "swift": "NativeTransferEvent.init(notification:format:.v1,maximumIntegerDigits:)",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.ParseNativeTransferEventV2",
+      "swift": "NativeTransferEvent.init(notification:format:.v2,maximumIntegerDigits:)",
+      "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
     }
   ]
 }

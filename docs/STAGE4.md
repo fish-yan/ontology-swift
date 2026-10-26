@@ -1,6 +1,6 @@
 # 阶段 4：交易与脚本（进行中）
 
-已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。类型化 NeoVM/原生/WASM 参数已完成；有限模式 Payload 解析和全阶段审计仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
+已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。类型化 NeoVM/原生/WASM 参数已完成；有限模式转账 Payload / 事件解析已完成；其余交易 helper 和全阶段审计仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
 
 ## 草稿与信封
 
@@ -37,7 +37,7 @@ CI 复用阶段 3 的完整回归生成实际输出，再调用 `--verify-output
 
 ## 后续工作
 
-有限模式 Payload 解析、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
+交易 JSON/hex helper 的完整语义、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
 
 ## 不可变签名与外部签名器
 
@@ -77,3 +77,26 @@ bash Tools/verify-contract-parameters.sh
 ```
 
 门禁复用签名完整回归和两个 iOS 构建，另核对确定性参数向量和重新生成的 Go AST 清单。三个通用离线调用工厂按其职责归入阶段 4；原生业务、NeoVM/WASM 网络调用及部署服务保留后续阶段，不调整总计 770 个声明。当前累计 264 / 770。
+
+
+## 有限模式转账解析与事件
+
+`NativeTransferPayload` 严格识别 SDK 的 `transfer`、`transferFrom`、`transferV2`、`transferFromV2` 四种构造模式。`format: .v1/.v2` 对应原 Go 的两组入口；不传 format 可识别两组。原始 script 和完整序列化交易分别提供初始化入口。
+
+- 解析逐条检查结构体 NEWSTRUCT / ALTSTACK / APPEND、委托转账的嵌套状态、PACK 数量、方法、地址、版本、SYSCALL 名称及 EOF。只允许至多两层固定结构，不执行任意 opcode、不猜测其他合约方法。
+- V1 金额必须属于 UInt64，V2 保留有符号 BigInt；负 V2 字面量可以读取，但这不代表原生合约接受负数转账。公开结果包含 method、contract、version、typed Address / amount / optional sender，asset 使用 OntCore 已有 NativeAsset；未知合约保留地址、asset 为 nil。
+- 多转账结果按脚本顺序提供，与 Go ParsePayload 的输出一致，因此相对构造时的 packed 输入列表倒序；不将此顺序描述为 VM 执行顺序。空 packed 列表能识别为空结果，Go helper 会错误读取地址并失败。
+- NativePayloadLimits 约束输入、条数及整数长度，默认 1 MiB / 4096 / 4096 字节。非最短但合法的 PUSHDATA 形式可读取；资源错误、截断和错误 opcode 返回错误。
+- 完整交易入口先检查 TransactionEnvelope 及每个 TransactionWitnessLayout，包含 public-key 程序与 invocation push 结构；不要求签名字节有效或齐全。此语义对齐 Go GetSig，避免把结构解析误当成验签；实际授权仍使用 SignedTransaction。默认 CryptoContext 可以由调用方显式扩展以读取额外曲线。
+- `NativeTransferEvent` 使用 JSONValue / JSONNumber 保留数字词法，不经过 Double。V1 要求四个字段和 UInt64 金额；V2 接受四或五个字段，五字段金额按 whole × 10^9 + fraction 组合。两种事件的 function 都是 transfer。保留生产者提供的 from/to 字符串，不隐式认证合约或地址。
+- V2 事件使用 BigInt 消除 Go helper 不必要的 Int64 上限，保留负整数字段的 Go 算术语义，拒绝指数/小数 token、字符串金额、错误类型或字段数。JSON 导出使用 Go FuncName/From/To/Amount 字段，实际结果由 Go TransferEvent / TransferEventV2 解码核对。数字位数也可进一步限制。
+
+`native-payload.json` 有 81 个脚本/交易记录和 17 个通知记录。原始固定 script 通过 Go AST 从 TestParsePayload 提取；复用其他原测试的公开私钥、账户/金额和 TestNewOntologySdk 事件数据。网络测试中的固定金额使用确定测试账户替代钱包依赖，明确标为派生输入，不执行其网络部分。
+
+新增边界覆盖四种方法、0/15/16/17 等整数、UInt64.max、宽整数、批量 0/2/15/16/17 条、未知 asset、版本 15/16/255、非最短 push、签名无效但结构正确的 witness、空部分 witness，以及错误结构/数量/SYSCALL 和 V1 溢出。Go 实测结果及错误保存在 fixture；Swift 额外拒绝 Go 忽略的非法脚本，补齐 Go 明确遗漏的合法模式。
+
+```sh
+bash Tools/verify-native-payload.sh
+```
+
+该门禁复用之前的完整回归、参数/签名反验、两项 generic iOS 构建及 AST 清单核对，另检查 76 个实际 Swift Payload 结果、7 个有效事件及 Go JSON 模型往返。8 个公开声明新增映射，累计 272 / 770。阶段 4 尚未验收，Go GetMutableTx / GetTxData、RPC JSON helper 和完整接口归属审计仍待闭合，网络/合约业务/凭证/Layer2 保留原阶段范围。

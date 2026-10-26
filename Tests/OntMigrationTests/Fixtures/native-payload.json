@@ -1,0 +1,3258 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "records": [
+    {
+      "id": "transfer-0",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d101000000c409000000000000204e00000000000000000000000000000000000000000000000000007100c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-1",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d102000000c409000000000000204e00000000000000000000000000000000000000000000000000007100c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-15",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d103000000c409000000000000204e00000000000000000000000000000000000000000000000000007100c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-16",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d104000000c409000000000000204e00000000000000000000000000000000000000000000000000007200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-17",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d105000000c409000000000000204e00000000000000000000000000000000000000000000000000007200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-127",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d106000000c409000000000000204e00000000000000000000000000000000000000000000000000007200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-128",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d107000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-255",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d108000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-256",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d109000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-1000000000",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10a000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-18446744073709551615",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10b000000c409000000000000204e00000000000000000000000000000000000000000000000000007a00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-0",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10c000000c409000000000000204e00000000000000000000000000000000000000000000000000009200c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-1",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10d000000c409000000000000204e00000000000000000000000000000000000000000000000000009200c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-15",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10e000000c409000000000000204e00000000000000000000000000000000000000000000000000009200c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-16",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10f000000c409000000000000204e00000000000000000000000000000000000000000000000000009300c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-17",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d110000000c409000000000000204e00000000000000000000000000000000000000000000000000009300c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-127",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d111000000c409000000000000204e00000000000000000000000000000000000000000000000000009300c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-128",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d112000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-255",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d113000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-256",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d114000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-1000000000",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d115000000c409000000000000204e00000000000000000000000000000000000000000000000000009600c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-18446744073709551615",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d116000000c409000000000000204e00000000000000000000000000000000000000000000000000009b00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-0",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d117000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-1",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d118000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-15",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d119000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-16",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d11a000000c409000000000000204e00000000000000000000000000000000000000000000000000007400c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-17",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d11b000000c409000000000000204e00000000000000000000000000000000000000000000000000007400c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-127",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d11c000000c409000000000000204e00000000000000000000000000000000000000000000000000007400c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-128",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d11d000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-255",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d11e000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-256",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d11f000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-1000000000",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d120000000c409000000000000204e00000000000000000000000000000000000000000000000000007700c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-18446744073709551615",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d121000000c409000000000000204e00000000000000000000000000000000000000000000000000007c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-0",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d122000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "0",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-1",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d123000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-15",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d124000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-16",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d125000000c409000000000000204e00000000000000000000000000000000000000000000000000009500c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-17",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d126000000c409000000000000204e00000000000000000000000000000000000000000000000000009500c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-127",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d127000000c409000000000000204e00000000000000000000000000000000000000000000000000009500c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8017f6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "127",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-128",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d128000000c409000000000000204e00000000000000000000000000000000000000000000000000009600c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80280006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "128",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-255",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d129000000c409000000000000204e00000000000000000000000000000000000000000000000000009600c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc802ff006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "255",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-256",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d12a000000c409000000000000204e00000000000000000000000000000000000000000000000000009600c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80200016a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "256",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-1000000000",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d12b000000c409000000000000204e00000000000000000000000000000000000000000000000000009800c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-18446744073709551615",
+      "source": "derived fixed boundary using original ont_sdk_test.go account keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d12c000000c409000000000000204e00000000000000000000000000000000000000000000000000009d00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc809ffffffffffffffff006a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-TestOntologySdk_ParseNativeTxPayload-ong",
+      "source": "ont_sdk_test.go TestOntologySdk_ParseNativeTxPayload (keys and amount)",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d12d000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "100000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "100000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-original-amount-0",
+      "source": "ont_sdk_v2_test.go original fixed amounts; wallet/network parties replaced with published fixed test keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc806d51162b302016a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d12e000000c409000000000000204e00000000000000000000000000000000000000000000000000007900c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc806d51162b302016a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1111111111125"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1111111111125"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-original-amount-1",
+      "source": "ont_sdk_v2_test.go original fixed amounts; wallet/network parties replaced with published fixed test keys",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80831e61f95d7b7560c6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d12f000000c409000000000000204e00000000000000000000000000000000000000000000000000007b00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80831e61f95d7b7560c6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "889100112999999025"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "889100112999999025"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-original-amount-2",
+      "source": "ont_sdk_v2_test.go original fixed amounts; wallet/network parties replaced with published fixed test keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc806d51162b302016a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d130000000c409000000000000204e00000000000000000000000000000000000000000000000000009a00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc806d51162b302016a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1111111111125",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1111111111125",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "v2-original-amount-3",
+      "source": "ont_sdk_v2_test.go original fixed amounts; wallet/network parties replaced with published fixed test keys",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80808008a5d784563016a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d131000000c409000000000000204e00000000000000000000000000000000000000000000000000009c00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80808008a5d784563016a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "100000000000000008",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "100000000000000008",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-version-15",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e736665721400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d132000000c409000000000000204e00000000000000000000000000000000000000000000000000007200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e736665721400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 15,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transfer-version-16",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e73666572140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d133000000c409000000000000204e00000000000000000000000000000000000000000000000000007300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e73666572140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 16,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transfer-version-255",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e7366657214000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d134000000c409000000000000204e00000000000000000000000000000000000000000000000000007400c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c1087472616e7366657214000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 255,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transferFrom-version-15",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d135000000c409000000000000204e00000000000000000000000000000000000000000000000000009300c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 15,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFrom-version-16",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d136000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 16,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transferFrom-version-255",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v1",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d14000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d137000000c409000000000000204e00000000000000000000000000000000000000000000000000009500c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0c7472616e7366657246726f6d14000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 255,
+      "expected": {
+        "method": "transferFrom",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transferV2-version-15",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d138000000c409000000000000204e00000000000000000000000000000000000000000000000000007400c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 15,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferV2-version-16",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e736665725632140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d139000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e736665725632140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 16,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transferV2-version-255",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e73666572563214000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d13a000000c409000000000000204e00000000000000000000000000000000000000000000000000007600c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c51c10a7472616e73666572563214000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 255,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transferFromV2-version-15",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d13b000000c409000000000000204e00000000000000000000000000000000000000000000000000009500c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000015f68164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 15,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "transferFromV2-version-16",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d5632140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d13c000000c409000000000000204e00000000000000000000000000000000000000000000000000009600c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d5632140000000000000000000000000000000000000001011068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 16,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "transferFromV2-version-255",
+      "source": "derived: Go fixed-tail-offset boundary",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d563214000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d13d000000c409000000000000204e00000000000000000000000000000000000000000000000000009700c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c6a7cc86c0e7472616e7366657246726f6d563214000000000000000000000000000000000000000102ff0068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 255,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goError": "not native transfer and transferFrom transaction"
+    },
+    {
+      "id": "multi-0",
+      "source": "derived: array ordering/count boundary",
+      "format": "v1",
+      "scriptHex": "00c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d13e000000c409000000000000204e00000000000000000000000000000000000000000000000000003900c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": []
+      },
+      "goError": "[Common]: AddressParseFromBytes err, len != 20"
+    },
+    {
+      "id": "multi-2",
+      "source": "derived: array ordering/count boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c52c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d13f000000c409000000000000204e0000000000000000000000000000000000000000000000000000a900c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c52c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi-15",
+      "source": "derived: array ordering/count boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85e6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85d6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85c6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85b6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85a6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8596a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8586a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8576a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8566a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8556a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8546a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8536a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c5fc1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d140000000c409000000000000204e0000000000000000000000000000000000000000000000000000fd810300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85e6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85d6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85c6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85b6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85a6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8596a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8586a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8576a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8566a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8556a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8546a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8536a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c5fc1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "14"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "13"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "12"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "11"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "10"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "9"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "8"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "7"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "6"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "5"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "4"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "3"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "14"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "13"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "12"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "11"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "10"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "9"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "8"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "7"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "6"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "5"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "4"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "3"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi-16",
+      "source": "derived: array ordering/count boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85e6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85d6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85c6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85b6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85a6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8596a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8586a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8576a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8566a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8556a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8546a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8536a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c0110c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d141000000c409000000000000204e0000000000000000000000000000000000000000000000000000fdbb0300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85e6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85d6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85c6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85b6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85a6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8596a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8586a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8576a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8566a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8556a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8546a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8536a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c0110c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "14"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "13"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "12"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "11"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "10"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "9"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "8"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "7"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "6"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "5"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "4"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "3"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "14"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "13"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "12"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "11"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "10"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "9"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "8"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "7"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "6"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "5"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "4"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "3"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "multi-17",
+      "source": "derived: array ordering/count boundary",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85e6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85d6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85c6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85b6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85a6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8596a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8586a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8576a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8566a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8556a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8546a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8536a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c0111c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d142000000c409000000000000204e0000000000000000000000000000000000000000000000000000fdf40300c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801116a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801106a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85f6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85e6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85d6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85c6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85b6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc85a6a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8596a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8586a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8576a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8566a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8556a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8546a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8536a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8526a7cc86c00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8516a7cc86c0111c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "14"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "13"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "12"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "11"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "10"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "9"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "8"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "7"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "6"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "5"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "4"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "3"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "17"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "16"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "15"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "14"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "13"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "12"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "11"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "10"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "9"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "8"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "7"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "6"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "5"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "4"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "3"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "2"
+          },
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "large-v2",
+      "source": "derived: amount wider than UInt64",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc811ffffffffffffffffffffffffffffffff006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d143000000c409000000000000204e00000000000000000000000000000000000000000000000000008400c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc811ffffffffffffffffffffffffffffffff006a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "340282366920938463463374607431768211455"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "340282366920938463463374607431768211455"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative-v2",
+      "source": "derived: signed V2 literal",
+      "format": "v2",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8027fff6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d144000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8027fff6a7cc86c51c10a7472616e7366657256321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "-129"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transferV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "-129"
+          }
+        ]
+      }
+    },
+    {
+      "id": "negative-one-v2",
+      "source": "derived: PUSHM1 signed V2 literal",
+      "format": "v2",
+      "scriptHex": "00c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc84f6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d145000000c409000000000000204e00000000000000000000000000000000000000000000000000009400c66b143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc800c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc84f6a7cc86c6a7cc86c0e7472616e7366657246726f6d56321400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transferFromV2",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "-1",
+            "sender": "AMUGPe3aMbrMH4BsAhXNhCZsKwgYxz5BHt"
+          }
+        ]
+      },
+      "goError": "unexpected EOF"
+    },
+    {
+      "id": "unknown-asset",
+      "source": "derived: recognized pattern for a non-ONT/ONG address",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801146a7cc86c51c1087472616e73666572140102030405060708090a0b0c0d0e0f10111213140068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d146000000c409000000000000204e00000000000000000000000000000000000000000000000000007200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc801146a7cc86c51c1087472616e73666572140102030405060708090a0b0c0d0e0f10111213140068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0102030405060708090a0b0c0d0e0f1011121314",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "20"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0102030405060708090a0b0c0d0e0f1011121314",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-TestParsePayload",
+      "source": "ont_sdk_test.go TestParsePayload original literal extracted by Go AST",
+      "format": "v1",
+      "scriptHex": "00c66b1421ab6ece5c9e44fa5e35261ef42cc6bc31d98e9c6a7cc814c1d2d106f9d2276b383958973b9fca8e4f48cc966a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d1e7030000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b1421ab6ece5c9e44fa5e35261ef42cc6bc31d98e9c6a7cc814c1d2d106f9d2276b383958973b9fca8e4f48cc966a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b650000",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AJquKC2qvCLx4pYLxjRkprEMiYXHTutvKC",
+            "to": "AZSicJv4YzjqX9jiPQzEiYZbG7jMKpQ5rW",
+            "amount": "100000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AJquKC2qvCLx4pYLxjRkprEMiYXHTutvKC",
+            "to": "AZSicJv4YzjqX9jiPQzEiYZbG7jMKpQ5rW",
+            "amount": "100000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-struct-opcode",
+      "source": "derived malformed script; no VM evaluation",
+      "format": "v1",
+      "scriptHex": "00616b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goError": "[Common]: AddressParseFromBytes err, len != 20"
+    },
+    {
+      "id": "wrong-append-opcode",
+      "source": "derived malformed script; no VM evaluation",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b3776617cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goError": "unexpected EOF"
+    },
+    {
+      "id": "wrong-syscall",
+      "source": "derived malformed script; no VM evaluation",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010061164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wrong-array-count",
+      "source": "derived malformed script; no VM evaluation",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c52c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nonminimal-address-push",
+      "source": "derived malformed script; no VM evaluation",
+      "format": "v1",
+      "scriptHex": "00c66b4c14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goError": "[Common]: AddressParseFromBytes err, len != 20"
+    },
+    {
+      "id": "v1-overflow-truncation",
+      "source": "derived malformed script; no VM evaluation",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc811ffffffffffffffffffffffffffffffff006a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "18446744073709551615"
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness-unverified-signature",
+      "source": "derived: Go parses witness layout without validating signature bytes",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10a000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b6500010201ff2321035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0ac",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness-empty-partial",
+      "source": "derived: Go parses witness layout without validating signature bytes",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10a000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650001002321035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0ac",
+      "swiftTransactionValid": true,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness-invalid-verification",
+      "source": "derived: Go parses witness layout without validating signature bytes",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10a000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b6500010201ff0301ffac",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "witness-invalid-invocation",
+      "source": "derived: Go parses witness layout without validating signature bytes",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "00d10a000000c409000000000000204e00000000000000000000000000000000000000000000000000007500c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65000101002321035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0ac",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AUunt2r8cm6uzUhKXT9ydinHphAjR4YsJF",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "original-TestNewOntologySdk",
+      "source": "ont_sdk_test.go TestNewOntologySdk original event",
+      "format": "v1",
+      "states": [
+        "transfer",
+        "Abc3UVbyL1kxd9sK6N9hzAT2u91ftbpoXT",
+        "AFmseVrdL9f9oyCzZefL9tG6UbviEH9ugK",
+        10000000
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "Abc3UVbyL1kxd9sK6N9hzAT2u91ftbpoXT",
+        "to": "AFmseVrdL9f9oyCzZefL9tG6UbviEH9ugK",
+        "amount": "10000000"
+      },
+      "goResult": {
+        "from": "Abc3UVbyL1kxd9sK6N9hzAT2u91ftbpoXT",
+        "to": "AFmseVrdL9f9oyCzZefL9tG6UbviEH9ugK",
+        "amount": "10000000"
+      }
+    },
+    {
+      "id": "v1-max",
+      "source": "derived fixed notification boundary",
+      "format": "v1",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        18446744073709551615
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "from",
+        "to": "to",
+        "amount": "18446744073709551615"
+      },
+      "goResult": {
+        "from": "from",
+        "to": "to",
+        "amount": "18446744073709551615"
+      }
+    },
+    {
+      "id": "v1-overflow",
+      "source": "derived fixed notification boundary",
+      "format": "v1",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        18446744073709551616
+      ],
+      "swiftValid": false,
+      "goError": "state[3] is not uint64"
+    },
+    {
+      "id": "v1-negative",
+      "source": "derived fixed notification boundary",
+      "format": "v1",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        -1
+      ],
+      "swiftValid": false,
+      "goError": "state[3] is not uint64"
+    },
+    {
+      "id": "v2-four",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        1111111111125
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "from",
+        "to": "to",
+        "amount": "1111111111125"
+      },
+      "goResult": {
+        "from": "from",
+        "to": "to",
+        "amount": "1111111111125"
+      }
+    },
+    {
+      "id": "v2-fraction",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        10000000,
+        8887776
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "from",
+        "to": "to",
+        "amount": "10000000008887776"
+      },
+      "goResult": {
+        "from": "from",
+        "to": "to",
+        "amount": "10000000008887776"
+      }
+    },
+    {
+      "id": "v2-precision",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        9007199254740993,
+        999999999
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "from",
+        "to": "to",
+        "amount": "9007199254740993999999999"
+      },
+      "goResult": {
+        "from": "from",
+        "to": "to",
+        "amount": "9007199254740993999999999"
+      }
+    },
+    {
+      "id": "v2-beyond-int64",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        18446744073709551615
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "from",
+        "to": "to",
+        "amount": "18446744073709551615"
+      },
+      "goError": "strconv.ParseInt: parsing \"18446744073709551615\": value out of range"
+    },
+    {
+      "id": "v2-negative",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        -2,
+        -3
+      ],
+      "swiftValid": true,
+      "expected": {
+        "from": "from",
+        "to": "to",
+        "amount": "-2000000003"
+      },
+      "goResult": {
+        "from": "from",
+        "to": "to",
+        "amount": "-2000000003"
+      }
+    },
+    {
+      "id": "v2-exponent",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        1e3
+      ],
+      "swiftValid": false,
+      "goError": "strconv.ParseInt: parsing \"1e3\": invalid syntax"
+    },
+    {
+      "id": "v2-fractional-token",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        1.2
+      ],
+      "swiftValid": false,
+      "goError": "strconv.ParseInt: parsing \"1.2\": invalid syntax"
+    },
+    {
+      "id": "string-amount",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        "1"
+      ],
+      "swiftValid": false,
+      "goError": "state[3] is not uint64"
+    },
+    {
+      "id": "wrong-function",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transferV2",
+        "from",
+        "to",
+        1
+      ],
+      "swiftValid": false,
+      "goError": "funcName is not transfer"
+    },
+    {
+      "id": "wrong-length",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to"
+      ],
+      "swiftValid": false,
+      "goError": "state length is not 4 or 5"
+    },
+    {
+      "id": "wrong-party",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        1,
+        "to",
+        1
+      ],
+      "swiftValid": false,
+      "goError": "state[1] is not string"
+    },
+    {
+      "id": "wrong-fraction",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": [
+        "transfer",
+        "from",
+        "to",
+        1,
+        "2"
+      ],
+      "swiftValid": false,
+      "goError": "state[4] is not uint64"
+    },
+    {
+      "id": "null",
+      "source": "derived fixed notification boundary",
+      "format": "v2",
+      "states": null,
+      "swiftValid": false,
+      "goError": "state.States is not []interface"
+    }
+  ]
+}
