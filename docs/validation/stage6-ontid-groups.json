@@ -1,0 +1,52 @@
+{
+  "status": "phase 6 controller/recovery group increment verified; full phase incomplete",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "toolchain": {
+    "xcode": "27.1 (27A9275)",
+    "swift": "6.4 (swiftlang-6.4.0.34.1)"
+  },
+  "checks": {
+    "swiftTests": 9,
+    "queryVectors": 243,
+    "basicTransactionVectors": 132,
+    "groupTransactionVectors": 144,
+    "groupEncodingVectors": 12,
+    "participantEncodingVectors": 4,
+    "freshSignaturesVerifiedByGo": 522,
+    "groupSignaturesVerifiedByGo": 324,
+    "goMissingIndexDifferencesRecorded": 12,
+    "genericIOSSimulatorBuild": "passed",
+    "invalidGroupTransactionSignatureRejected": "passed",
+    "all770APIIdentitiesAnd46TestsPreserved": "passed",
+    "mappedDeclarations": 526,
+    "phase6Mapped": 59,
+    "phase6Total": 136,
+    "swiftFormat": "passed"
+  },
+  "notRun": [
+    "full stage 0-5 gate this increment",
+    "phase 6 whole acceptance",
+    "phase 6 iOS hosted runtime",
+    "iOS 16 runtime",
+    "physical device",
+    "Swift 6.1",
+    "remote CI",
+    "actual blockchain node and on-chain group authorization",
+    "Go random-signature sending wrappers"
+  ],
+  "logs": [
+    ".tools/stage6-ontid-groups-verified.log",
+    ".tools/stage6-ontid-groups-negative.log",
+    ".tools/stage6-ontid-groups-ios-build.log"
+  ],
+  "sourceSHA256": {
+    "Sources/OntContracts/ONTIDGroup.swift": "a9a6f4d8167db771638596b8b782f1ef48e7f0056aa3946ead7f83e480e383e8",
+    "Sources/OntContracts/ONTIDOperation.swift": "03b35e0e9f541674932a0b8c6afc553148a5a3d154f70a68fd6f3b0d215cc399",
+    "Sources/OntContracts/ONTIDContract.swift": "47f69b6ef53fd6072d5cf7cb9ba9109348e01413906f44a5970b84e5bbd056b0",
+    "Tests/OntMigrationTests/ONTIDGroupTests.swift": "a859d3a0dea26781bb2603b8fc2def025a2ca2ea30dff8f27912bfa5b76d0cee",
+    "Tests/OntMigrationTests/Fixtures/ontid-groups.json": "b7b384422d5640330a889bd104a5cac3569c34dea094a024ca9d4897b5891b34",
+    "Tools/GoFixtures/ontidgroups/main.go": "da595f75f0304bcdaec9bd6bddfc96b15cba59767f55fd894f0466c105a86294",
+    "Tools/verify-ontid-operations.sh": "b0c570e5e4ab02342a9fa81a996001be4d5e5780e168d7ccca062c94d248de87",
+    "docs/identity-contract-coverage.json": "0f97b7aa4036cc58f6eddd4ee11f7fe2812f727ebe80406ec80ed766e86b0c83"
+  }
+}

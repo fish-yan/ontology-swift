@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "partial phase 6: nine queries and eleven basic transaction layouts; nested groups, remaining identity operations and administrative contracts pending",
+  "status": "partial phase 6: queries, basic operations, nested controller/recovery groups and twelve group operations; authentication, services, DDO models and administrative contracts pending",
   "implementedSDKAPIs": [
     {
       "file": "native_contract.go",
@@ -207,6 +207,156 @@
       "name": "DDOAttribute",
       "swift": "ONTIDAttribute",
       "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "SerializeGroup",
+      "swift": "ONTIDGroup.serialized(limits:) / ONTIDParticipant.serialize(_:limits:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRegIDWithControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.registerWithController)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RegIDWithController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.registerWithController, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRevokeIDByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.revokeByController)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RevokeIDByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.revokeByController, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeController)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeController, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewSetRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.setRecovery)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.SetRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.setRecovery, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewUpdateRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.updateRecovery)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.UpdateRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.updateRecovery, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeRecovery)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeRecovery, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddKeyByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addKeyByController)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddKeyByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addKeyByController, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveKeyByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeKeyByController (corrected explicit UInt32 index; original Go omitted-index bytes frozen))",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveKeyByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeKeyByController (corrected explicit UInt32 index; original Go omitted-index bytes frozen), signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddKeyByRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addKeyByRecovery)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddKeyByRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addKeyByRecovery, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveKeyByRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeKeyByRecovery)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveKeyByRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeKeyByRecovery, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddAttributesByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addAttributesByController)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddAttributesByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addAttributesByController, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveAttributesByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeAttributeByController)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveAttributesByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeAttributeByController, signers:, payer:)",
+      "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
     }
   ]
 }

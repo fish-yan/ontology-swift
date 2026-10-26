@@ -11,8 +11,8 @@
 | 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | 本机验收通过：124 个接口映射闭合；完整 Go 互通与当前 Xcode/iOS 目标构建通过，发布环境验证仍待完成 |
 | 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | 本机验收通过：84 个声明映射闭合（含阶段 4 审计补齐的 SDK 钱包代理）、Go 钱包往返及 iOS 27.1 真实 Keychain 通过；最低环境/真机发布检查仍待完成 |
 | 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | 本机验收通过（当前 Xcode）：23 项声明映射闭合、Go 全量互通、20 项原生交易模拟器测试；详见 STAGE4-AUDIT.md |
-| 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | 进行中：HTTP、类型化节点查询、预执行/广播、出块等待及本地 Go 对照；NeoVM/WASM、ONT/ONG V1/V2 和 OEP4 服务已实现；SDK 当前服务聚合已实现；本机验收通过（当前 Xcode）：188 项映射闭合、Go 全量反验及 27 项新增阶段 5 iOS 宿主测试；详见 STAGE5-AUDIT.md，见 STAGE5.md |
-| 6 | ONT ID、Auth、GlobalParams、当前 Governance 接口 | 进行中：九类查询、十一种基础写入布局已通过 243/132 组 Go 互通及当前 iOS 目标构建；阶段 6 映射 34/136，控制者/恢复组和管理合约仍待完成，见 STAGE6.md |
+| 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | 已于 ca52854 本机验收通过（当前 Xcode）：188 项映射闭合、Go 全量反验及 27 项新增阶段 5 iOS 宿主测试；见 STAGE5-AUDIT.md。阶段 6 增量验证不替代该历史验收记录 |
+| 6 | ONT ID、Auth、GlobalParams、当前 Governance 接口 | 进行中：九类查询、十一种基础写入及十二种控制者/恢复布局已通过 Go 互通及当前 iOS 目标构建；阶段 6 映射 59/136，认证/服务和管理合约仍待完成，见 STAGE6.md |
 | 7 | WebSocket、心跳、重连、订阅、异步事件 | pending |
 | 8 | OntCredentials：JSON/JWT VC/VP 全流程 | pending |
 | 9 | OntLayer2：固定 IAVL v0.14.0 证明及最终发布验证 | pending |

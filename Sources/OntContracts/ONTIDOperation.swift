@@ -48,8 +48,99 @@ public enum ONTIDOperation: Sendable, Equatable {
     case addAttributes(identity: Data, attributes: [ONTIDAttribute], authorization: ONTIDKeyAuthorization)
     case removeAttribute(identity: Data, key: Data, authorization: ONTIDKeyAuthorization)
 
-    var invocation: (method: String, fields: [NeoVMParameter]) {
+    case registerWithController(identity: Data, controller: ONTIDGroup, participants: [ONTIDParticipant])
+    case revokeByController(identity: Data, participants: [ONTIDParticipant])
+    case removeController(identity: Data, index: UInt32)
+    case setRecovery(identity: Data, recovery: ONTIDGroup, index: UInt32)
+    case updateRecovery(identity: Data, recovery: ONTIDGroup, participants: [ONTIDParticipant])
+    case removeRecovery(identity: Data, index: UInt32)
+    case addKeyByController(identity: Data, publicKey: Data, participants: [ONTIDParticipant], controller: Data)
+    case removeKeyByController(identity: Data, index: UInt32, participants: [ONTIDParticipant])
+    case addKeyByRecovery(identity: Data, publicKey: Data, participants: [ONTIDParticipant], controller: Data)
+    case removeKeyByRecovery(identity: Data, index: UInt32, participants: [ONTIDParticipant])
+    case addAttributesByController(identity: Data, attributes: [ONTIDAttribute], participants: [ONTIDParticipant])
+    case removeAttributeByController(identity: Data, key: Data, participants: [ONTIDParticipant])
+
+    func invocation(limits: ContractParameterLimits?) throws -> (method: String, fields: [NeoVMParameter]) {
         switch self {
+        case .registerWithController(let identity, let group, let participants):
+            return (
+                "regIDWithController",
+                [
+                    .bytes(identity), .bytes(try group.serialized(limits: limits)),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)),
+                ]
+            )
+        case .revokeByController(let identity, let participants):
+            return (
+                "revokeIDByController",
+                [.bytes(identity), .bytes(try ONTIDParticipant.serialize(participants, limits: limits))]
+            )
+        case .removeController(let identity, let index):
+            return ("removeController", [.bytes(identity), .integer(BigInt(index))])
+        case .setRecovery(let identity, let group, let index):
+            return (
+                "setRecovery",
+                [.bytes(identity), .bytes(try group.serialized(limits: limits)), .integer(BigInt(index))]
+            )
+        case .updateRecovery(let identity, let group, let participants):
+            return (
+                "updateRecovery",
+                [
+                    .bytes(identity), .bytes(try group.serialized(limits: limits)),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)),
+                ]
+            )
+        case .removeRecovery(let identity, let index):
+            return ("removeRecovery", [.bytes(identity), .integer(BigInt(index))])
+        case .addKeyByController(let identity, let key, let participants, let controller):
+            return (
+                "addKeyByController",
+                [
+                    .bytes(identity), .bytes(key),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)), .bytes(controller),
+                ]
+            )
+        case .addKeyByRecovery(let identity, let key, let participants, let controller):
+            return (
+                "addKeyByRecovery",
+                [
+                    .bytes(identity), .bytes(key),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)), .bytes(controller),
+                ]
+            )
+        case .removeKeyByController(let identity, let index, let participants):
+            return (
+                "removeKeyByController",
+                [
+                    .bytes(identity), .integer(BigInt(index)),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)),
+                ]
+            )
+        case .removeKeyByRecovery(let identity, let index, let participants):
+            return (
+                "removeKeyByRecovery",
+                [
+                    .bytes(identity), .integer(BigInt(index)),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)),
+                ]
+            )
+        case .addAttributesByController(let identity, let attributes, let participants):
+            return (
+                "addAttributesByController",
+                [
+                    .bytes(identity), .array(attributes.map(\.parameter)),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)),
+                ]
+            )
+        case .removeAttributeByController(let identity, let key, let participants):
+            return (
+                "removeAttributeByController",
+                [
+                    .bytes(identity), .bytes(key),
+                    .bytes(try ONTIDParticipant.serialize(participants, limits: limits)),
+                ]
+            )
         case .register(let identity, let key):
             return ("regIDWithPublicKey", [.bytes(identity), .bytes(key.serialized)])
         case .registerWithAttributes(let identity, let key, let attributes):
@@ -83,7 +174,7 @@ extension ONTIDContract {
     public func transactionDraft(
         for operation: ONTIDOperation, gasPrice: UInt64, gasLimit: UInt64, nonce: UInt32? = nil
     ) throws -> TransactionDraft {
-        let invocation = operation.invocation
+        let invocation = try operation.invocation(limits: native.parameterLimits)
         return try native.invocation(
             contract: .ontID, method: Data(invocation.method.utf8), parameters: [.structure(invocation.fields)],
             gasPrice: gasPrice, gasLimit: gasLimit, nonce: nonce)

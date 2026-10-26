@@ -233,3 +233,9 @@ OntologySDK 用显式不可变 backend 配置取代 Go 的 ClientMgr 可变 RPC 
 ## ONT ID 查询增量
 
 Go 的 ONT ID 查询忽略预执行 State，并在缺少 Result 时可能 panic。Swift 拒绝 State 非 1 和缺失结果；原始 Data 查询保留非 UTF-8 返回值，字符串入口严格检查 UTF-8。全部九类查询及 243 组对照数据见 [STAGE6.md](STAGE6.md)，阶段 6 尚未验收。
+
+## 控制者密钥索引与组编码
+
+Go NewRemoveKeyByControllerTransaction 的未导出 publicKeyIndex 被构造器忽略，原始交易缺少合约必需的索引。Swift 使用 UInt32 明确编码该参数；相关 fixture 同时冻结原错误字节及依据 core ABI 通过 Go 公开 native 构造器生成的修正前像，详见 [STAGE6.md](STAGE6.md)。
+
+Group 序列化保留 Go 数字 Base58 身份验证行为（前导零数字及不强制版本字节），而钱包 IdentityID 继续严格校验；Participant 则直接保留原始字节。组深度、阈值和成员授权是否满足合约要求仍由链检查，编码成功不代表权限验证通过。

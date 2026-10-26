@@ -6,12 +6,15 @@ cd "$root"
 python3 Tools/check-baseline.py
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./ontidqueries -verify ../../Tests/OntMigrationTests/Fixtures/ontid-queries.json
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./ontidoperations -verify ../../Tests/OntMigrationTests/Fixtures/ontid-operations.json
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./ontidgroups -verify ../../Tests/OntMigrationTests/Fixtures/ontid-groups.json
 run_dir="$(mktemp -d "$root/.tools/ontid-operations.XXXXXX")"
 export ONT_ONTID_QUERY_RECORDS="$run_dir/swift-queries.json"
 export ONT_ONTID_OPERATION_RECORDS="$run_dir/swift-operations.json"
-"${ONT_SWIFT:-swift}" test --filter 'ontIDQuer|ontIDOper'
+export ONT_ONTID_GROUP_RECORDS="$run_dir/swift-groups.json"
+"${ONT_SWIFT:-swift}" test --filter 'ontIDQuer|ontIDOper|ontIDGroup'
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./ontidqueries -verify-swift "$ONT_ONTID_QUERY_RECORDS"
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./ontidoperations -verify-swift "$ONT_ONTID_OPERATION_RECORDS"
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./ontidgroups -verify-swift "$ONT_ONTID_GROUP_RECORDS"
 "${ONT_SWIFT:-swift}" format lint --strict --recursive Sources Tests/OntMigrationTests
 cp docs/*-coverage.json "$run_dir/"
 Tools/go-env.sh run Tools/GoInventory/main.go -source ../ontology-go-sdk -output "$run_dir"
@@ -19,4 +22,5 @@ cmp docs/go-api.json "$run_dir/go-api.json"
 cmp docs/go-tests.json "$run_dir/go-tests.json"
 cp "$ONT_ONTID_QUERY_RECORDS" .tools/swift-ontid-queries.json
 cp "$ONT_ONTID_OPERATION_RECORDS" .tools/swift-ontid-operations.json
+cp "$ONT_ONTID_GROUP_RECORDS" .tools/swift-ontid-groups.json
 printf 'ONT ID increment verified; fresh outputs: %s\n' "$run_dir"
