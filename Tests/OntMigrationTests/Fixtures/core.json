@@ -491,6 +491,133 @@
       "source": "additional boundary input, output computed by pinned Go implementation"
     }
   ],
+  "preExecutionPrecisionDifference": {
+    "classification": "intentional fix: Go intermediary float64 loses integer precision",
+    "expectedSwiftGas": "9007199254740993",
+    "json": "{\"State\":1,\"Gas\":9007199254740993}",
+    "observedGoGas": "9007199254740992"
+  },
+  "preExecutions": [
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"\",\"State\":1}",
+      "result": {
+        "boolean": false,
+        "bytesHex": "",
+        "integerDecimal": "0",
+        "text": ""
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"01\",\"State\":1}",
+      "result": {
+        "boolean": true,
+        "bytesHex": "01",
+        "integerDecimal": "1",
+        "text": "\u0001"
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"00\",\"State\":1}",
+      "result": {
+        "boolean": false,
+        "bytesHex": "00",
+        "integerDecimal": "0",
+        "text": "\u0000"
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"ff\",\"State\":1}",
+      "result": {
+        "boolean": false,
+        "bytesHex": "ff",
+        "integerDecimal": "-1"
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"8000\",\"State\":1}",
+      "result": {
+        "boolean": false,
+        "bytesHex": "8000",
+        "integerDecimal": "128"
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"6869\",\"State\":1}",
+      "result": {
+        "boolean": false,
+        "bytesHex": "6869",
+        "integerDecimal": "26984",
+        "text": "hi"
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":\"zz\",\"State\":1}",
+      "result": {
+        "boolean": false
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":[\"01\",[\"ff\",\"\"]],\"State\":1}",
+      "result": {
+        "array": [
+          {
+            "boolean": true,
+            "bytesHex": "01",
+            "integerDecimal": "1",
+            "text": "\u0001"
+          },
+          {
+            "array": [
+              {
+                "boolean": false,
+                "bytesHex": "ff",
+                "integerDecimal": "-1"
+              },
+              {
+                "boolean": false,
+                "bytesHex": "",
+                "integerDecimal": "0",
+                "text": ""
+              }
+            ]
+          }
+        ]
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    },
+    {
+      "gas": "9007199254740991",
+      "json": "{\"Gas\":9007199254740991,\"Result\":[],\"State\":1}",
+      "result": {
+        "array": []
+      },
+      "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods",
+      "state": 1
+    }
+  ],
   "protocolVersion": "v1.18.0-go-sdk",
   "rawBlocks": [
     {

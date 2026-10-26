@@ -33,6 +33,54 @@
       "name": "Uint256FromHexString",
       "swift": "Hash256.init(hex:)",
       "test": "hashesMatchPinnedGo"
+    },
+    {
+      "file": "common/define.go",
+      "name": "PreExecResult",
+      "swift": "PreExecutionResult",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "PreExecResult.UnmarshalJSON",
+      "swift": "PreExecutionResult.init(json:)",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "ResultItem",
+      "swift": "VMResult",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "ResultItem.ToArray",
+      "swift": "VMResult.array()",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "ResultItem.ToBool",
+      "swift": "VMResult.boolean()",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "ResultItem.ToInteger",
+      "swift": "VMResult.integer(maximumBytes:)",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "ResultItem.ToByteArray",
+      "swift": "VMResult.bytes()",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "ResultItem.ToString",
+      "swift": "VMResult.string()",
+      "test": "preExecutionConversionsMatchPinnedGoFixtures"
     }
   ],
   "protocolSupport": [
@@ -75,10 +123,15 @@
       "go": "EIP155 wrapped transaction hash",
       "swift": "Hashing.keccak256",
       "status": "implemented with pinned CryptoSwift"
+    },
+    {
+      "go": "JSON dynamic values and PreExecResult / ResultItem",
+      "swift": "JSONNumber / JSONValue / PreExecutionResult / VMResult",
+      "status": "implemented; precision and invalid input differences documented"
     }
   ],
   "remaining": [
-    "SDK common/result model mappings and API stage routing review",
+    "Remaining SDK common/event/result models and API stage routing review",
     "Typed public keys and full Header authentication in the crypto stage",
     "GetContractAddress and RIPEMD160-based script hashing in the crypto stage",
     "Full transaction payload, verification-script and EIP155 semantic validation in the transaction stage"

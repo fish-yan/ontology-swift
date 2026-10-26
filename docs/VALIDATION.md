@@ -100,3 +100,13 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - 这些是结构解析边界。`RawTransaction` 的签名脚本与 EIP155 RLP 作为不可信编码保留；不将其解释为签名通过或可直接广播。完整语义仍属于后续加密/交易阶段。
 
 本轮完整门禁 `.tools/stage1-block-gate.log` 退出码 0；主包 iOS 模拟器目标构建 `.tools/stage1-block-ios.log` 成功。离线门禁仍只有 BigInt 第三方清单弃用警告；iOS 构建无编译警告。未增加模拟器运行或真机验证声明。
+
+
+## 阶段 1：无损 JSON 与预执行结果（2026-10-26）
+
+- 新增 `JSONValue`、`JSONNumber`、`JSONLimits`、`VMResult` 和 `PreExecutionResult`，均为 Sendable 值类型，未引入不安全并发标注。
+- 新增 9 组 Go 预执行结果向量，覆盖标量、嵌套数组、空数组、布尔、负数、字节和字符串转换；另导出并验证 Go Gas 精度缺陷及 Swift 的明确修正值。
+- 新增大整数、长小数、指数、Unicode、JSON 语法、重复键、深度/大小限制、越界与非法预执行字段测试。主包共 24 项测试通过。
+- `ResultItem` / `PreExecResult` 的 8 个声明和方法加入覆盖映射；阶段 1 尚未验收，其余事件/结果模型仍待实现，不进入阶段 2。
+
+完整回归 `.tools/stage1-json-gate.log` 退出码 0，主包 24 项和扩展包 1 项测试通过，Go 仍接受全部 12 组 Swift 签名；`.tools/stage1-json-ios.log` 中 iOS 模拟器目标构建成功。未增加 Swift 6.1 环境、iOS 16 运行或真机验证声明。

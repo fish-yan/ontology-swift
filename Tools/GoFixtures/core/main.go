@@ -12,11 +12,13 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	ethcommon "github.com/ethereum/go-ethereum/common"
 	ethtypes "github.com/ethereum/go-ethereum/core/types"
 	ethcrypto "github.com/ethereum/go-ethereum/crypto"
 	"github.com/ontio/ontology-crypto/keypair"
+	sdkcommon "github.com/ontio/ontology-go-sdk/common"
 	"github.com/ontio/ontology/common"
 	"github.com/ontio/ontology/core/payload"
 	"github.com/ontio/ontology/core/types"
@@ -28,6 +30,29 @@ func check(err error) {
 	}
 }
 func decode(value string) []byte { data, err := hex.DecodeString(value); check(err); return data }
+
+func resultVector(item *sdkcommon.ResultItem) map[string]any {
+	if items, err := item.ToArray(); err == nil {
+		array := []map[string]any{}
+		for _, child := range items {
+			array = append(array, resultVector(child))
+		}
+		return map[string]any{"array": array}
+	}
+	boolean, err := item.ToBool()
+	check(err)
+	result := map[string]any{"boolean": boolean}
+	if bytes, err := item.ToByteArray(); err == nil {
+		result["bytesHex"] = hex.EncodeToString(bytes)
+	}
+	if integer, err := item.ToInteger(); err == nil {
+		result["integerDecimal"] = integer.String()
+	}
+	if text, err := item.ToString(); err == nil && utf8.ValidString(text) {
+		result["text"] = text
+	}
+	return result
+}
 
 func main() {
 	output := flag.String("output", "../../Tests/OntMigrationTests/Fixtures/core.json", "fixture output")
@@ -221,6 +246,22 @@ func main() {
 		invalidBlocks = append(invalidBlocks, map[string]any{"wireHex": hex.EncodeToString(raw), "reason": reason})
 	}
 	data["invalidBlocks"] = invalidBlocks
+	preExecutions := []map[string]any{}
+	for _, value := range []any{"", "01", "00", "ff", "8000", "6869", "zz", []any{"01", []any{"ff", ""}}, []any{}} {
+		raw, err := json.Marshal(map[string]any{"State": byte(1), "Gas": uint64(9007199254740991), "Result": value})
+		check(err)
+		var result sdkcommon.PreExecResult
+		check(json.Unmarshal(raw, &result))
+		preExecutions = append(preExecutions, map[string]any{"json": string(raw), "state": result.State, "gas": strconv.FormatUint(result.Gas, 10), "result": resultVector(result.Result), "source": "fixed input evaluated by SDK PreExecResult.UnmarshalJSON and ResultItem conversion methods"})
+	}
+	data["preExecutions"] = preExecutions
+	precisionJSON := `{"State":1,"Gas":9007199254740993}`
+	var precision sdkcommon.PreExecResult
+	check(json.Unmarshal([]byte(precisionJSON), &precision))
+	if precision.Gas != 9007199254740992 {
+		panic("Go precision behavior changed")
+	}
+	data["preExecutionPrecisionDifference"] = map[string]any{"json": precisionJSON, "observedGoGas": strconv.FormatUint(precision.Gas, 10), "expectedSwiftGas": "9007199254740993", "classification": "intentional fix: Go intermediary float64 loses integer precision"}
 	encoded, err := json.MarshalIndent(data, "", "  ")
 	check(err)
 	check(os.MkdirAll(filepath.Dir(*output), 0755))

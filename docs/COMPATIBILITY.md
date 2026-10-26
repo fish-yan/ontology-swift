@@ -2,7 +2,7 @@
 
 ## 基准与数据来源
 
-`baseline.json` 固定 Go SDK、协议提交、go.mod/go.sum 摘要及 Swift 依赖。`go-api.json` 使用 Go AST 记录导出声明；`go-tests.json` 记录上游 46 个测试函数，首批 5 个地址/哈希 API 已有实现和测试映射，其他条目仍为 pending；详见 `core-coverage.json`。原测试部分涉及节点访问，不直接批量运行。
+`baseline.json` 固定 Go SDK、协议提交、go.mod/go.sum 摘要及 Swift 依赖。`go-api.json` 使用 Go AST 记录导出声明；`go-tests.json` 记录上游 46 个测试函数，已有地址/哈希及预执行结果 API 的实现和测试映射，其他条目仍为 pending；详见 `core-coverage.json`。原测试部分涉及节点访问，不直接批量运行。
 
 主 fixtures 由 `Tools/GoFixtures` 通过 Go SDK 生成。私钥均为公开测试数据，严禁用于真实资产。向量标注为从原测试场景派生，不冒充原始固定向量。签名采样一次后固定；重新导出属于显式更新，不在正常验证中执行。
 
@@ -59,3 +59,14 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 原始类型保留签名脚本和 EIP155 编码，没有完成 Go Transaction 的全部脚本、公钥、RLP、发送者及 chain ID 检查。调用方不能把原始解析结果视为已认证交易。后续正式交易类型必须完成这些检查，覆盖表保留 pending。
 
 新增 Go fixtures 含 4 类原始交易、5 个有效区块和 2 个被 Go 拒绝的非法区块；原有 4 个哈希条目补充 Go Keccak 期望。固定私钥的 EIP155 签名由 Go Ethereum 生成，正常门禁重导出并检查确定性。
+
+
+## JSON 与预执行结果差异
+
+- `JSONValue` 直接解析数字词法文本，不经过 Double/Decimal，也不借用 Foundation `JSONDecoder` 解码动态数字。`JSONNumber` 保留整数、小数和指数的原始拼写，固定宽度整数转换明确检查范围。
+- `PreExecutionResult` 修复 Go `UnmarshalJSON` 经过 float64 的精度问题：Go 将 Gas `9007199254740993` 变成 `9007199254740992`；Swift 保留输入整数。Go 导出器实际断言并记录该差异，Swift 不复刻此缺陷。
+- State/Gas 拒绝负数、越界、小数或指数形式；避免 Go 将浮点值截断/转换为整数的隐式行为。Result 中非法成员会在初始化时被拒绝，而不是延迟至 ToArray。
+- `VMResult.boolean()` 保持 Go 规则：只有标量字符串 `01` 为 true；整数采用 NeoVM 编码；非法 UTF-8 的结果可用 bytes() 保留，但 string() 抛出错误。
+- JSON 拒绝重复键，包括 Swift String 规范等价但 UTF-8 不同的键，防止静默覆盖字段。Go 默认接受并覆盖重复键。未知且不重复的字段保留在 JSONValue 中。
+- 动态 JSON 的编码对对象键排序，但不承诺原始空白/转义字节一致，也不作为后续凭证的 Go JSON/JWT 签名编码器。
+- 解析及编码均限制输入/输出字节、深度、值数量与字符串大小，避免无界递归与内存增长。

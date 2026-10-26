@@ -2421,7 +2421,9 @@
     "kind": "type",
     "name": "PreExecResult",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "PreExecutionResult",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2429,7 +2431,9 @@
     "kind": "function",
     "name": "PreExecResult.UnmarshalJSON",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "PreExecutionResult.init(json:)",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2437,7 +2441,9 @@
     "kind": "type",
     "name": "ResultItem",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VMResult",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2445,7 +2451,9 @@
     "kind": "function",
     "name": "ResultItem.ToArray",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VMResult.array()",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2453,7 +2461,9 @@
     "kind": "function",
     "name": "ResultItem.ToBool",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VMResult.boolean()",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2461,7 +2471,9 @@
     "kind": "function",
     "name": "ResultItem.ToInteger",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VMResult.integer(maximumBytes:)",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2469,7 +2481,9 @@
     "kind": "function",
     "name": "ResultItem.ToByteArray",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VMResult.bytes()",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
@@ -2477,7 +2491,9 @@
     "kind": "function",
     "name": "ResultItem.ToString",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VMResult.string()",
+    "test": "preExecutionConversionsMatchPinnedGoFixtures"
   },
   {
     "file": "common/define.go",
