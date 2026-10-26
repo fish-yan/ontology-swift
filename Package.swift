@@ -44,7 +44,9 @@ let package = Package(
         .target(name: "OntWallet", dependencies: ["OntCore", "OntCrypto"]),
         .target(
             name: "OntClient", dependencies: ["OntCore", "OntCrypto", .product(name: "BigInt", package: "BigInt")]),
-        .target(name: "OntContracts", dependencies: ["OntCore", "OntCrypto", "OntClient"]),
+        .target(
+            name: "OntContracts",
+            dependencies: ["OntCore", "OntCrypto", "OntClient", .product(name: "BigInt", package: "BigInt")]),
         .target(name: "OntCredentials", dependencies: ["OntCore", "OntCrypto", "OntClient", "OntContracts"]),
         .target(
             name: "OntSDK",
@@ -52,7 +54,8 @@ let package = Package(
         .testTarget(
             name: "OntMigrationTests",
             dependencies: [
-                "OntSDK", "OntCore", "OntCrypto", "OntWallet", "OntClient", .product(name: "BigInt", package: "BigInt"),
+                "OntSDK", "OntCore", "OntCrypto", "OntWallet", "OntClient", "OntContracts",
+                .product(name: "BigInt", package: "BigInt"),
                 .product(name: "CryptoSwift", package: "CryptoSwift"),
                 .product(name: "P256K", package: "swift-secp256k1"),
             ],

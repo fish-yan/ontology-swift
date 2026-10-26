@@ -3898,8 +3898,10 @@
     "line": 79,
     "kind": "function",
     "name": "NativeContract.NewNativeInvokeTransaction",
-    "stage": 6,
-    "status": "pending"
+    "stage": 4,
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.invokeNative(contract:version:method:parameters:gasPrice:gasLimit:nonce:limits:)",
+    "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
   },
   {
     "file": "native_contract.go",
@@ -5354,8 +5356,10 @@
     "line": 71,
     "kind": "function",
     "name": "NeoVMContract.NewNeoVMInvokeTransaction",
-    "stage": 5,
-    "status": "pending"
+    "stage": 4,
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.invokeNeo(contract:parameters:gasPrice:gasLimit:nonce:limits:)",
+    "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
   },
   {
     "file": "neovm_contract.go",
@@ -6662,8 +6666,10 @@
     "line": 70,
     "kind": "function",
     "name": "WasmVMContract.NewInvokeWasmVmTransaction",
-    "stage": 5,
-    "status": "pending"
+    "stage": 4,
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.invokeWasm(contract:method:parameters:gasPrice:gasLimit:nonce:limits:)",
+    "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
   },
   {
     "file": "wasmvm_contract.go",

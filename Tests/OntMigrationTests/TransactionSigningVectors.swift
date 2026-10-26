@@ -101,8 +101,8 @@ struct TransactionSigningVectors: Decodable {
                     : VerificationProgram(publicKeys: publicKeys, threshold: description.threshold)
                 for signer in description.signers {
                     let key = try #require(privateKeys[signer.keyID])
-                    let account = try Account(
-                        privateKey: key, scheme: #require(SignatureScheme(rawValue: signer.scheme)))
+                    let scheme = try #require(SignatureScheme(rawValue: signer.scheme))
+                    let account = try Account(privateKey: key, scheme: scheme)
                     pending = try await pending.addingSignature(using: account, for: verification)
                     if publicKeys.count == 1 { singleSigners.append(account) }
                 }

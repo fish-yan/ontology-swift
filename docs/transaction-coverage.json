@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 4,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: drafts, deployment, primitive scripts and witness signing implemented; typed parameters, finite payload parsing and complete phase audit pending",
+  "status": "in progress: drafts, deployment, scripts, witness signing and typed NeoVM/native/WASM parameters implemented; finite payload parsing and complete phase audit pending",
   "implementedSDKAPIs": [
     {
       "file": "ont_sdk.go",
@@ -45,6 +45,24 @@
       "name": "OntologySdk.MultiSignToTransaction",
       "swift": "PartiallySignedTransaction.addingSignature(using:for:) with VerificationProgram(publicKeys:threshold:)",
       "test": "nativeTransactionSigningMatchesFrozenGo; extraTransactionSigningMatchesFrozenGo; multiSignatureBranchesMergeWithoutLosingFrozenContext; signerDeclarationsPoliciesAndThresholdGroupsStayDistinct"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "NativeContract.NewNativeInvokeTransaction",
+      "swift": "TransactionDraft.invokeNative(contract:version:method:parameters:gasPrice:gasLimit:nonce:limits:)",
+      "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
+    },
+    {
+      "file": "neovm_contract.go",
+      "name": "NeoVMContract.NewNeoVMInvokeTransaction",
+      "swift": "TransactionDraft.invokeNeo(contract:parameters:gasPrice:gasLimit:nonce:limits:)",
+      "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
+    },
+    {
+      "file": "wasmvm_contract.go",
+      "name": "WasmVMContract.NewInvokeWasmVmTransaction",
+      "swift": "TransactionDraft.invokeWasm(contract:method:parameters:gasPrice:gasLimit:nonce:limits:)",
+      "test": "contractParameterScriptsAndTransactionsMatchGo; contractParametersEnforceDepthValueAndByteLimits"
     }
   ]
 }

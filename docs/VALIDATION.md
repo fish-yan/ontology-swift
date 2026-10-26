@@ -291,3 +291,13 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 两个当前 Xcode generic iOS Simulator 构建通过，包含 arm64 / x86_64、iOS 16 deployment target；这不等于 iOS 16 runtime 或真机测试。自有代码格式检查和 Swift 6 编译通过，仅有既有上游 BigInt manifest 的 watchOS 弃用诊断。
 - 累计 261 / 770 公开声明有实现与证据映射。Go 的无效尾随签名、重复成员计数和同成员不同门限误合并已用固定反例复现并记录；Swift 明确拒绝或修正。任意 VM 执行、EIP155 完整语义、节点接纳和广播不由此门禁证明。
 - CI 已加入实际签名输出和反向验证，但本地仓库无 remote，未执行远端 CI。本轮没有新增真实 Keychain、真机或节点运行结果；阶段 3 的历史验收不被重写。类型化参数、有限模式 Payload 解析及完整阶段审计仍待完成。
+
+
+## 阶段 4：NeoVM / 原生 / WASM 类型化参数（2026-10-27，阶段未验收）
+
+- OntContracts 新增显式参数枚举、受限编码器和三个通用离线交易工厂，OntSDK 聚合导出；保留所有 Go 可接受的标量表示、数组/结构体顺序和原生空参数补位，不依赖 Swift 反射或浮点金额。
+- 22 个确定性 Go 向量与 Swift 实际输出的参数、调用代码、unsigned bytes 和 hash 一致；包含原 core TestUnexportFields 数据和新增 ABI 边界。Go 拒绝两个 I128 越界值，Swift 同样拒绝；额外校验深度、值数、字节上限以及恰好达到上限的输入。
+- `bash Tools/verify-contract-parameters.sh` 完整门禁退出码 0，证据 `.tools/stage4-parameters-gate.log`。主包报告 88 项（87 项实际通过、真实 Keychain 在普通宿主跳过 1 项），扩展包 15 项实际通过；169 个冻结签名向量、106 / 60 个实际签名交易反验及两个 generic iOS Simulator 构建继续通过。
+- 本轮同时修正签名 fixture adapter 中嵌套可选上下文引起的 #require 宏警告，先提取非可选方案再构造 Account；最终编译无此自有警告，仅有既有 BigInt manifest watchOS 弃用诊断。
+- Go AST 重新生成并比较通过，共 770 个声明 / 46 个上游测试，264 个声明映射完成。三项通用离线调用构造按职责从文件默认猜测改归阶段 4，合约业务和网络接口仍在原后续阶段，不移除任何范围。
+- 本轮未新增节点、真机或最低 iOS 16 runtime 结果；阶段 4 尚需有限模式 Payload 解析和完整验收。CI 已加入参数输出反验，尚未远端运行。

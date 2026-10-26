@@ -96,6 +96,13 @@ func stage(path string) int {
 // declarations to the phase that supplies their complete production semantics;
 // foundational wire support can exist earlier without claiming API completion.
 func declarationStage(path, name string) int {
+	// Generic offline invocation construction is phase 4; contract-specific
+	// business methods and network operations retain their later phases.
+	if (path == "native_contract.go" && name == "NativeContract.NewNativeInvokeTransaction") ||
+		(path == "neovm_contract.go" && name == "NeoVMContract.NewNeoVMInvokeTransaction") ||
+		(path == "wasmvm_contract.go" && name == "WasmVMContract.NewInvokeWasmVmTransaction") {
+		return 4
+	}
 	// DDO models and key status belong to the ONT ID contract phase, even
 	// though the Go SDK declares them alongside encrypted wallet identities.
 	if path == "identity.go" {

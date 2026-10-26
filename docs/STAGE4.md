@@ -1,6 +1,6 @@
 # 阶段 4：交易与脚本（进行中）
 
-已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。完整类型化参数、有限模式 Payload 解析和全阶段审计仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
+已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。类型化 NeoVM/原生/WASM 参数已完成；有限模式 Payload 解析和全阶段审计仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
 
 ## 草稿与信封
 
@@ -37,7 +37,7 @@ CI 复用阶段 3 的完整回归生成实际输出，再调用 `--verify-output
 
 ## 后续工作
 
-原生/NeoVM/WASM 类型化参数、有限模式 Payload 解析、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
+有限模式 Payload 解析、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
 
 ## 不可变签名与外部签名器
 
@@ -58,3 +58,22 @@ bash Tools/verify-transaction-signing.sh
 ```
 
 该增量门禁运行主包及扩展完整测试、固定 Go 数据校验、实际 Swift 签名反验、格式检查及两个当前工具链的 generic iOS Simulator 构建；CI 复用阶段 3 全量测试输出后执行 `--verify-outputs`。没有节点广播、真机或 iOS 16 runtime 验证。新增三个签名 API 映射后累计 261 / 770；其余阶段范围保持不变。
+
+
+## 类型化合约参数
+
+`OntContracts` 提供 `NeoVMParameter` 与 `WasmVMParameter`，通过 `OntSDK` 聚合导出。`ContractScript` 同步编码，`TransactionDraft.invokeNeo(contract:parameters:...)`、`invokeNative`、`invokeWasm` 返回未签名草稿，不连接节点。BigInt 继续使用已锁定依赖，不增加加密实现。
+
+- NeoVM 支持 Bool、BigInt、Data、String、Address、Hash256、数组及有序结构体字段。参数倒序入栈，数组再写数量 / PACK；结构体逐字段写入 NEWSTRUCT / ALTSTACK / APPEND 指令。Swift 显式提供字段顺序，不使用 Mirror 推断线格式，也不编码 Go 未导出的字段。
+- 原生调用附加 method、地址、版本及 Ontology.Native.Invoke SYSCALL。保留 SDK 对空参数列表补一个空字节串的行为；底层空参数编码与原生 SDK wrapper 因而有意不同。
+- WASM 按输入顺序编码，普通整数为范围 `-2^127 ... 2^127-1` 内的固定 16 字节小端补码；`.byte` 单独占一个字节，Bool 占 0/1 一个字节。Data / String 使用 VarBytes，Address / Hash256 使用原始线字节；数组带 VarUint 数量。
+- WASM method 是首个 ABI 参数，整体为地址 + VarBytes(args)。method 使用 Data 保留 Go string 可能包含的非 UTF-8 字节；文字方法名由调用方以 UTF-8 转换。嵌套、值数量和输出字节均受 `ContractParameterLimits` 限制，默认 64 层 / 65536 个值 / 1 MiB，可进一步收紧；深度不允许超过 128，避免递归栈失控。
+- 所有编码在局部值上完成；失败不产生部分交易。任意 WASM bytes 不包含类型标签，不能据此推断原参数类型；后续有限模式解析不会承诺通用反编译或执行。
+
+`contract-parameters.json` 有 22 条确定性向量，标明原始测试与新增边界。包含锁定 core 的 `TestUnexportFields` 原始 aaa/123 数据、所有 Go scalar 编码、嵌套结构体/数组、UInt64.max、I128 两端、空参数、非 UTF-8 方法及 VarBytes 长度边界，另有两个 I128 越界输入。Go 对照脚本、SDK 工厂构造的 unsigned bytes 和 hash，Swift 的实际结果反向逐字段核对。
+
+```sh
+bash Tools/verify-contract-parameters.sh
+```
+
+门禁复用签名完整回归和两个 iOS 构建，另核对确定性参数向量和重新生成的 Go AST 清单。三个通用离线调用工厂按其职责归入阶段 4；原生业务、NeoVM/WASM 网络调用及部署服务保留后续阶段，不调整总计 770 个声明。当前累计 264 / 770。

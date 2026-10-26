@@ -150,3 +150,10 @@ Go 主链验证在多签到达 m 后可以忽略后续无效签名，也可让�
 Go SDK MultiSignToTransaction 合并组时只比较公钥，忽略 m，导致相同成员的 1/2 与 2/2 被错误合并。测试先复现 SDK 错误，再用 Go 协议原语生成两个独立组并通过节点验证。Swift 以包含门限的组地址定位，保留两个声明与 witness。
 
 Swift 预先固定 payer / ExtraSigners；不会在首签调用中偷偷更新草稿。签名域和账本声明策略由调用方提供。已签名结果只允许取值、验证、序列化；编辑字段需创建新草稿并重新签名。原始信封保持不验证授权的较低层语义。
+
+
+## 合约参数 ABI（阶段 4 进行中）
+
+Swift 用显式枚举及有序结构体字段代替 Go interface{} / reflect，完整保留 NeoVM 数组倒序、结构体顺序和参数编码器的整数 16 差异。Go 的 native SDK wrapper 对空列表补空串，此行为在 Swift 原生调用入口保留。WASM 区分 byte 与 I128，金额使用 BigInt，无浮点中间值；I128 溢出按 Go 返回错误。
+
+字符串参数使用 UTF-8，方法名保留 Data 入口以支持 Go 非 UTF-8 string。WASM string / []byte 采用相同 VarBytes 格式；NeoVM string / []byte 采用相同 push 格式，因此原始无效 UTF-8 数据可通过 bytes 表达，无须有损 String 往返。Swift 增加可收紧的深度、值数和总字节限制，不复制 Go 无界递归和反射 panic。
