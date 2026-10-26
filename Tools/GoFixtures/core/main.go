@@ -13,8 +13,12 @@ import (
 	"strconv"
 	"strings"
 
+	ethcommon "github.com/ethereum/go-ethereum/common"
+	ethtypes "github.com/ethereum/go-ethereum/core/types"
+	ethcrypto "github.com/ethereum/go-ethereum/crypto"
 	"github.com/ontio/ontology-crypto/keypair"
 	"github.com/ontio/ontology/common"
+	"github.com/ontio/ontology/core/payload"
 	"github.com/ontio/ontology/core/types"
 )
 
@@ -112,7 +116,7 @@ func main() {
 		double := sha256.Sum256(digest[:])
 		hash, err := common.Uint256ParseFromBytes(double[:])
 		check(err)
-		hashes = append(hashes, map[string]any{"inputHex": raw, "sha256Hex": hex.EncodeToString(digest[:]), "doubleSHA256Hex": hex.EncodeToString(double[:]), "hashDisplayHex": hash.ToHexString()})
+		hashes = append(hashes, map[string]any{"inputHex": raw, "sha256Hex": hex.EncodeToString(digest[:]), "doubleSHA256Hex": hex.EncodeToString(double[:]), "hashDisplayHex": hash.ToHexString(), "keccakWireHex": hex.EncodeToString(ethcrypto.Keccak256(decode(raw)))})
 	}
 	data["hashes"] = hashes
 	merkle := []map[string]any{}
@@ -167,6 +171,56 @@ func main() {
 		})
 	}
 	data["headers"] = headerVectors
+	transactions := []*types.Transaction{}
+	transactionVectors := []map[string]any{}
+	for index, kind := range []types.TransactionType{types.InvokeNeo, types.InvokeWasm, types.Deploy} {
+		var code types.Payload = &payload.InvokeCode{Code: []byte{0x51}}
+		if kind == types.Deploy {
+			code, err = payload.NewDeployCode([]byte{0x51}, payload.NEOVM_TYPE, "本体", "1", "author", "email", "description")
+			check(err)
+		}
+		mutable := &types.MutableTransaction{TxType: kind, Nonce: uint32(index + 1), GasPrice: 2500, GasLimit: 20000, Payer: common.Address{1}, Payload: code, ExtraSigners: []common.Address{{2}}}
+		tx, err := mutable.IntoImmutable()
+		check(err)
+		transactions = append(transactions, tx)
+		raw := tx.ToArray()
+		transactionVectors = append(transactionVectors, map[string]any{"wireHex": hex.EncodeToString(raw), "hashHex": tx.Hash().ToHexString(), "kind": byte(kind), "unsignedHex": hex.EncodeToString(raw[:len(raw)-1]), "source": "fixed fields serialized and parsed by Go MutableTransaction/Transaction"})
+	}
+	privateKey, err := ethcrypto.HexToECDSA("75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf")
+	check(err)
+	to := ethcommon.Address{3}
+	eip := ethtypes.NewTx(&ethtypes.LegacyTx{Nonce: 1, GasPrice: big.NewInt(2500000000000), Gas: 21000, To: &to, Value: big.NewInt(4)})
+	eip, err = ethtypes.SignTx(eip, ethtypes.NewEIP155Signer(big.NewInt(58)), privateKey)
+	check(err)
+	wrapped, err := types.TransactionFromEIP155(eip)
+	check(err)
+	transactions = append(transactions, wrapped)
+	transactionVectors = append(transactionVectors, map[string]any{"wireHex": hex.EncodeToString(wrapped.ToArray()), "hashHex": wrapped.Hash().ToHexString(), "kind": byte(types.EIP155), "unsignedHex": "", "source": "fixed legacy EIP155 fields signed by Go Ethereum and wrapped by Ontology"})
+	data["rawTransactions"] = transactionVectors
+	blocks := []map[string]any{}
+	for count := 0; count <= len(transactions); count++ {
+		block := &types.Block{Header: &types.Header{Height: 321}, Transactions: transactions[:count]}
+		block.RebuildMerkleRoot()
+		raw := block.ToArray()
+		_, err := types.BlockFromRawBytes(raw)
+		check(err)
+		blocks = append(blocks, map[string]any{"wireHex": hex.EncodeToString(raw), "hashHex": block.Hash().ToHexString(), "transactionCount": count, "transactionsRootHex": block.Header.TransactionsRoot.ToHexString(), "source": "fixed mixed transaction kinds; Go Block.Serialization/Deserialization"})
+	}
+	data["rawBlocks"] = blocks
+	invalidBlocks := []map[string]any{}
+	for _, reason := range []string{"duplicateTransaction", "mismatchedTransactionsRoot"} {
+		block := &types.Block{Header: &types.Header{Height: 321}, Transactions: transactions[:1]}
+		if reason == "duplicateTransaction" {
+			block.Transactions = []*types.Transaction{transactions[0], transactions[0]}
+			block.RebuildMerkleRoot()
+		}
+		raw := block.ToArray()
+		if _, err := types.BlockFromRawBytes(raw); err == nil {
+			panic("Go accepted invalid block")
+		}
+		invalidBlocks = append(invalidBlocks, map[string]any{"wireHex": hex.EncodeToString(raw), "reason": reason})
+	}
+	data["invalidBlocks"] = invalidBlocks
 	encoded, err := json.MarshalIndent(data, "", "  ")
 	check(err)
 	check(os.MkdirAll(filepath.Dir(*output), 0755))

@@ -2,7 +2,7 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-**阶段 0 已通过当前 Xcode 下的本机验收，阶段 1 正在实现 OntCore：已提供地址、二进制编码、NeoVM 整数、哈希、Merkle 根和原始区块头。尚未提供钱包、交易、网络或合约业务 API，不能用于生产钱包。**
+**阶段 0 已通过当前 Xcode 下的本机验收，阶段 1 正在实现 OntCore：已提供地址、二进制编码、NeoVM 整数、哈希、Merkle 根、原始区块头及区块体。尚未提供钱包、交易、网络或合约业务 API，不能用于生产钱包。**
 
 ## 包
 
@@ -40,4 +40,4 @@ let value = try reader.readVarUInt()
 try reader.requireEnd()
 ```
 
-`RawBlockHeader` 只解码结构和计算哈希，不认证共识节点或验证签名。阶段 1 尚未验收；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。
+`RawBlockHeader`、`RawTransaction`、`RawBlock` 提供结构解析、哈希与交易 Merkle 根校验，不认证共识节点或交易签名；EIP155 的 RLP、发送者和 chain ID 语义尚未验证。阶段 1 尚未验收；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。

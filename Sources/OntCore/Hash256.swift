@@ -1,4 +1,5 @@
 import CryptoKit
+import CryptoSwift
 import Foundation
 
 public enum Hashing {
@@ -8,6 +9,10 @@ public enum Hashing {
 
     public static func doubleSHA256(_ data: Data) -> Hash256 {
         Hash256(digest: SHA256.hash(data: Data(SHA256.hash(data: data))))
+    }
+
+    public static func keccak256(_ data: Data) -> Hash256 {
+        Hash256(uncheckedBytes: Data(SHA3(variant: .keccak256).calculate(for: Array(data))))
     }
 }
 
@@ -30,7 +35,7 @@ public struct Hash256: Hashable, Sendable, CustomStringConvertible {
     public var hex: String { Hex.encode(Data(wireBytes.reversed())) }
     public var description: String { hex }
 
-    private init(uncheckedBytes: Data) {
+    fileprivate init(uncheckedBytes: Data) {
         wireBytes = uncheckedBytes
     }
 

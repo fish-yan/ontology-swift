@@ -50,3 +50,12 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 - 字符串使用合法 UTF-8；若协议字段需要保留任意 Go string 字节，应使用 VarBytes。非法 UTF-8 不静默替换。
 - NeoVM 整数解码保留 Go 的符号扩展行为；VarUInt 必须规范编码。可配置解码长度限制是资源边界，不改变规范编码。
 - `RawBlockHeader` 对应 Go RawHeader 的结构读取边界；不能将其成功解析解释为公钥合法、签名有效或 state root 可信。
+
+
+## 原始区块与交易边界
+
+`RawBlock` 校验交易哈希唯一性及 Merkle 根，保持 Go wire 字节。`RawTransaction` 区分四类交易及其哈希算法；EIP155 的 hash 是内嵌交易编码的 Keccak，不是 Ontology 双 SHA256。
+
+原始类型保留签名脚本和 EIP155 编码，没有完成 Go Transaction 的全部脚本、公钥、RLP、发送者及 chain ID 检查。调用方不能把原始解析结果视为已认证交易。后续正式交易类型必须完成这些检查，覆盖表保留 pending。
+
+新增 Go fixtures 含 4 类原始交易、5 个有效区块和 2 个被 Go 拒绝的非法区块；原有 4 个哈希条目补充 Go Keccak 期望。固定私钥的 EIP155 签名由 Go Ethereum 生成，正常门禁重导出并检查确定性。

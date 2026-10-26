@@ -45,6 +45,7 @@ import Testing
         #expect(Hex.encode(Hashing.sha256(data)) == vector.sha256Hex)
         #expect(Hex.encode(hash.wireBytes) == vector.doubleSHA256Hex)
         #expect(hash.hex == vector.hashDisplayHex)
+        #expect(Hex.encode(Hashing.keccak256(data).wireBytes) == vector.keccakWireHex)
         #expect(try Hash256(hex: hash.hex) == hash)
     }
     #expect(Hash256.zero.wireBytes == Data(repeating: 0, count: 32))
@@ -202,6 +203,100 @@ import Testing
     #expect(changedSignatures.hash == RawBlockHeader(height: 321).hash)
 }
 
+@Test func rawTransactionsFrameAllGoKindsAndComputeTheirHashes() throws {
+    for vector in try CoreFixture.load().rawTransactions {
+        let wire = try Hex.decode(vector.wireHex)
+        let transaction = try RawTransaction(serialized: wire)
+        #expect(transaction.kind.rawValue == vector.kind)
+        #expect(transaction.hash.hex == vector.hashHex)
+        #expect(transaction.serialized == wire)
+        if vector.kind == TransactionKind.eip155.rawValue {
+            #expect(transaction.unsignedBytes == nil)
+        } else {
+            #expect(transaction.unsignedBytes == (try Hex.decode(vector.unsignedHex)))
+        }
+        for count in 0..<wire.count {
+            var reader = try BinaryReader(data: Data(wire.prefix(count)))
+            #expect(throws: EncodingError.unexpectedEnd) { try RawTransaction(reader: &reader) }
+            #expect(reader.offset == 0)
+        }
+        #expect(throws: EncodingError.trailingBytes) { try RawTransaction(serialized: wire + Data([0])) }
+    }
+}
+
+@Test func rawTransactionParserPreservesExistingSignedGoTransfer() throws {
+    struct Transfer: Decodable {
+        let rawTransactionHex: String
+        let hashHex: String
+    }
+    struct Fixture: Decodable { let transfer: Transfer }
+    let url = try #require(
+        Bundle.module.url(forResource: "compatibility", withExtension: "json", subdirectory: "Fixtures"))
+    let transfer = try JSONDecoder().decode(Fixture.self, from: Data(contentsOf: url)).transfer
+    let bytes = try Hex.decode(transfer.rawTransactionHex)
+    let transaction = try RawTransaction(serialized: bytes)
+    #expect(transaction.serialized == bytes)
+    #expect(transaction.hash.hex == transfer.hashHex)
+}
+
+@Test func rawTransactionsRejectInvalidEnvelopeFieldsAndLimits() throws {
+    let vectors = try CoreFixture.load().rawTransactions
+    let native = try Hex.decode(vectors[0].wireHex)
+    var bad = native
+    bad[0] = 1
+    #expect(throws: TransactionDecodingError.unsupportedVersion(1)) { try RawTransaction(serialized: bad) }
+    bad = native
+    bad[1] = 255
+    #expect(throws: TransactionDecodingError.unsupportedKind(255)) { try RawTransaction(serialized: bad) }
+    bad = native
+    bad[bad.count - 1] = 17
+    #expect(throws: EncodingError.limitExceeded) { try RawTransaction(serialized: bad) }
+    bad = native
+    // Fixed Go envelope: header 42 bytes, InvokeCode 2 bytes, ExtraSigners count 1 byte.
+    bad[45] = 1  // replaces extra signer {2} with payer {1}
+    #expect(throws: TransactionDecodingError.duplicateSigner(.ont)) { try RawTransaction(serialized: bad) }
+    bad = try Hex.decode(vectors[2].wireHex)
+    bad[44] = 255  // DeployCode's VM flag, after the one-byte code
+    #expect(throws: TransactionDecodingError.invalidDeployment) { try RawTransaction(serialized: bad) }
+    #expect(throws: EncodingError.limitExceeded) {
+        try RawTransaction(serialized: native, limits: DecodingLimits(maximumCollectionCount: 0))
+    }
+    #expect(throws: EncodingError.limitExceeded) {
+        try RawTransaction(serialized: Data(repeating: 0, count: 1024 * 1024 + 1))
+    }
+}
+
+@Test func rawBlocksMatchGoAndRejectDuplicateOrMismatchedRoots() throws {
+    let fixture = try CoreFixture.load()
+    for vector in fixture.rawBlocks {
+        let wire = try Hex.decode(vector.wireHex)
+        let block = try RawBlock(serialized: wire)
+        #expect(block.serialized == wire)
+        #expect(block.hash.hex == vector.hashHex)
+        #expect(block.transactions.count == vector.transactionCount)
+        #expect(block.header.transactionsRoot.hex == vector.transactionsRootHex)
+        #expect(try RawBlock(header: block.header, transactions: block.transactions) == block)
+        #expect(throws: EncodingError.trailingBytes) { try RawBlock(serialized: wire + Data([0])) }
+    }
+    for vector in fixture.invalidBlocks {
+        let expected: BlockDecodingError
+        if vector.reason == "duplicateTransaction" {
+            expected = .duplicateTransaction(
+                try RawTransaction(serialized: Hex.decode(fixture.rawTransactions[0].wireHex)).hash)
+        } else {
+            expected = .mismatchedTransactionsRoot
+        }
+        #expect(throws: expected) { try RawBlock(serialized: Hex.decode(vector.wireHex)) }
+    }
+    let full = try Hex.decode(#require(fixture.rawBlocks.last).wireHex)
+    for count in 0..<full.count {
+        #expect(throws: EncodingError.unexpectedEnd) { try RawBlock(serialized: Data(full.prefix(count))) }
+    }
+    #expect(throws: EncodingError.limitExceeded) {
+        try RawBlock(serialized: full, limits: DecodingLimits(maximumCollectionCount: 1))
+    }
+}
+
 private struct CoreFixture: Decodable {
     struct AddressVector: Decodable {
         let wireHex: String
@@ -232,6 +327,7 @@ private struct CoreFixture: Decodable {
         let sha256Hex: String
         let doubleSHA256Hex: String
         let hashDisplayHex: String
+        let keccakWireHex: String
     }
     struct MerkleVector: Decodable {
         let leafWireHex: [String]
@@ -253,6 +349,22 @@ private struct CoreFixture: Decodable {
         let bookkeeperHex: [String]
         let signatureHex: [String]
     }
+    struct TransactionVector: Decodable {
+        let wireHex: String
+        let unsignedHex: String
+        let hashHex: String
+        let kind: UInt8
+    }
+    struct BlockVector: Decodable {
+        let wireHex: String
+        let hashHex: String
+        let transactionCount: Int
+        let transactionsRootHex: String
+    }
+    struct InvalidBlockVector: Decodable {
+        let wireHex: String
+        let reason: String
+    }
     let addresses: [AddressVector]
     let invalidAddresses: [InvalidAddress]
     let neoIntegers: [NeoVector]
@@ -262,6 +374,9 @@ private struct CoreFixture: Decodable {
     let hashes: [HashVector]
     let merkleRoots: [MerkleVector]
     let headers: [HeaderVector]
+    let rawTransactions: [TransactionVector]
+    let rawBlocks: [BlockVector]
+    let invalidBlocks: [InvalidBlockVector]
 
     static func load() throws -> CoreFixture {
         let url = try #require(Bundle.module.url(forResource: "core", withExtension: "json", subdirectory: "Fixtures"))

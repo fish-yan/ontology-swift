@@ -19,7 +19,12 @@ let package = Package(
         .package(url: "https://github.com/21-DOT-DEV/swift-secp256k1.git", exact: "0.23.2"),
     ],
     targets: [
-        .target(name: "OntCore", dependencies: [.product(name: "BigInt", package: "BigInt")]),
+        .target(
+            name: "OntCore",
+            dependencies: [
+                .product(name: "BigInt", package: "BigInt"),
+                .product(name: "CryptoSwift", package: "CryptoSwift"),
+            ]),
         .target(
             name: "OntCrypto",
             dependencies: [

@@ -60,13 +60,28 @@
       "go": "core/types.RawHeader and Header binary fields/hash",
       "swift": "RawBlockHeader",
       "status": "structural encoding implemented; key/signature authentication pending"
+    },
+    {
+      "go": "core/types.Transaction binary envelope framing (InvokeNeo, InvokeWasm, Deploy, EIP155)",
+      "swift": "RawTransaction / TransactionKind",
+      "status": "framing and hash implemented; scripts, RLP and signatures pending"
+    },
+    {
+      "go": "core/types.Block serialization and transaction Merkle root checks",
+      "swift": "RawBlock",
+      "status": "raw envelope implemented; consensus and transaction authentication pending"
+    },
+    {
+      "go": "EIP155 wrapped transaction hash",
+      "swift": "Hashing.keccak256",
+      "status": "implemented with pinned CryptoSwift"
     }
   ],
   "remaining": [
-    "Block body parsing, duplicate transaction detection and transaction root validation",
-    "Typed public keys, full Header validation and signature verification",
-    "GetContractAddress and RIPEMD160-based script hashing",
-    "Remaining SDK common/result model mappings in go-api.json; stage routing review"
+    "SDK common/result model mappings and API stage routing review",
+    "Typed public keys and full Header authentication in the crypto stage",
+    "GetContractAddress and RIPEMD160-based script hashing in the crypto stage",
+    "Full transaction payload, verification-script and EIP155 semantic validation in the transaction stage"
   ],
   "validationBoundary": "Host tests and current Xcode generic iOS Simulator build only; iOS 16 runtime, Swift 6.1 environment and device checks remain pending"
 }

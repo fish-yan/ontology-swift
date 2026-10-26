@@ -45,6 +45,11 @@ public struct BinaryReader: Sendable {
         guard isAtEnd else { throw EncodingError.trailingBytes }
     }
 
+    func consumedBytes(from start: Int) throws -> Data {
+        guard start >= 0, start <= offset else { throw EncodingError.limitExceeded }
+        return Data(bytes[start..<offset])
+    }
+
     public mutating func readBytes(count: Int) throws -> Data {
         guard count >= 0 else { throw EncodingError.limitExceeded }
         guard count <= remainingCount else { throw EncodingError.unexpectedEnd }

@@ -88,3 +88,15 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - 阶段 1 保持 in progress：区块体、完整公钥/区块头验证、脚本地址摘要和其余结果类型仍未完成，不进入阶段 2。本次不增加 iOS 16 运行、Swift 6.1 环境、真机或链上验证声明。
 
 日志：`.tools/stage1-gate.log`、`.tools/stage1-ios-build.log`（忽略目录）。
+
+
+## 阶段 1：原始区块体（2026-10-26）
+
+- 新增 `RawTransaction` / `TransactionKind` 和 `RawBlock`。解析 InvokeNeo、InvokeWasm、Deploy、EIP155 的 wire 边界，保留完整交易编码，分别计算 Ontology 双 SHA256 或 EIP155 Keccak 哈希。
+- Keccak 使用已锁定的 CryptoSwift 1.10.0，OntCore 增加该 target 依赖，没有新增远端库或调整版本。SHA256 仍使用 CryptoKit。
+- Go 导出器新增 4 类交易、5 个混合区块、2 个非法区块，以及 4 个 Keccak 摘要期望。所有预期通过锁定 Go 实现生成；EIP155 使用固定公开测试私钥，不接触节点。
+- 原始交易限制 1 MiB、最多 15 个 ExtraSigners、16 个签名脚本项，拒绝重复 signer、错误版本、未知类型和非法部署长度/标志。原始区块拒绝重复交易和错误 Merkle 根。
+- 四类交易及混合区块每个截断位置均测试失败；保留原有 Go 已签名 ONT 转账，并匹配其哈希。主包现有 19 项测试通过。
+- 这些是结构解析边界。`RawTransaction` 的签名脚本与 EIP155 RLP 作为不可信编码保留；不将其解释为签名通过或可直接广播。完整语义仍属于后续加密/交易阶段。
+
+本轮完整门禁 `.tools/stage1-block-gate.log` 退出码 0；主包 iOS 模拟器目标构建 `.tools/stage1-block-ios.log` 成功。离线门禁仍只有 BigInt 第三方清单弃用警告；iOS 构建无编译警告。未增加模拟器运行或真机验证声明。
