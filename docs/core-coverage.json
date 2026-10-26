@@ -81,6 +81,102 @@
       "name": "ResultItem.ToString",
       "swift": "VMResult.string()",
       "test": "preExecutionConversionsMatchPinnedGoFixtures"
+    },
+    {
+      "file": "common/define.go",
+      "name": "SmartContactEvent",
+      "swift": "SmartContractEvent",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "NotifyEventInfo",
+      "swift": "ContractNotification",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "SmartContractEventLog",
+      "swift": "ContractLog",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "MerkleProof",
+      "swift": "MerkleProofResponse",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "BlockTxHashes",
+      "swift": "BlockTransactionHashes",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "MemPoolTxState",
+      "swift": "MempoolTransactionState",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "MemPoolTxStateItem",
+      "swift": "MempoolStateItem",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "common/define.go",
+      "name": "MemPoolTxCount",
+      "swift": "MempoolTransactionCount",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetSmartContractEvent",
+      "swift": "SmartContractEvent.decodeOptional(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetSmartContractEventLog",
+      "swift": "ContractLog.decodeOptional(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetSmartContactEvents",
+      "swift": "SmartContractEvent.decodeList(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetMerkleProof",
+      "swift": "MerkleProofResponse.init(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetCrossStatesProof",
+      "swift": "CrossStatesProofResponse.init(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetBlockTxHashes",
+      "swift": "BlockTransactionHashes.init(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetMemPoolTxState",
+      "swift": "MempoolTransactionState.init(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetMemPoolTxCount",
+      "swift": "MempoolTransactionCount.init(json:limits:)",
+      "test": "chainResultModelsMatchPinnedGoParsers"
     }
   ],
   "protocolSupport": [
@@ -128,10 +224,15 @@
       "go": "JSON dynamic values and PreExecResult / ResultItem",
       "swift": "JSONNumber / JSONValue / PreExecutionResult / VMResult",
       "status": "implemented; precision and invalid input differences documented"
+    },
+    {
+      "go": "SDK event, block transaction hashes, mempool and proof query result parsing",
+      "swift": "JSONModel / SmartContractEvent / ContractNotification / ContractLog / BlockTransactionHashes / MempoolTransactionState / MempoolTransactionCount / MerkleProofResponse / CrossStatesProofResponse",
+      "status": "response parsing implemented; proof verification and consensus authentication not implied"
     }
   ],
   "remaining": [
-    "Remaining SDK common/event/result models and API stage routing review",
+    "Remaining transfer/global parameter value models and primitive response helpers; review inferred API stage routing",
     "Typed public keys and full Header authentication in the crypto stage",
     "GetContractAddress and RIPEMD160-based script hashing in the crypto stage",
     "Full transaction payload, verification-script and EIP155 semantic validation in the transaction stage"

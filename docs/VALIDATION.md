@@ -110,3 +110,13 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - `ResultItem` / `PreExecResult` 的 8 个声明和方法加入覆盖映射；阶段 1 尚未验收，其余事件/结果模型仍待实现，不进入阶段 2。
 
 完整回归 `.tools/stage1-json-gate.log` 退出码 0，主包 24 项和扩展包 1 项测试通过，Go 仍接受全部 12 组 Swift 签名；`.tools/stage1-json-ios.log` 中 iOS 模拟器目标构建成功。未增加 Swift 6.1 环境、iOS 16 运行或真机验证声明。
+
+
+## 阶段 1：事件与查询结果模型（2026-10-26）
+
+- 新增保留原始 JSON 的 `JSONModel`、事件/通知/日志、区块交易哈希、内存池状态/数量、Merkle 与跨状态证明响应模型。保持 Sendable，不读取 Keychain 或发起网络请求。
+- 新增 Go 查询解析器向量：46 组输入，含 26 组成功和 20 组失败，覆盖大小写、Unicode SimpleFold、缺省/null、有符号整数边界、未知字段、无损通知金额和非法字段。
+- 结果类型与解析函数的 16 个 SDK 声明加入映射，累计 29 个声明有实现和测试对应；上游其他 API 继续 pending。
+- 主包 26 项测试通过。证明响应只解码数据，不等于执行密码学证明验证；阶段 1 保持进行中，后续阶段未提前实施。
+
+最终门禁 `.tools/stage1-results-gate.log` 退出码 0：主包 26 项测试、OpenSSL 扩展 1 项测试及 12 组 Go 反向验签通过；`.tools/stage1-results-ios.log` 显示主包 generic iOS Simulator 构建成功。没有新增 Swift 6.1、iOS 16 运行、真机或链上验证声明。

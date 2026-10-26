@@ -70,3 +70,17 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 - JSON 拒绝重复键，包括 Swift String 规范等价但 UTF-8 不同的键，防止静默覆盖字段。Go 默认接受并覆盖重复键。未知且不重复的字段保留在 JSONValue 中。
 - 动态 JSON 的编码对对象键排序，但不承诺原始空白/转义字节一致，也不作为后续凭证的 Go JSON/JWT 签名编码器。
 - 解析及编码均限制输入/输出字节、深度、值数量与字符串大小，避免无界递归与内存增长。
+
+
+## 查询结果模型
+
+`JSONModel` 将原始 `JSONValue` 与类型化属性共同保留：未知字段、null、原始字段大小写和通知数字均可重新编码。属性遵循普通 Go 结果 struct 的缺省/数值 null 归零规则；这与 `PreExecResult` 的自定义必填规则不同。
+
+- 事件及日志的交易哈希/地址按原字符串保留，以兼容不同事件生产者的格式。`BlockTransactionHashes` 按 Go `GetBlockTxHashes` 校验并转换为 `Hash256`，保持 wire 字节序。
+- 通知 States 为无损 JSON；列表中的 nullable 通知、事件和内存池项保留为 Swift Optional。`decodeOptional` / `decodeList` 表达 Go 指针响应的顶层 null。
+- 内存池数量响应采用 RPC 的 `[verified, verifying]` 格式。Swift 属性修正 Go `Verifing` 的拼写，原始编码仍保留。
+- Go 单个事件解析使用 UseNumber，但事件列表解析经过 float64；Swift 两者均保留数字精度。新增 fixture 明确展示列表通知金额的差异。
+- 已知字段遵循 Go 对 ASCII 字段名的 SimpleFold 匹配，包括 `ſ` 与 `s`、`K` 与 `k`；不采用会把 `ß` 展开为 `ss` 的完整大小写转换。多个键同时匹配同一已知字段时抛错；未知字段的不同大小写形式均保留。Go 则可能按输入顺序覆盖已知字段。
+- `MerkleProofResponse` 和 `CrossStatesProofResponse` 只表示服务端返回的证明数据；不宣称执行了证明验证、认证 state root 或节点共识。
+
+模型 fixtures 共 46 组（26 组 Go 接受、20 组 Go 拒绝），来自固定输入运行锁定 SDK 的查询解析函数；未连接节点。测试同时比较 Go 属性预期并验证 Swift 未丢失输入中的未知字段和精度。

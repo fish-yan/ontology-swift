@@ -2501,7 +2501,9 @@
     "kind": "type",
     "name": "SmartContactEvent",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "SmartContractEvent",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2509,7 +2511,9 @@
     "kind": "type",
     "name": "NotifyEventInfo",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ContractNotification",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2517,7 +2521,9 @@
     "kind": "type",
     "name": "SmartContractEventLog",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ContractLog",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2525,7 +2531,9 @@
     "kind": "type",
     "name": "MerkleProof",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MerkleProofResponse",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2533,7 +2541,9 @@
     "kind": "type",
     "name": "BlockTxHashes",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "BlockTransactionHashes",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2549,7 +2559,9 @@
     "kind": "type",
     "name": "MemPoolTxState",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MempoolTransactionState",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2557,7 +2569,9 @@
     "kind": "type",
     "name": "MemPoolTxStateItem",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MempoolStateItem",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -2565,7 +2579,9 @@
     "kind": "type",
     "name": "MemPoolTxCount",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MempoolTransactionCount",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "common/define.go",
@@ -5485,7 +5501,9 @@
     "kind": "function",
     "name": "GetSmartContractEvent",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "SmartContractEvent.decodeOptional(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5493,7 +5511,9 @@
     "kind": "function",
     "name": "GetSmartContractEventLog",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ContractLog.decodeOptional(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5501,7 +5521,9 @@
     "kind": "function",
     "name": "GetSmartContactEvents",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "SmartContractEvent.decodeList(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5517,7 +5539,9 @@
     "kind": "function",
     "name": "GetMerkleProof",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MerkleProofResponse.init(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5525,7 +5549,9 @@
     "kind": "function",
     "name": "GetCrossStatesProof",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CrossStatesProofResponse.init(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5541,7 +5567,9 @@
     "kind": "function",
     "name": "GetBlockTxHashes",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "BlockTransactionHashes.init(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5549,7 +5577,9 @@
     "kind": "function",
     "name": "GetMemPoolTxState",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MempoolTransactionState.init(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
@@ -5557,7 +5587,9 @@
     "kind": "function",
     "name": "GetMemPoolTxCount",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "MempoolTransactionCount.init(json:limits:)",
+    "test": "chainResultModelsMatchPinnedGoParsers"
   },
   {
     "file": "utils/api.go",
