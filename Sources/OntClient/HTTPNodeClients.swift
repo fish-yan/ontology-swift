@@ -21,10 +21,8 @@ public struct RPCClient: Sendable {
         guard !method.isEmpty else { throw HTTPClientError.invalidEnvelope }
         let id: String
         if let requestID { id = requestID } else { id = await identifiers.next() }
-        let value = JSONValue.object([
-            "jsonrpc": .string("2.0"), "id": .string(id), "method": .string(method), "params": .array(parameters),
-        ])
-        let body = try value.encoded(limits: jsonLimits(bytes: limits.maximumRequestBytes))
+        let body = try RPCRequest(id: id, method: method, parameters: parameters).encoded(
+            limits: jsonLimits(bytes: limits.maximumRequestBytes))
         guard body.count <= limits.maximumRequestBytes else { throw HTTPClientError.requestTooLarge }
         try Task.checkCancellation()
         let response = try await transport.send(
@@ -33,7 +31,8 @@ public struct RPCClient: Sendable {
         guard let returnedID = try nodeField("id", in: envelope), returnedID == .string(id) else {
             throw HTTPClientError.mismatchedRequestID
         }
-        return try nodeResult(envelope, limits: limits)
+        let decoded = try RPCResponse(jsonValue: .object(envelope))
+        return try nodeResult(code: decoded.errorCode, message: decoded.message, result: decoded.result, limits: limits)
     }
 }
 
@@ -58,11 +57,8 @@ public struct RESTClient: Sendable {
     /// Matches Go RestfulReq's capitalized field names, including Type: 0.
     public func submit(serializedTransaction: Data, preExecute: Bool) async throws -> JSONValue {
         guard serializedTransaction.count <= 1024 * 1024 else { throw HTTPClientError.requestTooLarge }
-        let value = JSONValue.object([
-            "Action": .string("sendrawtransaction"), "Version": .string("1.0.0"),
-            "Type": .number(JSONNumber(integer: 0)), "Data": .string(Hex.encode(serializedTransaction)),
-        ])
-        let body = try value.encoded(limits: jsonLimits(bytes: limits.maximumRequestBytes))
+        let body = try RESTRequest(data: Hex.encode(serializedTransaction)).encoded(
+            limits: jsonLimits(bytes: limits.maximumRequestBytes))
         return try await perform(
             method: .post, path: ["api", "v1", "transaction"], query: preExecute ? ["preExec": "1"] : nil, body: body)
     }
@@ -103,12 +99,8 @@ public struct RESTClient: Sendable {
         let response = try await transport.send(
             HTTPRequest(url: url, method: method, body: body, timeout: limits.timeout))
         let fields = try decodeNodeResponse(response, limits: limits)
-        for name in ["action", "version"] {
-            if let value = try nodeField(name, in: fields), value != .null, value.stringValue == nil {
-                throw HTTPClientError.invalidEnvelope
-            }
-        }
-        return try nodeResult(fields, limits: limits)
+        let decoded = try RESTResponse(jsonValue: .object(fields))
+        return try nodeResult(code: decoded.errorCode, message: decoded.message, result: decoded.result, limits: limits)
     }
 }
 
@@ -140,25 +132,16 @@ private func decodeNodeResponse(_ response: HTTPResponse, limits: HTTPClientLimi
 
 /// Go matches response struct fields case-insensitively. Reject ambiguous aliases.
 private func nodeField(_ name: String, in fields: [String: JSONValue]) throws -> JSONValue? {
-    let keys = fields.keys.filter { $0.lowercased() == name }
-    guard keys.count <= 1 else { throw HTTPClientError.invalidEnvelope }
-    return keys.first.flatMap { fields[$0] }
+    try HTTPEnvelopeFields(.object(fields)).value(name)
 }
 
-private func nodeResult(_ fields: [String: JSONValue], limits: HTTPClientLimits) throws -> JSONValue {
-    // Missing result must not be silently interpreted as a successful JSON null.
-    let resultValue = try nodeField("result", in: fields)
-    let errorValue = try nodeField("error", in: fields) ?? .null
-    let error = errorValue == .null ? .number(JSONNumber(integer: 0)) : errorValue
-    let code = try error.integer(Int64.self)
-    let descValue = try nodeField("desc", in: fields) ?? .null
-    let descriptionValue = descValue == .null ? .string("") : descValue
-    guard let description = descriptionValue.stringValue else { throw HTTPClientError.invalidEnvelope }
+private func nodeResult(code: Int64, message: String, result: JSONValue?, limits: HTTPClientLimits) throws -> JSONValue
+{
     guard code == 0 else {
         throw HTTPClientError.remote(
-            code: code, description: description,
-            result: try (resultValue ?? .null).encoded(limits: jsonLimits(bytes: limits.maximumResponseBytes)))
+            code: code, description: message,
+            result: try (result ?? .null).encoded(limits: jsonLimits(bytes: limits.maximumResponseBytes)))
     }
-    guard let resultValue else { throw HTTPClientError.invalidEnvelope }
-    return resultValue
+    guard let result else { throw HTTPClientError.invalidEnvelope }
+    return result
 }

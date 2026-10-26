@@ -57,6 +57,7 @@ jobs:
       - name: Complete stages 0–4 compatibility gate
         working-directory: ont-sdk
         env:
+          ONT_HTTP_PROTOCOL_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-protocol.json
           ONT_OEP4_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-oep4.json
           ONT_NATIVE_TOKEN_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-native-tokens.json
           ONT_NATIVE_QUERY_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-native-queries.json
@@ -75,6 +76,7 @@ jobs:
           name: compatibility-${{ matrix.runner }}
           include-hidden-files: true
           path: |
+            ont-sdk/.tools/swift-http-protocol.json
             ont-sdk/.tools/swift-oep4.json
             ont-sdk/.tools/swift-native-tokens.json
             ont-sdk/.tools/swift-native-queries.json

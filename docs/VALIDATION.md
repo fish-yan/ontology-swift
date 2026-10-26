@@ -405,3 +405,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 共享文件职责复核见 stage5-api-responsibilities.json：43 项 WS 声明归阶段 7，7 项 Layer2 声明归阶段 9；4 项已实现的 ONT/ONG 类型或原生网络声明归阶段 5。每项保留原归属及理由，不删除算法/接口；另显式保留六项后续 aggregate capability，避免 nominal SDK 类型映射掩盖未来服务缺口。
 - 阶段 5 仍有 55 项公开 RPC/REST 常量和封包类型待完整表示/核对，不以现有业务路径通过代替公开协议声明验收；阶段 5 未验收，未进入阶段 6。新增 SDK-EXAMPLES.md，并更新 README 当前状态。
 - 本轮未新增真实 Keychain、真机、iOS 16 runtime、真实节点/资产或远端 CI 证据。既有模拟器 Keychain 证据维持原边界；整个 SDK 与最终发布仍未完成。
+
+
+## 阶段 5：公开 HTTP 协议声明闭合（2026-10-27，阶段未验收）
+
+- 新增 RPCMethod/RESTRoute（各 24 case）、NodeProtocol 版本及发送 action，对应 51 个 Go 公开值。typed RPC/REST 调用复用原传输，完整测试全部路径、无参数 trailing slash、动态段转义和 base/query 覆盖规则，不实际调用治理或节点操作。
+- 新增 RPCRequest/RPCResponse/RESTRequest/RESTResponse 并接入实际 HTTP 编解码。保持 Go 字段名、REST 大写请求/Type:0、零值与 nullable Params；Result 保留缺失和显式 null 的区别。encoded/jsonValue 留原 JSON 和未知字段，protocolJSONValue 生成 Go Marshal 已知投影。实际网络仍要求 object、匹配 RPC ID 和成功结果字段，远端错误/取消/上限/无重试语义保留。
+- HTTPEnvelopeFields 使用 Go ASCII 字段的 Unicode SimpleFold（long s/Kelvin），修复原 HTTP 层仅 lowercased 时无法匹配这些合法别名的问题；重复已知别名拒绝。公共模型同步 throws、跨边界 Sendable，无不安全并发标注。
+- Go httpprotocol 工具实际编解码四种公共结构体，导出 51 个值和 69 个记录，Go 接受 37/Swift 接受 33；四项差异均为重复别名拒绝。RPCRequest.Params 有一条默认 interface{} float64 精度差异，fixture 明确保留 defaultGoJSON，并另用 UseNumber 得到无损比较投影，未冒称默认 Go 能保留这些数字。Swift 实际结果全部交回 Go 检查值、投影和完整原始 JSON 回转。
+- 最终完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-protocol-gate.log`：主包报告 123 项（122 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；既有 HTTP/typed client/VM/native/OEP4 及新协议的全部固定/实际输出 Go 核验、严格格式检查、两个当前 Xcode generic iOS Simulator 构建通过。自有代码无编译/并发警告，仅上游 BigInt 清单既有诊断。
+- CI 新增 ONT_HTTP_PROTOCOL_RECORDS 与归档，--after-stage4 本地复用路径见 `.tools/stage5-protocol-ci-path.log`。独立 AST 重建/比较通过，全部 770 声明身份、46 个原 Go 测试和阶段 4 的 23 项已验收映射保留。新增 55 项映射，累计 467/770；阶段 5 的 188 项声明映射全部闭合。
+- 阶段 5 仍未验收：下一步需统一完整阶段门禁/职责审计及当前模拟器运行边界核对，不以声明数闭合替代运行验收，未进入阶段 6。iOS 16 runtime、真机、真实节点/资产、远端 CI 和最终发布检查继续待完成。当前两个 generic 构建不冒充本轮 iOS HTTP 运行证据。

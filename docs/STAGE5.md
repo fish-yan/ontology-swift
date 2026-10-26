@@ -1,6 +1,6 @@
 # 阶段 5：网络与常用合约（进行中）
 
-阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 当前服务聚合已实现，公开协议声明闭合及最终阶段验收仍待完成，不能将当前增量视为阶段 5 验收。
+阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 当前服务聚合已实现，公开协议声明已闭合，完整本机阶段验收仍待完成，不能将当前增量视为阶段 5 验收。
 
 ## HTTP 配置与传输
 
@@ -34,7 +34,7 @@ bash Tools/verify-http-clients.sh
 
 门禁创建独立回环服务，退出时只停止自己的 PID，保留日志；运行完整主包/扩展测试、Go 固定/实际输出比较、格式和两个 generic iOS Simulator 构建。CI 先运行阶段 0–4 统一门禁，再用 --after-stage4 复用其实际输出，只补跑真实 URLSession 测试，避免重复高开销 KDF。
 
-累计 133 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 412/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。阶段 4 历史审计中的 SDK 网络聚合三项已实现；凭证及 Layer2 三项继续按阶段 8/9 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
+累计 188 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 467/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。阶段 4 历史审计中的 SDK 网络聚合三项已实现；凭证及 Layer2 三项继续按阶段 8/9 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
 
 当前没有真实区块链节点、网络共识、交易广播、iOS HTTP runtime 或真机结果。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。完整阶段 5 和最终发布门槛不变。
 
@@ -160,4 +160,17 @@ native/neoVM/wasmVM/ont/ong/nativeToken/oep4 工厂传递同一 node 和编码�
 
 本轮按函数体和使用位置审计共享源文件，保留所有 770 个声明和 46 个原 Go 测试：43 项 WebSocket 工厂/协议/timing 归阶段 7，7 项 Layer2 类型/键/查询/IAVL 验证归阶段 9；4 项资产类型/原生网络声明从原文件级阶段 6 归入阶段 5。后者功能早已在原生服务中实现。完整身份、原归属、原因与后续能力记录见 stage5-api-responsibilities.json，没有丢弃算法或接口。
 
-阶段 5 当前仍有 55 项 client/define.go 的 RPC/REST 常量与公开封包类型未闭合映射；原始调用/封包 codec 的行为测试已有，但仍需完整公开协议表示及逐项验证。没有把这些项当作无用声明移除，阶段 5 保持未验收。Go nodeclient 的广播路径本轮改为通过原 NewOntologySdk/SetDefaultClient/SendTransaction 代理，151 条冻结结果及 Swift 反验仍保持一致。
+上轮列出的 55 项 client/define.go RPC/REST 常量与公开封包类型现已完整表示并逐项验证；阶段 5 的 188 项声明映射全部闭合。完整本机阶段验收尚待统一审计及运行证据，保持未验收，不直接进入阶段 6。Go nodeclient 的广播路径本轮改为通过原 NewOntologySdk/SetDefaultClient/SendTransaction 代理，151 条冻结结果及 Swift 反验仍保持一致。
+
+
+## 公开 HTTP 协议表示
+
+RPCMethod 与 RESTRoute 各 24 个 case 完整保留 Go client/define.go 的公开操作/路径值，包括 Go 没有额外 convenience helper 的余额、出块时间、治理请求等常量；NodeProtocol 保存两种版本值，REST 的 sendrawtransaction action 复用 RPCMethod.sendTransaction。RPCClient.call(RPCMethod) 与 RESTClient.get(RESTRoute, arguments:query:) 仍使用原有取消、超时、资源限制与单次派发，不直接访问节点。REST 参数按独立段转义，前缀 route 的末尾斜线在有参数时由参数替换，无参数时保留，base query 规则不变。
+
+RPCRequest/RPCResponse/RESTRequest/RESTResponse 是 Sendable JSONModel。请求默认版本和 REST 大写字段/Type:0 接入现有客户端编码，实际响应通过公开模型解码；RPC ID 检查仍在响应模型之前，成功响应缺少 result 继续拒绝，远端错误仍保留原 result。字段匹配使用 Go 对 ASCII 字段的 Unicode SimpleFold，含 long s/Kelvin 等价字符，歧义别名拒绝。
+
+独立模型按 Go 普通结构体零值规则接受 null/missing；RPC params 区分 nil 与 []，response.result 区分缺失与显式 null。jsonValue/encoded 保留原 JSON（含未知字段、大小写与任意精度数字）；protocolJSONValue 生成 Go Marshal 对应的已知字段投影，缺省 RawMessage 编为 null。网络层仍要求响应是 object，不把独立 DTO 的零值规则当作成功响应。
+
+http-protocol.json 由 Go 公共常量和四种结构体实际 encoding/json 编解码导出 51 个值、69 个边界输入。Go 接受 37、Swift 接受 33；四项差异是重复 case-fold 别名的严格拒绝。RPCRequest.params 的标准 Go interface{} 解码会先转 float64，fixture 同时保留 defaultGoJSON 和明确使用 UseNumber 的无损 projection；Swift 与后者核对，额外原行为不被覆盖。响应 RawMessage 仍保留 Go 原数字。
+
+Swift 逐项实际走全部 enum/route 的本地注入传输（包括有/无动态段、斜线/query/特殊字符），比较封包原始回转和已知投影，再将 51 个值/69 个实际结果交回 Go。追加测试覆盖构造器、nil/[]、missing/null、Int64.min/max、远端错误 Unicode 字段与 UInt64.max 结果，以及原有全部 HTTP/SDK 回归。没有实际调用治理请求、发送资产或访问区块链节点。

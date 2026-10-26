@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 5,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: immutable network/current-contract SDK aggregate implemented; protocol declaration closure and phase 5 acceptance pending",
+  "status": "all phase 5 declaration mappings closed; complete phase acceptance audit and runtime boundary verification pending",
   "implementedSDKAPIs": [
     {
       "file": "client/rpc.go",
@@ -801,6 +801,336 @@
       "name": "OntologySdk.SendTransaction",
       "swift": "OntologySDK.broadcast(_:) / broadcastUnverified(_:)",
       "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_VERSION",
+      "swift": "RPCMethod.version",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_TRANSACTION",
+      "swift": "RPCMethod.transaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_SEND_TRANSACTION",
+      "swift": "RPCMethod.sendTransaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK",
+      "swift": "RPCMethod.block",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_COUNT",
+      "swift": "RPCMethod.blockCount",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_HASH",
+      "swift": "RPCMethod.blockHash",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CURRENT_BLOCK_HASH",
+      "swift": "RPCMethod.currentBlockHash",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_ONT_BALANCE",
+      "swift": "RPCMethod.balance",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_SMART_CONTRACT_EVENT",
+      "swift": "RPCMethod.smartContractEvent",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_STORAGE",
+      "swift": "RPCMethod.storage",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_SMART_CONTRACT",
+      "swift": "RPCMethod.smartContract",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_GENERATE_BLOCK_TIME",
+      "swift": "RPCMethod.generateBlockTime",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_MERKLE_PROOF",
+      "swift": "RPCMethod.merkleProof",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CROSS_STATES_PROOF",
+      "swift": "RPCMethod.crossStatesProof",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CROSS_CHAIN_MSG",
+      "swift": "RPCMethod.crossChainMessage",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_NETWORK_ID",
+      "swift": "RPCMethod.networkID",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_MEM_POOL_TX_COUNT",
+      "swift": "RPCMethod.mempoolTransactionCount",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_MEM_POOL_TX_STATE",
+      "swift": "RPCMethod.mempoolTransactionState",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_TX_HASH_BY_HEIGHT",
+      "swift": "RPCMethod.blockTransactionsByHeight",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_HEIGHT_BY_TX_HASH",
+      "swift": "RPCMethod.blockHeightByTransaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "SEND_EMERGENCY_GOV_REQ",
+      "swift": "RPCMethod.emergencyGovernance",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLOCK_ROOT_WITH_NEW_TX_ROOT",
+      "swift": "RPCMethod.blockRootWithNewTransactionRoot",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_STORE_PROOF",
+      "swift": "RPCMethod.storeProof",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CROSS_STATES_LEAF_HASHES",
+      "swift": "RPCMethod.crossStatesLeafHashes",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_GEN_BLK_TIME",
+      "swift": "RESTRoute.generateBlockTime",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_CONN_COUNT",
+      "swift": "RESTRoute.connectionCount",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_TXS_BY_HEIGHT",
+      "swift": "RESTRoute.blockTransactionsByHeight",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_BY_HEIGHT",
+      "swift": "RESTRoute.blockByHeight",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_BY_HASH",
+      "swift": "RESTRoute.blockByHash",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_HEIGHT",
+      "swift": "RESTRoute.blockHeight",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_HASH",
+      "swift": "RESTRoute.blockHash",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_TX",
+      "swift": "RESTRoute.transaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_STORAGE",
+      "swift": "RESTRoute.storage",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BALANCE",
+      "swift": "RESTRoute.balance",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_CONTRACT_STATE",
+      "swift": "RESTRoute.contractState",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_SMTCOCE_EVT_TXS",
+      "swift": "RESTRoute.eventsByBlockHeight",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_SMTCOCE_EVTS",
+      "swift": "RESTRoute.eventsByTransaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_HGT_BY_TXHASH",
+      "swift": "RESTRoute.blockHeightByTransaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_MERKLE_PROOF",
+      "swift": "RESTRoute.merkleProof",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_GAS_PRICE",
+      "swift": "RESTRoute.gasPrice",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_ALLOWANCE",
+      "swift": "RESTRoute.allowance",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_UNBOUNDONG",
+      "swift": "RESTRoute.unboundONG",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_MEMPOOL_TXCOUNT",
+      "swift": "RESTRoute.mempoolTransactionCount",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_MEMPOOL_TXSTATE",
+      "swift": "RESTRoute.mempoolTransactionState",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_VERSION",
+      "swift": "RESTRoute.version",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_NETWORK_ID",
+      "swift": "RESTRoute.networkID",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "POST_RAW_TX",
+      "swift": "RESTRoute.submitTransaction",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_STORE_PROOF",
+      "swift": "RESTRoute.storeProof",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "JSON_RPC_VERSION",
+      "swift": "NodeProtocol.rpcVersion",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "REST_VERSION",
+      "swift": "NodeProtocol.restVersion",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "ACTION_SEND_RAW_TRANSACTION",
+      "swift": "RPCMethod.sendTransaction.rawValue",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "JsonRpcRequest",
+      "swift": "RPCRequest",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "JsonRpcResponse",
+      "swift": "RPCResponse",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RestfulReq",
+      "swift": "RESTRequest",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RestfulResp",
+      "swift": "RESTResponse",
+      "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
     }
   ]
 }

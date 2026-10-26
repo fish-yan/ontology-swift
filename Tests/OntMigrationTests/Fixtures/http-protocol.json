@@ -1,0 +1,871 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "actual client/define.go exported constants and standard encoding/json decoding/marshalling of public envelope structs; UseNumber projection explicitly avoids default Go interface{} float loss, defaultGoJSON retains original behavior; deterministic additional boundaries, no node or signing",
+  "constants": [
+    {
+      "goName": "RPC_GET_VERSION",
+      "kind": "rpc",
+      "swiftCase": "version",
+      "value": "getversion"
+    },
+    {
+      "goName": "RPC_GET_TRANSACTION",
+      "kind": "rpc",
+      "swiftCase": "transaction",
+      "value": "getrawtransaction"
+    },
+    {
+      "goName": "RPC_SEND_TRANSACTION",
+      "kind": "rpc",
+      "swiftCase": "sendTransaction",
+      "value": "sendrawtransaction"
+    },
+    {
+      "goName": "RPC_GET_BLOCK",
+      "kind": "rpc",
+      "swiftCase": "block",
+      "value": "getblock"
+    },
+    {
+      "goName": "RPC_GET_BLOCK_COUNT",
+      "kind": "rpc",
+      "swiftCase": "blockCount",
+      "value": "getblockcount"
+    },
+    {
+      "goName": "RPC_GET_BLOCK_HASH",
+      "kind": "rpc",
+      "swiftCase": "blockHash",
+      "value": "getblockhash"
+    },
+    {
+      "goName": "RPC_GET_CURRENT_BLOCK_HASH",
+      "kind": "rpc",
+      "swiftCase": "currentBlockHash",
+      "value": "getbestblockhash"
+    },
+    {
+      "goName": "RPC_GET_ONT_BALANCE",
+      "kind": "rpc",
+      "swiftCase": "balance",
+      "value": "getbalance"
+    },
+    {
+      "goName": "RPC_GET_SMART_CONTRACT_EVENT",
+      "kind": "rpc",
+      "swiftCase": "smartContractEvent",
+      "value": "getsmartcodeevent"
+    },
+    {
+      "goName": "RPC_GET_STORAGE",
+      "kind": "rpc",
+      "swiftCase": "storage",
+      "value": "getstorage"
+    },
+    {
+      "goName": "RPC_GET_SMART_CONTRACT",
+      "kind": "rpc",
+      "swiftCase": "smartContract",
+      "value": "getcontractstate"
+    },
+    {
+      "goName": "RPC_GET_GENERATE_BLOCK_TIME",
+      "kind": "rpc",
+      "swiftCase": "generateBlockTime",
+      "value": "getgenerateblocktime"
+    },
+    {
+      "goName": "RPC_GET_MERKLE_PROOF",
+      "kind": "rpc",
+      "swiftCase": "merkleProof",
+      "value": "getmerkleproof"
+    },
+    {
+      "goName": "RPC_GET_CROSS_STATES_PROOF",
+      "kind": "rpc",
+      "swiftCase": "crossStatesProof",
+      "value": "getcrossstatesproof"
+    },
+    {
+      "goName": "RPC_GET_CROSS_CHAIN_MSG",
+      "kind": "rpc",
+      "swiftCase": "crossChainMessage",
+      "value": "getcrosschainmsg"
+    },
+    {
+      "goName": "RPC_GET_NETWORK_ID",
+      "kind": "rpc",
+      "swiftCase": "networkID",
+      "value": "getnetworkid"
+    },
+    {
+      "goName": "RPC_GET_MEM_POOL_TX_COUNT",
+      "kind": "rpc",
+      "swiftCase": "mempoolTransactionCount",
+      "value": "getmempooltxcount"
+    },
+    {
+      "goName": "RPC_GET_MEM_POOL_TX_STATE",
+      "kind": "rpc",
+      "swiftCase": "mempoolTransactionState",
+      "value": "getmempooltxstate"
+    },
+    {
+      "goName": "RPC_GET_BLOCK_TX_HASH_BY_HEIGHT",
+      "kind": "rpc",
+      "swiftCase": "blockTransactionsByHeight",
+      "value": "getblocktxsbyheight"
+    },
+    {
+      "goName": "RPC_GET_BLOCK_HEIGHT_BY_TX_HASH",
+      "kind": "rpc",
+      "swiftCase": "blockHeightByTransaction",
+      "value": "getblockheightbytxhash"
+    },
+    {
+      "goName": "SEND_EMERGENCY_GOV_REQ",
+      "kind": "rpc",
+      "swiftCase": "emergencyGovernance",
+      "value": "sendemergencygovreq"
+    },
+    {
+      "goName": "GET_BLOCK_ROOT_WITH_NEW_TX_ROOT",
+      "kind": "rpc",
+      "swiftCase": "blockRootWithNewTransactionRoot",
+      "value": "getblockrootwithnewtxroot"
+    },
+    {
+      "goName": "RPC_STORE_PROOF",
+      "kind": "rpc",
+      "swiftCase": "storeProof",
+      "value": "getstoreproof"
+    },
+    {
+      "goName": "RPC_GET_CROSS_STATES_LEAF_HASHES",
+      "kind": "rpc",
+      "swiftCase": "crossStatesLeafHashes",
+      "value": "getcrossstatesleafhashes"
+    },
+    {
+      "goName": "GET_GEN_BLK_TIME",
+      "kind": "rest",
+      "swiftCase": "generateBlockTime",
+      "value": "/api/v1/node/generateblocktime"
+    },
+    {
+      "goName": "GET_CONN_COUNT",
+      "kind": "rest",
+      "swiftCase": "connectionCount",
+      "value": "/api/v1/node/connectioncount"
+    },
+    {
+      "goName": "GET_BLK_TXS_BY_HEIGHT",
+      "kind": "rest",
+      "swiftCase": "blockTransactionsByHeight",
+      "value": "/api/v1/block/transactions/height/"
+    },
+    {
+      "goName": "GET_BLK_BY_HEIGHT",
+      "kind": "rest",
+      "swiftCase": "blockByHeight",
+      "value": "/api/v1/block/details/height/"
+    },
+    {
+      "goName": "GET_BLK_BY_HASH",
+      "kind": "rest",
+      "swiftCase": "blockByHash",
+      "value": "/api/v1/block/details/hash/"
+    },
+    {
+      "goName": "GET_BLK_HEIGHT",
+      "kind": "rest",
+      "swiftCase": "blockHeight",
+      "value": "/api/v1/block/height"
+    },
+    {
+      "goName": "GET_BLK_HASH",
+      "kind": "rest",
+      "swiftCase": "blockHash",
+      "value": "/api/v1/block/hash/"
+    },
+    {
+      "goName": "GET_TX",
+      "kind": "rest",
+      "swiftCase": "transaction",
+      "value": "/api/v1/transaction/"
+    },
+    {
+      "goName": "GET_STORAGE",
+      "kind": "rest",
+      "swiftCase": "storage",
+      "value": "/api/v1/storage/"
+    },
+    {
+      "goName": "GET_BALANCE",
+      "kind": "rest",
+      "swiftCase": "balance",
+      "value": "/api/v1/balance/"
+    },
+    {
+      "goName": "GET_CONTRACT_STATE",
+      "kind": "rest",
+      "swiftCase": "contractState",
+      "value": "/api/v1/contract/"
+    },
+    {
+      "goName": "GET_SMTCOCE_EVT_TXS",
+      "kind": "rest",
+      "swiftCase": "eventsByBlockHeight",
+      "value": "/api/v1/smartcode/event/transactions/"
+    },
+    {
+      "goName": "GET_SMTCOCE_EVTS",
+      "kind": "rest",
+      "swiftCase": "eventsByTransaction",
+      "value": "/api/v1/smartcode/event/txhash/"
+    },
+    {
+      "goName": "GET_BLK_HGT_BY_TXHASH",
+      "kind": "rest",
+      "swiftCase": "blockHeightByTransaction",
+      "value": "/api/v1/block/height/txhash/"
+    },
+    {
+      "goName": "GET_MERKLE_PROOF",
+      "kind": "rest",
+      "swiftCase": "merkleProof",
+      "value": "/api/v1/merkleproof/"
+    },
+    {
+      "goName": "GET_GAS_PRICE",
+      "kind": "rest",
+      "swiftCase": "gasPrice",
+      "value": "/api/v1/gasprice"
+    },
+    {
+      "goName": "GET_ALLOWANCE",
+      "kind": "rest",
+      "swiftCase": "allowance",
+      "value": "/api/v1/allowance/"
+    },
+    {
+      "goName": "GET_UNBOUNDONG",
+      "kind": "rest",
+      "swiftCase": "unboundONG",
+      "value": "/api/v1/unboundong/"
+    },
+    {
+      "goName": "GET_MEMPOOL_TXCOUNT",
+      "kind": "rest",
+      "swiftCase": "mempoolTransactionCount",
+      "value": "/api/v1/mempool/txcount"
+    },
+    {
+      "goName": "GET_MEMPOOL_TXSTATE",
+      "kind": "rest",
+      "swiftCase": "mempoolTransactionState",
+      "value": "/api/v1/mempool/txstate/"
+    },
+    {
+      "goName": "GET_VERSION",
+      "kind": "rest",
+      "swiftCase": "version",
+      "value": "/api/v1/version"
+    },
+    {
+      "goName": "GET_NETWORK_ID",
+      "kind": "rest",
+      "swiftCase": "networkID",
+      "value": "/api/v1/networkid"
+    },
+    {
+      "goName": "POST_RAW_TX",
+      "kind": "rest",
+      "swiftCase": "submitTransaction",
+      "value": "/api/v1/transaction"
+    },
+    {
+      "goName": "GET_STORE_PROOF",
+      "kind": "rest",
+      "swiftCase": "storeProof",
+      "value": "/api/v1/storeproof/"
+    },
+    {
+      "goName": "JSON_RPC_VERSION",
+      "kind": "version",
+      "swiftCase": "rpcVersion",
+      "value": "2.0"
+    },
+    {
+      "goName": "REST_VERSION",
+      "kind": "version",
+      "swiftCase": "restVersion",
+      "value": "1.0.0"
+    },
+    {
+      "goName": "ACTION_SEND_RAW_TRANSACTION",
+      "kind": "action",
+      "swiftCase": "sendTransaction",
+      "value": "sendrawtransaction"
+    }
+  ],
+  "records": [
+    {
+      "id": "rpcRequest-0",
+      "kind": "rpcRequest",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}"
+    },
+    {
+      "id": "rpcRequest-1",
+      "kind": "rpcRequest",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}"
+    },
+    {
+      "id": "rpcRequest-2",
+      "kind": "rpcRequest",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-3",
+      "kind": "rpcRequest",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-4",
+      "kind": "rpcRequest",
+      "inputJSON": "true",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-5",
+      "kind": "rpcRequest",
+      "inputJSON": "\"x\"",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-6",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"future\":{\"n\":18446744073709551615},\"Future\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}"
+    },
+    {
+      "id": "rpcRequest-7",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"id\":null,\"jsonrpc\":null,\"method\":null,\"params\":null,\"Action\":null,\"Version\":null,\"Type\":null,\"Data\":null,\"Error\":null,\"Desc\":null,\"Result\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":null}"
+    },
+    {
+      "id": "rpcRequest-8",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"id\":\"x\",\"jsonrpc\":\"2.0\",\"method\":\"custom\",\"params\":[],\"Action\":\"custom\",\"Version\":\"v\",\"Type\":-9223372036854775808,\"Data\":\"ff\",\"Error\":-9223372036854775808,\"Desc\":\"msg\",\"Result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"2.0\",\"id\":\"x\",\"method\":\"custom\",\"params\":[]}",
+      "defaultGoJSON": "{\"jsonrpc\":\"2.0\",\"id\":\"x\",\"method\":\"custom\",\"params\":[]}"
+    },
+    {
+      "id": "rpcRequest-9",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"ID\":\"x\",\"JSONRPC\":\"2.0\",\"METHOD\":\"custom\",\"PARAMſ\":[1],\"ACTION\":\"custom\",\"VERSION\":\"v\",\"TYPE\":1,\"DATA\":\"ff\",\"ERROR\":1,\"DEſC\":\"fold\",\"RESULT\":true}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"2.0\",\"id\":\"x\",\"method\":\"custom\",\"params\":[1]}",
+      "defaultGoJSON": "{\"jsonrpc\":\"2.0\",\"id\":\"x\",\"method\":\"custom\",\"params\":[1]}"
+    },
+    {
+      "id": "rpcResponse-10",
+      "kind": "rpcResponse",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}"
+    },
+    {
+      "id": "rpcResponse-11",
+      "kind": "rpcResponse",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}"
+    },
+    {
+      "id": "rpcResponse-12",
+      "kind": "rpcResponse",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-13",
+      "kind": "rpcResponse",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-14",
+      "kind": "rpcResponse",
+      "inputJSON": "true",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-15",
+      "kind": "rpcResponse",
+      "inputJSON": "\"x\"",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-16",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"future\":{\"n\":18446744073709551615},\"Future\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}"
+    },
+    {
+      "id": "rpcResponse-17",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"id\":null,\"jsonrpc\":null,\"method\":null,\"params\":null,\"Action\":null,\"Version\":null,\"Type\":null,\"Data\":null,\"Error\":null,\"Desc\":null,\"Result\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}"
+    },
+    {
+      "id": "rpcResponse-18",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"id\":\"x\",\"jsonrpc\":\"2.0\",\"method\":\"custom\",\"params\":[],\"Action\":\"custom\",\"Version\":\"v\",\"Type\":-9223372036854775808,\"Data\":\"ff\",\"Error\":-9223372036854775808,\"Desc\":\"msg\",\"Result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"x\",\"error\":-9223372036854775808,\"desc\":\"msg\",\"result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789}}",
+      "defaultGoJSON": "{\"id\":\"x\",\"error\":-9223372036854775808,\"desc\":\"msg\",\"result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789}}"
+    },
+    {
+      "id": "rpcResponse-19",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"ID\":\"x\",\"JSONRPC\":\"2.0\",\"METHOD\":\"custom\",\"PARAMſ\":[1],\"ACTION\":\"custom\",\"VERSION\":\"v\",\"TYPE\":1,\"DATA\":\"ff\",\"ERROR\":1,\"DEſC\":\"fold\",\"RESULT\":true}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"x\",\"error\":1,\"desc\":\"fold\",\"result\":true}",
+      "defaultGoJSON": "{\"id\":\"x\",\"error\":1,\"desc\":\"fold\",\"result\":true}"
+    },
+    {
+      "id": "restRequest-20",
+      "kind": "restRequest",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}",
+      "defaultGoJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}"
+    },
+    {
+      "id": "restRequest-21",
+      "kind": "restRequest",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}",
+      "defaultGoJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}"
+    },
+    {
+      "id": "restRequest-22",
+      "kind": "restRequest",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-23",
+      "kind": "restRequest",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-24",
+      "kind": "restRequest",
+      "inputJSON": "true",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-25",
+      "kind": "restRequest",
+      "inputJSON": "\"x\"",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-26",
+      "kind": "restRequest",
+      "inputJSON": "{\"future\":{\"n\":18446744073709551615},\"Future\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}",
+      "defaultGoJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}"
+    },
+    {
+      "id": "restRequest-27",
+      "kind": "restRequest",
+      "inputJSON": "{\"id\":null,\"jsonrpc\":null,\"method\":null,\"params\":null,\"Action\":null,\"Version\":null,\"Type\":null,\"Data\":null,\"Error\":null,\"Desc\":null,\"Result\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}",
+      "defaultGoJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}"
+    },
+    {
+      "id": "restRequest-28",
+      "kind": "restRequest",
+      "inputJSON": "{\"id\":\"x\",\"jsonrpc\":\"2.0\",\"method\":\"custom\",\"params\":[],\"Action\":\"custom\",\"Version\":\"v\",\"Type\":-9223372036854775808,\"Data\":\"ff\",\"Error\":-9223372036854775808,\"Desc\":\"msg\",\"Result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"custom\",\"Version\":\"v\",\"Type\":-9223372036854775808,\"Data\":\"ff\"}",
+      "defaultGoJSON": "{\"Action\":\"custom\",\"Version\":\"v\",\"Type\":-9223372036854775808,\"Data\":\"ff\"}"
+    },
+    {
+      "id": "restRequest-29",
+      "kind": "restRequest",
+      "inputJSON": "{\"ID\":\"x\",\"JSONRPC\":\"2.0\",\"METHOD\":\"custom\",\"PARAMſ\":[1],\"ACTION\":\"custom\",\"VERSION\":\"v\",\"TYPE\":1,\"DATA\":\"ff\",\"ERROR\":1,\"DEſC\":\"fold\",\"RESULT\":true}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"custom\",\"Version\":\"v\",\"Type\":1,\"Data\":\"ff\"}",
+      "defaultGoJSON": "{\"Action\":\"custom\",\"Version\":\"v\",\"Type\":1,\"Data\":\"ff\"}"
+    },
+    {
+      "id": "restResponse-30",
+      "kind": "restResponse",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-31",
+      "kind": "restResponse",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-32",
+      "kind": "restResponse",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-33",
+      "kind": "restResponse",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-34",
+      "kind": "restResponse",
+      "inputJSON": "true",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-35",
+      "kind": "restResponse",
+      "inputJSON": "\"x\"",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-36",
+      "kind": "restResponse",
+      "inputJSON": "{\"future\":{\"n\":18446744073709551615},\"Future\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-37",
+      "kind": "restResponse",
+      "inputJSON": "{\"id\":null,\"jsonrpc\":null,\"method\":null,\"params\":null,\"Action\":null,\"Version\":null,\"Type\":null,\"Data\":null,\"Error\":null,\"Desc\":null,\"Result\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-38",
+      "kind": "restResponse",
+      "inputJSON": "{\"id\":\"x\",\"jsonrpc\":\"2.0\",\"method\":\"custom\",\"params\":[],\"Action\":\"custom\",\"Version\":\"v\",\"Type\":-9223372036854775808,\"Data\":\"ff\",\"Error\":-9223372036854775808,\"Desc\":\"msg\",\"Result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"custom\",\"result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789},\"error\":-9223372036854775808,\"desc\":\"msg\",\"version\":\"v\"}",
+      "defaultGoJSON": "{\"action\":\"custom\",\"result\":{\"large\":18446744073709551615,\"fraction\":1.234567890123456789},\"error\":-9223372036854775808,\"desc\":\"msg\",\"version\":\"v\"}"
+    },
+    {
+      "id": "restResponse-39",
+      "kind": "restResponse",
+      "inputJSON": "{\"ID\":\"x\",\"JSONRPC\":\"2.0\",\"METHOD\":\"custom\",\"PARAMſ\":[1],\"ACTION\":\"custom\",\"VERSION\":\"v\",\"TYPE\":1,\"DATA\":\"ff\",\"ERROR\":1,\"DEſC\":\"fold\",\"RESULT\":true}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"custom\",\"result\":true,\"error\":1,\"desc\":\"fold\",\"version\":\"v\"}",
+      "defaultGoJSON": "{\"action\":\"custom\",\"result\":true,\"error\":1,\"desc\":\"fold\",\"version\":\"v\"}"
+    },
+    {
+      "id": "rpcRequest-40",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"params\":[]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":[]}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":[]}"
+    },
+    {
+      "id": "rpcRequest-41",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"params\":[null,true,\"a\",18446744073709551615,1.234567890123456789,{\"future\":123456789012345678901234567890}]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":[null,true,\"a\",18446744073709551615,1.234567890123456789,{\"future\":123456789012345678901234567890}]}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":[null,true,\"a\",18446744073709552000,1.2345678901234567,{\"future\":1.2345678901234568e+29}]}"
+    },
+    {
+      "id": "rpcRequest-42",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"params\":{}}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-43",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"id\":3}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-44",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"method\":[]}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcRequest-45",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"jsonrpc\":true}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-46",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"result\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":null}"
+    },
+    {
+      "id": "rpcResponse-47",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"result\":[null,18446744073709551615]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":[null,18446744073709551615]}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"\",\"result\":[null,18446744073709551615]}"
+    },
+    {
+      "id": "rpcResponse-48",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"error\":9223372036854775807}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"id\":\"\",\"error\":9223372036854775807,\"desc\":\"\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":9223372036854775807,\"desc\":\"\",\"result\":null}"
+    },
+    {
+      "id": "rpcResponse-49",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"error\":9223372036854775808}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-50",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"error\":1.0}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-51",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"desc\":4}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-52",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"error\":{},\"result\":1}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "rpcResponse-53",
+      "kind": "rpcResponse",
+      "inputJSON": "{\"desc\":\"fold\",\"deſc\":\"ambiguous\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "projectionJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"ambiguous\",\"result\":null}",
+      "defaultGoJSON": "{\"id\":\"\",\"error\":0,\"desc\":\"ambiguous\",\"result\":null}"
+    },
+    {
+      "id": "restResponse-54",
+      "kind": "restResponse",
+      "inputJSON": "{\"result\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-55",
+      "kind": "restResponse",
+      "inputJSON": "{\"result\":[null,18446744073709551615]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":[null,18446744073709551615],\"error\":0,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":[null,18446744073709551615],\"error\":0,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-56",
+      "kind": "restResponse",
+      "inputJSON": "{\"error\":9223372036854775807}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":9223372036854775807,\"desc\":\"\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":9223372036854775807,\"desc\":\"\",\"version\":\"\"}"
+    },
+    {
+      "id": "restResponse-57",
+      "kind": "restResponse",
+      "inputJSON": "{\"error\":9223372036854775808}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-58",
+      "kind": "restResponse",
+      "inputJSON": "{\"error\":1.0}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-59",
+      "kind": "restResponse",
+      "inputJSON": "{\"desc\":4}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-60",
+      "kind": "restResponse",
+      "inputJSON": "{\"error\":{},\"result\":1}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restResponse-61",
+      "kind": "restResponse",
+      "inputJSON": "{\"desc\":\"fold\",\"deſc\":\"ambiguous\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "projectionJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"ambiguous\",\"version\":\"\"}",
+      "defaultGoJSON": "{\"action\":\"\",\"result\":null,\"error\":0,\"desc\":\"ambiguous\",\"version\":\"\"}"
+    },
+    {
+      "id": "restRequest-62",
+      "kind": "restRequest",
+      "inputJSON": "{\"Type\":9223372036854775807}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "projectionJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":9223372036854775807,\"Data\":\"\"}",
+      "defaultGoJSON": "{\"Action\":\"\",\"Version\":\"\",\"Type\":9223372036854775807,\"Data\":\"\"}"
+    },
+    {
+      "id": "restRequest-63",
+      "kind": "restRequest",
+      "inputJSON": "{\"type\":9223372036854775808}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-64",
+      "kind": "restRequest",
+      "inputJSON": "{\"Type\":1e0}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-65",
+      "kind": "restRequest",
+      "inputJSON": "{\"Action\":3}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-66",
+      "kind": "restRequest",
+      "inputJSON": "{\"Data\":[]}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "restRequest-67",
+      "kind": "restRequest",
+      "inputJSON": "{\"action\":\"a\",\"Action\":\"b\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "projectionJSON": "{\"Action\":\"b\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}",
+      "defaultGoJSON": "{\"Action\":\"b\",\"Version\":\"\",\"Type\":0,\"Data\":\"\"}"
+    },
+    {
+      "id": "rpcRequest-68",
+      "kind": "rpcRequest",
+      "inputJSON": "{\"params\":[],\"PARAMſ\":[1]}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "projectionJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":[1]}",
+      "defaultGoJSON": "{\"jsonrpc\":\"\",\"id\":\"\",\"method\":\"\",\"params\":[1]}"
+    }
+  ]
+}

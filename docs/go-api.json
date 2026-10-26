@@ -1567,7 +1567,9 @@
     "kind": "const",
     "name": "RPC_GET_VERSION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.version",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1575,7 +1577,9 @@
     "kind": "const",
     "name": "RPC_GET_TRANSACTION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.transaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1583,7 +1587,9 @@
     "kind": "const",
     "name": "RPC_SEND_TRANSACTION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.sendTransaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1591,7 +1597,9 @@
     "kind": "const",
     "name": "RPC_GET_BLOCK",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.block",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1599,7 +1607,9 @@
     "kind": "const",
     "name": "RPC_GET_BLOCK_COUNT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.blockCount",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1607,7 +1617,9 @@
     "kind": "const",
     "name": "RPC_GET_BLOCK_HASH",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.blockHash",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1615,7 +1627,9 @@
     "kind": "const",
     "name": "RPC_GET_CURRENT_BLOCK_HASH",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.currentBlockHash",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1623,7 +1637,9 @@
     "kind": "const",
     "name": "RPC_GET_ONT_BALANCE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.balance",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1631,7 +1647,9 @@
     "kind": "const",
     "name": "RPC_GET_SMART_CONTRACT_EVENT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.smartContractEvent",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1639,7 +1657,9 @@
     "kind": "const",
     "name": "RPC_GET_STORAGE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.storage",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1647,7 +1667,9 @@
     "kind": "const",
     "name": "RPC_GET_SMART_CONTRACT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.smartContract",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1655,7 +1677,9 @@
     "kind": "const",
     "name": "RPC_GET_GENERATE_BLOCK_TIME",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.generateBlockTime",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1663,7 +1687,9 @@
     "kind": "const",
     "name": "RPC_GET_MERKLE_PROOF",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.merkleProof",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1671,7 +1697,9 @@
     "kind": "const",
     "name": "RPC_GET_CROSS_STATES_PROOF",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.crossStatesProof",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1679,7 +1707,9 @@
     "kind": "const",
     "name": "RPC_GET_CROSS_CHAIN_MSG",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.crossChainMessage",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1687,7 +1717,9 @@
     "kind": "const",
     "name": "RPC_GET_NETWORK_ID",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.networkID",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1695,7 +1727,9 @@
     "kind": "const",
     "name": "RPC_GET_MEM_POOL_TX_COUNT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.mempoolTransactionCount",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1703,7 +1737,9 @@
     "kind": "const",
     "name": "RPC_GET_MEM_POOL_TX_STATE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.mempoolTransactionState",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1711,7 +1747,9 @@
     "kind": "const",
     "name": "RPC_GET_BLOCK_TX_HASH_BY_HEIGHT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.blockTransactionsByHeight",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1719,7 +1757,9 @@
     "kind": "const",
     "name": "RPC_GET_BLOCK_HEIGHT_BY_TX_HASH",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.blockHeightByTransaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1727,7 +1767,9 @@
     "kind": "const",
     "name": "SEND_EMERGENCY_GOV_REQ",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.emergencyGovernance",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1735,7 +1777,9 @@
     "kind": "const",
     "name": "GET_BLOCK_ROOT_WITH_NEW_TX_ROOT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.blockRootWithNewTransactionRoot",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1743,7 +1787,9 @@
     "kind": "const",
     "name": "RPC_STORE_PROOF",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.storeProof",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1751,7 +1797,9 @@
     "kind": "const",
     "name": "RPC_GET_CROSS_STATES_LEAF_HASHES",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.crossStatesLeafHashes",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1759,7 +1807,9 @@
     "kind": "const",
     "name": "JSON_RPC_VERSION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeProtocol.rpcVersion",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1767,7 +1817,9 @@
     "kind": "type",
     "name": "JsonRpcRequest",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCRequest",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1775,7 +1827,9 @@
     "kind": "type",
     "name": "JsonRpcResponse",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCResponse",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1783,7 +1837,9 @@
     "kind": "const",
     "name": "GET_GEN_BLK_TIME",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.generateBlockTime",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1791,7 +1847,9 @@
     "kind": "const",
     "name": "GET_CONN_COUNT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.connectionCount",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1799,7 +1857,9 @@
     "kind": "const",
     "name": "GET_BLK_TXS_BY_HEIGHT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.blockTransactionsByHeight",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1807,7 +1867,9 @@
     "kind": "const",
     "name": "GET_BLK_BY_HEIGHT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.blockByHeight",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1815,7 +1877,9 @@
     "kind": "const",
     "name": "GET_BLK_BY_HASH",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.blockByHash",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1823,7 +1887,9 @@
     "kind": "const",
     "name": "GET_BLK_HEIGHT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.blockHeight",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1831,7 +1897,9 @@
     "kind": "const",
     "name": "GET_BLK_HASH",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.blockHash",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1839,7 +1907,9 @@
     "kind": "const",
     "name": "GET_TX",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.transaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1847,7 +1917,9 @@
     "kind": "const",
     "name": "GET_STORAGE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.storage",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1855,7 +1927,9 @@
     "kind": "const",
     "name": "GET_BALANCE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.balance",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1863,7 +1937,9 @@
     "kind": "const",
     "name": "GET_CONTRACT_STATE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.contractState",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1871,7 +1947,9 @@
     "kind": "const",
     "name": "GET_SMTCOCE_EVT_TXS",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.eventsByBlockHeight",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1879,7 +1957,9 @@
     "kind": "const",
     "name": "GET_SMTCOCE_EVTS",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.eventsByTransaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1887,7 +1967,9 @@
     "kind": "const",
     "name": "GET_BLK_HGT_BY_TXHASH",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.blockHeightByTransaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1895,7 +1977,9 @@
     "kind": "const",
     "name": "GET_MERKLE_PROOF",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.merkleProof",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1903,7 +1987,9 @@
     "kind": "const",
     "name": "GET_GAS_PRICE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.gasPrice",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1911,7 +1997,9 @@
     "kind": "const",
     "name": "GET_ALLOWANCE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.allowance",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1919,7 +2007,9 @@
     "kind": "const",
     "name": "GET_UNBOUNDONG",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.unboundONG",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1927,7 +2017,9 @@
     "kind": "const",
     "name": "GET_MEMPOOL_TXCOUNT",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.mempoolTransactionCount",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1935,7 +2027,9 @@
     "kind": "const",
     "name": "GET_MEMPOOL_TXSTATE",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.mempoolTransactionState",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1943,7 +2037,9 @@
     "kind": "const",
     "name": "GET_VERSION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.version",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1951,7 +2047,9 @@
     "kind": "const",
     "name": "GET_NETWORK_ID",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.networkID",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1959,7 +2057,9 @@
     "kind": "const",
     "name": "POST_RAW_TX",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.submitTransaction",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1967,7 +2067,9 @@
     "kind": "const",
     "name": "GET_STORE_PROOF",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRoute.storeProof",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1975,7 +2077,9 @@
     "kind": "const",
     "name": "ACTION_SEND_RAW_TRANSACTION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RPCMethod.sendTransaction.rawValue",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1983,7 +2087,9 @@
     "kind": "const",
     "name": "REST_VERSION",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeProtocol.restVersion",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1991,7 +2097,9 @@
     "kind": "type",
     "name": "RestfulReq",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTRequest",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",
@@ -1999,7 +2107,9 @@
     "kind": "type",
     "name": "RestfulResp",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "RESTResponse",
+    "test": "httpProtocolConstantsAndPublicEnvelopesMatchGo; publicEnvelopeConstructionKeepsPresenceAndNetworkRejections; httpQueriesAndEnvelopesMatchPinnedGoCaptures"
   },
   {
     "file": "client/define.go",

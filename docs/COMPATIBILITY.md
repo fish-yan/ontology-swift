@@ -222,3 +222,10 @@ Go MultiSignTransferFrom 确实构造 approve，Swift 改为 transferFrom；fixt
 OntologySDK 用显式不可变 backend 配置取代 Go 的 ClientMgr 可变 RPC 优先级与 fallback。rpcClient/restClient 对当前 backend 类型返回可选值；切换 backend 产生新 SDK 并共享同一 WalletRepository actor。不会因复制 SDK 创建竞争的 Keychain owner。钱包使用既有仓库 API，而非 Go 文件路径；不注入仓库时网络服务仍可独立使用。
 
 当前 SDK 聚合网络与已实现的 common contracts；ONT ID/管理、凭证和 Layer2 服务组合仍是原阶段 6/8/9 的待办，记录于 stage5-api-responsibilities.json，不以 nominal SDK 类型映射掩盖这些缺口。所有 770 个声明继续保留；WS/Layer2 共享文件归属按行为修正，没有删减最终范围。
+
+
+## HTTP 公开协议值与封包（阶段 5 进行中）
+
+51 个 RPC/REST 值完整映射为 RPCMethod、RESTRoute、NodeProtocol 与发送 action；四种公开封包类型保留零值、nullable Params、可选 Result 及任意精度 JSON。encoded 返回原 JSON，含未知字段；protocolJSONValue 返回 Go 结构体 Marshal 对应已知字段投影。独立 DTO 接受 null 不代表网络成功：实际客户端仍要求 object、成功 result 和匹配 RPC ID。
+
+四项 Go 允许的重复大小写/Unicode 别名在 Swift 拒绝；其余已知字段匹配遵循 Go 的 ASCII SimpleFold，包括 long s。标准 Go JsonRpcRequest.Params 解码为 interface{} 会丢大数精度，fixture 同时记录原始 defaultGoJSON 和 UseNumber 无损投影，Swift 不复刻浮点损失。REST prefix 路由末尾斜线和段转义均逐项核对，不通过拼接用户字符串构造 URL。
