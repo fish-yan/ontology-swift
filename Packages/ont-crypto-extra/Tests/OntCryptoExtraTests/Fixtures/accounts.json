@@ -1,0 +1,1144 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "records": [
+    {
+      "id": "P224-GCM",
+      "native": false,
+      "privateHex": "12010000000000000000000000000000000000000000000000000000000102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qSWqCIF1xQkWHtdh7FeNBMo=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-224\"},\"label\":\"账户 P224-GCM\",\"publicKey\":\"120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21\",\"signatureScheme\":\"SHA224withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P224-CTR",
+      "native": false,
+      "privateHex": "12010000000000000000000000000000000000000000000000000000000102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Nw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-224\"},\"label\":\"账户 P224-CTR\",\"publicKey\":\"120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21\",\"signatureScheme\":\"SHA224withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P256-GCM",
+      "native": true,
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"},\"label\":\"账户 P256-GCM\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P256-CTR",
+      "native": true,
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"3g==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-256\"},\"label\":\"账户 P256-CTR\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P256-GCM-DK32",
+      "native": true,
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 32
+      },
+      "accountJSON": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"4U7apd3SfanCyjN7Ckt7e3k=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"},\"label\":\"账户 P256-GCM-DK32\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P384-GCM",
+      "native": true,
+      "privateHex": "120300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qTwAohfmXU+HunjoAV5Rxt4=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-384\"},\"label\":\"账户 P384-GCM\",\"publicKey\":\"120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7\",\"signatureScheme\":\"SHA384withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P384-CTR",
+      "native": true,
+      "privateHex": "120300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"1A==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-384\"},\"label\":\"账户 P384-CTR\",\"publicKey\":\"120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7\",\"signatureScheme\":\"SHA384withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P521-GCM",
+      "native": true,
+      "privateHex": "12040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qRTtsDn1tiY9U+/Jx6vbnPg=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-521\"},\"label\":\"账户 P521-GCM\",\"publicKey\":\"12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66\",\"signatureScheme\":\"SHA512withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "P521-CTR",
+      "native": true,
+      "privateHex": "12040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Iw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-521\"},\"label\":\"账户 P521-CTR\",\"publicKey\":\"12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66\",\"signatureScheme\":\"SHA512withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "secp256k1-GCM",
+      "native": true,
+      "privateHex": "120500000000000000000000000000000000000000000000000000000000000000010279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXvZG9kG/2PtTbyVWBOqrqw=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"secp256k1\"},\"label\":\"账户 secp256k1-GCM\",\"publicKey\":\"12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "secp256k1-CTR",
+      "native": true,
+      "privateHex": "120500000000000000000000000000000000000000000000000000000000000000010279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"tw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"secp256k1\"},\"label\":\"账户 secp256k1-CTR\",\"publicKey\":\"12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "SM2-GCM",
+      "native": false,
+      "privateHex": "131400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qWJhuI5gAQnIehPGMfTD3qM=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"},\"label\":\"账户 SM2-GCM\",\"publicKey\":\"13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SM3withSM2\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "SM2-CTR",
+      "native": false,
+      "privateHex": "131400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"jw==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"sm2p256v1\"},\"label\":\"账户 SM2-CTR\",\"publicKey\":\"13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SM3withSM2\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "Ed25519-GCM",
+      "native": true,
+      "privateHex": "1419000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qAsgttzwXip7IJSL2SLD0qI0c7YGI/BkHdHX6F92J1eavHw/RX6DQRDyqKiOrCVLr1gQFRj9yjJkvc7OuKggRGgytkatKzjke2lnhf6ZInQ=\",\"algorithm\":\"Ed25519\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"label\":\"账户 Ed25519-GCM\",\"publicKey\":\"141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\",\"signatureScheme\":\"SHA512withEdDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "Ed25519-CTR",
+      "native": true,
+      "privateHex": "1419000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"zFdIFtfd6O2D3YOh8l03o9gGYPBwtSoI1EFK3ir9nI4f5SicHfLi9/3uZEbk3WA8qfL2Ldkh+7sDT02zJ5HeJw==\",\"algorithm\":\"Ed25519\",\"label\":\"账户 Ed25519-CTR\",\"publicKey\":\"141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\",\"signatureScheme\":\"SHA512withEdDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "SM2-P256-GCM",
+      "native": true,
+      "privateHex": "13020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qa1sAn9fP3MJpYmYc3Np83I=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"},\"label\":\"账户 SM2-P256-GCM\",\"publicKey\":\"1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "SM2-P256-CTR",
+      "native": true,
+      "privateHex": "13020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"nQ==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"P-256\"},\"label\":\"账户 SM2-P256-CTR\",\"publicKey\":\"1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "ECDSA-SM2-GCM",
+      "native": false,
+      "privateHex": "121400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXmvVlxulNS7WHVzStGLEzA=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"},\"label\":\"账户 ECDSA-SM2-GCM\",\"publicKey\":\"12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    },
+    {
+      "id": "ECDSA-SM2-CTR",
+      "native": false,
+      "privateHex": "121400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "accountJSON": "{\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Dg==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"sm2p256v1\"},\"label\":\"账户 ECDSA-SM2-CTR\",\"publicKey\":\"12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SHA256withECDSA\",\"isDefault\":false,\"lock\":true}"
+    }
+  ],
+  "curves": [
+    {
+      "algorithm": 0,
+      "curve": 1,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 2,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 3,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 4,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 5,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 20,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 25,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 0,
+      "curve": 255,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 18,
+      "curve": 1,
+      "go": true,
+      "expected": true
+    },
+    {
+      "algorithm": 18,
+      "curve": 2,
+      "go": true,
+      "expected": true
+    },
+    {
+      "algorithm": 18,
+      "curve": 3,
+      "go": true,
+      "expected": true
+    },
+    {
+      "algorithm": 18,
+      "curve": 4,
+      "go": true,
+      "expected": true
+    },
+    {
+      "algorithm": 18,
+      "curve": 5,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 18,
+      "curve": 20,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 18,
+      "curve": 25,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 18,
+      "curve": 255,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 1,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 2,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 3,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 4,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 5,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 20,
+      "go": true,
+      "expected": true
+    },
+    {
+      "algorithm": 19,
+      "curve": 25,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 19,
+      "curve": 255,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 1,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 2,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 3,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 4,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 5,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 20,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 20,
+      "curve": 25,
+      "go": true,
+      "expected": true
+    },
+    {
+      "algorithm": 20,
+      "curve": 255,
+      "go": false,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 1,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 2,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 3,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 4,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 5,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 20,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 25,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 21,
+      "curve": 255,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 1,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 2,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 3,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 4,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 5,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 20,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 25,
+      "go": true,
+      "expected": false
+    },
+    {
+      "algorithm": 255,
+      "curve": 255,
+      "go": true,
+      "expected": false
+    }
+  ],
+  "schemes": [
+    {
+      "algorithm": 0,
+      "scheme": 0,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 1,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 2,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 3,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 4,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 5,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 6,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 7,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 8,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 9,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 10,
+      "valid": false
+    },
+    {
+      "algorithm": 0,
+      "scheme": 11,
+      "valid": false
+    },
+    {
+      "algorithm": 18,
+      "scheme": 0,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 1,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 2,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 3,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 4,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 5,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 6,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 7,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 8,
+      "valid": true
+    },
+    {
+      "algorithm": 18,
+      "scheme": 9,
+      "valid": false
+    },
+    {
+      "algorithm": 18,
+      "scheme": 10,
+      "valid": false
+    },
+    {
+      "algorithm": 18,
+      "scheme": 11,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 0,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 1,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 2,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 3,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 4,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 5,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 6,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 7,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 8,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 9,
+      "valid": true
+    },
+    {
+      "algorithm": 19,
+      "scheme": 10,
+      "valid": false
+    },
+    {
+      "algorithm": 19,
+      "scheme": 11,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 0,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 1,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 2,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 3,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 4,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 5,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 6,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 7,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 8,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 9,
+      "valid": false
+    },
+    {
+      "algorithm": 20,
+      "scheme": 10,
+      "valid": true
+    },
+    {
+      "algorithm": 20,
+      "scheme": 11,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 0,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 1,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 2,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 3,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 4,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 5,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 6,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 7,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 8,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 9,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 10,
+      "valid": false
+    },
+    {
+      "algorithm": 21,
+      "scheme": 11,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 0,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 1,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 2,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 3,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 4,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 5,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 6,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 7,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 8,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 9,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 10,
+      "valid": false
+    },
+    {
+      "algorithm": 255,
+      "scheme": 11,
+      "valid": false
+    }
+  ],
+  "names": [
+    {
+      "algorithm": 0,
+      "name": "unknown key type"
+    },
+    {
+      "algorithm": 18,
+      "name": "ECDSA"
+    },
+    {
+      "algorithm": 19,
+      "name": "SM2"
+    },
+    {
+      "algorithm": 20,
+      "name": "Ed25519"
+    },
+    {
+      "algorithm": 21,
+      "name": "unknown key type"
+    },
+    {
+      "algorithm": 255,
+      "name": "unknown key type"
+    }
+  ],
+  "prefixes": [
+    {
+      "inputHex": "0001",
+      "name": ""
+    },
+    {
+      "inputHex": "0002",
+      "name": ""
+    },
+    {
+      "inputHex": "0003",
+      "name": ""
+    },
+    {
+      "inputHex": "0004",
+      "name": ""
+    },
+    {
+      "inputHex": "0005",
+      "name": ""
+    },
+    {
+      "inputHex": "0014",
+      "name": ""
+    },
+    {
+      "inputHex": "0019",
+      "name": ""
+    },
+    {
+      "inputHex": "00ff",
+      "name": ""
+    },
+    {
+      "inputHex": "1201",
+      "name": "P-224"
+    },
+    {
+      "inputHex": "1202",
+      "name": "P-256"
+    },
+    {
+      "inputHex": "1203",
+      "name": "P-384"
+    },
+    {
+      "inputHex": "1204",
+      "name": "P-521"
+    },
+    {
+      "inputHex": "1205",
+      "name": "secp256k1"
+    },
+    {
+      "inputHex": "1214",
+      "name": "sm2p256v1"
+    },
+    {
+      "inputHex": "1219",
+      "name": ""
+    },
+    {
+      "inputHex": "12ff",
+      "name": ""
+    },
+    {
+      "inputHex": "1301",
+      "name": "P-224"
+    },
+    {
+      "inputHex": "1302",
+      "name": "P-256"
+    },
+    {
+      "inputHex": "1303",
+      "name": "P-384"
+    },
+    {
+      "inputHex": "1304",
+      "name": "P-521"
+    },
+    {
+      "inputHex": "1305",
+      "name": "secp256k1"
+    },
+    {
+      "inputHex": "1314",
+      "name": "sm2p256v1"
+    },
+    {
+      "inputHex": "1319",
+      "name": ""
+    },
+    {
+      "inputHex": "13ff",
+      "name": ""
+    },
+    {
+      "inputHex": "1401",
+      "name": ""
+    },
+    {
+      "inputHex": "1402",
+      "name": ""
+    },
+    {
+      "inputHex": "1403",
+      "name": ""
+    },
+    {
+      "inputHex": "1404",
+      "name": ""
+    },
+    {
+      "inputHex": "1405",
+      "name": ""
+    },
+    {
+      "inputHex": "1414",
+      "name": ""
+    },
+    {
+      "inputHex": "1419",
+      "name": "ed25519"
+    },
+    {
+      "inputHex": "14ff",
+      "name": ""
+    },
+    {
+      "inputHex": "1501",
+      "name": ""
+    },
+    {
+      "inputHex": "1502",
+      "name": ""
+    },
+    {
+      "inputHex": "1503",
+      "name": ""
+    },
+    {
+      "inputHex": "1504",
+      "name": ""
+    },
+    {
+      "inputHex": "1505",
+      "name": ""
+    },
+    {
+      "inputHex": "1514",
+      "name": ""
+    },
+    {
+      "inputHex": "1519",
+      "name": ""
+    },
+    {
+      "inputHex": "15ff",
+      "name": ""
+    },
+    {
+      "inputHex": "ff01",
+      "name": ""
+    },
+    {
+      "inputHex": "ff02",
+      "name": ""
+    },
+    {
+      "inputHex": "ff03",
+      "name": ""
+    },
+    {
+      "inputHex": "ff04",
+      "name": ""
+    },
+    {
+      "inputHex": "ff05",
+      "name": ""
+    },
+    {
+      "inputHex": "ff14",
+      "name": ""
+    },
+    {
+      "inputHex": "ff19",
+      "name": ""
+    },
+    {
+      "inputHex": "ffff",
+      "name": ""
+    },
+    {
+      "inputHex": "",
+      "name": ""
+    },
+    {
+      "inputHex": "02",
+      "name": ""
+    },
+    {
+      "inputHex": "0203",
+      "name": ""
+    },
+    {
+      "inputHex": "0303",
+      "name": ""
+    },
+    {
+      "inputHex": "0402",
+      "name": ""
+    }
+  ]
+}

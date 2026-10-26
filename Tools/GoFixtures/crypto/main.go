@@ -63,6 +63,16 @@ func check(err error) {
 }
 func decode(s string) []byte { b, e := hex.DecodeString(s); check(e); return b }
 
+func checkIdentity(sig *signature.Signature, record signatureVector) {
+	if record.Scheme != 9 {
+		return
+	}
+	actual, ok := sig.Value.(*signature.SM2Signature)
+	if !ok || hex.EncodeToString([]byte(actual.ID)) != record.IdentityHex {
+		panic("SM2 signature identity differs from metadata")
+	}
+}
+
 // EthereumPrivateKey embeds ecdsa.PrivateKey.Public, which returns the unwrapped
 // Go type. SDK Account stores the Ethereum wrapper separately; do the same here.
 func publicKey(key keypair.PrivateKey) keypair.PublicKey {
@@ -201,6 +211,7 @@ func main() {
 	verifyFixture := flag.Bool("verify-fixture", false, "verify frozen fixture without regenerating randomized signatures")
 	verifySwift := flag.String("verify-swift", "", "Swift signature records")
 	group := flag.String("group", "", "native or extra")
+	accountDefaults := flag.Bool("account-defaults", false, "verify Account.Sign records using its default SM2 identity")
 	flag.Parse()
 	if !*verifyFixture && *verifySwift == "" {
 		data, err := json.MarshalIndent(export(false), "", "  ")
@@ -249,6 +260,7 @@ func main() {
 			seen[record.Name] = true
 			sig, err := signature.Deserialize(decode(record.SignatureHex))
 			check(err)
+			checkIdentity(sig, record)
 			if byte(sig.Scheme) != record.Scheme || !signature.Verify(publicKey(private[record.KeyID]), decode(record.GoVerifyHex), sig) {
 				panic("invalid canonical signature")
 			}
@@ -280,11 +292,15 @@ func main() {
 		}
 		seen[record.Name] = true
 		original.SignatureHex = record.SignatureHex
+		if *accountDefaults && original.Scheme == 9 {
+			original.IdentityHex = ""
+		}
 		if !reflect.DeepEqual(original, record) {
 			panic("signature metadata differs from canonical fixture")
 		}
 		sig, err := signature.Deserialize(decode(record.SignatureHex))
 		check(err)
+		checkIdentity(sig, record)
 		if byte(sig.Scheme) != record.Scheme || !signature.Verify(publicKey(private[record.KeyID]), decode(record.GoVerifyHex), sig) {
 			panic("Swift signature rejected by Go")
 		}

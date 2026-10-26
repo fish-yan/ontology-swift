@@ -205,3 +205,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 本轮为密钥保护原语及交换数据实现，AccountData/钱包整合尚未完成，SDK 声明映射仍为 57 / 770。阶段 2 另有公开 HD 子派生、coin 目录与 helper 审计；未进入阶段 3。最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络没有新增验证。
 
 日志：`.tools/stage2-protection-gate.log`、`.tools/stage2-protection-regression.log`、`.tools/stage2-protection-final-tests.log`、`.tools/stage2-protection-final-ios.log`、`.tools/stage2-protection-final-extra-ios.log`，均退出码 0。
+
+## 阶段 2：Account / AccountData 整合（2026-10-27）
+
+- 实现软件 Account 的创建、导入、同步签名原语、async TransactionSigner、显式私钥导出及 KeySigner 适配；AccountData 的加密创建、导入/解密、身份绑定、metadata 更新、改密、参数关联及值复制。没有持久化、密码缓存、Keychain 或网络访问。
+- Go 验证 19 组实际 Swift 账户交换数据，覆盖既有 GCM/CTR、曲线及算法标签组合；11 个 Go 工厂方案的 Swift 新建账户可由 Go 解密并验签。179 个 helper 案例核对类型名、曲线、方案与旧编码前缀规则。原始 TestDecrypt 的非地址 AAD 仍由 keypair 保护格式测试覆盖，不将其冒充可用钱包账户。
+- 账户服务重用 82 个既有场景，Swift 验证冻结 Go 签名，并实际输出 45+37 个账户服务签名，Go 全部接受。SM2 账户服务沿用 Go 默认 ID，输出明确标记空 ID；底层自定义 ID 测试保持独立。Go 验证器新增实际 ID/metadata 绑定检查，账户专用模式仅改变默认 ID 期待。
+- 主包 51 项、扩展包 8 项测试通过。验证了错误密码、元数据地址/公钥不匹配、有效 GCM 密文对应其他私钥时拒绝恢复、标签/默认/lock 更新、未知扩展保留、参数和数据副本隔离、显式 key replacement，以及 signer 不要求私钥 getter。创建遵守 Go 限制，导入保留其他合法可恢复组合。
+- 修复 Go CheckKeyTypeCurve 对未知类型的默认 true、GetAccount 忽略公钥/地址元数据及 Clone 可变别名等遗漏；无效原始私钥或不可能签名组合提前报错。旧 GetCurveName 的 header-only 行为有独立兼容接口，typed curve.name 给出实际曲线。
+- `account.go` 全部 20 个导出声明均有映射（Signer 前已映射，其余本轮 19 个）；累计 76 / 770。阶段 2 仍需公开 HD 子派生、coin 目录、utils helper 和全量审计；没有进入阶段 3。
+- 基础阶段全量回归、源码/词表/依赖校验、AST 覆盖对比、原 base/extra Go 反向验签通过。两个包当前 Xcode generic iOS Simulator 构建通过，自有格式及 shell/diff 检查通过。未新增最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 或网络验证结果。
+
+本轮执行账户门禁的全部校验子步骤；最终测试由带账户导出环境变量的 `Tools/verify-stage1.sh` 完整回归承载，随后重新执行 Go 账户/工厂/签名核对。日志 `.tools/stage2-account-regression.log`、`.tools/stage2-account-extra-ios.log` 均退出码 0；`Tools/verify-accounts.sh` 已加入 CI。

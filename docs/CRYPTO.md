@@ -1,6 +1,6 @@
 # 阶段 2 Crypto API 状态
 
-状态：进行中。正式 native 和 OpenSSL 原语可用，不代表整个 Account、钱包或交易 API 已完成。
+状态：阶段 2 进行中。账户、加密账户交换模型及 native / OpenSSL 原语已实现；钱包和交易 API 尚未完成。
 
 ## 已实现与互通证据
 
@@ -50,7 +50,7 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 ## 剩余范围
 
 - BIP44 coin 常量目录映射、公开 HD 节点派生能力与完整覆盖审计。
-- 完整 Account / protected key / helper 映射和阶段 2 全量验收。
+- 其余 utils key/signature helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。
 
 当前仅按用户要求使用当前 Xcode 工具链验证；不提前开始阶段 3。
@@ -116,3 +116,27 @@ let restored = try ProtectedKey(json: json).decrypt(password: passwordData, para
 旧 CTR 没有认证标签。解密后会验证计算地址与保存地址一致，拒绝解出不同密钥的错误密码；改密时自动输出 GCM。短 plaintext 仍可能发生错误密码恰好解出相同密钥：公开 scalar-1 测试数据只有 1 字节 plaintext，密码 `[1]` 与原测试密码碰巧得到同一字节，已用 Go 独立确认并保留边界测试。地址核对不能为 CTR 提供完整密码认证。GCM 按 Go 允许任意 address AAD 标识；完整 Account/钱包层仍需校验账户公钥和地址元数据。
 
 `Tools/verify-protection.sh` 使用 20 组 Go 数据，包含原始 `keypair/encrypt_test.go TestDecrypt` 默认参数记录、全部支持的密钥曲线/标签、GCM/CTR、最短 scalar、Ed25519 64 字节和 DKLen=32。Go 导出器仅在离线测试进程替换随机源以固定 salt，并确认实际 salt；不修改 Go 对照库。Swift 固定 salt 入口为 internal，仅供测试使用。正式 API 的盐来自 Security 系统随机源。Go 会解析并解密实际 Swift 输出，按完整集合核对所有元数据和加密字节。
+
+## Account / AccountData
+
+`Account` 是显式持有软件密钥的不可变 TransactionSigner，提供 typed publicKey、address、scheme，同步 `signature(for:)` 与 async throws `sign(_:)`。`exportPrivateKey()` 仅属于这个软件账户类型，TransactionSigner 协议保持不要求私钥 getter。硬件/外部 signer 可独立实现该协议。Account 与 AccountData 的 Mirror 隐藏私钥和 provider context。
+
+```swift
+let account = try Account.generate() // ECDSA P256 / SHA256
+let signature = try await account.sign(.message(message))
+let parameters = try ScryptParameters()
+let data = try AccountData(protecting: account, password: passwordData, parameters: parameters)
+let restored = try data.account(password: passwordData)
+```
+
+`Account.generate(scheme:context:)` 保留 Go NewAccount 的方案到默认曲线映射；Go 工厂不支持的 Keccak/Ethereum 方案抛错。显式导入的 typed Ethereum 私钥仍能构造软件 Account，SigningInput 的原消息/已算摘要区分保持不变。`init(privateKeyBytes:scheme:)` 对应 Go 的 32 字节 P256 入口，并提前拒绝实际无法签名的方案/曲线组合。
+
+`AccountData` 保留原始 Go JSON 及未知字段，公开加密数据、公钥、地址、方案、标签、默认/锁定标记和 scrypt 参数。导入时校验 publicKey/descriptor/address/方案；解密后再次校验私钥实际公钥和地址，避免 Go GetAccount 忽略公钥/地址元数据的遗漏。参数在钱包根对象关联，调用方可显式指定；`withScryptParameters` 返回新值，和原数据不共享可变参数。
+
+创建使用 Go CheckKeyTypeCurve / CheckSigScheme 的约束；导入可恢复 Go 创建接口以外的合法加密组合，例如 ECDSA secp256k1、SM2 标签 P256 上的 ECDSA 签名。创建和导入不采用同一个白名单来删减恢复能力。锁定/默认标记作为数据保留，GetAccount 与 Go 一样不把 lock 标记当作密码认证。钱包的锁定及默认选择策略将在阶段 3 单独实现。
+
+`updating(...)`、`replacingProtectedKey(...)`、`withScryptParameters(...)` 使用 Swift 值语义替代 Go setter/Clone。更换加密数据不会让其未知字段覆盖账户公钥、方案或标签；未知顶层和 parameters 元数据仍保留。`reencrypted(...)` 先解密并绑定账户身份，再生成新密文和参数关联，失败保留原对象。没有保存文件或隐式访问 Keychain。
+
+`KeyAlgorithm.accountTypeName`、`KeyDescriptor.supportsAccountCreation`、`SignatureScheme.supportsAccountCreation` 和 `KeyCurve.legacyName(inPublicKeyEncoding:)` 映射 Go helper。修复 Go CheckKeyTypeCurve 对未知类型/不支持的 Ethereum 类型默认返回 true 的遗漏；具名 fixture 保留 Go 原结果和明确修正期待。legacyName 保留 Go 仅检查编码前缀的行为，包括 headerless P256 返回 nil；调用方需要真实曲线名时使用已验证 publicKey.descriptor.curve.name。
+
+`Tools/verify-accounts.sh` 检查完整 19 组加密账户、179 个 helper 案例及全部 11 个工厂方案；Go 解析/解密 Swift 输出，并验证工厂账户签名。另对 82 个既有签名场景调用账户接口，复核 Go 冻结签名并生成服务签名。Account.Sign 与 Go 一样使用默认 SM2 ID，这些输出显式标记空 ID，Go 验证器的 `-account-defaults` 模式只调整这个期待；底层自定义 ID 矩阵保持独立且完整。验证器现在同时检查实际签名内 ID 与 metadata，避免只核对标签而遗漏身份字段。

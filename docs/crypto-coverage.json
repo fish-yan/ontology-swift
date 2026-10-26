@@ -57,6 +57,120 @@
       "name": "Purpose",
       "swift": "HDPath.bip44Purpose",
       "test": "hdPathLimitsAndRareGoChildRules"
+    },
+    {
+      "file": "account.go",
+      "name": "Account",
+      "swift": "Account",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "NewAccountFromPrivateKey",
+      "swift": "Account.init(privateKeyBytes:scheme:)",
+      "test": "accountMetadataValidationAndValueCopies"
+    },
+    {
+      "file": "account.go",
+      "name": "NewAccount",
+      "swift": "Account.generate(scheme:context:)",
+      "test": "completeAccountDataAndFactoriesMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "Account.Sign",
+      "swift": "Account.sign(_:) / signature(for:).serialized",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "Account.GetPrivateKey",
+      "swift": "Account.exportPrivateKey()",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "Account.GetPublicKey",
+      "swift": "Account.publicKey",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "Account.GetSigScheme",
+      "swift": "Account.scheme",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData",
+      "swift": "AccountData",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "NewAccountData",
+      "swift": "AccountData.generate(descriptor:scheme:password:parameters:limits:context:)",
+      "test": "completeAccountDataAndFactoriesMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData.GetAccount",
+      "swift": "AccountData.account(password:limits:)",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData.GetScrypt",
+      "swift": "AccountData.scryptParameters",
+      "test": "accountMetadataValidationAndValueCopies"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData.SetScript",
+      "swift": "AccountData.withScryptParameters(_:)",
+      "test": "accountMetadataValidationAndValueCopies"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData.Clone",
+      "swift": "Swift value assignment and copy-on-write",
+      "test": "accountMetadataValidationAndValueCopies"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData.SetKeyPair",
+      "swift": "AccountData.replacingProtectedKey(_:)",
+      "test": "accountMetadataValidationAndValueCopies"
+    },
+    {
+      "file": "account.go",
+      "name": "AccountData.GetKeyPair",
+      "swift": "AccountData.protectedKey",
+      "test": "accountMetadataValidationAndValueCopies"
+    },
+    {
+      "file": "account.go",
+      "name": "GetKeyTypeString",
+      "swift": "KeyAlgorithm.accountTypeName",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "CheckKeyTypeCurve",
+      "swift": "KeyDescriptor.supportsAccountCreation",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "CheckSigScheme",
+      "swift": "SignatureScheme.supportsAccountCreation(algorithm:)",
+      "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "account.go",
+      "name": "GetCurveName",
+      "swift": "KeyCurve.legacyName(inPublicKeyEncoding:)",
+      "test": "accountDataAndHelpersMatchGo"
     }
   ],
   "protocolSupport": [
@@ -70,7 +184,8 @@
     "Default RIPEMD160 from unmodified release-pinned Bitcoin Core v28.0 primitive",
     "Single-key, contract, multisignature and bookkeeper addresses; exact Go algorithm/curve/X/Y public key ordering",
     "Source-pinned English BIP39 entropy/checksum/seed and P256 Nist256p1 HD private derivation; Go-compatible extended private/public serialization",
-    "Go ProtectedKey JSON, scrypt/AES-GCM encryption/decryption and reencryption, legacy CTR import with address validation"
+    "Go ProtectedKey JSON, scrypt/AES-GCM encryption/decryption and reencryption, legacy CTR import with address validation",
+    "Software Account async signer and AccountData with authenticated key/public/address binding, copy-on-write metadata updates and Go factory/helper semantics"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
@@ -90,12 +205,16 @@
     "mnemonicRecords": 12,
     "hdNodeRecords": 108,
     "protectionFixture": "Tests/OntMigrationTests/Fixtures/protection.json",
-    "protectedKeyRecords": 20
+    "protectedKeyRecords": 20,
+    "accountFixture": "Tests/OntMigrationTests/Fixtures/accounts.json",
+    "encryptedAccounts": 19,
+    "accountFactorySchemes": 11,
+    "accountHelperCases": 179
   },
   "remaining": [
-    "Complete Account and key/protected-key helper mappings and Go interop",
     "Stage 2 full acceptance; minimum compiler/runtime/device release checks",
     "BIP44 coin constant catalog mappings; full stage 2 coverage audit",
-    "Public HD node child derivation and verification"
+    "Public HD node child derivation and verification",
+    "Remaining utils key/signature helper mappings and final stage 2 audit"
   ]
 }

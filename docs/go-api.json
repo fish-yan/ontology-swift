@@ -15,7 +15,9 @@
     "kind": "type",
     "name": "Account",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -23,7 +25,9 @@
     "kind": "function",
     "name": "NewAccountFromPrivateKey",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account.init(privateKeyBytes:scheme:)",
+    "test": "accountMetadataValidationAndValueCopies"
   },
   {
     "file": "account.go",
@@ -31,7 +35,9 @@
     "kind": "function",
     "name": "NewAccount",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account.generate(scheme:context:)",
+    "test": "completeAccountDataAndFactoriesMatchGo"
   },
   {
     "file": "account.go",
@@ -39,7 +45,9 @@
     "kind": "function",
     "name": "Account.Sign",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account.sign(_:) / signature(for:).serialized",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -47,7 +55,9 @@
     "kind": "function",
     "name": "Account.GetPrivateKey",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account.exportPrivateKey()",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -55,7 +65,9 @@
     "kind": "function",
     "name": "Account.GetPublicKey",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account.publicKey",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -63,7 +75,9 @@
     "kind": "function",
     "name": "Account.GetSigScheme",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Account.scheme",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -71,7 +85,9 @@
     "kind": "type",
     "name": "AccountData",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -79,7 +95,9 @@
     "kind": "function",
     "name": "NewAccountData",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData.generate(descriptor:scheme:password:parameters:limits:context:)",
+    "test": "completeAccountDataAndFactoriesMatchGo"
   },
   {
     "file": "account.go",
@@ -87,7 +105,9 @@
     "kind": "function",
     "name": "AccountData.GetAccount",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData.account(password:limits:)",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -95,7 +115,9 @@
     "kind": "function",
     "name": "AccountData.GetScrypt",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData.scryptParameters",
+    "test": "accountMetadataValidationAndValueCopies"
   },
   {
     "file": "account.go",
@@ -103,7 +125,9 @@
     "kind": "function",
     "name": "AccountData.SetScript",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData.withScryptParameters(_:)",
+    "test": "accountMetadataValidationAndValueCopies"
   },
   {
     "file": "account.go",
@@ -111,7 +135,9 @@
     "kind": "function",
     "name": "AccountData.Clone",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Swift value assignment and copy-on-write",
+    "test": "accountMetadataValidationAndValueCopies"
   },
   {
     "file": "account.go",
@@ -119,7 +145,9 @@
     "kind": "function",
     "name": "AccountData.SetKeyPair",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData.replacingProtectedKey(_:)",
+    "test": "accountMetadataValidationAndValueCopies"
   },
   {
     "file": "account.go",
@@ -127,7 +155,9 @@
     "kind": "function",
     "name": "AccountData.GetKeyPair",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "AccountData.protectedKey",
+    "test": "accountMetadataValidationAndValueCopies"
   },
   {
     "file": "account.go",
@@ -135,7 +165,9 @@
     "kind": "function",
     "name": "GetKeyTypeString",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "KeyAlgorithm.accountTypeName",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -143,7 +175,9 @@
     "kind": "function",
     "name": "CheckKeyTypeCurve",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "KeyDescriptor.supportsAccountCreation",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -151,7 +185,9 @@
     "kind": "function",
     "name": "CheckSigScheme",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "SignatureScheme.supportsAccountCreation(algorithm:)",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "account.go",
@@ -159,7 +195,9 @@
     "kind": "function",
     "name": "GetCurveName",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "KeyCurve.legacyName(inPublicKeyEncoding:)",
+    "test": "accountDataAndHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",

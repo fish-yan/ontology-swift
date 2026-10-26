@@ -14,6 +14,7 @@ public enum CryptoError: Error, Equatable, Sendable {
     case invalidProtectedKey
     case invalidPassword
     case decryptionFailed
+    case invalidAccountMetadata
     case derivationDepthExceeded
     case invalidPrivateKey
     case invalidPublicKey

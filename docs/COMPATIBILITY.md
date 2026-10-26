@@ -22,6 +22,7 @@
 - Go SDK 的旧 mnemonic 派生入口仅拒绝空字符串，使用原字符串 UTF-8 与空 passphrase；Swift 的 `HDPrivateKey.ontology(goMnemonic:index:)` 保留该恢复行为。`Mnemonic` 为显式严格校验入口，拒绝错误校验和和非规范空白；不会将修改过的词组用于恢复。
 - Go BIP39 不进行 passphrase NFKD；Go 的 P256 BIP32 私钥 child 先对 IL+parent 取模而不因 IL>=N 跳过索引。Swift 保留这些派生规则；深度超过 255 时抛错，修复 Go 的 byte 回绕。扩展 key 的 xprv/xpub 前缀沿用 Go，不能据此前缀当作 secp256k1 节点。
 - 密钥保护的新加密拒绝空密码；Go Encrypt 可产生空密码数据，但其 Decrypt 明确拒绝空密码。旧 CTR 解密额外核对派生地址，修复 Go 对错误密码可能返回不同有效 scalar 的遗漏；CTR 无认证标签，短明文仍有密码碰撞边界，见 `CRYPTO.md`。GCM 保留 Go 的原地址字符串 AAD 规则。解密保留对非空 salt 的支持边界，资源预算拒绝后可明确调整，绝不静默修改 scrypt 参数。
+- AccountData 导入与解密会绑定实际公钥、地址、descriptor 和可签名方案，修复 Go GetAccount 只解密但忽略这些元数据的遗漏。新建数据遵循 Go 工厂限制，导入保留其他可恢复组合。CheckKeyTypeCurve 对未知类型默认 true 的错误改为拒绝；Value 类型的复制也消除了 Go Clone 对参数字典/指针的可变别名。无效原始私钥或不可能签名的组合在创建时提前报错。
 
 ## 用户提供的 OntSwift 参考
 

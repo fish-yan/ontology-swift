@@ -5,7 +5,7 @@
     "defaultCurve": "P224",
     "backend": "OntCryptoExtra/OpenSSL",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 1,
@@ -13,7 +13,7 @@
     "defaultCurve": "P256",
     "backend": "CryptoKit",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 2,
@@ -21,7 +21,7 @@
     "defaultCurve": "P384",
     "backend": "CryptoKit",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 3,
@@ -29,7 +29,7 @@
     "defaultCurve": "P521",
     "backend": "CryptoKit",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 4,
@@ -37,7 +37,7 @@
     "defaultCurve": "P224",
     "backend": "OntCryptoExtra/OpenSSL",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 5,
@@ -45,7 +45,7 @@
     "defaultCurve": "P256",
     "backend": "CryptoKit + CryptoSwift",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 6,
@@ -53,7 +53,7 @@
     "defaultCurve": "P384",
     "backend": "CryptoKit + CryptoSwift",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 7,
@@ -61,7 +61,7 @@
     "defaultCurve": "P521",
     "backend": "CryptoKit + CryptoSwift",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 8,
@@ -69,7 +69,7 @@
     "defaultCurve": "P256",
     "backend": "OntCryptoExtra/OpenSSL",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 9,
@@ -77,7 +77,7 @@
     "defaultCurve": "SM2",
     "backend": "OntCryptoExtra/OpenSSL",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 10,
@@ -85,7 +85,7 @@
     "defaultCurve": "Ed25519",
     "backend": "CryptoKit",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 11,
@@ -93,7 +93,7 @@
     "defaultCurve": "secp256k1",
     "backend": "CryptoSwift + swift-secp256k1",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   },
   {
     "scheme": 1,
@@ -102,6 +102,6 @@
     "backend": "swift-secp256k1",
     "businessImplementation": "partial: production key/signature primitives; full Account features pending",
     "probe": "bidirectional Go interop passed",
-    "note": "production native and extension Go/Swift matrix verified; full Account, protected-key and HD coverage acceptance remain pending"
+    "note": "production native and extension Go/Swift matrix verified; remaining helper and full HD coverage acceptance remain pending"
   }
 ]

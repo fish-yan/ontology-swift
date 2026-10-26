@@ -182,6 +182,10 @@ public struct ProtectedKey: Sendable, Equatable {
         let key = try decrypt(password: oldPassword, parameters: oldParameters, limits: limits, context: context)
         let replacement = try Self.encrypt(
             key, password: newPassword, address: address, parameters: newParameters, limits: limits)
+        return try replacingEncryptionFields(with: replacement)
+    }
+
+    func replacingEncryptionFields(with replacement: ProtectedKey) throws -> Self {
         var fields = jsonValue.objectValue ?? [:]
         let previousKeyParameters = try Self.fields(jsonValue)["parameters"]?.objectValue ?? [:]
         for name in fields.keys
