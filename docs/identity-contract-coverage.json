@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "partial phase 6: nine read-only ONT ID queries; write operations, models, groups and administrative contracts pending",
+  "status": "partial phase 6: nine queries and eleven basic transaction layouts; nested groups, remaining identity operations and administrative contracts pending",
   "implementedSDKAPIs": [
     {
       "file": "native_contract.go",
@@ -69,6 +69,144 @@
       "name": "ONT_ID_CONTRACT_VERSION",
       "swift": "ONTIDContract.queryDraft uses native version 0",
       "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRegIDWithPublicKeyTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.register)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RegIDWithPublicKey",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.register, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRegIDWithAttributesTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.registerWithAttributes)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RegIDWithAttributes",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.registerWithAttributes, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRevokeIDTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.revoke)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RevokeID",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.revoke, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddKeyTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addKey, publicKey authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddKey",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addKey, publicKey authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddKeyByIndexTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addKey, index authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddKeyByIndex",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addKey, index authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveKeyTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeKey, publicKey authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveKey",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeKey, publicKey authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveKeyByIndexTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeKey, index authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveKeyByIndex",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeKey, index authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddAttributesTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addAttributes, publicKey authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddAttributes",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addAttributes, publicKey authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddAttributesByIndexTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addAttributes, index authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddAttributesByIndex",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addAttributes, index authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveAttributeTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeAttribute, publicKey authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveAttribute",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeAttribute, publicKey authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveAttributeByIndexTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeAttribute, index authorization)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveAttributeByIndex",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeAttribute, index authorization, signers:, payer:)",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    },
+    {
+      "file": "identity.go",
+      "name": "DDOAttribute",
+      "swift": "ONTIDAttribute",
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
     }
   ]
 }

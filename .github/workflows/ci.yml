@@ -66,9 +66,9 @@ jobs:
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: bash Tools/verify-stage5.sh "$ONT_TEST_SIMULATOR_UDID"
-      - name: Phase 6 ONT ID query increment
+      - name: Phase 6 ONT ID query and basic operation increment
         working-directory: ont-sdk
-        run: bash Tools/verify-ontid-queries.sh
+        run: bash Tools/verify-ontid-operations.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -77,6 +77,7 @@ jobs:
           include-hidden-files: true
           path: |
             ont-sdk/.tools/swift-ontid-queries.json
+            ont-sdk/.tools/swift-ontid-operations.json
             ont-sdk/.tools/swift-http-protocol.json
             ont-sdk/.tools/swift-oep4.json
             ont-sdk/.tools/swift-native-tokens.json

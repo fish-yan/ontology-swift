@@ -1,6 +1,6 @@
 # 阶段 6：ONT ID 与原生扩展
 
-状态：进行中。当前只完成 ONT ID 的九类只读查询，不能据此验收整个阶段。
+状态：进行中。已完成九类只读查询和十一种基础写入交易布局，不能据此验收整个阶段。
 
 ## 已实现的查询增量
 
@@ -36,6 +36,29 @@ let state = try await sdk.ontID.keyState(identity: identityBytes, index: 1)
 
 ## 覆盖与待完成项
 
-新增九个查询和两个协议常量的映射，累计 478/770。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
+首次查询增量新增九个查询和两个协议常量的映射，累计 478/770；随后基础写入增量新增 23 项，当前累计 501/770，阶段 6 为 34/136。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
 
-身份注册/撤销、DDO 模型、属性写入、控制者、嵌套恢复组、认证、服务/上下文写入、Auth、GlobalParams、Governance 和阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
+DDO 文档/Owner 模型、控制者、嵌套恢复组、认证、服务/上下文写入、Auth、GlobalParams、Governance 和阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
+
+## 基础写入增量
+
+`ONTIDOperation` 统一表达注册、带属性注册、撤销、密钥增删及属性增删。`ONTIDKeyAuthorization.publicKey` / `.index` 选择 Go 对应的授权布局，覆盖十一种实际 native 方法。`ONTIDAttribute` 的字段顺序固定为 Key、ValueType、Value，不使用 Swift reflection。字节字段保留 NUL、非 UTF-8、重复/空属性及空的新密钥输入；与 Go 相同，构造成功不代表参数会通过链上合约执行。
+
+同步 `transactionDraft(for:gasPrice:gasLimit:nonce:)` 不使用钱包或网络。异步 `invoke` 明确签名并广播一次，可传入 `TransactionSigner` 及独立付款人；nil payer 使用首个 signer。签名层统一去重并在首次签名前固定 payer/ExtraSigners，保留节点的 Ontology/Layer2 签名域。授权参数与交易见证是两个独立维度，当前身份链上策略仍由合约检查。
+
+```swift
+let operation = ONTIDOperation.addAttributes(
+    identity: Data(identity.utf8),
+    attributes: [ONTIDAttribute(key: Data("1".utf8), valueType: Data("3".utf8), value: Data("2".utf8))],
+    authorization: .index(1))
+let draft = try sdk.ontID.transactionDraft(for: operation, gasPrice: 500, gasLimit: 20000)
+// 需要发送时显式调用；signer 只需符合 TransactionSigner。
+let hash = try await sdk.ontID.invoke(
+    operation, gasPrice: 500, gasLimit: 20000, signers: [signer], payer: payer)
+```
+
+`ontid-operations.json` 和 `Tools/GoFixtures/ontidoperations` 记录 132 组确定性构造数据：十一种布局 × 三类输入 × 四种付款人/签名域配置。原数据复用 TestOntId 的属性三元组与 ont_sdk_test.go 公开测试密钥；随机身份替换为 CreateID 固定输入。新增空/二进制参数、重复属性、UInt32 端点、付款人去重与 Layer2 域。Go exporter 调用实际公开构造器和 SetSignerAddresses，不执行会产生随机签名的 Go 发送包装器；包装器的地址顺序由 SignAllToTransaction 源码核对。
+
+`bash Tools/verify-ontid-operations.sh` 同时复核冻结的 243 组查询及 132 组写入数据，运行六项 Swift 测试，再由 Go 验证新鲜结果。132 笔 Swift 签名交易共含 198 个见证签名，Go 检查完整无签名字节、交易哈希、见证数量/公钥/顺序及对应签名域下的密码学签名；Ontology 域额外调用核心 VerifyTransaction。Layer2 域使用核心签名验证及固定前像检查，不冒充链上 Layer2 节点验收。
+
+当前 Xcode 27.1 / Swift 6.4 的本机增量门禁、iOS generic Simulator 构建及独立 AST 清单重建通过；篡改一个真实签名字节时 Go 按预期拒绝。六项测试还检查无私钥导出接口的 actor signer、重复账户只签名一次、空签名集/签名失败/取消不广播、编码限额、超时保留 hash 且不重试。CI 已改用合并后的增量门禁，远端未运行。本次仍未重新执行阶段 0–5 完整门禁、阶段 6 iOS 宿主运行、iOS 16、Swift 6.1 或真机验证。

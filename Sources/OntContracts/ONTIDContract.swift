@@ -38,7 +38,7 @@ public enum ONTIDError: Error, Sendable, Equatable {
     case missingResult
 }
 
-/// Read-only native ONT ID operations. Returned bytes are not a proof of identity
+/// Native ONT ID operations. Returned bytes are not a proof of identity
 /// or chain consensus; callers choose their trusted node.
 public struct ONTIDContract: Sendable {
     public let native: NativeContract
