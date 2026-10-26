@@ -5428,16 +5428,20 @@
     "line": 936,
     "kind": "function",
     "name": "OntologySdk.GetMultiAddr",
-    "stage": 4,
-    "status": "pending"
+    "stage": 2,
+    "status": "implemented",
+    "swiftAPI": "Address.init(publicKeys:threshold:).base58",
+    "test": "allAddressesAndMultisignaturesMatchGo"
   },
   {
     "file": "ont_sdk.go",
     "line": 944,
     "kind": "function",
     "name": "OntologySdk.GetAdddrByPubKey",
-    "stage": 4,
-    "status": "pending"
+    "stage": 2,
+    "status": "implemented",
+    "swiftAPI": "PublicKey.address().base58",
+    "test": "allAddressesAndMultisignaturesMatchGo"
   },
   {
     "file": "ont_sdk.go",
@@ -5765,7 +5769,9 @@
     "kind": "function",
     "name": "GetContractAddress",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Address.init(contractCodeHex:)",
+    "test": "nativeAddressesAndKeyOrderingMatchGo"
   },
   {
     "file": "utils/utils.go",

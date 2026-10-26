@@ -11,6 +11,7 @@ public protocol CryptoProvider: Sendable {
     func generatePrivateKey(for descriptor: KeyDescriptor) throws -> Data
     func publicKey(for privateKey: Data, descriptor: KeyDescriptor) throws -> Data
     func normalizePublicKey(_ data: Data, descriptor: KeyDescriptor) throws -> Data
+    func uncompressedPublicKey(_ data: Data, descriptor: KeyDescriptor) throws -> Data
     func sign(payload: Data, privateKey: Data, descriptor: KeyDescriptor, scheme: SignatureScheme, sm2Identity: Data)
         throws -> Data
     func verify(
@@ -18,6 +19,14 @@ public protocol CryptoProvider: Sendable {
         sm2Identity: Data
     ) throws
         -> Bool
+}
+
+extension CryptoProvider {
+    /// Providers that support only signing may omit point export. Go-compatible
+    /// multisignature ordering requires full affine coordinates.
+    public func uncompressedPublicKey(_ data: Data, descriptor: KeyDescriptor) throws -> Data {
+        throw CryptoError.unsupportedOperation
+    }
 }
 
 /// Built-in ECDSA/Ed25519 operations take priority. Unsupported schemes can use

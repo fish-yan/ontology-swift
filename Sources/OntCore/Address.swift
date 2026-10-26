@@ -18,6 +18,14 @@ public struct Address: Hashable, Sendable, CustomStringConvertible {
         try self.init(wireBytes: Data(Hex.decode(hex, maximumBytes: 20).reversed()))
     }
 
+    public init(vmCode: Data) {
+        wireBytes = Hashing.ripemd160(Hashing.sha256(vmCode))
+    }
+
+    public init(contractCodeHex: String, maximumBytes: Int = 16 * 1024 * 1024) throws {
+        self.init(vmCode: try Hex.decode(contractCodeHex, maximumBytes: maximumBytes))
+    }
+
     public init(base58: String) throws {
         let payload = try Base58Check.decode(base58)
         guard payload.count == 21 else {

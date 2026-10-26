@@ -1,8 +1,19 @@
+import CRIPEMD160
 import CryptoKit
 import CryptoSwift
 import Foundation
 
 public enum Hashing {
+    public static func ripemd160(_ data: Data) -> Data {
+        var output = [UInt8](repeating: 0, count: 20)
+        let result = data.withUnsafeBytes { bytes in
+            ont_ripemd160(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &output)
+        }
+        // The C function has no fallible allocation; these buffers satisfy its contract.
+        precondition(result == 1)
+        return Data(output)
+    }
+
     public static func sha256(_ data: Data) -> Data {
         Data(SHA256.hash(data: data))
     }

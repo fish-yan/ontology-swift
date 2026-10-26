@@ -13,7 +13,7 @@ struct SystemCryptoProvider: CryptoProvider {
         return ec && nativeCurve && (scheme == nil || scheme?.algorithm == .ecdsa)
     }
 
-    func supports(digest: DigestAlgorithm) -> Bool { digest != .ripemd160 && digest != .sm3 }
+    func supports(digest: DigestAlgorithm) -> Bool { digest != .sm3 }
 
     func digest(_ data: Data, algorithm: DigestAlgorithm) throws -> Data {
         let bytes = Array(data)
@@ -27,7 +27,8 @@ struct SystemCryptoProvider: CryptoProvider {
         case .sha3With384Bits: return Data(CryptoSwift.SHA3(variant: .sha384).calculate(for: bytes))
         case .sha3With512Bits: return Data(CryptoSwift.SHA3(variant: .sha512).calculate(for: bytes))
         case .keccak256: return Data(CryptoSwift.SHA3(variant: .keccak256).calculate(for: bytes))
-        case .ripemd160, .sm3: throw CryptoError.unsupportedDigest
+        case .ripemd160: return Hashing.ripemd160(data)
+        case .sm3: throw CryptoError.unsupportedDigest
         }
     }
 
@@ -93,6 +94,23 @@ struct SystemCryptoProvider: CryptoProvider {
             let size = descriptor == .ethereum ? 65 : 33
             var output = [UInt8](repeating: 0, count: size)
             guard ont_secp_normalize(Array(data), data.count, &output, size) == 1 else {
+                throw CryptoError.invalidPublicKey
+            }
+            return Data(output)
+        default: throw CryptoError.unsupportedKey
+        }
+    }
+
+    func uncompressedPublicKey(_ data: Data, descriptor: KeyDescriptor) throws -> Data {
+        let normalized = try normalizePublicKey(data, descriptor: descriptor)
+        switch descriptor.curve {
+        case .p256: return try P256.Signing.PublicKey(compressedRepresentation: normalized).x963Representation
+        case .p384: return try P384.Signing.PublicKey(compressedRepresentation: normalized).x963Representation
+        case .p521: return try P521.Signing.PublicKey(compressedRepresentation: normalized).x963Representation
+        case .ed25519: return normalized
+        case .secp256k1:
+            var output = [UInt8](repeating: 0, count: 65)
+            guard ont_secp_normalize(Array(normalized), normalized.count, &output, 65) == 1 else {
                 throw CryptoError.invalidPublicKey
             }
             return Data(output)

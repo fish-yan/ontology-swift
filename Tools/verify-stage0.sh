@@ -6,6 +6,7 @@ mkdir -p .tools
 swift_bin="${ONT_SWIFT:-swift}"
 "$swift_bin" --version
 python3 Tools/check-baseline.py
+python3 Tools/check-vendored.py
 python3 Tools/check-package-locks.py
 Tools/go-env.sh -C Tools/GoFixtures test -mod=readonly .
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./core -output ../../.tools/core-from-go.json

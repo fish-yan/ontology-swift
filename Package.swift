@@ -20,12 +20,16 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "CRIPEMD160", exclude: ["vendor/COPYING", "vendor/UPSTREAM.json"],
+            cxxSettings: [.headerSearchPath("vendor"), .define("CRIPEMD160", to: "OntBitcoinRIPEMD160")]),
+        .target(
             name: "CSecpBridge",
             dependencies: [.product(name: "libsecp256k1", package: "swift-secp256k1")],
             linkerSettings: [.linkedFramework("Security")]),
         .target(
             name: "OntCore",
             dependencies: [
+                "CRIPEMD160",
                 .product(name: "BigInt", package: "BigInt"),
                 .product(name: "CryptoSwift", package: "CryptoSwift"),
             ]),
@@ -52,5 +56,6 @@ let package = Package(
             resources: [.copy("Fixtures")]
         ),
     ],
-    swiftLanguageModes: [.v6]
+    swiftLanguageModes: [.v6],
+    cxxLanguageStandard: .cxx20
 )

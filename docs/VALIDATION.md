@@ -170,3 +170,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 阶段 2 仍未完成：普通/多签地址与排序、助记词/HD、完整 Account 和 protected-key 映射待完成。阶段 3 钱包 WIF 导入及 Keychain 未实现。未新增 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 或网络验证声明。
 
 日志：`.tools/stage2-wif-gate.log`、`.tools/stage2-wif-native.log`、`.tools/stage2-wif-extra.log`、`.tools/stage2-wif-regression.log`，均通过。
+
+## 阶段 2：地址、HASH160 与公钥排序（2026-10-27）
+
+- 新增默认 RIPEMD160、`Address(vmCode:)` / `Address(contractCodeHex:maximumBytes:)`、`PublicKey.address()` / `sorted` / `uncompressedRepresentation()`、`VerificationScript` 和普通/多签/bookkeeper 地址。Go 的单钥 Ethereum 特殊规则、门限及 16 钥上限、重复密钥保留规则均有测试。
+- 普通 HASH160 复用 Bitcoin Core v28.0 的未修改 RIPEMD160 最小源码子集（MIT），Git 提交和六个文件 SHA256 锁定。新增 `check-vendored.py` 并接入阶段 0 门禁；不增加另一套曲线库，主包仍不依赖 OpenSSL 扩展。C++20 目标在 SwiftPM 中独立编译，Swift 并发边界只接收和返回 Data。
+- `Tools/verify-addresses.sh` 通过。Swift 实际导出与 Go 完整比对：16 个公钥/未压缩坐标/单钥脚本及地址、6 组多签/排序/bookkeeper 结果、12 个 RIPEMD160 块边界与百万字节输入、4 个合约代码地址。Go 导出工具同时核对 SDK 的 `GetMultiAddr`、`GetAdddrByPubKey` 和 `utils.GetContractAddress` 包装接口。另原样复用 ontology-crypto 的 `TestSort` 七个公钥和期待顺序，来源标记与新增派生向量分开保留。
+- 主包 42 项、扩展包 6 项测试通过；全部 45 + 37 组生产 Swift 签名仍被 Go 接受。阶段 1 全量回归、AST 覆盖核对与两个包的 generic iOS Simulator 构建通过。两个 iOS Simulator 架构 arm64 / x86_64 均编译了新增 C++ 原语。iOS 构建日志无警告/错误；SwiftPM 仍有第三方 BigInt 清单的 watchOS 弃用警告。
+- 自有 Swift 格式检查、C/C++ 桥接的 Wall/Wextra/Werror 语法检查通过。Bitcoin Core 未修改源码在单独 Wextra 检查中有两个未使用参数，补充检查仅对上游文件允许此诊断；未对正式构建添加全局警告屏蔽。C/OpenSSL 的单独语法检查使用 Homebrew 头文件，正式互通和 iOS 构建使用锁定 XCFramework。
+- `GetMultiAddr` / `GetAdddrByPubKey` 的文件级初始阶段猜测从 4 改为计划所属的阶段 2；加上 `GetContractAddress`，SDK 公开声明映射累计 52 / 770。没有因此声明交易阶段完成。阶段 2 还需助记词/HD、完整 Account / protected-key 和其余 helper 映射；未进入阶段 3。
+- 最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络验证仍待执行。
+
+日志：`.tools/stage2-address-gate.log`、`.tools/stage2-address-regression.log`、`.tools/stage2-address-extra-ios.log`、`.tools/stage2-address-native-gate.log`、`.tools/stage2-address-crypto-extra-gate.log`，均退出码 0。

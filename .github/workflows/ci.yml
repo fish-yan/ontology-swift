@@ -52,6 +52,9 @@ jobs:
       - name: WIF production interoperability
         working-directory: ont-sdk
         run: bash Tools/verify-wif.sh
+      - name: Address and multisignature interoperability
+        working-directory: ont-sdk
+        run: bash Tools/verify-addresses.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -64,3 +67,4 @@ jobs:
             ont-sdk/.tools/native-crypto-signatures.json
             ont-sdk/.tools/production-extra-signatures.json
             ont-sdk/.tools/swift-wif.json
+            ont-sdk/.tools/swift-addresses.json

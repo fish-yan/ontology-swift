@@ -57,6 +57,38 @@ public struct PublicKey: Sendable, Hashable, CustomStringConvertible, CustomRefl
         return Data([descriptor.algorithm.rawValue, descriptor.curve.rawValue]) + rawRepresentation
     }
 
+    public func uncompressedRepresentation() throws -> Data {
+        let bytes = try context.provider(for: descriptor).uncompressedPublicKey(
+            rawRepresentation, descriptor: descriptor)
+        let expected = descriptor.algorithm == .eddsa ? 32 : descriptor.curve.scalarByteCount * 2 + 1
+        guard bytes.count == expected, descriptor.algorithm == .eddsa || bytes.first == 4 else {
+            throw CryptoError.backendFailure
+        }
+        return bytes
+    }
+
+    public func address() throws -> Address {
+        if descriptor == .ethereum {
+            // Go stores the Ethereum address bytes directly in common.Address.
+            let digest = Hashing.keccak256(Data(rawRepresentation.dropFirst())).wireBytes
+            // The key invariant fixes this suffix at exactly 20 bytes.
+            return try Address(wireBytes: Data(digest.suffix(20)))
+        }
+        return VerificationScript(publicKey: self).address
+    }
+
+    /// Go orders EC keys by algorithm, curve, X, then full Y (not its parity).
+    public static func sorted(_ keys: [PublicKey]) throws -> [PublicKey] {
+        let records = try keys.map { key -> (key: PublicKey, ordering: Data) in
+            let coordinates = try key.uncompressedRepresentation()
+            let prefix = Data([key.descriptor.algorithm.rawValue])
+            if key.descriptor.algorithm == .eddsa { return (key, prefix + coordinates) }
+            let curve = key.descriptor.algorithm == .ethereum ? Data() : Data([key.descriptor.curve.rawValue])
+            return (key, prefix + curve + coordinates.dropFirst())
+        }
+        return records.sorted { $0.ordering.lexicographicallyPrecedes($1.ordering) }.map(\.key)
+    }
+
     public func verify(_ signature: Signature, for input: SigningInput) throws -> Bool {
         try context.verify(signature, input: input, key: self)
     }

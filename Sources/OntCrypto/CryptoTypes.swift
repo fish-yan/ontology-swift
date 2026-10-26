@@ -3,6 +3,7 @@ import Foundation
 public enum CryptoError: Error, Equatable, Sendable {
     case invalidKeyEncoding
     case invalidWIF
+    case invalidMultisignature
     case invalidPrivateKey
     case invalidPublicKey
     case invalidSignature

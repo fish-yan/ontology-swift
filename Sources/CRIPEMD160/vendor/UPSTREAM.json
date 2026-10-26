@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/bitcoin/bitcoin",
+  "version": "v28.0",
+  "revision": "110183746150428e6385880c79f8c5733b1361ba",
+  "license": "MIT",
+  "modifications": "none; only the six listed upstream files are vendored",
+  "files": {
+    "COPYING": "779d9beab4eef2340bb1e86e91f8f55dea9b0985a2d03fbcbb52bd713e091e1b",
+    "compat/byteswap.h": "023602a03ae3683d5c9e8f69a6ec0e9fbacb806bcd4668d88458b9ad9d5c8634",
+    "compat/endian.h": "f610dc82ef3d28c8b01826a17fdeaff860de3e34581e5e9b806b9f0e55b51df1",
+    "crypto/common.h": "48429292943e5056f9f964036d1e3a10a950c994be682d381a7e2ae1ce79ad5a",
+    "crypto/ripemd160.cpp": "126156e7107e8636be1b92869c1b7c3aa2b8067d6cdaf143595b23a2d26c66a3",
+    "crypto/ripemd160.h": "120c8e53b5d085888a500dbfc618c0334edb1a8b0058363a63facda54940fd6b"
+  }
+}

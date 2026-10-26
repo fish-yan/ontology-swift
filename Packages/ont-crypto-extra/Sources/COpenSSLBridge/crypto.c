@@ -89,7 +89,7 @@ cleanup:
 
 int ont_extra_normalize(int curve, const uint8_t *input, size_t input_length, uint8_t *output, size_t output_length) {
     size_t size = scalar_size(curve);
-    if (!input || !output || size == 0 || output_length != size + 1) return 0;
+    if (!input || !output || size == 0 || (output_length != size + 1 && output_length != size * 2 + 1)) return 0;
     if (!((input_length == size + 1 && (input[0] == 2 || input[0] == 3))
         || (input_length == size * 2 + 1 && input[0] == 4))) return 0;
     int result = 0;
@@ -99,7 +99,9 @@ int ont_extra_normalize(int curve, const uint8_t *input, size_t input_length, ui
     if (!group || !context || !point) goto cleanup;
     if (EC_POINT_oct2point(group, point, input, input_length, context) != 1
         || EC_POINT_is_at_infinity(group, point) != 0 || EC_POINT_is_on_curve(group, point, context) != 1) goto cleanup;
-    result = EC_POINT_point2oct(group, point, POINT_CONVERSION_COMPRESSED, output, output_length, context) == output_length;
+    result = EC_POINT_point2oct(group, point,
+        output_length == size + 1 ? POINT_CONVERSION_COMPRESSED : POINT_CONVERSION_UNCOMPRESSED,
+        output, output_length, context) == output_length;
 cleanup:
     EC_POINT_free(point); BN_CTX_free(context); EC_GROUP_free(group); return result;
 }

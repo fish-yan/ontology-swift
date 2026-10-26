@@ -61,6 +61,16 @@ public struct OpenSSLProvider: CryptoProvider {
         return Data(output)
     }
 
+    public func uncompressedPublicKey(_ data: Data, descriptor: KeyDescriptor) throws -> Data {
+        guard supports(key: descriptor, scheme: nil) else { throw CryptoError.unsupportedKey }
+        let size = descriptor.curve.scalarByteCount * 2 + 1
+        var output = [UInt8](repeating: 0, count: size)
+        guard ont_extra_normalize(Int32(descriptor.curve.rawValue), Array(data), data.count, &output, size) == 1 else {
+            throw CryptoError.invalidPublicKey
+        }
+        return Data(output)
+    }
+
     public func sign(
         payload: Data, privateKey: Data, descriptor: KeyDescriptor, scheme: SignatureScheme, sm2Identity: Data
     ) throws -> Data {

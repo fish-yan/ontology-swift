@@ -49,7 +49,7 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 
 ## 剩余范围
 
-- 普通/多签地址的 RIPEMD160、排序规则、助记词及 Go P256 HD 派生。
+- 助记词及 Go P256 HD 派生。
 - 完整 Account / protected key / helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。
 
@@ -62,3 +62,15 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 `wif.json` 直接复用 ontology-crypto v1.2.2 `keypair/wif_test.go` 的原始标量和字符串，同时加入固定 scalar 1 / P256 阶减 1，由锁定 Go 导出。每条记录保留数据来源；`Tools/verify-wif.sh` 验证全部字段与完整集合，并让 Go 的 `WIF2Key`、`GetP256KeyPairFromWIF` 验证互通。正常验证不更新 fixture。
 
 Swift 拒绝截断、无效字符、空白、超长输入、错误校验和、错误版本字节/压缩标记，以及零或越界 scalar。非法 scalar 统一报告 `invalidPrivateKey`，格式问题报告 `invalidWIF`。这修复了 Go 中遗漏的头部校验与短输入可能 panic 的问题，差异记录见 `COMPATIBILITY.md`。测试和工具仅含公开测试私钥。
+
+## 地址与公钥排序
+
+`PublicKey.address()` 计算单钥地址。普通密钥使用 `VerificationScript(publicKey:)` 的 `PUSH key; CHECKSIG`，再计算 SHA256 / RIPEMD160。Ethereum descriptor 直接使用未压缩点的 X/Y 的 Keccak 末 20 字节，Go Address 的 wire 字节不反转；显示 hex 仍遵循统一 Address 规则。`Address(contractCodeHex:maximumBytes:)` 与 `Address(vmCode:)` 提供合约代码地址，hex 输入严格且大小上限可配置。
+
+`VerificationScript(publicKeys:threshold:)`、`Address(publicKeys:threshold:)` 支持 Go 的 `1 <= m <= n`、`2 <= n <= 16`。排序先比较算法编号、EC 曲线编号，再按 X 和完整 Y 的数值顺序比较；不能直接比较压缩编码或奇偶前缀。`PublicKey.uncompressedRepresentation()` 通过各成熟后端导出坐标。自定义 provider 可以实现该方法，默认抛出 unsupportedOperation，不影响仅签名的 provider。输入数组不被修改。与 Go 一样，重复公钥会保留并参与脚本；调用者应按实际权限模型选择密钥。
+
+`Address(bookkeepers:)` 对单个密钥采用单钥地址，对多个密钥采用 `n - (n - 1) / 3` 门限。空集合和超限集合抛错。
+
+默认 HASH160 使用固定 Bitcoin Core RIPEMD160 子集，详情见 `DEPENDENCIES.md`。默认 context 也能计算 RIPEMD160 摘要并在 native 曲线上执行相应 ECDSA；已有 45/37 签名分组保持原冻结规格，37 组中包含的 RIPEMD160 native 曲线现在无需扩展也可计算。
+
+`Tools/verify-addresses.sh` 比较两个包的共享 fixture 与测试适配器，再由 Go 核对 Swift 导出的全部 16 个公钥/地址、6 个多签场景、12 个 RIPEMD160 输入和 4 个合约代码地址。另直接复用 `keypair/publist_test.go` 的原始 `TestSort` 七个公钥与期待顺序。场景包含反向点相同 X、混合算法/曲线、16 钥边界、重复密钥、输入排列变化与 Ethereum 特殊地址，不接触节点或资产。
