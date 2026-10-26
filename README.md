@@ -40,7 +40,7 @@ let value = try reader.readVarUInt()
 try reader.requireEnd()
 ```
 
-`RawBlockHeader`、`RawTransaction`、`RawBlock` 提供结构解析、哈希与交易 Merkle 根校验，不认证共识节点或交易签名；EIP155 的 RLP、发送者和 chain ID 语义尚未验证。阶段 1 基础格式验收见 [docs/STAGE1.md](docs/STAGE1.md)；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。
+`RawBlockHeader`、`RawTransaction`、`RawBlock` 提供结构解析、哈希与交易 Merkle 根校验，不认证共识节点或交易签名；这些 Raw 类型不验证 EIP155 的 RLP、发送者和 chain ID；需要完整读取语义时使用 TransactionDocument / BlockDocument，其 Ethereum 分支由 LegacyEthereumTransaction 校验。阶段 1 基础格式验收见 [docs/STAGE1.md](docs/STAGE1.md)；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。
 
 ## 钱包入口
 
@@ -70,4 +70,4 @@ func signInvocation(code: Data, signer: any TransactionSigner) async throws -> S
 
 多账户传入多个 signer；多签地址先创建 `VerificationProgram(publicKeys:threshold:)`，再通过草稿 `settingSignerAddresses` 固定全部签名组，逐次调用 `PartiallySignedTransaction.addingSignature(using:for:)`。收齐门限后 `finalized()` 返回不可变 SignedTransaction。外部 signer 只需提供公钥、方案和签名，不要求导出私钥。
 
-上述操作不广播。标准 witness 支持主链及显式 Layer2 签名域；任意 VM 脚本执行和 EIP155 签名语义不属于此入口。阶段 4 已提供 NeoVM/原生/WASM 类型化参数及有限模式原生转账 Payload / 事件解析；其余交易 helper 与完整阶段验收仍在进行，详见 [STAGE4.md](docs/STAGE4.md)。
+上述操作不广播。标准 witness 支持主链及显式 Layer2 签名域；任意 VM 脚本执行和 EIP155 签名语义不属于此入口。阶段 4 已提供 NeoVM/原生/WASM 类型化参数及有限模式原生转账 Payload / 事件解析；已补齐交易/块 RPC helper 和 legacy EIP155 读取；完整阶段审计与验收仍在进行，详见 [STAGE4.md](docs/STAGE4.md)。

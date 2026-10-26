@@ -1,0 +1,572 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "derived fixed legacy EIP155/Homestead transactions using public test secret scalar 1; signed by pinned go-ethereum only on explicit -output; actual Ontology parser, sender, fields, hashes, chain-domain digests and GetMutableTx/GetTxData outcomes; added malformed RLP/signature/nonce/price boundaries; recorded Ontology NewPragueSigner chain-zero panic, using mature go-ethereum EIP155Signer reference for zero-chain/Homestead and chain-domain 0 without patching SDK",
+  "records": [
+    {
+      "id": "chain-0",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff24a0a7737a0511a8a18f9609992e28c27e2e6eb268418f81ae887f43df07ede9dd77a02ec6cf7a36bddad6a838da52770e8ced5f9e8ed709ab8d6c3649becaac160880",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff24a0a7737a0511a8a18f9609992e28c27e2e6eb268418f81ae887f43df07ede9dd77a02ec6cf7a36bddad6a838da52770e8ced5f9e8ed709ab8d6c3649becaac160880",
+      "swiftValid": true,
+      "goValid": false,
+      "goError": "Go panic: invalid chainID 0",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "0",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "6f7abea5959fb8c99aa13b965f12fe65b0ebea223c5600bf579153c28c16020e",
+        "hashWireHex": "0e02168cc2539157bf00563c22eaebb065fe125f963ba19ac9b89f95a5be7a6f",
+        "signatureDigestWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9",
+        "ontologySigningHashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-1",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "1",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "9fcb379e7803ec4c1e38d02b822219040f63efc8f5107505683014dd24609cc7",
+        "hashWireHex": "c79c6024dd143068057510f5c8ef630f041922822bd0381e4cec03789e37cb9f",
+        "signatureDigestWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9",
+        "ontologySigningHashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-58",
+      "rlpHex": "f86c0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff8197a00672a1d7f7f682523978a436fc833616c3b851e93c9c894e6b224c2cc29f277ea0705124ff4ba4b1fcb5902640e4f36f0e2f9c228f465c562be33e31157a09b151",
+      "transactionHex": "00d36ef86c0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff8197a00672a1d7f7f682523978a436fc833616c3b851e93c9c894e6b224c2cc29f277ea0705124ff4ba4b1fcb5902640e4f36f0e2f9c228f465c562be33e31157a09b151",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "58",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "15d05e4957a251f17884f780ad3b8085ddcba189fa6395bc7d112733aeec9c58",
+        "hashWireHex": "589cecae3327117dbc9563fa89a1cbdd85803bad80f78478f151a257495ed015",
+        "signatureDigestWireHex": "6689b0ceb83aefa8cd904c185f36d555bf4bb850381bc27f50ab73a3cf2d1366",
+        "ontologySigningHashWireHex": "6689b0ceb83aefa8cd904c185f36d555bf4bb850381bc27f50ab73a3cf2d1366",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-5851",
+      "rlpHex": "f86d0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff822ddaa0307fbf0b9c1fb056d2be0fa7340a97b117643712ede8cef7ee5ad00697666095a0168a68f441a2db6325ac2c30b2db9b349eb1e0c6f4f9ad6074c2869da44d4fb3",
+      "transactionHex": "00d36ff86d0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff822ddaa0307fbf0b9c1fb056d2be0fa7340a97b117643712ede8cef7ee5ad00697666095a0168a68f441a2db6325ac2c30b2db9b349eb1e0c6f4f9ad6074c2869da44d4fb3",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "5851",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "1cb89be31366318c0d0c7ddd52b0eca4e3167195848e9dcb97db04f44e6ca5fe",
+        "hashWireHex": "fea56c4ef404db97cb9d8e84957116e3a4ecb052dd7d0c0d8c316613e39bb81c",
+        "signatureDigestWireHex": "25d8394d8787f56017ea3da7b95aad1a2fb4278400742b9b2de5698f6bd5b211",
+        "ontologySigningHashWireHex": "25d8394d8787f56017ea3da7b95aad1a2fb4278400742b9b2de5698f6bd5b211",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-4294967295",
+      "rlpHex": "f8700785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff850200000021a0eccc72d8c04c0bc9028d3d9f0e8d936705f6ab981a10159a5b6a7f7ab9e685a9a06734ffee2831652d2c77d4af27e713c94373d82a1206f5b09b5753162bea682e",
+      "transactionHex": "00d372f8700785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff850200000021a0eccc72d8c04c0bc9028d3d9f0e8d936705f6ab981a10159a5b6a7f7ab9e685a9a06734ffee2831652d2c77d4af27e713c94373d82a1206f5b09b5753162bea682e",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "4294967295",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "f6f52c5fe5311422d7571f8e5b27f96f1c14386f1537ab9f9b6473db7b891d96",
+        "hashWireHex": "961d897bdb73649b9fab37156f38141c6ff9275b8e1f57d7221431e55f2cf5f6",
+        "signatureDigestWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be",
+        "ontologySigningHashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chain-340282366920938463463374607431768211455",
+      "rlpHex": "f87c0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff910200000000000000000000000000000021a026a3c1aa4e63f6d8b07e88fbf04fd8ff14fc48089db16d748b5c929edc793a83a02bd3ab2c9094e2970718f217f6fab1a9ba6faff6ec807621e830ce4d7dcfb354",
+      "transactionHex": "00d37ef87c0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff910200000000000000000000000000000021a026a3c1aa4e63f6d8b07e88fbf04fd8ff14fc48089db16d748b5c929edc793a83a02bd3ab2c9094e2970718f217f6fab1a9ba6faff6ec807621e830ce4d7dcfb354",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "340282366920938463463374607431768211455",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "8fb8d2e4f9651832026163509e4076a2f41de92b26760d866b20e2a42c2fcadf",
+        "hashWireHex": "dfca2f2ca4e2206b860d76262be91df4a276409e50636102321865f9e4d2b88f",
+        "signatureDigestWireHex": "ceee3641d2637f1a2117c42152ce8547e1892aa240077eaa6d4d99e25e30479c",
+        "ontologySigningHashWireHex": "ceee3641d2637f1a2117c42152ce8547e1892aa240077eaa6d4d99e25e30479c",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "homestead",
+      "rlpHex": "f86380843b9aca0082520894212121212121212121212121212121212121212180801ba061f55ad79b14cf262e93c147a6e8454b1b11c5a75f937b5e4c14404e1409e406a073ae2d96d96059e3aa4ef79892b1862fa4bc40360ee5becc2c7012617c632b5e",
+      "transactionHex": "00d365f86380843b9aca0082520894212121212121212121212121212121212121212180801ba061f55ad79b14cf262e93c147a6e8454b1b11c5a75f937b5e4c14404e1409e406a073ae2d96d96059e3aa4ef79892b1862fa4bc40360ee5becc2c7012617c632b5e",
+      "swiftValid": true,
+      "goValid": false,
+      "goError": "Go panic: invalid chainID 0",
+      "expected": {
+        "nonce": 0,
+        "gasPrice": 1,
+        "gasPriceWei": "1000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "0",
+        "callDataHex": "",
+        "chainID": "0",
+        "replayProtected": false,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "bab63933cde614d5d71fb8119745b3d22f42fe087de0b01b1da2f89972a322a7",
+        "hashWireHex": "a722a37299f8a21d1bb0e07d08fe422fd2b3459711b81fd7d514e6cd3339b6ba",
+        "signatureDigestWireHex": "794846e4e0578b0657b1ab26def87d4a709bb372b9168d001b8739c0dfda6479",
+        "ontologySigningHashWireHex": "8db8972c6f206d9771326e95c4ae2eedf6258c4798260e8ac986bca8a7d0d9d5",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "8db8972c6f206d9771326e95c4ae2eedf6258c4798260e8ac986bca8a7d0d9d5"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "fcd361c7dcccd7e2609cd123a39ee3fa6d0b8e3907ffb8a7d35454a81ba8c7cf"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "71b0324595a61ff44d76d704c090886565da24da8fd436b58b424ec9b0065115"
+          }
+        ]
+      }
+    },
+    {
+      "id": "creation",
+      "rlpHex": "f8838080808080b838abababababababababababababababababababababababababababababababababababababababababababababababababababababababab8197a01dfe7b8c997c90cadf390fb5c096785c7817a7fd86658f070fa6629ddcee0f3fa054b798aa8ccf220875cebec6915b03befa7b4b34c60f79b806c1b39a58970797",
+      "transactionHex": "00d385f8838080808080b838abababababababababababababababababababababababababababababababababababababababababababababababababababababababab8197a01dfe7b8c997c90cadf390fb5c096785c7817a7fd86658f070fa6629ddcee0f3fa054b798aa8ccf220875cebec6915b03befa7b4b34c60f79b806c1b39a58970797",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 0,
+        "gasPrice": 0,
+        "gasPriceWei": "0",
+        "gasLimit": 0,
+        "destinationWireHex": "",
+        "amount": "0",
+        "callDataHex": "abababababababababababababababababababababababababababababababababababababababababababababababababababababababab",
+        "chainID": "58",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "a37f316de2291d910c6cf8cb4b729ecaa3bca88f3f126791bc52476b10459361",
+        "hashWireHex": "619345106b4752bc9167123f8fa8bca3ca9e724bcbf86c0c911d29e26d317fa3",
+        "signatureDigestWireHex": "88c218cfa716cb491766772618e967bf235f6923f425bcbf26e22318049af43a",
+        "ontologySigningHashWireHex": "88c218cfa716cb491766772618e967bf235f6923f425bcbf26e22318049af43a",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5c02e2d407dc7000133c86db4af57231c0dca8cc6e58657584308ec7dcd47607"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "58b54420606916d69e41501518cc02fc7c2d1777ed17f5aa3d71324df061279b"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "4f97acaeb5c84e92089e7cf8d3f879ac5ab76b356e36261dc931fbde7504a252"
+          }
+        ]
+      }
+    },
+    {
+      "id": "maximum-fields",
+      "rlpHex": "f9019584ffffffff88ffffffffd5b51a0088ffffffffffffffff942121212121212121212121212121212121212121a1010000000000000000000000000000000000000000000000000000000000000001b90100808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808198a070f31188b88f7de8cd87215444e6102a0be5e76320e4409a96f3c00ad6b70830a07dc4247038a7af6fbd71273edae51ace6af8976f2de4871f70352c7276f74e22",
+      "transactionHex": "00d3fd9801f9019584ffffffff88ffffffffd5b51a0088ffffffffffffffff942121212121212121212121212121212121212121a1010000000000000000000000000000000000000000000000000000000000000001b90100808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808198a070f31188b88f7de8cd87215444e6102a0be5e76320e4409a96f3c00ad6b70830a07dc4247038a7af6fbd71273edae51ace6af8976f2de4871f70352c7276f74e22",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 4294967295,
+        "gasPrice": 18446744073,
+        "gasPriceWei": "18446744073000000000",
+        "gasLimit": 18446744073709551615,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "115792089237316195423570985008687907853269984665640564039457584007913129639937",
+        "callDataHex": "80808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080808080",
+        "chainID": "58",
+        "replayProtected": true,
+        "senderWireHex": "7e5f4552091a69125d5dfcb7b8c2659029395bdf",
+        "publicKeyHex": "0479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8",
+        "hashHex": "f02e0c3dcc4ae21fb06852997c35b9f4234d42d2c57304179e70cee5359a2519",
+        "hashWireHex": "19259a35e5ce709e170473c5d2424d23f4b9357c995268b01fe24acc3d0c2ef0",
+        "signatureDigestWireHex": "67ef2eaf2f7a4c95ee7f3d7c7de87606e7890d17f9a123f867ff1944c6dda13a",
+        "ontologySigningHashWireHex": "67ef2eaf2f7a4c95ee7f3d7c7de87606e7890d17f9a123f867ff1944c6dda13a",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "6bd50fe15bc44604ebf75cc3a7f911f0a5032ff70ca5ad25afa3f0a662f3edd7"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "26f435e1d676bae87a81817d25c569ffe87a3e977ef5a35cc6e8109c115c2e81"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "f36321959d4055788853742ab5cf72b530272b9e7c064aecc78e16f6d0e79d5d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nonce-overflow",
+      "rlpHex": "f869850100000000843b9aca0082520894212121212121212121212121212121212121212101808197a0e9a4437268bc4aa7adff500f9df1d317462a1c2a5156962e27f9df4067fc7651a01852e894f4737788efe70601684e8816dfc93ea134cb7a51e27d24424502062a",
+      "transactionHex": "00d36bf869850100000000843b9aca0082520894212121212121212121212121212121212121212101808197a0e9a4437268bc4aa7adff500f9df1d317462a1c2a5156962e27f9df4067fc7651a01852e894f4737788efe70601684e8816dfc93ea134cb7a51e27d24424502062a",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "nonce :4294967296 or GasPrice :1000000000 is too big"
+    },
+    {
+      "id": "price-unit",
+      "rlpHex": "f860800182520894212121212121212121212121212121212121212101808197a03d5e36b2debc900ed05b4a31a9e085c2ab79c9c2b85456423b8be42163ec4ed9a05b7479acf2ffdae071af505d37d458131a01e2ef2556c5d7fc79100a9349308f",
+      "transactionHex": "00d362f860800182520894212121212121212121212121212121212121212101808197a03d5e36b2debc900ed05b4a31a9e085c2ab79c9c2b85456423b8be42163ec4ed9a05b7479acf2ffdae071af505d37d458131a01e2ef2556c5d7fc79100a9349308f",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "gasprice 1 is not multiple of GWei"
+    },
+    {
+      "id": "price-overflow",
+      "rlpHex": "f86980890100000000114fe40082520894212121212121212121212121212121212121212101808197a09ee65b315512b03b3d47db7176216260b616172c7e0ea83106e0b87beded54f0a0738e43d4701fb0156c6f2bb16490d467c17059f7c9c31eed133c922cb53249ef",
+      "transactionHex": "00d36bf86980890100000000114fe40082520894212121212121212121212121212121212121212101808197a09ee65b315512b03b3d47db7176216260b616172c7e0ea83106e0b87beded54f0a0738e43d4701fb0156c6f2bb16490d467c17059f7c9c31eed133c922cb53249ef",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "nonce :0 or GasPrice :18446744074000000000 is too big"
+    },
+    {
+      "id": "zero-r",
+      "rlpHex": "f84b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff2580a036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d34df84b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff2580a036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "zero-s",
+      "rlpHex": "f84b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5e80",
+      "transactionHex": "00d34df84b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5e80",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "high-s",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea0c94c74300bbbf3139ddde4638423c89b4ddec16cffac3a3eb729d8eb4337fe7f",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea0c94c74300bbbf3139ddde4638423c89b4ddec16cffac3a3eb729d8eb4337fe7f",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "invalid-v-0",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff80a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff80a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "invalid-v-1",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff01a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff01a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "invalid-v-29",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff1da0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff1da0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "invalid-v-34",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff22a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff22a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "error EIP155 get sender:invalid transaction v, r, s values"
+    },
+    {
+      "id": "recovery-parity",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff26a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff26a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": true,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type",
+      "expected": {
+        "nonce": 7,
+        "gasPrice": 500,
+        "gasPriceWei": "500000000000",
+        "gasLimit": 21000,
+        "destinationWireHex": "2121212121212121212121212121212121212121",
+        "amount": "123456789",
+        "callDataHex": "0001ff",
+        "chainID": "1",
+        "replayProtected": true,
+        "senderWireHex": "d09b4b6019c3289d2f2335e917b5e8e83e945c94",
+        "publicKeyHex": "04f9618a18f4cab813fc76cac5d431b05e3602cb97e9dc0c8fdce942f0e882e3dc046a5b8a053193884b12965135da1552b3336b6673635e24374335268055e75c",
+        "hashHex": "43a491e1df2b2a4aaaa15f4332863d3842b90e9835e44c3a17c9d6b873a0a234",
+        "hashWireHex": "34a2a073b8d6c9173a4ce435980eb942383d8632435fa1aa4a2a2bdfe191a443",
+        "signatureDigestWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9",
+        "ontologySigningHashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9",
+        "domains": [
+          {
+            "chainID": 0,
+            "hashWireHex": "5659ea235ad687cf1f244c2d98244539ca03e4f32dda6798def980ac95fc5fd9"
+          },
+          {
+            "chainID": 1,
+            "hashWireHex": "9fee84050d70307833844c89756bc8776461f06c5929a9b42f3295e2545537c9"
+          },
+          {
+            "chainID": 4294967295,
+            "hashWireHex": "c271649a24c4df5d3b034d8e0ac3afe7af8d7434a10529c407873ec06c02b1be"
+          }
+        ]
+      }
+    },
+    {
+      "id": "short-destination",
+      "rlpHex": "f86a0785746a528800825208930000000000000000000000000000000000000084075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36cf86a0785746a528800825208930000000000000000000000000000000000000084075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: input string too short for common.Address, decoding into (types.Transaction)(types.LegacyTx).To"
+    },
+    {
+      "id": "zero-integer-byte",
+      "rlpHex": "f86b0085746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0085746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: non-canonical integer (leading zero bytes) for uint64, decoding into (types.Transaction)(types.LegacyTx).Nonce"
+    },
+    {
+      "id": "nonminimal-byte-string",
+      "rlpHex": "f86c810785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36ef86c810785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: non-canonical size information for uint64, decoding into (types.Transaction)(types.LegacyTx).Nonce"
+    },
+    {
+      "id": "leading-zero-integer",
+      "rlpHex": "f86d82000785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36ff86d82000785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: non-canonical integer (leading zero bytes) for uint64, decoding into (types.Transaction)(types.LegacyTx).Nonce"
+    },
+    {
+      "id": "nested-list",
+      "rlpHex": "f86bc085746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86bc085746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: expected input string or byte for uint64, decoding into (types.Transaction)(types.LegacyTx).Nonce"
+    },
+    {
+      "id": "missing-field",
+      "rlpHex": "f84a0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5e",
+      "transactionHex": "00d34cf84a0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5e",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: too few elements for types.LegacyTx"
+    },
+    {
+      "id": "extra-field",
+      "rlpHex": "f86c0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c280",
+      "transactionHex": "00d36ef86c0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c280",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: input list has too many elements for types.LegacyTx"
+    },
+    {
+      "id": "rlp-trailing",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c200",
+      "transactionHex": "00d36ef86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c200",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: input contains more than one value"
+    },
+    {
+      "id": "rlp-truncated",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42",
+      "transactionHex": "00d36cf86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: value size exceeds available input length"
+    },
+    {
+      "id": "rlp-long-leading-zero",
+      "rlpHex": "f9006b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36ef9006b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "rlp: non-canonical size information"
+    },
+    {
+      "id": "typed-transaction",
+      "rlpHex": "b86902f8663a8080843b9aca008252089421212121212121212121212121212121212121210180c001a003c16ebb5ff9df66eefe69184df4bc5a4c145c36802026ffb03be4f7adb25c10a06c1fe0a89fde9a732706999408dbd24c6dcb16dfcece50069e9b6874849fb9b3",
+      "transactionHex": "00d36bb86902f8663a8080843b9aca008252089421212121212121212121212121212121212121210180c001a003c16ebb5ff9df66eefe69184df4bc5a4c145c36802026ffb03be4f7adb25c10a06c1fe0a89fde9a732706999408dbd24c6dcb16dfcece50069e9b6874849fb9b3",
+      "swiftValid": false,
+      "goValid": false,
+      "goError": "unsupported evm transaction type"
+    },
+    {
+      "id": "ontology-trailing",
+      "rlpHex": "f86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c2",
+      "transactionHex": "00d36df86b0785746a52880082520894212121212121212121212121212121212121212184075bcd15830001ff25a0e88f582b815f2e54c8c22f3f1d40e163c91d5b627bf4e34778259aa8b3c86f5ea036b38bcff4440cec62221b9c7bdc37636cd01b79af9c65fd08a885a18cfe42c200",
+      "swiftValid": false,
+      "goValid": true,
+      "goMutableSerializationError": "IntoImmutable error:wrong transaction payload type"
+    }
+  ]
+}

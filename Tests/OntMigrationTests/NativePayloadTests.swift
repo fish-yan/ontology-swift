@@ -71,7 +71,8 @@ private struct NativePayloadVectors: Decodable {
             let fields = try #require(value.objectValue)
             let id = try #require(fields["id"]?.stringValue)
             #expect(states[id] == nil)
-            states[id] = try #require(fields["states"])
+            let state = try #require(fields["states"])
+            states[id] = state
         }
         return (metadata, states)
     }

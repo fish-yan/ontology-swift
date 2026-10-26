@@ -5711,7 +5711,9 @@
     "kind": "function",
     "name": "OntologySdk.GetTxData",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDocument.normalizedSerialization(); SignedTransaction.serialized; explicit original serialized retained; fixes Go EIP155 reserialization failure",
+    "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
   },
   {
     "file": "ont_sdk.go",
@@ -5759,7 +5761,9 @@
     "kind": "function",
     "name": "OntologySdk.GetMutableTx",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDocument.init(hex:context:expectedEthereumChainID:limits:); immutable standard/legacy document; replacingDraft discards old witnesses",
+    "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
   },
   {
     "file": "ont_sdk.go",
@@ -5805,7 +5809,9 @@
     "kind": "function",
     "name": "GetBlock",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "BlockDocument.decodeRPCResult(_:context:expectedEthereumChainID:limits:)",
+    "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
   },
   {
     "file": "utils/api.go",
@@ -5861,7 +5867,9 @@
     "kind": "function",
     "name": "GetTransaction",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDocument.decodeRPCResult(_:context:expectedEthereumChainID:limits:)",
+    "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
   },
   {
     "file": "utils/api.go",
@@ -6051,7 +6059,9 @@
     "kind": "function",
     "name": "TransactionFromHexString",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDocument.init(hex:context:expectedEthereumChainID:limits:)",
+    "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
   },
   {
     "file": "utils/utils.go",

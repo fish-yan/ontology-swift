@@ -166,3 +166,12 @@ Swift 用显式枚举及有序结构体字段代替 Go interface{} / reflect，�
 Swift 补齐 Go 固定尾偏移在 version >15 时的失败、合法 PUSHDATA 别名、空 packed 列表和 V2 PUSHM1。V2 保留负整数仅表示读取脚本，不证明合约会执行。批量结果显式使用脚本顺序，对齐 Go 输出，与构造的数组顺序相反。
 
 交易 Payload 入口检查 witness 的结构，允许未验证的签名字节和部分签名，与 Go 读取语义一致；SignedTransaction 才检查全部签名及授权。V2 通知 whole/fraction 采用 BigInt 算术，修复 Go helper 的 Int64 上限，实际 JSON 仍由 Go 的 BigInt 事件模型接受；V1 保留 UInt64 上限。所有通知字符串视作生产者提供的数据，不新增信任声明。
+
+
+## 标准交易 document 与 legacy EIP155 helper（阶段 4 进行中）
+
+读取保留原始 witness push 编码；显式 normalizedSerialization 对齐 Go GetMutableTx/GetTxData 的规范化输出。编辑草稿自动丢弃旧 witness。只检查 Go 接受的结构，不额外要求部分签名已经获授权。标准空 push 可读取但 Go 重编码会 panic，Swift 返回类型化错误。
+
+Go Ethereum core 只接受 legacy 交易，nonce / gas / wei 单位限制保持一致；Swift 仅实现 flat 九字段 RLP 和成熟 secp recovery，不扩展为 EVM SDK。普通 Ethereum verify 按 Go 忽略恢复位，新增 recovery API 则严格使用 v 并要求 low-s，两者不可互换。
+
+实测 pinned NewPragueSigner(0) panic，因此原 SDK 的 Homestead / chain-zero 入口和 EIP SigHashForChain(0) 不可用。Swift 的对应行为由同版 go-ethereum EIP155Signer 参考验证，保留原 Go panic 记录，不伪称其原接口通过。原 SDK GetTxData(EIP155) 返回错误；Swift 保留合法 EIP155 序列化结果。chain ID 校验改为每次调用显式配置，避免共享全局状态。

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 4,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: drafts, deployment, script encoding, signing, typed parameters, finite native-transfer payload/event parsing implemented; remaining transaction helpers and complete phase audit pending",
+  "status": "in progress: transaction construction, signing, typed parameters, finite payload/event parsing and standard/legacy EIP155 document helpers implemented; full phase responsibility audit and acceptance pending",
   "implementedSDKAPIs": [
     {
       "file": "ont_sdk.go",
@@ -111,6 +111,36 @@
       "name": "OntologySdk.ParseNativeTransferEventV2",
       "swift": "NativeTransferEvent.init(notification:format:.v2,maximumIntegerDigits:)",
       "test": "nativePayloadsAndEventsMatchGoFixtures; nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions; nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.GetMutableTx",
+      "swift": "TransactionDocument.init(hex:context:expectedEthereumChainID:limits:); immutable standard/legacy document; replacingDraft discards old witnesses",
+      "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.GetTxData",
+      "swift": "TransactionDocument.normalizedSerialization(); SignedTransaction.serialized; explicit original serialized retained; fixes Go EIP155 reserialization failure",
+      "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "TransactionFromHexString",
+      "swift": "TransactionDocument.init(hex:context:expectedEthereumChainID:limits:)",
+      "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetTransaction",
+      "swift": "TransactionDocument.decodeRPCResult(_:context:expectedEthereumChainID:limits:)",
+      "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
+    },
+    {
+      "file": "utils/api.go",
+      "name": "GetBlock",
+      "swift": "BlockDocument.decodeRPCResult(_:context:expectedEthereumChainID:limits:)",
+      "test": "nativeTransactionDocumentsAndBlocksMatchGo; extraTransactionDocumentsMatchGo; transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts; legacyEthereumDecodingAndRecoveryMatchPinnedGo; ethereumRecoveryRejectsWrongSizesAndHonorsRecoveryByte; ethereumAndDocumentRPCRejectTruncationAndOversize"
     }
   ]
 }

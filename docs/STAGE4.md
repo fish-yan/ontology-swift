@@ -1,14 +1,14 @@
 # 阶段 4：交易与脚本（进行中）
 
-已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。类型化 NeoVM/原生/WASM 参数已完成；有限模式转账 Payload / 事件解析已完成；其余交易 helper 和全阶段审计仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
+已完成不可变交易草稿、标准线格式信封、部署载荷、基础 NeoVM 编码器和单签/多签服务。类型化 NeoVM/原生/WASM 参数已完成；有限模式转账 Payload / 事件解析已完成；标准/legacy EIP155 交易 helper 已完成，全阶段职责审计和统一验收仍待完成，阶段 4 尚未验收。结构解析与完整签名授权使用不同类型。
 
 ## 草稿与信封
 
 - `OntClient.TransactionDraft` 保存 nonce、gas price/limit、payer、ExtraSigners 和类型化 payload。NeoVM/WASM invoke 与 deploy 共用标准头；version 固定 0。`invokeNeo` 默认使用系统随机 nonce，固定输入允许显式传入 nonce。
 - `settingSignerAddresses` 按输入顺序保留第一个 payer，并去重其余地址，最多 15 个 ExtraSigners。构造器拒绝原始重复项；`settingPayer` 返回新草稿并拒绝与 ExtraSigners 重复，不产生 Go 废弃 setter 可生成的无效交易。
 - 草稿字段和 unsignedBytes 不可变。修改必须构造新草稿，不能通过修改字段保留原签名。SignedTransaction 绑定签名与固定草稿，不允许保留旧签名编辑原交易。
-- `TransactionEnvelope` 保存草稿和 `RawTransactionWitness` 的 invocation/verification 原始字节，只保证帧格式与上限。它不验证 witness 程序、签名或完整授权；尚未映射 Go GetMutableTx/GetTxData 的完整语义。
-- 完整标准交易最多 1 MiB、16 个 witnesses，复制脚本前先检查剩余预算。解析拒绝非规范 VarUint、截断和尾随字节。Ethereum 不走标准草稿路径，显式返回 separate-semantics 错误；已有 RawTransaction 的 opaque EIP155 路径保持独立，不扩展为完整 EVM SDK。
+- `TransactionEnvelope` 保存草稿和 `RawTransactionWitness` 的 invocation/verification 原始字节，只保证帧格式与上限。它不验证 witness 程序、签名或完整授权。较高层 TransactionDocument 补齐 Go helper 对 witness 结构的检查。
+- 完整标准交易最多 1 MiB、16 个 witnesses，复制脚本前先检查剩余预算。解析拒绝非规范 VarUint、截断和尾随字节。Ethereum 不走标准草稿路径，显式返回 separate-semantics 错误；已有 RawTransaction 的 opaque EIP155 路径保持独立；较高层 LegacyEthereumTransaction 校验 Go 接受的 legacy 路径，不扩展为完整 EVM SDK。
 - 普通 hash 是 double SHA256(unsigned)。`signingHash(chainID:)` 对照 core SigHashForChain：chain 0 等于交易 hash；其他链为 sha256(sha256(unsigned) || UInt32LE(chainID))。这里是协议原语，不代表 Layer2 客户端/证明已完成。
 
 ## 部署与基础脚本
@@ -37,7 +37,7 @@ CI 复用阶段 3 的完整回归生成实际输出，再调用 `--verify-output
 
 ## 后续工作
 
-交易 JSON/hex helper 的完整语义、接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
+接口阶段归属复核与完整阶段验收。后续网络、合约、凭证及 Layer2 保留原计划范围。
 
 ## 不可变签名与外部签名器
 
@@ -100,3 +100,31 @@ bash Tools/verify-native-payload.sh
 ```
 
 该门禁复用之前的完整回归、参数/签名反验、两项 generic iOS 构建及 AST 清单核对，另检查 76 个实际 Swift Payload 结果、7 个有效事件及 Go JSON 模型往返。8 个公开声明新增映射，累计 272 / 770。阶段 4 尚未验收，Go GetMutableTx / GetTxData、RPC JSON helper 和完整接口归属审计仍待闭合，网络/合约业务/凭证/Layer2 保留原阶段范围。
+
+
+## 交易 document、RPC JSON 和 legacy EIP155
+
+`TransactionDocument` 对应 Go 的 GetMutableTx / TransactionFromHexString / GetTransaction。它保留标准草稿、witness layout 和原始字节，不把部分或未验证签名描述为授权。`normalizedSerialization()` 对应 GetTxData 的 witness 重建；`serialized` 保留输入字节。修改使用 `replacingDraft` 返回新无签名 document，自动丢弃旧 witness，不能带旧签名编辑已签名字段。
+
+`BlockDocument` 对应 GetBlock：在 RawBlock 的帧、重复交易及 Merkle root 校验基础上，解析 bookkeeper 公钥和每笔 TransactionDocument，包括 legacy Ethereum sender 检查；不验证共识签名。RPC 入口只接受 JSON hex 字符串，null/空字符串、非法 hex、尾随数据等返回错误，不沿用部署查询的 optional 语义。标准/扩展公钥通过显式 CryptoContext 注入，与签名路径一致。
+
+`LegacyEthereumTransaction` 专门实现 Go core EIP155 包装的 legacy 九字段 RLP，不接收 access-list / dynamic-fee 等 typed 交易。校验 canonical flat RLP、整数前导零、地址长度、nonce ≤ UInt32.max、gas limit ≤ UInt64.max、gas price wei ≤ UInt64.max 且为 10^9 倍数。金额和 chain ID 使用 BigUInt，destination=nil 表示创建；不补充余额、intrinsic gas 或执行检查。
+
+签名恢复调用锁定 swift-secp256k1 的 libsecp256k1 recovery，并由其 normalize API 拒绝 Homestead high-s，不自行实现曲线或椭圆运算。`Signature.recoverEthereumPublicKey` 仅接受 Ethereum r/s/v、32 字节 digest、v=0/1；与普通 Go-compatible Ethereum verify 忽略 recovery byte 的语义分开。
+
+- `hash.hex` 保留 Ontology Hash256 的显示字节序；常规 Ethereum hash 字节可取 `hash.wireBytes`。
+- `signatureDigest` 是实际恢复发送者的 digest。未保护 Homestead 使用六字段，EIP155 使用九字段。
+- `ontologySigningHash` 保留 Go TransactionFromEIP155 的九字段 hashUnsigned 计算；`signingHash(chainID:)` 对应 Go SigHashForChain 的 EIP 九字段域，和标准草稿的双 SHA256 规则不同。
+- 网络 chain ID 校验通过 `expectedEthereumChainID` 显式配置，不复制 Go 可变 CheckChainID 全局开关。
+- pinned Go 的 NewPragueSigner 对 chain 0 panic，影响其 chain-zero / Homestead 读取和所有 EIP SigHashForChain(0)。Swift 修复此遗漏。固定向量保留真实 Go panic；该分支由同版 go-ethereum 成熟 EIP155Signer 独立核对，未修改基准源码，不能宣称原 SDK 接受。
+- Go GetMutableTx 虽能读取正常 EIP155，但 GetTxData 会返回 wrong transaction payload type；Swift immutable Ethereum document 保留正确重编码结果，明确记录为修复。标准空 invocation push 可以读取，Go 重新构造会 panic；Swift 显式规范化时返回类型化错误，原始 bytes 仍可读取。
+
+`ethereum-transactions.json` 显式冻结 32 个场景的成熟 Go 签名，正常 verifier 不签名或重采样，并独立绑定场景 ID、输入规格、非法变体和固定公钥。10 个有效 Swift 结果中，8 个由原 Ontology core 接受，2 个零链/Homestead 结果由成熟 EIP155Signer 参考核对。覆盖 chain 0/1/58/5851/UInt32.max/大整数、恢复位翻转、创建、极值字段、high-s/零 r/s/错误 v、非法 RLP、typed 交易与尾随数据。
+
+`transaction-documents.json` 复用全部 169 个已冻结签名交易、8 个草稿和原 core 的 3 个标准交易，共 180 条；120 个原生 / 60 个扩展结果的原始字节、Go 规范化和 hash 逐项核对。8 个原始/异常块记录中 5 个有效，另检查不合法 header key；已有 core 的合法 EIP155 块一并经较高层读取。
+
+```sh
+bash Tools/verify-transaction-documents.sh
+```
+
+门禁复用本阶段完整回归、全部已完成增量的 Go 反验与两种 iOS 构建。新增 5 个 helper 映射后累计 277 / 770。当前还不能把文件级猜测归到阶段 4 的 SDK 聚合/钱包快捷入口、网络广播、凭证设置和 Layer2 facade 视作完成；下一步按实际职责逐项审计，保持完整 SDK 范围和阶段顺序。

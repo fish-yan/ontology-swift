@@ -79,3 +79,17 @@ int ont_secp_verify(const uint8_t *public_key, size_t public_length, const uint8
     return secp256k1_ecdsa_signature_parse_compact(context, &signature, signature64) == 1
         && secp256k1_ecdsa_verify(context, &signature, digest32, &expected) == 1;
 }
+
+int ont_secp_recover(const uint8_t digest32[32], const uint8_t signature64[64],
+    int recovery_id, uint8_t public65[65]) {
+    if (!digest32 || !signature64 || !public65 || recovery_id < 0 || recovery_id > 1) return 0;
+    const secp256k1_context *context = secp256k1_context_static;
+    secp256k1_ecdsa_recoverable_signature signature;
+    secp256k1_ecdsa_signature standard;
+    secp256k1_pubkey recovered;
+    return secp256k1_ecdsa_recoverable_signature_parse_compact(context, &signature, signature64, recovery_id) == 1
+        && secp256k1_ecdsa_recoverable_signature_convert(context, &standard, &signature) == 1
+        && secp256k1_ecdsa_signature_normalize(context, NULL, &standard) == 0
+        && secp256k1_ecdsa_recover(context, &recovered, &signature, digest32) == 1
+        && serialize(context, &recovered, public65, 65);
+}

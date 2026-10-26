@@ -312,3 +312,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 最终 `bash Tools/verify-native-payload.sh` 退出码 0，日志 `.tools/stage4-payload-gate.log`。主包报告 91 项（90 项实际通过、普通宿主真实 Keychain 跳过 1 项），扩展包 15 项实际通过；Go 核对 76 个有效 Swift Payload / 7 个事件、事件模型 JSON 往返，已有 22 个参数和 106/60 个签名实际结果反验继续通过。
 - 两个当前 Xcode generic iOS Simulator 构建通过（arm64 / x86_64、iOS 16 deployment target），自有代码格式及 Swift 6 编译通过；仅有既有 BigInt manifest 弃用诊断。没有新增 iOS 16 runtime、真机、节点或广播证据。
 - 8 个声明新增映射，累计 272 / 770，46 个原 SDK 测试清单保留；AST 重新生成比较通过。其余交易 helper、完整阶段审计和后续 5–9 阶段未完成。CI 已加入实际结果反验，但未远端执行。
+
+
+## 阶段 4：交易 document / RPC helper / legacy EIP155（2026-10-27，统一验收 pending）
+
+- 完成 TransactionDocument、BlockDocument 和 LegacyEthereumTransaction；补齐五个 Go helper 的字段与处理语义。标准交易包括未签名、部分签名和未验证 signature bytes，保留输入字节并显式提供 Go 规范化；替换草稿丢弃旧 witness。区块补齐公钥和交易布局检查，不认证共识。
+- 180 个标准交易记录复用全部已冻结签名/草稿及原 core 向量；120 个原生和 60 个 OpenSSL 扩展的原始 bytes、Go 规范化与 hash 通过 Go 反验。8 个块场景中 5 个有效，另有重复、根错误和错误 bookkeeper；已有 core 合法 EIP155 块通过较高层解析。
+- 显式冻结 32 个 Ethereum 场景，验证 sender recovery、所有字段、交易 hash、实际签名 digest、Go hashUnsigned 和链域 hash；包括 chain ID/nonce/价格/数据极值、创建、恢复位、high-s、zero r/s、错误 v、canonical RLP、typed 交易与截断/尾随数据。正常 verifier 不签名，并绑定固定场景、输入规格、非法变体及公钥。
+- 10 个有效 Swift Ethereum 结果中，8 个由原 Ontology core 接受；2 个 chain-zero / Homestead 分支原 core 会 NewPragueSigner(0) panic，使用同版 go-ethereum 的成熟 EIP155Signer 独立复核。所有 EIP SigHashForChain(0) 同样会在原 core panic，Swift 补齐；此差异不计为原 SDK 通过。原 GetTxData(EIP155) 返回 wrong payload type，Swift 保留正确重编码。
+- 新增恢复功能仅桥接锁定 swift-secp256k1 / libsecp 的 recovery 和 signature normalize，校验 Ethereum 0/1 恢复位及 Homestead low-s；不实现曲线数学。普通 Go-compatible Ethereum verify 仍忽略恢复位，新 recovery API 则严格区分。Root 和 extra 的既有完整签名回归继续通过。
+- 最终 `bash Tools/verify-transaction-documents.sh` 退出码 0，日志 `.tools/stage4-documents-gate.log`。主包报告 96 项（95 项实际通过、普通宿主真实 Keychain 跳过 1 项），扩展包 16 项实际通过；全部已完成阶段 4 增量 Go 反验及两个当前 Xcode generic iOS Simulator 构建通过。
+- 自有 Swift 编译和格式通过，仅保留上游 BigInt manifest 既有 watchOS 弃用诊断。本轮修正上一增量 fixture adapter 的可选赋值上下文 #require 警告。C 恢复桥接在 arm64 / x86_64 iOS Simulator 构建通过，SDK deployment target 保持 iOS 16。
+- AST 清单新增五项，累计 277 / 770，46 个原 Go 测试清单保留。CI 已加入实际结果反验但未远端执行。阶段 4 尚需统一职责审计与验收；未新增最低 iOS 16 runtime、真机、共识或节点广播证据，后续阶段仍未完成。
