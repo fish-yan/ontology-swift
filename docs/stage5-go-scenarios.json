@@ -1,0 +1,351 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "scope": "Behavioral index for mixed-file original Go scenarios relevant to phase 5; preserves original tests, separates offline equivalence from original private-wallet/testnet execution.",
+  "scenarios": [
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestNeoVMContract_DeployNeoVMSmartContract",
+      "swiftTests": [
+        "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts"
+      ],
+      "fixtures": [
+        "vm-contracts.json"
+      ],
+      "adaptation": "Generic deployment constructor/sign/send protocol covered; original CredentialCode business execution remains in phase 8 and original remote deployment is not run.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "oep4/oep4_test.go",
+      "name": "TestOep4",
+      "swiftTests": [
+        "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics"
+      ],
+      "fixtures": [
+        "oep4-contracts.json"
+      ],
+      "adaptation": "Original scriptHash, amount/fees and published address literal retained; original private wallet parties replaced by published test keys.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "oep4/oep4_test.go",
+      "name": "TestOep4_FetchTxTransferEvent",
+      "swiftTests": [
+        "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics"
+      ],
+      "fixtures": [
+        "oep4-contracts.json"
+      ],
+      "adaptation": "Original scriptHash, amount/fees and published address literal retained; original private wallet parties replaced by published test keys.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOnt_Transfer",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOng_WithDrawONG",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_BalanceV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_BalanceV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_DecimalsV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_DecimalsV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_TotalSupplyV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_TotalSupplyV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_UnboundONGV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_TransferV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_TransferV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_Transfer",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferTransactionV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferTransaction",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_NewTransferTransactionV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferFromTransactionV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_NewTransferFromTransactionV2",
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "fixtures": [
+        "native-contracts.json",
+        "native-payload.json"
+      ],
+      "adaptation": "Operation/ABI and selected original fixed amounts reused; network wallet-dependent parties are adapted, query responses are controlled. This mapping does not claim every original literal or remote result was reproduced.",
+      "offlineStatus": "covered API/protocol equivalence",
+      "originalWalletOrNetworkRun": "not run; explicit opt-in / release validation pending"
+    }
+  ]
+}

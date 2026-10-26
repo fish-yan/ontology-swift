@@ -25,3 +25,11 @@ bash Tools/verify-stage3.sh SIMULATOR_UDID
 ```sh
 bash Tools/verify-stage4.sh SIMULATOR_UDID
 ```
+
+阶段 5 使用 `ONT_STAGE5_HOSTED=1`，同时包含阶段 4。生成器复用十个阶段 5 测试源、WalletTestStorage helper 和相同 fixtures，新增 27 个测试（合计 55）。脚本启动独立回环服务并将地址注入测试 scheme；只有这个测试宿主使用 HTTPTestHost-Info.plist 的 NSAllowsLocalNetworking，SDK 与用户应用的 Info.plist 不变，NSAllowsArbitraryLoads 未开启。校验器强制实际 URLSession 测试成功、零跳过，并核对宿主 ATS 与原 entitlement。
+
+```sh
+bash Tools/verify-stage5.sh SIMULATOR_UDID
+```
+
+此命令完整运行阶段 0–5，并只启动/停止自己的回环服务与本次启动的模拟器；不复制或销毁用户应用。结果与已验收范围见 docs/STAGE5-AUDIT.md。

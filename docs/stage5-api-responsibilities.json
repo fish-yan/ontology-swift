@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "phase 5 declaration mapping closed; full acceptance audit pending",
+  "status": "phase 5 current-toolchain local acceptance passed; release checks and later phases pending",
   "scope": "All 770 declarations and 46 Go tests retained. No functions or algorithms dropped. Current SDK composes network and common contracts; ONT ID/admin and credential additions remain planned phases 6/8.",
   "reviewedDeclarations": [
     {

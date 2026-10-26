@@ -416,3 +416,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 最终完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-protocol-gate.log`：主包报告 123 项（122 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；既有 HTTP/typed client/VM/native/OEP4 及新协议的全部固定/实际输出 Go 核验、严格格式检查、两个当前 Xcode generic iOS Simulator 构建通过。自有代码无编译/并发警告，仅上游 BigInt 清单既有诊断。
 - CI 新增 ONT_HTTP_PROTOCOL_RECORDS 与归档，--after-stage4 本地复用路径见 `.tools/stage5-protocol-ci-path.log`。独立 AST 重建/比较通过，全部 770 声明身份、46 个原 Go 测试和阶段 4 的 23 项已验收映射保留。新增 55 项映射，累计 467/770；阶段 5 的 188 项声明映射全部闭合。
 - 阶段 5 仍未验收：下一步需统一完整阶段门禁/职责审计及当前模拟器运行边界核对，不以声明数闭合替代运行验收，未进入阶段 6。iOS 16 runtime、真机、真实节点/资产、远端 CI 和最终发布检查继续待完成。当前两个 generic 构建不冒充本轮 iOS HTTP 运行证据。
+
+
+## 阶段 5：统一门禁与当前 iOS 实际运行验收（2026-10-27）
+
+- 新增 `Tools/verify-stage5.sh`，一次完整运行阶段 0–4 后反验阶段 5 的全部 HTTP/typed node/VM/native/OEP4/protocol 输出；新增 `check-stage5.py` 核对 188 项本阶段声明、全量 770 身份/46 个 Go 测试、职责审计、六项未来聚合能力和实际宿主/fixture 证据。错误 UDID 负例被拒绝且不写通过报告；后续阶段增加实现不会被当成已验收覆盖回退。
+- App 测试宿主复用阶段 5 十个源文件和一个存储 helper，实际运行新增 27 个网络/合约/SDK 测试，与原 20 个交易和 8 个 Keychain/钱包测试合计 55 项。独立 probe 和正式完整门禁都成功；xcresult 要求真实 iOS 27.1 UDID、零失败/跳过/expected failures/runtime warnings、全部测试名称和 Mach-O 隔离访问组。
+- iOS 中实际通过 URLSession 回环成功、307 不跟随、503、超时、Content-Length/EOF-stream 上限和请求计数；Go fixture/本地后端合约测试同在 iOS 运行。只有测试宿主 Info.plist 启用 NSAllowsLocalNetworking，不启用任意 HTTP，不修改 SDK 或用户应用配置。每次回环服务独立临时端口，只停止自己的 PID；目标设备初始 Shutdown，完整结束后确认恢复 Shutdown。
+- 正式 `bash Tools/verify-stage5.sh 04E8D21D-58EC-46F3-BA72-8E21F9369927` 退出码 0，日志 `.tools/stage5-acceptance.log`。包含阶段 0–4 全部基准、依赖、Go 双向结果、类型/算法/钱包/交易门禁、主包/扩展 generic iOS 构建，以及阶段 5 的全部新固定/实际输出反验、格式检查与实际宿主。主机完整报告 123 项（121 实际通过，默认 Keychain/loopback 各跳过 1），扩展 16 项实际通过；macOS loopback 后续独立补跑，iOS/Keychain 由真实宿主零跳过验证。
+- 自有 Swift 编译/并发无警告。日志保留 BigInt watchOS 清单诊断，以及 Xcode AppIntents 工具在无该依赖的测试宿主跳过 metadata extraction 的提示，不宣称整个构建日志零警告。初次 probe 日志 `.tools/stage5-hosted-probe.log`。
+- CI 更新为阶段 0–5 统一命令并归档宿主/回环/验收产物，避免重复 KDF；远端 CI 未运行。独立原 Go 场景索引引用 20 个混合文件入口，明确区分受控协议等价与原 private wallet/testnet 执行，后者未自动运行，也未将 46 个原测试批量伪标为完成。
+- 历史本机验收快照 `validation/stage5-local-acceptance.json` 保存 Xcode 27.1/Swift 6.4、实际 xcresult、55 项结果、source SHA256 和未验证项；完整要求/证据/边界见 STAGE5-AUDIT.md。阶段 5 的 188/188 声明映射闭合，累计仍为 467/770；本机阶段 5 接受，允许进入阶段 6。
+- 本轮不是真机、iOS 16 实际运行、Swift 6.1 配套环境、真实节点/资产/共识或最终发布验收。未来 ONT ID/管理、WebSocket、凭证和 Layer2 全部仍在原目标范围内，不以本阶段接受代替其实现。

@@ -54,7 +54,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('udid='+selected+'\n')
           PYTHON
-      - name: Complete stages 0–4 compatibility gate
+      - name: Complete stages 0–5 compatibility gate
         working-directory: ont-sdk
         env:
           ONT_HTTP_PROTOCOL_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-protocol.json
@@ -65,10 +65,7 @@ jobs:
           ONT_NODE_CLIENT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-node-client.json
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
-        run: bash Tools/verify-stage4.sh "$ONT_TEST_SIMULATOR_UDID"
-      - name: Local HTTP increment verification (stage 5 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-http-clients.sh --after-stage4
+        run: bash Tools/verify-stage5.sh "$ONT_TEST_SIMULATOR_UDID"
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -113,5 +110,7 @@ jobs:
             ont-sdk/.tools/swift-transaction-draft.json
             ont-sdk/.tools/swift-transaction-signatures-native.json
             ont-sdk/.tools/swift-transaction-signatures-extra.json
+            ont-sdk/.tools/stage5-local-verified.json
+            ont-sdk/.tools/keychain-host.*/http-server.log
             ont-sdk/.tools/keychain-host-verified.json
             ont-sdk/.tools/keychain-host.*/Result.xcresult

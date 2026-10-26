@@ -4,6 +4,7 @@
 gem 'xcodeproj', '= 1.25.1'
 require 'xcodeproj'
 require 'fileutils'
+require 'uri'
 
 root = File.expand_path('../..', __dir__)
 output = File.join(root, '.tools', 'KeychainHostProject')
@@ -30,13 +31,20 @@ tests.add_file_references([
   sources.new_file(File.join(__dir__, 'HostedWalletTests.swift'))
 ])
 
-if ENV['ONT_STAGE4_HOSTED'] == '1'
+if ENV['ONT_STAGE4_HOSTED'] == '1' || ENV['ONT_STAGE5_HOSTED'] == '1'
   names = %w[TransactionDraftTests TransactionSigningTests TransactionSigningVectors ContractParameterTests NativePayloadTests EthereumTransactionTests TransactionDocumentTests TransactionDocumentVectors]
   tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
   tests.add_file_references([sources.new_file(File.join(__dir__, 'Stage4Bundle.swift'))])
   fixtures = sources.new_file(File.join(root, 'Tests/OntMigrationTests/Fixtures'))
   fixtures.last_known_file_type = 'folder'
   tests.resources_build_phase.add_file_reference(fixtures)
+end
+
+if ENV['ONT_STAGE5_HOSTED'] == '1'
+  names = %w[HTTPClientTests HTTPLoopbackTests NodeClientTests NodeClientVectors BlockWaitTests VMContractTests NativeContractTests OEP4Tests SDKTests HTTPProtocolTests WalletTestStorage]
+  tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
+  url = URI.parse(ENV.fetch('ONT_HTTP_TEST_URL'))
+  raise 'Hosted HTTP tests require the owned loopback server' unless url.scheme == 'http' && url.host == '127.0.0.1' && url.port > 0
 end
 
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
@@ -69,6 +77,12 @@ host.build_configurations.each do |configuration|
   configuration.build_settings['INFOPLIST_KEY_UIApplicationSceneManifest_Generation'] = 'YES'
   configuration.build_settings['INFOPLIST_KEY_UILaunchScreen_Generation'] = 'YES'
 end
+if ENV['ONT_STAGE5_HOSTED'] == '1'
+  host.build_configurations.each do |configuration|
+    configuration.build_settings['GENERATE_INFOPLIST_FILE'] = 'NO'
+    configuration.build_settings['INFOPLIST_FILE'] = File.join(__dir__, 'HTTPTestHost-Info.plist')
+  end
+end
 tests.build_configurations.each do |configuration|
   configuration.build_settings['TEST_HOST'] = '$(BUILT_PRODUCTS_DIR)/KeychainHost.app/KeychainHost'
   configuration.build_settings['BUNDLE_LOADER'] = '$(TEST_HOST)'
@@ -81,8 +95,10 @@ scheme.add_test_target(tests)
 scheme.set_launch_target(host)
 scheme.test_action.build_configuration = 'Debug'
 scheme.test_action.should_use_launch_scheme_args_env = false
-scheme.test_action.environment_variables = Xcodeproj::XCScheme::EnvironmentVariables.new([
-  { :key => 'ONT_KEYCHAIN_INTEGRATION', :value => '1', :enabled => true }
-])
+test_environment = [{ :key => 'ONT_KEYCHAIN_INTEGRATION', :value => '1', :enabled => true }]
+if ENV['ONT_STAGE5_HOSTED'] == '1'
+  test_environment << { :key => 'ONT_HTTP_TEST_URL', :value => ENV.fetch('ONT_HTTP_TEST_URL'), :enabled => true }
+end
+scheme.test_action.environment_variables = Xcodeproj::XCScheme::EnvironmentVariables.new(test_environment)
 scheme.save_as(project.path, 'KeychainHost', true)
 puts project.path

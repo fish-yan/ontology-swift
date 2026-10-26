@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 5,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "all phase 5 declaration mappings closed; complete phase acceptance audit and runtime boundary verification pending",
+  "status": "phase 5 accepted locally on current toolchain: 188 declarations, complete Go interoperability and hosted iOS tests; final release checks and later capabilities pending",
   "implementedSDKAPIs": [
     {
       "file": "client/rpc.go",

@@ -1,6 +1,6 @@
-# 阶段 5：网络与常用合约（进行中）
+# 阶段 5：网络与常用合约（当前工具链本机验收通过）
 
-阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 当前服务聚合已实现，公开协议声明已闭合，完整本机阶段验收仍待完成，不能将当前增量视为阶段 5 验收。
+阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 当前服务聚合已实现，公开协议声明已闭合，完整本机阶段门禁及当前 iOS 宿主运行已通过，验收证据与最终发布边界见 STAGE5-AUDIT.md。
 
 ## HTTP 配置与传输
 
@@ -36,7 +36,7 @@ bash Tools/verify-http-clients.sh
 
 累计 188 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 467/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。阶段 4 历史审计中的 SDK 网络聚合三项已实现；凭证及 Layer2 三项继续按阶段 8/9 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
 
-当前没有真实区块链节点、网络共识、交易广播、iOS HTTP runtime 或真机结果。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。完整阶段 5 和最终发布门槛不变。
+当前没有真实区块链节点、网络共识、真实资产广播或真机结果；iOS HTTP 已有受控回环运行证据。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。阶段 5 本机验收已完成；最终发布门槛不变。
 
 
 ## 类型化节点服务
@@ -160,7 +160,7 @@ native/neoVM/wasmVM/ont/ong/nativeToken/oep4 工厂传递同一 node 和编码�
 
 本轮按函数体和使用位置审计共享源文件，保留所有 770 个声明和 46 个原 Go 测试：43 项 WebSocket 工厂/协议/timing 归阶段 7，7 项 Layer2 类型/键/查询/IAVL 验证归阶段 9；4 项资产类型/原生网络声明从原文件级阶段 6 归入阶段 5。后者功能早已在原生服务中实现。完整身份、原归属、原因与后续能力记录见 stage5-api-responsibilities.json，没有丢弃算法或接口。
 
-上轮列出的 55 项 client/define.go RPC/REST 常量与公开封包类型现已完整表示并逐项验证；阶段 5 的 188 项声明映射全部闭合。完整本机阶段验收尚待统一审计及运行证据，保持未验收，不直接进入阶段 6。Go nodeclient 的广播路径本轮改为通过原 NewOntologySdk/SetDefaultClient/SendTransaction 代理，151 条冻结结果及 Swift 反验仍保持一致。
+上轮列出的 55 项 client/define.go RPC/REST 常量与公开封包类型现已完整表示并逐项验证；阶段 5 的 188 项声明映射全部闭合。统一验收已包含完整阶段 0–5 和真实 iOS HTTP/合约服务宿主测试，本机阶段接受；后续阶段 6 才开始身份/管理功能。Go nodeclient 的广播路径本轮改为通过原 NewOntologySdk/SetDefaultClient/SendTransaction 代理，151 条冻结结果及 Swift 反验仍保持一致。
 
 
 ## 公开 HTTP 协议表示

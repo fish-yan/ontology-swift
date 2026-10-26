@@ -13,6 +13,7 @@ parser.add_argument("--host", required=True, type=Path)
 parser.add_argument("--output", required=True, type=Path)
 parser.add_argument("--udid", required=True)
 parser.add_argument("--stage4", action="store_true")
+parser.add_argument("--stage5", action="store_true")
 arguments = parser.parse_args()
 
 
@@ -55,6 +56,19 @@ if arguments.stage4:
         stage4.update(re.findall(r"@Test func (\w+)\(", (source_root / (name + ".swift")).read_text()))
     assert len(stage4) == 20, stage4
     required.update(name + "()" for name in stage4)
+if arguments.stage5:
+    assert arguments.stage4, "Phase 5 hosted gate includes prior transaction tests"
+    stage5_sources = ["HTTPClientTests", "HTTPLoopbackTests", "NodeClientTests", "NodeClientVectors", "BlockWaitTests", "VMContractTests", "NativeContractTests", "OEP4Tests", "SDKTests", "HTTPProtocolTests"]
+    stage5 = set()
+    source_root = Path(__file__).resolve().parent.parent / "Tests/OntMigrationTests"
+    for name in stage5_sources:
+        stage5.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", (source_root / (name + ".swift")).read_text(), re.S))
+    assert len(stage5) == 27, stage5
+    required.update(name + "()" for name in stage5)
+    with (arguments.host / "Info.plist").open("rb") as source:
+        host_info = plistlib.load(source)
+    assert host_info["NSAppTransportSecurity"]["NSAllowsLocalNetworking"] is True
+    assert not host_info["NSAppTransportSecurity"].get("NSAllowsArbitraryLoads", False)
 assert all(actual.get(name) == "Passed" for name in required), actual
 
 # Simulator permissions live in the executable's Mach-O section, while
