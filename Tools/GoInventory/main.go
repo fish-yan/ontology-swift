@@ -119,6 +119,22 @@ func declarationStage(path, name string) int {
 		(path == "wasmvm_contract.go" && name == "WasmVMContract.NewInvokeWasmVmTransaction") {
 		return 4
 	}
+	// Shared client files also declare later transports and Layer2 verification.
+	if path == "client/client.go" {
+		if name == "Layer2ClientMgr" || name == "NewLayer2ClientMgr" || strings.HasPrefix(name, "Layer2ClientMgr.") {
+			return 9
+		}
+		if name == "ClientMgr.NewWebSocketClient" || name == "ClientMgr.GetWebSocketClient" {
+			return 7
+		}
+	}
+	if path == "client/define.go" && (strings.HasPrefix(name, "WS") || strings.HasPrefix(name, "DEFAULT_WS_") || name == "DEFAULT_REQ_TIMEOUT") {
+		return 7
+	}
+	// ONT/ONG and generic network helpers are phase 5, not ONT ID/native administration.
+	if path == "native_contract.go" && (name == "Ont" || name == "Ong" || strings.HasPrefix(name, "Ont.") || strings.HasPrefix(name, "Ong.") || name == "NativeContract.InvokeNativeContract" || name == "NativeContract.PreExecInvokeNativeContract") {
+		return 5
+	}
 	// DDO models and key status belong to the ONT ID contract phase, even
 	// though the Go SDK declares them alongside encrypted wallet identities.
 	if path == "identity.go" {

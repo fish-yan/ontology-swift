@@ -393,3 +393,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 最终完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-oep4-gate.log`：主包报告 119 项（118 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；HTTP、节点、VM、原生 token、OEP4 固定与实际输出 Go 核验、严格格式检查和两个当前 Xcode generic iOS Simulator 构建通过。自有代码无编译/并发警告，只有上游 BigInt 清单既有诊断。
 - CI 新增 ONT_OEP4_RECORDS 与实际输出归档；本地 --after-stage4 路径记录在 `.tools/stage5-oep4-ci-path.log`，远端 CI 未运行。新增 19 项映射，OEP4 全部声明闭合，累计 404/770；全部 API 身份、46 个原 Go 测试及既有阶段 4 映射保持不变。
 - Go 对照源码仍为干净的 7be3a87。阶段 5 尚需 SDK 聚合和阶段覆盖审计，不提前进入阶段 6。无真实 OEP4 调用、资产、节点接纳/共识、iOS 网络 runtime、iOS 16 实际运行或真机证据，最终发布仍待完成。
+
+
+## 阶段 5：不可变 SDK 入口与职责审计（2026-10-27，阶段未验收）
+
+- 新增 OntologySDK：仅 import OntSDK 可显式配置 RPC/REST 或注入 NodeClient，获得 native/neoVM/wasmVM/ONT/ONG V1/V2/OEP4 工厂、预执行/广播和出块等待代理。using(node) 返回新值，原 SDK 不变，getters 只返回当前 backend 的类型；不会隐式选择/回退另一个传输。
+- WalletRepository 可选注入；网络配置副本共享同一个 actor，测试中 create/open 获得同一 Wallet session，不创建竞争存储 owner。编码限制与节点签名域传递到全部已实现服务，网络构造和服务工厂零请求；签名域错误在派发前拒绝。凭证、ONT ID/管理、Layer2 的后续真实服务组合明确列入审计，不用 placeholder 业务 API 计入完成。
+- 两项 SDKTests 只 import OntSDK，验证 RPC/REST 选择、构造/预执行/已签及显式未验证广播、钱包共享、配置传播、跨域拒绝及旧 SDK 不变。Go nodeclient 的既有广播记录改为实际经过 NewOntologySdk/SetDefaultClient/SendTransaction 代理，151 条固定输出及 Swift 反验全部保持一致，没有重采样 Go 签名。
+- 完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-sdk-gate.log`：主包报告 121 项（120 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；所有已有 Go HTTP/typed node/VM/native/OEP4 固定和实际输出检查、严格格式检查、两个当前 Xcode generic iOS Simulator 构建通过。自有代码无编译/并发警告，只有上游 BigInt 清单既有诊断。
+- 本地 CI 复用路径 --after-stage4 通过，日志 `.tools/stage5-sdk-ci-path.log`。独立重新生成 AST 清单与 docs 逐字节比较通过；770 个声明身份、46 个原 Go 测试、既有阶段 4 的 23 项验收声明全部保留。新增 8 项映射，累计 412/770。
+- 共享文件职责复核见 stage5-api-responsibilities.json：43 项 WS 声明归阶段 7，7 项 Layer2 声明归阶段 9；4 项已实现的 ONT/ONG 类型或原生网络声明归阶段 5。每项保留原归属及理由，不删除算法/接口；另显式保留六项后续 aggregate capability，避免 nominal SDK 类型映射掩盖未来服务缺口。
+- 阶段 5 仍有 55 项公开 RPC/REST 常量和封包类型待完整表示/核对，不以现有业务路径通过代替公开协议声明验收；阶段 5 未验收，未进入阶段 6。新增 SDK-EXAMPLES.md，并更新 README 当前状态。
+- 本轮未新增真实 Keychain、真机、iOS 16 runtime、真实节点/资产或远端 CI 证据。既有模拟器 Keychain 证据维持原边界；整个 SDK 与最终发布仍未完成。

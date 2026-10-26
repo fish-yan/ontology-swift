@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "in progress; not phase acceptance",
+  "scope": "All 770 declarations and 46 Go tests retained. No functions or algorithms dropped. Current SDK composes network and common contracts; ONT ID/admin and credential additions remain planned phases 6/8.",
+  "reviewedDeclarations": [
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/client.go",
+      "name": "NewLayer2ClientMgr",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.NewWebSocketClient",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetWebSocketClient",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr.GetLayer2BlockByHeight",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr.GetLayer2BlockByHash",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr.VerifyLayer2StoreProof",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr.GetLayer2StoreKey",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr.GetLayer2StoreProof",
+      "previousStage": 5,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Layer2 client types, storage keys, queries and IAVL proof verification belong to planned phase 9; no declaration removed."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_VERSION",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ERROR_SUCCESS",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_RECV_CHAN_SIZE",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "DEFAULT_REQ_TIMEOUT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "DEFAULT_WS_HEARTBEAT_INTERVAL",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "DEFAULT_WS_HEARTBEAT_TIMEOUT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_HEARBEAT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_SUBSCRIBE",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_TX_HASH_BY_HEIGHT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_BY_HEIGHT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_BY_HASH",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_HEIGHT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_HASH",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_TRANSACTION",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_SEND_TRANSACTION",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_STORAGE",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_CONTRACT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_SMARTCONTRACT_BY_HEIGHT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_SMARTCONTRACT_BY_HASH",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_HEIGHT_BY_TX_HASH",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_MERKLE_PROOF",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_GENERATE_BLOCK_TIME",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_GAS_PRICE",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_MEM_POOL_TX_STATE",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_MEM_POOL_TX_COUNT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_VERSION",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_NETWORK_ID",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_STORE_PROOF",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_RAW_BLOCK",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_JSON_BLOCK",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_BLOCK_TX_HASH",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_NOTIFY",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_LOG",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_CONTRACT_FILTER",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_EVENT",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_JSON_BLOCK",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_RAW_BLOCK",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_BLOCK_TX_HASH",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WSRequest",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WSResponse",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "client/define.go",
+      "name": "WSAction",
+      "previousStage": 5,
+      "stage": 7,
+      "status": "pending",
+      "reason": "WebSocket factory, protocol action/envelope or WebSocket-only timing/buffer configuration belongs to phase 7; not HTTP."
+    },
+    {
+      "file": "native_contract.go",
+      "name": "NativeContract.InvokeNativeContract",
+      "previousStage": 6,
+      "stage": 5,
+      "status": "implemented",
+      "reason": "ONT/ONG business and generic native network helpers are phase 5; ONT ID/admin methods remain phase 6."
+    },
+    {
+      "file": "native_contract.go",
+      "name": "NativeContract.PreExecInvokeNativeContract",
+      "previousStage": 6,
+      "stage": 5,
+      "status": "implemented",
+      "reason": "ONT/ONG business and generic native network helpers are phase 5; ONT ID/admin methods remain phase 6."
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Ont",
+      "previousStage": 6,
+      "stage": 5,
+      "status": "implemented",
+      "reason": "ONT/ONG business and generic native network helpers are phase 5; ONT ID/admin methods remain phase 6."
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Ong",
+      "previousStage": 6,
+      "stage": 5,
+      "status": "implemented",
+      "reason": "ONT/ONG business and generic native network helpers are phase 5; ONT ID/admin methods remain phase 6."
+    }
+  ],
+  "pendingStage5": [
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_VERSION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_TRANSACTION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_SEND_TRANSACTION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_COUNT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_HASH"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CURRENT_BLOCK_HASH"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_ONT_BALANCE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_SMART_CONTRACT_EVENT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_STORAGE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_SMART_CONTRACT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_GENERATE_BLOCK_TIME"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_MERKLE_PROOF"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CROSS_STATES_PROOF"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CROSS_CHAIN_MSG"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_NETWORK_ID"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_MEM_POOL_TX_COUNT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_MEM_POOL_TX_STATE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_TX_HASH_BY_HEIGHT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_BLOCK_HEIGHT_BY_TX_HASH"
+    },
+    {
+      "file": "client/define.go",
+      "name": "SEND_EMERGENCY_GOV_REQ"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLOCK_ROOT_WITH_NEW_TX_ROOT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_STORE_PROOF"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RPC_GET_CROSS_STATES_LEAF_HASHES"
+    },
+    {
+      "file": "client/define.go",
+      "name": "JSON_RPC_VERSION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "JsonRpcRequest"
+    },
+    {
+      "file": "client/define.go",
+      "name": "JsonRpcResponse"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_GEN_BLK_TIME"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_CONN_COUNT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_TXS_BY_HEIGHT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_BY_HEIGHT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_BY_HASH"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_HEIGHT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_HASH"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_TX"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_STORAGE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BALANCE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_CONTRACT_STATE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_SMTCOCE_EVT_TXS"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_SMTCOCE_EVTS"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_BLK_HGT_BY_TXHASH"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_MERKLE_PROOF"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_GAS_PRICE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_ALLOWANCE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_UNBOUNDONG"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_MEMPOOL_TXCOUNT"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_MEMPOOL_TXSTATE"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_VERSION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_NETWORK_ID"
+    },
+    {
+      "file": "client/define.go",
+      "name": "POST_RAW_TX"
+    },
+    {
+      "file": "client/define.go",
+      "name": "GET_STORE_PROOF"
+    },
+    {
+      "file": "client/define.go",
+      "name": "ACTION_SEND_RAW_TRANSACTION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "REST_VERSION"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RestfulReq"
+    },
+    {
+      "file": "client/define.go",
+      "name": "RestfulResp"
+    }
+  ],
+  "deferredAggregateCapabilities": [
+    {
+      "goCapability": "NativeContract.OntId",
+      "stage": 6,
+      "status": "pending",
+      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+    },
+    {
+      "goCapability": "NativeContract.GlobalParams",
+      "stage": 6,
+      "status": "pending",
+      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+    },
+    {
+      "goCapability": "NativeContract.Auth",
+      "stage": 6,
+      "status": "pending",
+      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+    },
+    {
+      "goCapability": "NativeContract.Governance",
+      "stage": 6,
+      "status": "pending",
+      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+    },
+    {
+      "goCapability": "OntologySdk.Credential",
+      "stage": 8,
+      "status": "pending",
+      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+    },
+    {
+      "goCapability": "Layer2Sdk",
+      "stage": 9,
+      "status": "pending",
+      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+    }
+  ]
+}

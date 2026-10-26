@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 5,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: HTTP, typed node and all planned common contract services implemented; SDK aggregate and stage audit pending",
+  "status": "in progress: immutable network/current-contract SDK aggregate implemented; protocol declaration closure and phase 5 acceptance pending",
   "implementedSDKAPIs": [
     {
       "file": "client/rpc.go",
@@ -753,6 +753,54 @@
       "name": "Oep4TransferEvent.String",
       "swift": "OEP4TransferEvent.description",
       "test": "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics; oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization; oep4RawEventNamesTextAndLayer2SignaturesRemainExplicit"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr",
+      "swift": "NodeClient / immutable OntologySDK backend composition",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.NewRpcClient",
+      "swift": "OntologySDK.init(rpcEndpoint:transport:limits:wallets:parameterLimits:context:)",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetRpcClient",
+      "swift": "OntologySDK.rpcClient",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.NewRestClient",
+      "swift": "OntologySDK.init(restEndpoint:transport:limits:wallets:parameterLimits:context:)",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetRestClient",
+      "swift": "OntologySDK.restClient",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk",
+      "swift": "OntologySDK network/current-service composition; later ONT ID/admin and credential capabilities retain phase 6/8 mappings",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "NewOntologySdk",
+      "swift": "OntologySDK.init(node:wallets:parameterLimits:) / RPC/REST constructors",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.SendTransaction",
+      "swift": "OntologySDK.broadcast(_:) / broadcastUnverified(_:)",
+      "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
     }
   ]
 }

@@ -12,6 +12,7 @@ import (
 	"os"
 	"reflect"
 
+	sdk "github.com/ontio/ontology-go-sdk"
 	"github.com/ontio/ontology-go-sdk/client"
 	sdkcom "github.com/ontio/ontology-go-sdk/common"
 	"github.com/ontio/ontology/core/payload"
@@ -124,7 +125,9 @@ func evaluate(c *client.ClientMgr, family string, tx *types.Transaction) (any, e
 		}
 		return map[string]any{"State": v.State, "Gas": v.Gas, "Result": resultSummary(v.Result)}, nil
 	case "broadcast":
-		v, e := c.SendTransaction(tx.IntoMutable())
+		wrapper := sdk.NewOntologySdk()
+		wrapper.SetDefaultClient(c.GetRpcClient())
+		v, e := wrapper.SendTransaction(tx.IntoMutable())
 		return v.ToHexString(), e
 	default:
 		panic(family)

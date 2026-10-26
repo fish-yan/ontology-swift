@@ -1,6 +1,6 @@
 # 阶段 5：网络与常用合约（进行中）
 
-阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 聚合及阶段覆盖审计仍待完成，不能将当前增量视为阶段 5 验收。
+阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 当前服务聚合已实现，公开协议声明闭合及最终阶段验收仍待完成，不能将当前增量视为阶段 5 验收。
 
 ## HTTP 配置与传输
 
@@ -34,7 +34,7 @@ bash Tools/verify-http-clients.sh
 
 门禁创建独立回环服务，退出时只停止自己的 PID，保留日志；运行完整主包/扩展测试、Go 固定/实际输出比较、格式和两个 generic iOS Simulator 构建。CI 先运行阶段 0–4 统一门禁，再用 --after-stage4 复用其实际输出，只补跑真实 URLSession 测试，避免重复高开销 KDF。
 
-累计 125 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 404/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
+累计 133 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 412/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。阶段 4 历史审计中的 SDK 网络聚合三项已实现；凭证及 Layer2 三项继续按阶段 8/9 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
 
 当前没有真实区块链节点、网络共识、交易广播、iOS HTTP runtime 或真机结果。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。完整阶段 5 和最终发布门槛不变。
 
@@ -148,3 +148,16 @@ let draft = try token.transferDraft(
 // 调用方显式决定预执行、签名与广播。
 let simulation = try await node.preExecute(draft)
 ```
+
+
+## SDK 入口与剩余声明审计
+
+OntologySDK 是不可变 Sendable 值，仅 import OntSDK 即可使用。显式用 rpcEndpoint/restEndpoint 初始化，或注入已有 NodeClient；rpcClient/restClient 只返回当前实际 backend 的对应类型，不保留隐藏的优先级或回退。using(node) 返回新值，旧 SDK 不变，钱包仓库与参数限制共享。凭证、ONT ID/管理服务和 Layer2 仍按阶段 6/8/9 实现，未来会在此入口组合真实服务；当前不提供假业务接口，也不据网络 facade 的类型映射宣称完整 Go SDK 已迁移。
+
+native/neoVM/wasmVM/ont/ong/nativeToken/oep4 工厂传递同一 node 和编码限制。默认节点签名域为 Ontology；其他域和 Ethereum chain ID 校验通过显式 NodeClient 配置。broadcast/preExecute/waitForBlocks 是现有 typed client 的代理，沿用签名域检查、已知 hash 错误、取消和无自动重试语义。
+
+钱包仓库由调用方可选注入，SDK 不自行创建第二个 Keychain owner，不隐式打开钱包或访问磁盘。sdk.wallets 暴露阶段 3 的 WalletRepository API；没有仓库时为 nil。网络设置替换继续共享同一 actor，测试已确认创建/打开返回同一个 Wallet session。
+
+本轮按函数体和使用位置审计共享源文件，保留所有 770 个声明和 46 个原 Go 测试：43 项 WebSocket 工厂/协议/timing 归阶段 7，7 项 Layer2 类型/键/查询/IAVL 验证归阶段 9；4 项资产类型/原生网络声明从原文件级阶段 6 归入阶段 5。后者功能早已在原生服务中实现。完整身份、原归属、原因与后续能力记录见 stage5-api-responsibilities.json，没有丢弃算法或接口。
+
+阶段 5 当前仍有 55 项 client/define.go 的 RPC/REST 常量与公开封包类型未闭合映射；原始调用/封包 codec 的行为测试已有，但仍需完整公开协议表示及逐项验证。没有把这些项当作无用声明移除，阶段 5 保持未验收。Go nodeclient 的广播路径本轮改为通过原 NewOntologySdk/SetDefaultClient/SendTransaction 代理，151 条冻结结果及 Swift 反验仍保持一致。

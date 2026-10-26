@@ -215,3 +215,10 @@ OEP4 合约方法使用 [method, arguments-array] 的 NeoVM 编码，transferMul
 Go MultiSignTransferFrom 确实构造 approve，Swift 改为 transferFrom；fixture 保留 AST 读取的原始错误 unsigned，并使用同版 Go 协议构造器生成修正预期。五个查询缺失 Result 时 Go panic，Swift 返回 missingResult；五个失败 State 的 Go 成功转换在 Swift 拒绝。OEP4 decimals 保留 BigInt，未错误套用原生 token 的 UInt8 范围。
 
 底层事件形状解析保留任意名称和非 UTF-8 名称字节；transferEvents 查询只返回 transfer 名称，避免将 Go 误返回的 approve 等事件作转账。跳过 null event/notification 和畸形状态；非法 ContractAddress 不因 Go 忽略错误后得到零地址而被匹配。正常事件名称、地址、金额及 String 描述与 Go 一致；description 的非法 UTF-8 仅作替换显示，原 nameBytes 保留。事件结果不表示已认证执行/共识。
+
+
+## SDK 网络聚合（阶段 5 进行中）
+
+OntologySDK 用显式不可变 backend 配置取代 Go 的 ClientMgr 可变 RPC 优先级与 fallback。rpcClient/restClient 对当前 backend 类型返回可选值；切换 backend 产生新 SDK 并共享同一 WalletRepository actor。不会因复制 SDK 创建竞争的 Keychain owner。钱包使用既有仓库 API，而非 Go 文件路径；不注入仓库时网络服务仍可独立使用。
+
+当前 SDK 聚合网络与已实现的 common contracts；ONT ID/管理、凭证和 Layer2 服务组合仍是原阶段 6/8/9 的待办，记录于 stage5-api-responsibilities.json，不以 nominal SDK 类型映射掩盖这些缺口。所有 770 个声明继续保留；WS/Layer2 共享文件归属按行为修正，没有删减最终范围。

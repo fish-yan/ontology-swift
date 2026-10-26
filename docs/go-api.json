@@ -1175,14 +1175,16 @@
     "kind": "type",
     "name": "ClientMgr",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient / immutable OntologySDK backend composition",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
   },
   {
     "file": "client/client.go",
     "line": 44,
     "kind": "type",
     "name": "Layer2ClientMgr",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1190,7 +1192,7 @@
     "line": 48,
     "kind": "function",
     "name": "NewLayer2ClientMgr",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1199,7 +1201,9 @@
     "kind": "function",
     "name": "ClientMgr.NewRpcClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.init(rpcEndpoint:transport:limits:wallets:parameterLimits:context:)",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
   },
   {
     "file": "client/client.go",
@@ -1207,7 +1211,9 @@
     "kind": "function",
     "name": "ClientMgr.GetRpcClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.rpcClient",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
   },
   {
     "file": "client/client.go",
@@ -1215,7 +1221,9 @@
     "kind": "function",
     "name": "ClientMgr.NewRestClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.init(restEndpoint:transport:limits:wallets:parameterLimits:context:)",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
   },
   {
     "file": "client/client.go",
@@ -1223,14 +1231,16 @@
     "kind": "function",
     "name": "ClientMgr.GetRestClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.restClient",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain"
   },
   {
     "file": "client/client.go",
     "line": 73,
     "kind": "function",
     "name": "ClientMgr.NewWebSocketClient",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -1238,7 +1248,7 @@
     "line": 79,
     "kind": "function",
     "name": "ClientMgr.GetWebSocketClient",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -1286,7 +1296,7 @@
     "line": 123,
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2BlockByHeight",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1314,7 +1324,7 @@
     "line": 159,
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2BlockByHash",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1512,7 +1522,7 @@
     "line": 413,
     "kind": "function",
     "name": "Layer2ClientMgr.VerifyLayer2StoreProof",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1520,7 +1530,7 @@
     "line": 432,
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2StoreKey",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1528,7 +1538,7 @@
     "line": 446,
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2StoreProof",
-    "stage": 5,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -1996,7 +2006,7 @@
     "line": 148,
     "kind": "const",
     "name": "WS_VERSION",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2004,7 +2014,7 @@
     "line": 149,
     "kind": "const",
     "name": "WS_ERROR_SUCCESS",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2012,7 +2022,7 @@
     "line": 153,
     "kind": "var",
     "name": "WS_RECV_CHAN_SIZE",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2020,7 +2030,7 @@
     "line": 154,
     "kind": "var",
     "name": "DEFAULT_REQ_TIMEOUT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2028,7 +2038,7 @@
     "line": 155,
     "kind": "var",
     "name": "DEFAULT_WS_HEARTBEAT_INTERVAL",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2036,7 +2046,7 @@
     "line": 156,
     "kind": "var",
     "name": "DEFAULT_WS_HEARTBEAT_TIMEOUT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2044,7 +2054,7 @@
     "line": 160,
     "kind": "const",
     "name": "WS_ACTION_HEARBEAT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2052,7 +2062,7 @@
     "line": 161,
     "kind": "const",
     "name": "WS_ACTION_SUBSCRIBE",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2060,7 +2070,7 @@
     "line": 162,
     "kind": "const",
     "name": "WS_ACTION_GET_BLOCK_TX_HASH_BY_HEIGHT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2068,7 +2078,7 @@
     "line": 163,
     "kind": "const",
     "name": "WS_ACTION_GET_BLOCK_BY_HEIGHT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2076,7 +2086,7 @@
     "line": 164,
     "kind": "const",
     "name": "WS_ACTION_GET_BLOCK_BY_HASH",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2084,7 +2094,7 @@
     "line": 165,
     "kind": "const",
     "name": "WS_ACTION_GET_BLOCK_HEIGHT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2092,7 +2102,7 @@
     "line": 166,
     "kind": "const",
     "name": "WS_ACTION_GET_BLOCK_HASH",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2100,7 +2110,7 @@
     "line": 167,
     "kind": "const",
     "name": "WS_ACTION_GET_TRANSACTION",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2108,7 +2118,7 @@
     "line": 168,
     "kind": "const",
     "name": "WS_ACTION_SEND_TRANSACTION",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2116,7 +2126,7 @@
     "line": 169,
     "kind": "const",
     "name": "WS_ACTION_GET_STORAGE",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2124,7 +2134,7 @@
     "line": 170,
     "kind": "const",
     "name": "WS_ACTION_GET_CONTRACT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2132,7 +2142,7 @@
     "line": 171,
     "kind": "const",
     "name": "WS_ACTION_GET_SMARTCONTRACT_BY_HEIGHT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2140,7 +2150,7 @@
     "line": 172,
     "kind": "const",
     "name": "WS_ACTION_GET_SMARTCONTRACT_BY_HASH",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2148,7 +2158,7 @@
     "line": 173,
     "kind": "const",
     "name": "WS_ACTION_GET_BLOCK_HEIGHT_BY_TX_HASH",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2156,7 +2166,7 @@
     "line": 174,
     "kind": "const",
     "name": "WS_ACTION_GET_MERKLE_PROOF",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2164,7 +2174,7 @@
     "line": 175,
     "kind": "const",
     "name": "WS_ACTION_GET_GENERATE_BLOCK_TIME",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2172,7 +2182,7 @@
     "line": 176,
     "kind": "const",
     "name": "WS_ACTION_GET_GAS_PRICE",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2180,7 +2190,7 @@
     "line": 177,
     "kind": "const",
     "name": "WS_ACTION_GET_MEM_POOL_TX_STATE",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2188,7 +2198,7 @@
     "line": 178,
     "kind": "const",
     "name": "WS_ACTION_GET_MEM_POOL_TX_COUNT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2196,7 +2206,7 @@
     "line": 179,
     "kind": "const",
     "name": "WS_ACTION_GET_VERSION",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2204,7 +2214,7 @@
     "line": 180,
     "kind": "const",
     "name": "WS_ACTION_GET_NETWORK_ID",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2212,7 +2222,7 @@
     "line": 182,
     "kind": "const",
     "name": "WS_ACTION_GET_STORE_PROOF",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2220,7 +2230,7 @@
     "line": 184,
     "kind": "const",
     "name": "WS_SUB_ACTION_RAW_BLOCK",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2228,7 +2238,7 @@
     "line": 185,
     "kind": "const",
     "name": "WS_SUB_ACTION_JSON_BLOCK",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2236,7 +2246,7 @@
     "line": 186,
     "kind": "const",
     "name": "WS_SUB_ACTION_BLOCK_TX_HASH",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2244,7 +2254,7 @@
     "line": 187,
     "kind": "const",
     "name": "WS_SUB_ACTION_NOTIFY",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2252,7 +2262,7 @@
     "line": 188,
     "kind": "const",
     "name": "WS_SUB_ACTION_LOG",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2260,7 +2270,7 @@
     "line": 192,
     "kind": "const",
     "name": "WS_SUB_CONTRACT_FILTER",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2268,7 +2278,7 @@
     "line": 193,
     "kind": "const",
     "name": "WS_SUB_EVENT",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2276,7 +2286,7 @@
     "line": 194,
     "kind": "const",
     "name": "WS_SUB_JSON_BLOCK",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2284,7 +2294,7 @@
     "line": 195,
     "kind": "const",
     "name": "WS_SUB_RAW_BLOCK",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2292,7 +2302,7 @@
     "line": 196,
     "kind": "const",
     "name": "WS_SUB_BLOCK_TX_HASH",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2300,7 +2310,7 @@
     "line": 199,
     "kind": "type",
     "name": "WSRequest",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2308,7 +2318,7 @@
     "line": 205,
     "kind": "type",
     "name": "WSResponse",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -2316,7 +2326,7 @@
     "line": 214,
     "kind": "type",
     "name": "WSAction",
-    "stage": 5,
+    "stage": 7,
     "status": "pending"
   },
   {
@@ -3978,7 +3988,7 @@
     "line": 101,
     "kind": "function",
     "name": "NativeContract.InvokeNativeContract",
-    "stage": 6,
+    "stage": 5,
     "status": "implemented",
     "swiftAPI": "NativeContract.invoke(contract:version:method:parameters:gasPrice:gasLimit:signers:nonce:policy:)",
     "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
@@ -3988,7 +3998,7 @@
     "line": 121,
     "kind": "function",
     "name": "NativeContract.PreExecInvokeNativeContract",
-    "stage": 6,
+    "stage": 5,
     "status": "implemented",
     "swiftAPI": "NativeContract.preExecute(contract:version:method:parameters:nonce:)",
     "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
@@ -3998,7 +4008,7 @@
     "line": 134,
     "kind": "type",
     "name": "Ont",
-    "stage": 6,
+    "stage": 5,
     "status": "implemented",
     "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1 / .v2, node:)",
     "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
@@ -4268,7 +4278,7 @@
     "line": 505,
     "kind": "type",
     "name": "Ong",
-    "stage": 6,
+    "stage": 5,
     "status": "implemented",
     "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1 / .v2, node:)",
     "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
@@ -5777,7 +5787,9 @@
     "kind": "type",
     "name": "OntologySdk",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK network/current-service composition; later ONT ID/admin and credential capabilities retain phase 6/8 mappings",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
   },
   {
     "file": "ont_sdk.go",
@@ -5785,7 +5797,9 @@
     "kind": "function",
     "name": "NewOntologySdk",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.init(node:wallets:parameterLimits:) / RPC/REST constructors",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
   },
   {
     "file": "ont_sdk.go",
@@ -6037,7 +6051,9 @@
     "kind": "function",
     "name": "OntologySdk.SendTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.broadcast(_:) / broadcastUnverified(_:)",
+    "test": "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly; sdkSharesWalletOwnershipAndPropagatesConfigurationAndSigningDomain; typedNodeResultsMatchActualPinnedGoClientManager (Go SDK SendTransaction proxy)"
   },
   {
     "file": "utils/api.go",

@@ -2,7 +2,9 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-**阶段 0–4 已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；已提供密钥/签名、地址/多签、WIF、助记词、P256 HD 私有/公开派生、Account/加密 AccountData 和异步 signer；已提供完整 Go 钱包文档、Keychain 钱包 actor、账户/身份管理与改密/导入导出，并完成当前模拟器上的真实 Keychain 验证；交易与脚本本机验收通过（不可变草稿、类型化参数、单签/多签、有限模式解析和 Go helper，20 项模拟器交易测试），已提供 RPC/REST 原始操作和受限 HTTP 传输，高层网络及合约业务 API 尚未完成，最低运行时和真机验收仍待完成，不能用于生产钱包。**
+阶段 0–4 已通过当前 Xcode 下的本机验收。已实现核心编解码、全部加密方案、Keychain 钱包、交易/脚本与签名；阶段 5 已提供 RPC/REST、节点查询、预执行/广播、出块等待、NeoVM/WASM、ONT/ONG V1/V2、OEP4，以及不可变 `OntologySDK` 聚合入口。
+
+阶段 5 的公开协议声明映射和最终验收仍在进行，ONT ID/管理、WebSocket、凭证及 Layer2 后续能力尚未完成。最低工具链/运行时、真机和真实节点发布验证仍待完成，当前不能视作已发布的完整 SDK。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)。
 
 ## 包
 
@@ -17,6 +19,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 ```sh
 swift test
 bash Tools/verify-stage4.sh SIMULATOR_UDID
+bash Tools/verify-http-clients.sh
 ```
 
 完整互通验证需要 Go 1.23+，以及同级的锁定 `ontology-go-sdk` 源码。工具优先使用 `.tools/go/bin/go`，否则使用 PATH 中的 Go。工具链和下载缓存不纳入版本控制。
