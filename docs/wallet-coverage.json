@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "stage": 3,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "in progress; storage foundation and identity ID only; wallet lifecycle and platform acceptance pending",
+  "implementedSDKAPIs": [
+    {
+      "file": "identity.go",
+      "name": "GenerateID",
+      "swift": "IdentityID.generate()",
+      "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
+    },
+    {
+      "file": "identity.go",
+      "name": "CreateID",
+      "swift": "IdentityID.init(nonce:)",
+      "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
+    },
+    {
+      "file": "identity.go",
+      "name": "VerifyID",
+      "swift": "IdentityID.init(_:) (strict version validation, documented correction)",
+      "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
+    }
+  ]
+}

@@ -40,6 +40,9 @@ jobs:
       - name: Core and crypto complete acceptance gate
         working-directory: ont-sdk
         run: bash Tools/verify-stage2.sh
+      - name: Wallet foundation checks (stage 3 in progress)
+        working-directory: ont-sdk
+        run: bash Tools/verify-wallet-foundation.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -61,3 +64,4 @@ jobs:
             ont-sdk/.tools/account-extra-signatures.json
             ont-sdk/.tools/swift-hd-public.json
             ont-sdk/.tools/swift-key-helpers.json
+            ont-sdk/.tools/swift-identity-id.json

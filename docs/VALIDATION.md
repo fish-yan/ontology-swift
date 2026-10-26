@@ -240,3 +240,11 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 阶段 2 当前工具链本机验收通过，下一阶段为 Keychain 钱包及导入导出生命周期，完整阶段 3–9 范围保持不变。
 
 最终证据：`.tools/stage2-acceptance.log` 退出码 0。详见 `STAGE2.md`；Go 对照工作区保持未修改。
+
+## 阶段 3：存储基础与身份 ID（2026-10-27，未验收）
+
+- 新增版本化无损快照、Keychain 存储接口与实现、串行工作队列及取消语义；使用 LAContext.interactionNotAllowed 消除旧认证 UI API 的自有弃用警告。
+- 7 个固定 nonce 的 IdentityID 与锁定 Go CreateID / VerifyID 双向一致；Go 遗漏版本字节校验，Swift 严格拒绝非 0x41，见 STAGE3.md。覆盖新增 3 个声明，累计 175 / 770，阶段 3 的其他接口仍 pending。
+- 主包 62 项报告含 61 项实际执行通过和 1 项默认跳过的真实 Keychain 测试；当前 Xcode OntSDK generic iOS Simulator 构建通过。初次 iOS 命令误用包名 ont-sdk 作为 scheme 返回 65，纠正为既有 OntSDK scheme 后构建成功，前次失败不作为验收证据。
+- 显式开启真实 Keychain 测试，命令行宿主返回 -34018（缺少 entitlement），该测试未通过。没有用 mock、普通磁盘或旧式 Keychain 替代真实验证；后续需要具备权限的模拟器/真机宿主。
+- 钱包完整模型、业务导入校验、actor 事务及 Go 钱包往返尚未完成。当前进度不等于阶段 3 验收；继续执行完整迁移目标。

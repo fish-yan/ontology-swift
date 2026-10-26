@@ -1,0 +1,34 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "derived fixed inputs for identity.go CreateID / VerifyID; existing SDK credential tests generate random identities and provide no fixed expected ID",
+  "records": [
+    {
+      "nonceHex": "",
+      "id": "did:ont:TQCRQSPwEitmahUtgG4Ve5Edmr3oUc6iUn"
+    },
+    {
+      "nonceHex": "00",
+      "id": "did:ont:TUDHBk3Fk4dgs8kPBM3UUoongxCj8qZjyR"
+    },
+    {
+      "nonceHex": "ff",
+      "id": "did:ont:TDz7SE5BLufFTf6DS7gsosW7HU4oAihu9P"
+    },
+    {
+      "nonceHex": "4f6e746f6c6f6779",
+      "id": "did:ont:TQvWFqXxHeufwy4DAbaFoLtfeVaLPTfnRw"
+    },
+    {
+      "nonceHex": "e8baabe4bbbd",
+      "id": "did:ont:TPeVn9r1FWG4J1y1BbchmQakdH5dQpKX4H"
+    },
+    {
+      "nonceHex": "0000000000000000000000000000000000000000000000000000000000000000",
+      "id": "did:ont:TV5kHpxkZcs4WLEvrxsPSv7Ud81asuEv7P"
+    },
+    {
+      "nonceHex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "id": "did:ont:TX1C7bjAAGvTsh13vo7yARNf4n6DhczTHK"
+    }
+  ]
+}

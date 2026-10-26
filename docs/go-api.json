@@ -3645,7 +3645,9 @@
     "kind": "function",
     "name": "GenerateID",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "IdentityID.generate()",
+    "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
   },
   {
     "file": "identity.go",
@@ -3653,7 +3655,9 @@
     "kind": "function",
     "name": "CreateID",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "IdentityID.init(nonce:)",
+    "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
   },
   {
     "file": "identity.go",
@@ -3661,7 +3665,9 @@
     "kind": "function",
     "name": "VerifyID",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "IdentityID.init(_:) (strict version validation, documented correction)",
+    "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
   },
   {
     "file": "identity.go",

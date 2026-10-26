@@ -115,3 +115,7 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 - 保留 Go Verify 的空 message 返回 false 规则。Signer 接口改为 async throws，并按用户要求去掉强制 GetPrivateKey；显式持有 PrivateKey 的调用方仍可主动导出。
 - Go EthereumPrivateKey 继承的 Public 方法返回未包装的 ecdsa.PublicKey，直接交给 Go keypair.SerializePublicKey 会 panic。向量工具按 SDK Account 保存单独 EthereumPublicKey 的方式显式包装；Swift PrivateKey.publicKey 保持描述符一致。
 - EC 密钥算法标签与实际签名方案并非一一对应；有效的 SM2 标签 P256 密钥执行 ECDSA 已通过 Go 对照。P256 执行 SM2 签名则被 Go 以非 SM2Curve 拒绝，属于明确负向用例。
+
+## 身份 ID（阶段 3）
+
+CreateID 使用 RIPEMD160(nonce) 直接作为 20 字节标识，版本 0x41，再加 Base58Check；没有账户地址的前置 SHA256。空 nonce 属于合法 Go 输入。Swift 生成使用系统随机 32 字节。Go VerifyID 只检查长度和校验和，遗漏版本；Swift IdentityID 强制 0x41，并拒绝额外前导零及非法字符。合法输出逐字节保持一致，错误版本拒绝属于明确的输入校验修复。
