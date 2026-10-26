@@ -3389,7 +3389,9 @@
     "kind": "const",
     "name": "SCHEME",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "IdentityID.scheme",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3397,7 +3399,9 @@
     "kind": "const",
     "name": "METHOD",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "IdentityID.method",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3405,7 +3409,9 @@
     "kind": "const",
     "name": "VER",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "IdentityID.version",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3413,7 +3419,9 @@
     "kind": "type",
     "name": "Controller",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Controller",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3421,7 +3429,9 @@
     "kind": "function",
     "name": "Controller.Sign",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Controller.signature(for:) / sign(_:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3429,7 +3439,9 @@
     "kind": "function",
     "name": "Controller.GetPrivateKey",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Controller.exportPrivateKey()",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3437,7 +3449,9 @@
     "kind": "function",
     "name": "Controller.GetPublicKey",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Controller.publicKey",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3445,7 +3459,9 @@
     "kind": "function",
     "name": "Controller.GetSigScheme",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Controller.scheme",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3453,7 +3469,9 @@
     "kind": "type",
     "name": "ControllerData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3461,7 +3479,9 @@
     "kind": "function",
     "name": "NewControllerData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData.generate(id:descriptor:scheme:password:parameters:limits:context:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3469,7 +3489,9 @@
     "kind": "function",
     "name": "NewControllerDataFromProtectedKey",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData.init(id:publicKey:protectedKey:scheme:parameters:context:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3477,7 +3499,9 @@
     "kind": "function",
     "name": "ControllerData.GetController",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData.controller(password:limits:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3485,7 +3509,9 @@
     "kind": "function",
     "name": "ControllerData.SetKeyPair",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData.replacingProtectedKey(_:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3493,7 +3519,9 @@
     "kind": "function",
     "name": "ControllerData.GetKeyPair",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData.protectedKey",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3501,7 +3529,9 @@
     "kind": "function",
     "name": "ControllerData.Clone",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData value copy",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3509,7 +3539,9 @@
     "kind": "function",
     "name": "ControllerData.GetScrypt",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ControllerData.scryptParameters",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3517,7 +3549,9 @@
     "kind": "type",
     "name": "Identity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3525,7 +3559,9 @@
     "kind": "function",
     "name": "NewIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.generate(parameters:context:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3533,7 +3569,9 @@
     "kind": "function",
     "name": "NewIdentityFromIdentityData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.init(jsonValue:parameters:context:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3541,7 +3579,9 @@
     "kind": "function",
     "name": "Identity.NewController",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.addingNewController(id:password:descriptor:scheme:limits:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3549,7 +3589,9 @@
     "kind": "function",
     "name": "Identity.NewDefaultSettingController",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.addingNewController(id:password:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3557,7 +3599,9 @@
     "kind": "function",
     "name": "Identity.AddControllerData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.adding(_:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3565,7 +3609,9 @@
     "kind": "function",
     "name": "Identity.DeleteControllerData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.removingController(id:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3573,7 +3619,9 @@
     "kind": "function",
     "name": "Identity.GetControllerDataById",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllerData(id:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3581,7 +3629,9 @@
     "kind": "function",
     "name": "Identity.GetControllerDataByPubKey",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllerData(publicKey:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3589,7 +3639,9 @@
     "kind": "function",
     "name": "Identity.GetControllerDataByIndex",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllerData(goIndex:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3597,7 +3649,9 @@
     "kind": "function",
     "name": "Identity.ControllerCount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllers.count",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3605,7 +3659,9 @@
     "kind": "function",
     "name": "Identity.GetControllerById",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllerData(id:).controller(password:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3613,7 +3669,9 @@
     "kind": "function",
     "name": "Identity.GetControllerByPubKey",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllerData(publicKey:).controller(password:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3621,7 +3679,9 @@
     "kind": "function",
     "name": "Identity.GetControllerByIndex",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.controllerData(goIndex:).controller(password:)",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3629,7 +3689,9 @@
     "kind": "function",
     "name": "Identity.ToIdentityData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity.jsonValue / encoded()",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3637,7 +3699,9 @@
     "kind": "type",
     "name": "IdentityData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Identity",
+    "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
   },
   {
     "file": "identity.go",
@@ -3674,7 +3738,7 @@
     "line": 439,
     "kind": "const",
     "name": "KEY_STATUS_REVOKE",
-    "stage": 3,
+    "stage": 6,
     "status": "pending"
   },
   {
@@ -3682,7 +3746,7 @@
     "line": 440,
     "kind": "const",
     "name": "KEY_STSTUS_IN_USE",
-    "stage": 3,
+    "stage": 6,
     "status": "pending"
   },
   {
@@ -3690,7 +3754,7 @@
     "line": 443,
     "kind": "type",
     "name": "DDOOwner",
-    "stage": 3,
+    "stage": 6,
     "status": "pending"
   },
   {
@@ -3698,7 +3762,7 @@
     "line": 451,
     "kind": "function",
     "name": "DDOOwner.GetIndex",
-    "stage": 3,
+    "stage": 6,
     "status": "pending"
   },
   {
@@ -3706,7 +3770,7 @@
     "line": 455,
     "kind": "type",
     "name": "DDOAttribute",
-    "stage": 3,
+    "stage": 6,
     "status": "pending"
   },
   {
@@ -3714,7 +3778,7 @@
     "line": 461,
     "kind": "type",
     "name": "DDO",
-    "stage": 3,
+    "stage": 6,
     "status": "pending"
   },
   {

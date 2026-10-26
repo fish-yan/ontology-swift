@@ -96,6 +96,14 @@ func stage(path string) int {
 // declarations to the phase that supplies their complete production semantics;
 // foundational wire support can exist earlier without claiming API completion.
 func declarationStage(path, name string) int {
+	// DDO models and key status belong to the ONT ID contract phase, even
+	// though the Go SDK declares them alongside encrypted wallet identities.
+	if path == "identity.go" {
+		switch name {
+		case "KEY_STATUS_REVOKE", "KEY_STSTUS_IN_USE", "DDOOwner", "DDOOwner.GetIndex", "DDOAttribute", "DDO":
+			return 6
+		}
+	}
 	if path == "ont_sdk.go" && (name == "OntologySdk.GetMultiAddr" || name == "OntologySdk.GetAdddrByPubKey" || name == "OntologySdk.GenerateMnemonicCodesStr" || name == "OntologySdk.GetPrivateKeyFromMnemonicCodesStrBip44") {
 		return 2
 	}

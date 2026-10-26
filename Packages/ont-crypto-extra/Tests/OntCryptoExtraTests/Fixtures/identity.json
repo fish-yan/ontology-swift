@@ -1,0 +1,272 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "derived from all 19 accounts.json encrypted Go test vectors; NewControllerDataFromProtectedKey / GetController and IdentityData exchange format; no new random fixture data",
+  "records": [
+    {
+      "id": "P224-GCM",
+      "native": false,
+      "privateHex": "12010000000000000000000000000000000000000000000000000000000102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P224-GCM\",\"publicKey\":\"120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21\",\"signatureScheme\":\"SHA224withECDSA\",\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qSWqCIF1xQkWHtdh7FeNBMo=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-224\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TGvKVxZy6xGxnaN9dd18w2XjGww347U45N\",\"label\":\"身份 P224-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P224-GCM\",\"publicKey\":\"120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21\",\"signatureScheme\":\"SHA224withECDSA\",\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qSWqCIF1xQkWHtdh7FeNBMo=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-224\"}}],\"extra\":{\"source\":\"P224-GCM\"}}"
+    },
+    {
+      "id": "P224-CTR",
+      "native": false,
+      "privateHex": "12010000000000000000000000000000000000000000000000000000000102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P224-CTR\",\"publicKey\":\"120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21\",\"signatureScheme\":\"SHA224withECDSA\",\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Nw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-224\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TSr3qeRhmuhVJkKTRqCS5h94tJZixHEMX3\",\"label\":\"身份 P224-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P224-CTR\",\"publicKey\":\"120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21\",\"signatureScheme\":\"SHA224withECDSA\",\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Nw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-224\"}}],\"extra\":{\"source\":\"P224-CTR\"}}"
+    },
+    {
+      "id": "P256-GCM",
+      "native": true,
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P256-GCM\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TX4mHqKtDfye3z4DqqKfQhSEvoTgj4tbDG\",\"label\":\"身份 P256-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P256-GCM\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}],\"extra\":{\"source\":\"P256-GCM\"}}"
+    },
+    {
+      "id": "P256-CTR",
+      "native": true,
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P256-CTR\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"3g==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-256\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TWPqPRo41WYkmXPZ4JxJ1cgzaDLHMVKcwk\",\"label\":\"身份 P256-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P256-CTR\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"3g==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-256\"}}],\"extra\":{\"source\":\"P256-CTR\"}}"
+    },
+    {
+      "id": "P256-GCM-DK32",
+      "native": true,
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 32
+      },
+      "controllerJSON": "{\"id\":\"controller-P256-GCM-DK32\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"4U7apd3SfanCyjN7Ckt7e3k=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TQqP7G8vLLq6tQXcbpRFBDimNvmNx21r1E\",\"label\":\"身份 P256-GCM-DK32\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P256-GCM-DK32\",\"publicKey\":\"036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"4U7apd3SfanCyjN7Ckt7e3k=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}],\"extra\":{\"source\":\"P256-GCM-DK32\"}}"
+    },
+    {
+      "id": "P384-GCM",
+      "native": true,
+      "privateHex": "120300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P384-GCM\",\"publicKey\":\"120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7\",\"signatureScheme\":\"SHA384withECDSA\",\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qTwAohfmXU+HunjoAV5Rxt4=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-384\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TMRK14XHpsqWRNu6qgz2BWpxuvB6TXmjEY\",\"label\":\"身份 P384-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P384-GCM\",\"publicKey\":\"120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7\",\"signatureScheme\":\"SHA384withECDSA\",\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qTwAohfmXU+HunjoAV5Rxt4=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-384\"}}],\"extra\":{\"source\":\"P384-GCM\"}}"
+    },
+    {
+      "id": "P384-CTR",
+      "native": true,
+      "privateHex": "120300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P384-CTR\",\"publicKey\":\"120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7\",\"signatureScheme\":\"SHA384withECDSA\",\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"1A==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-384\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TJ4HF2VG8HVCG1TmjFoyeLiAnND2iP5MMg\",\"label\":\"身份 P384-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P384-CTR\",\"publicKey\":\"120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7\",\"signatureScheme\":\"SHA384withECDSA\",\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"1A==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-384\"}}],\"extra\":{\"source\":\"P384-CTR\"}}"
+    },
+    {
+      "id": "P521-GCM",
+      "native": true,
+      "privateHex": "12040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P521-GCM\",\"publicKey\":\"12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66\",\"signatureScheme\":\"SHA512withECDSA\",\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qRTtsDn1tiY9U+/Jx6vbnPg=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-521\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TYzvN9TSLwaLGQe4kkC1q5w2dwiAGZddij\",\"label\":\"身份 P521-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P521-GCM\",\"publicKey\":\"12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66\",\"signatureScheme\":\"SHA512withECDSA\",\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qRTtsDn1tiY9U+/Jx6vbnPg=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-521\"}}],\"extra\":{\"source\":\"P521-GCM\"}}"
+    },
+    {
+      "id": "P521-CTR",
+      "native": true,
+      "privateHex": "12040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-P521-CTR\",\"publicKey\":\"12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66\",\"signatureScheme\":\"SHA512withECDSA\",\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Iw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-521\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TL2AQnpswRFSYz5XgNpGkYEMmtZjUYyzY7\",\"label\":\"身份 P521-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-P521-CTR\",\"publicKey\":\"12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66\",\"signatureScheme\":\"SHA512withECDSA\",\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Iw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-521\"}}],\"extra\":{\"source\":\"P521-CTR\"}}"
+    },
+    {
+      "id": "secp256k1-GCM",
+      "native": true,
+      "privateHex": "120500000000000000000000000000000000000000000000000000000000000000010279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-secp256k1-GCM\",\"publicKey\":\"12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXvZG9kG/2PtTbyVWBOqrqw=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"secp256k1\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TXQnpbU1hxhjD9YXdKZ9JtAQvaqhMu3F2d\",\"label\":\"身份 secp256k1-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-secp256k1-GCM\",\"publicKey\":\"12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXvZG9kG/2PtTbyVWBOqrqw=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"secp256k1\"}}],\"extra\":{\"source\":\"secp256k1-GCM\"}}"
+    },
+    {
+      "id": "secp256k1-CTR",
+      "native": true,
+      "privateHex": "120500000000000000000000000000000000000000000000000000000000000000010279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-secp256k1-CTR\",\"publicKey\":\"12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"tw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"secp256k1\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TAf6QuA36m6z1eCSqA143x6LFnMWrqXmBF\",\"label\":\"身份 secp256k1-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-secp256k1-CTR\",\"publicKey\":\"12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"tw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"secp256k1\"}}],\"extra\":{\"source\":\"secp256k1-CTR\"}}"
+    },
+    {
+      "id": "SM2-GCM",
+      "native": false,
+      "privateHex": "131400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-SM2-GCM\",\"publicKey\":\"13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SM3withSM2\",\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qWJhuI5gAQnIehPGMfTD3qM=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TF9ZeRrQhVr3UicapmdMfziWrpeyYKhhpD\",\"label\":\"身份 SM2-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-SM2-GCM\",\"publicKey\":\"13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SM3withSM2\",\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qWJhuI5gAQnIehPGMfTD3qM=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"}}],\"extra\":{\"source\":\"SM2-GCM\"}}"
+    },
+    {
+      "id": "SM2-CTR",
+      "native": false,
+      "privateHex": "131400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-SM2-CTR\",\"publicKey\":\"13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SM3withSM2\",\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"jw==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"sm2p256v1\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TDQ3TvAx1tA4cTadUv8CUEeFbY6KGe2Ce3\",\"label\":\"身份 SM2-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-SM2-CTR\",\"publicKey\":\"13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SM3withSM2\",\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"jw==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"sm2p256v1\"}}],\"extra\":{\"source\":\"SM2-CTR\"}}"
+    },
+    {
+      "id": "Ed25519-GCM",
+      "native": true,
+      "privateHex": "1419000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-Ed25519-GCM\",\"publicKey\":\"141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\",\"signatureScheme\":\"SHA512withEdDSA\",\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qAsgttzwXip7IJSL2SLD0qI0c7YGI/BkHdHX6F92J1eavHw/RX6DQRDyqKiOrCVLr1gQFRj9yjJkvc7OuKggRGgytkatKzjke2lnhf6ZInQ=\",\"algorithm\":\"Ed25519\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "identityJSON": "{\"ontid\":\"did:ont:THA3Zcs4MYR1usL2D4icMomgnnviRjAEs1\",\"label\":\"身份 Ed25519-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-Ed25519-GCM\",\"publicKey\":\"141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\",\"signatureScheme\":\"SHA512withEdDSA\",\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qAsgttzwXip7IJSL2SLD0qI0c7YGI/BkHdHX6F92J1eavHw/RX6DQRDyqKiOrCVLr1gQFRj9yjJkvc7OuKggRGgytkatKzjke2lnhf6ZInQ=\",\"algorithm\":\"Ed25519\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}],\"extra\":{\"source\":\"Ed25519-GCM\"}}"
+    },
+    {
+      "id": "Ed25519-CTR",
+      "native": true,
+      "privateHex": "1419000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-Ed25519-CTR\",\"publicKey\":\"141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\",\"signatureScheme\":\"SHA512withEdDSA\",\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"zFdIFtfd6O2D3YOh8l03o9gGYPBwtSoI1EFK3ir9nI4f5SicHfLi9/3uZEbk3WA8qfL2Ldkh+7sDT02zJ5HeJw==\",\"algorithm\":\"Ed25519\"}",
+      "identityJSON": "{\"ontid\":\"did:ont:TDxf7Q9zrdgmEKh6tAkioos12YywoPuSh6\",\"label\":\"身份 Ed25519-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-Ed25519-CTR\",\"publicKey\":\"141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8\",\"signatureScheme\":\"SHA512withEdDSA\",\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"zFdIFtfd6O2D3YOh8l03o9gGYPBwtSoI1EFK3ir9nI4f5SicHfLi9/3uZEbk3WA8qfL2Ldkh+7sDT02zJ5HeJw==\",\"algorithm\":\"Ed25519\"}],\"extra\":{\"source\":\"Ed25519-CTR\"}}"
+    },
+    {
+      "id": "SM2-P256-GCM",
+      "native": true,
+      "privateHex": "13020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-SM2-P256-GCM\",\"publicKey\":\"1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qa1sAn9fP3MJpYmYc3Np83I=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TTYx1DzppDVRboVsKg3tyun1rHtKNExLKP\",\"label\":\"身份 SM2-P256-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-SM2-P256-GCM\",\"publicKey\":\"1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qa1sAn9fP3MJpYmYc3Np83I=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}],\"extra\":{\"source\":\"SM2-P256-GCM\"}}"
+    },
+    {
+      "id": "SM2-P256-CTR",
+      "native": true,
+      "privateHex": "13020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-SM2-P256-CTR\",\"publicKey\":\"1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"nQ==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"P-256\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TTLz83irkzC2t63obuPPBKaCixKvUeRDv7\",\"label\":\"身份 SM2-P256-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-SM2-P256-CTR\",\"publicKey\":\"1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"nQ==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"P-256\"}}],\"extra\":{\"source\":\"SM2-P256-CTR\"}}"
+    },
+    {
+      "id": "ECDSA-SM2-GCM",
+      "native": false,
+      "privateHex": "121400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-ECDSA-SM2-GCM\",\"publicKey\":\"12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXmvVlxulNS7WHVzStGLEzA=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TGxPPPFDV1KAoKQ48sjT9Vdxxr5va1pdYm\",\"label\":\"身份 ECDSA-SM2-GCM\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-ECDSA-SM2-GCM\",\"publicKey\":\"12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXmvVlxulNS7WHVzStGLEzA=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"}}],\"extra\":{\"source\":\"ECDSA-SM2-GCM\"}}"
+    },
+    {
+      "id": "ECDSA-SM2-CTR",
+      "native": false,
+      "privateHex": "121400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "controllerJSON": "{\"id\":\"controller-ECDSA-SM2-CTR\",\"publicKey\":\"12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Dg==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"sm2p256v1\"}}",
+      "identityJSON": "{\"ontid\":\"did:ont:TQ58o5j6raytpwemADcjzrDspcSfjAKLPr\",\"label\":\"身份 ECDSA-SM2-CTR\",\"lock\":true,\"isDefault\":true,\"controls\":[{\"id\":\"controller-ECDSA-SM2-CTR\",\"publicKey\":\"12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7\",\"signatureScheme\":\"SHA256withECDSA\",\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Dg==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"sm2p256v1\"}}],\"extra\":{\"source\":\"ECDSA-SM2-CTR\"}}"
+    }
+  ]
+}

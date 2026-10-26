@@ -22,7 +22,8 @@ let package = Package(
                 .product(name: "OpenSSL", package: "OpenSSL-Package"),
             ]),
         .testTarget(
-            name: "OntCryptoExtraTests", dependencies: ["OntCryptoExtra", "CryptoProbeSupport"],
+            name: "OntCryptoExtraTests",
+            dependencies: ["OntCryptoExtra", "CryptoProbeSupport", .product(name: "OntWallet", package: "ont-sdk")],
             resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]

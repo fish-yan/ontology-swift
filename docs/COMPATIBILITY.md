@@ -119,3 +119,7 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 ## 身份 ID（阶段 3）
 
 CreateID 使用 RIPEMD160(nonce) 直接作为 20 字节标识，版本 0x41，再加 Base58Check；没有账户地址的前置 SHA256。空 nonce 属于合法 Go 输入。Swift 生成使用系统随机 32 字节。Go VerifyID 只检查长度和校验和，遗漏版本；Swift IdentityID 强制 0x41，并拒绝额外前导零及非法字符。合法输出逐字节保持一致，错误版本拒绝属于明确的输入校验修复。
+
+## Controller / Identity（阶段 3）
+
+Swift 保留 Go IdentityData 的 Extra 和 IsDefault，修复 Go 恢复/导出时遗漏字段的问题；新增控制者继承身份的自定义 scrypt，修复 Go NewController 总是使用默认参数导致 AddControllerData 参数不匹配。空 ID、含糊字段别名、同一点的重复规范公钥、元数据与实际密钥不符均明确拒绝。Go 的索引从 1 开始，兼容入口明确命名为 goIndex；Swift at 索引从 0 开始。ControllerData 的未知字段不会被当作 AccountData 的 label / lock 等元数据解释，保留可往返的控制者专有扩展。

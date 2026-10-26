@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 3,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress; storage foundation and identity ID only; wallet lifecycle and platform acceptance pending",
+  "status": "in progress; Controller/Identity and storage foundations implemented; full wallet lifecycle and platform acceptance pending",
   "implementedSDKAPIs": [
     {
       "file": "identity.go",
@@ -21,6 +21,198 @@
       "name": "VerifyID",
       "swift": "IdentityID.init(_:) (strict version validation, documented correction)",
       "test": "identityIDsMatchPinnedGo; identityIDsRejectInvalidVersionAndEncoding"
+    },
+    {
+      "file": "identity.go",
+      "name": "SCHEME",
+      "swift": "IdentityID.scheme",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "METHOD",
+      "swift": "IdentityID.method",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "VER",
+      "swift": "IdentityID.version",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Controller",
+      "swift": "Controller",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Controller.Sign",
+      "swift": "Controller.signature(for:) / sign(_:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Controller.GetPrivateKey",
+      "swift": "Controller.exportPrivateKey()",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Controller.GetPublicKey",
+      "swift": "Controller.publicKey",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Controller.GetSigScheme",
+      "swift": "Controller.scheme",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "ControllerData",
+      "swift": "ControllerData",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "NewControllerData",
+      "swift": "ControllerData.generate(id:descriptor:scheme:password:parameters:limits:context:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "NewControllerDataFromProtectedKey",
+      "swift": "ControllerData.init(id:publicKey:protectedKey:scheme:parameters:context:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "ControllerData.GetController",
+      "swift": "ControllerData.controller(password:limits:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "ControllerData.SetKeyPair",
+      "swift": "ControllerData.replacingProtectedKey(_:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "ControllerData.GetKeyPair",
+      "swift": "ControllerData.protectedKey",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "ControllerData.Clone",
+      "swift": "ControllerData value copy",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "ControllerData.GetScrypt",
+      "swift": "ControllerData.scryptParameters",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity",
+      "swift": "Identity",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "NewIdentity",
+      "swift": "Identity.generate(parameters:context:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "NewIdentityFromIdentityData",
+      "swift": "Identity.init(jsonValue:parameters:context:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.NewController",
+      "swift": "Identity.addingNewController(id:password:descriptor:scheme:limits:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.NewDefaultSettingController",
+      "swift": "Identity.addingNewController(id:password:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.AddControllerData",
+      "swift": "Identity.adding(_:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.DeleteControllerData",
+      "swift": "Identity.removingController(id:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.GetControllerDataById",
+      "swift": "Identity.controllerData(id:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.GetControllerDataByPubKey",
+      "swift": "Identity.controllerData(publicKey:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.GetControllerDataByIndex",
+      "swift": "Identity.controllerData(goIndex:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.ControllerCount",
+      "swift": "Identity.controllers.count",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.GetControllerById",
+      "swift": "Identity.controllerData(id:).controller(password:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.GetControllerByPubKey",
+      "swift": "Identity.controllerData(publicKey:).controller(password:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.GetControllerByIndex",
+      "swift": "Identity.controllerData(goIndex:).controller(password:)",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "Identity.ToIdentityData",
+      "swift": "Identity.jsonValue / encoded()",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "identity.go",
+      "name": "IdentityData",
+      "swift": "Identity",
+      "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
     }
   ]
 }

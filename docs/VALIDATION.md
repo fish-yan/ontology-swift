@@ -248,3 +248,11 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 主包 62 项报告含 61 项实际执行通过和 1 项默认跳过的真实 Keychain 测试；当前 Xcode OntSDK generic iOS Simulator 构建通过。初次 iOS 命令误用包名 ont-sdk 作为 scheme 返回 65，纠正为既有 OntSDK scheme 后构建成功，前次失败不作为验收证据。
 - 显式开启真实 Keychain 测试，命令行宿主返回 -34018（缺少 entitlement），该测试未通过。没有用 mock、普通磁盘或旧式 Keychain 替代真实验证；后续需要具备权限的模拟器/真机宿主。
 - 钱包完整模型、业务导入校验、actor 事务及 Go 钱包往返尚未完成。当前进度不等于阶段 3 验收；继续执行完整迁移目标。
+
+## 阶段 3：Controller / Identity 值模型（2026-10-27，钱包阶段未验收）
+
+- 补齐 Controller / ControllerData 与 Identity 的生成、导入、解密、签名、明确私钥导出、密钥替换、改密、列表查询和编辑；保留未知字段、Extra、默认项和自定义 scrypt。修复 Go 的字段遗漏、参数未继承及元数据未绑定问题，详见 STAGE3.md。
+- 全部 19 个既有 Go 加密账户向量派生为控制者/身份交换数据，13 条原生和 6 条扩展的实际 Swift 结果经 Go 解密和验签接受；11 个控制者工厂方案的随机新建加密数据及签名也全部通过 Go 验证。随机签名不要求字节相同。
+- `Tools/verify-identity.sh` 完整门禁退出码 0。主包报告 66 项（65 项实际通过、1 项真实 Keychain 默认跳过），扩展包 13 项通过；两个当前 Xcode generic iOS Simulator 目标构建通过。自有 Swift 格式和并发编译通过，仅保留既有 BigInt manifest 的上游 watchOS 弃用诊断。最后类型化初始化新增后另做定向回归。
+- 累计 207 / 770 声明映射。6 个 DDO / 密钥状态声明根据 native_contract.go 的实际引用归到阶段 6，仍为 pending，总范围不变；未用移除接口制造完成。CI 在现有两套完整回归后检查身份输出，避免重复高开销派生；远端尚未执行。
+- 证据为 `.tools/stage3-identity-gate.log` 与 `.tools/stage3-identity-final-targeted.log`。真实 Keychain 仍受已记录宿主 entitlement 限制；钱包 actor、完整文档、Go 钱包往返和阶段 3 全量验收未完成，后续 4–9 范围不变。
