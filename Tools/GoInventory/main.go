@@ -223,6 +223,7 @@ func main() {
 	applyCoverage(api, filepath.Join(*output, "core-coverage.json"))
 	applyCoverage(api, filepath.Join(*output, "crypto-coverage.json"))
 	applyCoverage(api, filepath.Join(*output, "wallet-coverage.json"))
+	applyCoverage(api, filepath.Join(*output, "transaction-coverage.json"))
 	for _, item := range []struct {
 		name string
 		data []entry

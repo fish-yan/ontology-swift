@@ -58,7 +58,11 @@ jobs:
         working-directory: ont-sdk
         env:
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+          ONT_TRANSACTION_DRAFT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-transaction-draft.json
         run: bash Tools/verify-stage3.sh "$ONT_TEST_SIMULATOR_UDID"
+      - name: Transaction draft increment verification (stage 4 in progress)
+        working-directory: ont-sdk
+        run: bash Tools/verify-transaction-drafts.sh --verify-outputs
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -86,5 +90,6 @@ jobs:
             ont-sdk/.tools/swift-wallet-native.json
             ont-sdk/.tools/swift-wallet-extra.json
             ont-sdk/.tools/swift-file-existence.json
+            ont-sdk/.tools/swift-transaction-draft.json
             ont-sdk/.tools/keychain-host-verified.json
             ont-sdk/.tools/keychain-host.*/Result.xcresult

@@ -273,3 +273,11 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - iOS 27.1 arm64 专用宿主执行 8 项，xcresult 确认零失败/跳过；包括真实 Generic Password 属性、CRUD、Keychain 钱包改密、失败不改变原数据、重新打开和签名。检查实际 Mach-O 模拟权限与隔离访问组后才更新验证文件，没有读取用户钱包 service。可复核摘要 `validation/stage3-keychain-simulator.json`。
 - 最后仅将测试 bundle 配置为当前 XCTest/Testing 框架所需 minimum=17（由框架 plist 读取），SDK 和宿主 App 保持 iOS 16；`.tools/stage3-keychain-final.log` 再次完成 8 项实际测试。自有 Swift 没有编译/并发警告；Xcode 无 AppIntents 元数据提示和上游 manifest 诊断未全局屏蔽。
 - 阶段 3 在当前 Xcode 本机验收通过，可以继续阶段 4。Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 和网络集成仍待最终发布验收，不宣称完整 SDK 迁移完成。
+
+## 阶段 4：草稿与基础脚本（2026-10-27，未验收）
+
+- 实现 OntClient 不可变 TransactionDraft / TransactionEnvelope / RawTransactionWitness，OntCore ContractDeployment / 原始字节元数据和 NeoScriptBuilder。支持三个标准 payload 类型，保留单独 EIP155 raw 路径，未加入未验证的签名类型或网络广播。
+- 原始 Go program_test.go 的 0…19999 整数范围复用，新增整数/字节长度与 metadata 边界。Go 独立接受实际 Swift 的最终 8 个交易和 42 个脚本记录，普通/跨链 hash、nonce/gas 最大值、非对称地址字节、SetPayer、ExtraSigners 去重与最多 16 地址均一致。
+- 主包完整回归报告 80 项（79 项实际通过、1 项真实 Keychain 在普通宿主默认跳过）、当前 Xcode generic iOS Simulator 编译通过。最终增加 Go SetPayer / 原始 signer 输入正向对照后 4 项定向测试、Go 复核再次通过；未重复无变化的高开销回归。
+- 本轮 SDK 源码只增加值类型和聚合导出，既有钱包/加密实现保持原逻辑。新增 4 个公开声明映射，累计 258 / 770。签名服务、witness 校验、完整参数和有限模式解析仍待完成，不标记阶段 4 验收。
+- `.tools/stage4-draft-gate.log`、`.tools/stage4-draft-final-tests.log`、`.tools/stage4-draft-output-gate.log` 为证据。未新增 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 或网络结果。

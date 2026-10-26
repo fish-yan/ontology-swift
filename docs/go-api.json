@@ -5639,7 +5639,9 @@
     "kind": "function",
     "name": "OntologySdk.NewInvokeTransaction",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.invokeNeo(code:gasPrice:gasLimit:nonce:)",
+    "test": "transactionDraftsAndScriptsMatchPinnedGo"
   },
   {
     "file": "ont_sdk.go",
@@ -5647,7 +5649,9 @@
     "kind": "function",
     "name": "OntologySdk.SetPayer",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.settingPayer(_:) (returns new unsigned value; rejects duplicate signer)",
+    "test": "transactionDraftsAndScriptsMatchPinnedGo; transactionSignerSetAndWireFailuresDoNotChangeDrafts"
   },
   {
     "file": "ont_sdk.go",
@@ -5655,7 +5659,9 @@
     "kind": "function",
     "name": "OntologySdk.SetSignerAddresses",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionDraft.settingSignerAddresses(_:)",
+    "test": "transactionDraftsAndScriptsMatchPinnedGo; transactionSignerSetAndWireFailuresDoNotChangeDrafts"
   },
   {
     "file": "ont_sdk.go",
@@ -5877,7 +5883,9 @@
     "kind": "function",
     "name": "GetSmartContract",
     "stage": 4,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ContractDeployment.decodeRPCResult(_:limits:)",
+    "test": "transactionDraftsAndScriptsMatchPinnedGo; deploymentMetadataAndReaderFailuresStayLosslessAndAtomic"
   },
   {
     "file": "utils/api.go",

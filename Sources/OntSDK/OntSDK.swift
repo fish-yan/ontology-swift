@@ -1,3 +1,4 @@
+@_exported import OntClient
 // The umbrella product exposes the same value types as its component modules.
 @_exported import OntCore
 @_exported import OntCrypto

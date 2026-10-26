@@ -135,3 +135,9 @@ Swift 保留 Go IdentityData 的 Extra 和 IsDefault，修复 Go 恢复/导出�
 ## 文件存在性与 Keychain 宿主验收（阶段 3）
 
 Go utils.IsFileExist 直接使用 Foundation.FileManager.fileExists(atPath:)，8 个文件系统边界输入由 Go 与 Swift 双向核对；没有新增钱包磁盘存储。当前 iOS 27.1 模拟器专用 App 宿主已完成真实 Keychain 验证，独立 xctest/CLI 仍可能缺少权限。模拟器权限实际位于 Mach-O 的 __TEXT,__entitlements，codesign 输出空字典不能替代实际权限和运行检查。SDK/App 最低 iOS 16 不变；测试 bundle 匹配当前测试框架 minimum=17，不将这一开发工具设置用作 iOS 16 运行证明。
+
+## 交易草稿与脚本基础（阶段 4 进行中）
+
+Go ParamsBuilder 与 ProgramBuilder 在整数 16、字节串长度 75 的输出不同，Swift NeoScriptEncoding 明确保留两种编码。参数空字节串保持 PUSH0，程序空 push 返回错误而非 Go panic。部署元数据保留 Go string 的原始字节（含非 UTF-8），不依赖 String 解码后重编码。
+
+TransactionDraft 的 payer/ExtraSigners 在无签名的不可变值上编辑；重复输入去重保留顺序，原始重复 signer 拒绝，最多 15 extras。废弃的 Go SetPayer 可能生成 payer 与 extra 重复的无效交易，Swift 提前报错。GetSmartContract 的 JSON hex 路径拒绝 Go helper 忽略的尾随数据。TransactionEnvelope 仅表示有界帧结构，尚不保证 witness/签名/授权，不映射完整 GetMutableTx/GetTxData。
