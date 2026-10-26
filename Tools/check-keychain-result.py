@@ -12,6 +12,7 @@ parser.add_argument("--result", required=True, type=Path)
 parser.add_argument("--host", required=True, type=Path)
 parser.add_argument("--output", required=True, type=Path)
 parser.add_argument("--udid", required=True)
+parser.add_argument("--stage4", action="store_true")
 arguments = parser.parse_args()
 
 
@@ -46,6 +47,14 @@ required = {
     "keychainConfigurationRejectsInputBeforeAccess()", "walletWorkerReportsActualCommitAfterCancellation()",
     "walletWorkerDiscardsCancelledComputation()", "walletWorkerRejectsCancellationBeforeDispatch()"
 }
+if arguments.stage4:
+    stage4_sources = ["TransactionDraftTests", "TransactionSigningTests", "ContractParameterTests", "NativePayloadTests", "EthereumTransactionTests", "TransactionDocumentTests"]
+    stage4 = set()
+    source_root = Path(__file__).resolve().parent.parent / "Tests/OntMigrationTests"
+    for name in stage4_sources:
+        stage4.update(re.findall(r"@Test func (\w+)\(", (source_root / (name + ".swift")).read_text()))
+    assert len(stage4) == 20, stage4
+    required.update(name + "()" for name in stage4)
 assert all(actual.get(name) == "Passed" for name in required), actual
 
 # Simulator permissions live in the executable's Mach-O section, while
@@ -71,6 +80,7 @@ assert entitlements.get("application-identifier") == "org.ont-sdk.tests.Keychain
 assert entitlements.get("keychain-access-groups") == ["org.ont-sdk.tests.KeychainHost"], entitlements
 
 arguments.output.write_text(json.dumps({
+    "resultBundle": str(arguments.result.resolve()),
     "summary": summary, "requiredTests": actual, "simulatorEntitlements": entitlements,
     "scope": "Current iOS Simulator only; minimum iOS 16 and physical device remain separate"
 }, indent=2) + "\n")

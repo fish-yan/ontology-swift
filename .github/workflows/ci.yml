@@ -54,34 +54,11 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('udid='+selected+'\n')
           PYTHON
-      - name: Core, crypto and wallet complete local gate
+      - name: Complete stages 0–4 compatibility gate
         working-directory: ont-sdk
         env:
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
-          ONT_ETHEREUM_TRANSACTION_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-ethereum-transactions.json
-          ONT_TRANSACTION_DOCUMENTS_NATIVE: ${{ github.workspace }}/ont-sdk/.tools/swift-transaction-documents-native.json
-          ONT_TRANSACTION_DOCUMENTS_EXTRA: ${{ github.workspace }}/ont-sdk/.tools/swift-transaction-documents-extra.json
-          ONT_NATIVE_PAYLOAD_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-native-payload.json
-          ONT_CONTRACT_PARAMETER_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-contract-parameters.json
-          ONT_TRANSACTION_SIGNATURES_NATIVE: ${{ github.workspace }}/ont-sdk/.tools/swift-transaction-signatures-native.json
-          ONT_TRANSACTION_SIGNATURES_EXTRA: ${{ github.workspace }}/ont-sdk/.tools/swift-transaction-signatures-extra.json
-          ONT_TRANSACTION_DRAFT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-transaction-draft.json
-        run: bash Tools/verify-stage3.sh "$ONT_TEST_SIMULATOR_UDID"
-      - name: Transaction draft increment verification (stage 4 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-transaction-drafts.sh --verify-outputs
-      - name: Transaction signing increment verification (stage 4 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-transaction-signing.sh --verify-outputs
-      - name: Typed contract parameter increment verification (stage 4 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-contract-parameters.sh --verify-outputs
-      - name: Native transfer payload increment verification (stage 4 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-native-payload.sh --verify-outputs
-      - name: Transaction document increment verification (stage 4 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-transaction-documents.sh --verify-outputs
+        run: bash Tools/verify-stage4.sh "$ONT_TEST_SIMULATOR_UDID"
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4

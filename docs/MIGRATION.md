@@ -9,8 +9,8 @@
 | 0 | 锁定基准、三个 Package、依赖互通、Go fixtures、清单、CI | 本机验收通过（当前 Xcode）；发布环境检查见验证记录 |
 | 1 | OntCore：地址、编码、哈希、大整数、区块与区块头 | 基础格式本机验收通过（当前 Xcode）；完整交易/密钥语义按阶段 2、4 验收，见 STAGE1.md |
 | 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | 本机验收通过：124 个接口映射闭合；完整 Go 互通与当前 Xcode/iOS 目标构建通过，发布环境验证仍待完成 |
-| 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | 进行中：本机验收通过：82 个声明映射闭合、Go 钱包往返及 iOS 27.1 真实 Keychain 通过；最低环境/真机发布检查仍待完成 |
-| 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | 进行中：草稿/信封、部署与基础编码器；签名及完整参数/解析待完成 |
+| 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | 本机验收通过：84 个声明映射闭合（含阶段 4 审计补齐的 SDK 钱包代理）、Go 钱包往返及 iOS 27.1 真实 Keychain 通过；最低环境/真机发布检查仍待完成 |
+| 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | 本机验收通过（当前 Xcode）：23 项声明映射闭合、Go 全量互通、20 项原生交易模拟器测试；详见 STAGE4-AUDIT.md |
 | 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | pending |
 | 6 | ONT ID、Auth、GlobalParams、当前 Governance 接口 | pending |
 | 7 | WebSocket、心跳、重连、订阅、异步事件 | pending |

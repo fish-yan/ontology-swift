@@ -19,3 +19,9 @@ bash Tools/verify-stage3.sh SIMULATOR_UDID
 `check-keychain-result.py` 验证 xcresult 成功计数、零失败/跳过、8 个必需测试名称和 iOS Simulator 设备身份，并读取实际可执行文件的 `__TEXT,__entitlements`。模拟器权限存放在该 Mach-O section，`codesign --entitlements` 可能只显示空字典；不能单凭后者判断宿主是否有模拟权限。
 
 只有所有检查通过才更新 `.tools/keychain-host-verified.json`。普通 `swift test` 的默认跳过和没有测试目标的产品 scheme 构建，均不能替代真实 Keychain 结果。
+
+阶段 4 统一门禁使用 `ONT_STAGE4_HOSTED=1`。生成器额外复用八个交易测试/适配器源文件和原 Fixtures 文件夹，在同一 iOS App 宿主运行 20 个交易测试；`Stage4Bundle.swift` 仅为这个独立测试 bundle 提供资源查找，普通 SwiftPM 测试仍使用其自动生成的 Bundle.module。校验器在原 8 个测试之外强制检查全部 20 项成功和零跳过。扩展 OpenSSL 仍由主机测试及 iOS generic 构建验证，不把这些原生宿主测试算作扩展算法的模拟器运行证据。
+
+```sh
+bash Tools/verify-stage4.sh SIMULATOR_UDID
+```

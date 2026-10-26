@@ -5534,7 +5534,7 @@
     "line": 51,
     "kind": "type",
     "name": "OntologySdk",
-    "stage": 4,
+    "stage": 5,
     "status": "pending"
   },
   {
@@ -5542,7 +5542,7 @@
     "line": 61,
     "kind": "function",
     "name": "NewOntologySdk",
-    "stage": 4,
+    "stage": 5,
     "status": "pending"
   },
   {
@@ -5550,7 +5550,7 @@
     "line": 74,
     "kind": "type",
     "name": "Layer2Sdk",
-    "stage": 4,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -5558,7 +5558,7 @@
     "line": 79,
     "kind": "function",
     "name": "NewLayer2Sdk",
-    "stage": 4,
+    "stage": 9,
     "status": "pending"
   },
   {
@@ -5566,23 +5566,27 @@
     "line": 90,
     "kind": "function",
     "name": "OntologySdk.CreateWallet",
-    "stage": 4,
-    "status": "pending"
+    "stage": 3,
+    "status": "implemented",
+    "swiftAPI": "WalletRepository.create(walletID:document:)",
+    "test": "walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; hostedKeychainWalletLifecycle; nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo"
   },
   {
     "file": "ont_sdk.go",
     "line": 98,
     "kind": "function",
     "name": "OntologySdk.OpenWallet",
-    "stage": 4,
-    "status": "pending"
+    "stage": 3,
+    "status": "implemented",
+    "swiftAPI": "WalletRepository.open(walletID:)",
+    "test": "walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; hostedKeychainWalletLifecycle; nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo"
   },
   {
     "file": "ont_sdk.go",
     "line": 103,
     "kind": "function",
     "name": "OntologySdk.SetCredContractAddress",
-    "stage": 4,
+    "stage": 8,
     "status": "pending"
   },
   {
@@ -5790,7 +5794,7 @@
     "line": 949,
     "kind": "function",
     "name": "OntologySdk.SendTransaction",
-    "stage": 4,
+    "stage": 5,
     "status": "pending"
   },
   {

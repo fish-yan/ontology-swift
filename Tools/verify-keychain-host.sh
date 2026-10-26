@@ -28,7 +28,9 @@ ruby Tools/KeychainHost/generate-project.rb
 xcodebuild -project .tools/KeychainHostProject/KeychainHost.xcodeproj -scheme KeychainHost \
     -destination "platform=iOS Simulator,id=$udid" -derivedDataPath .tools/KeychainHostDerivedData \
     -resultBundlePath "$run_dir/Result.xcresult" -parallel-testing-enabled NO -collect-test-diagnostics never test
-python3 Tools/check-keychain-result.py --result "$run_dir/Result.xcresult" \
+set --
+if [[ "${ONT_STAGE4_HOSTED:-0}" == 1 ]]; then set -- --stage4; fi
+python3 Tools/check-keychain-result.py "$@" --result "$run_dir/Result.xcresult" \
     --host .tools/KeychainHostDerivedData/Build/Products/Debug-iphonesimulator/KeychainHost.app \
     --output "$run_dir/verified.json" --udid "$udid"
 # The stable evidence file is written only after all actual-result checks pass.

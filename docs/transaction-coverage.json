@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 4,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: transaction construction, signing, typed parameters, finite payload/event parsing and standard/legacy EIP155 document helpers implemented; full phase responsibility audit and acceptance pending",
+  "status": "accepted on current Xcode local gate: all 23 phase 4 declarations mapped; full stages 0–4 verification and 20 hosted transaction tests passed; minimum compiler/runtime/device release checks pending",
   "implementedSDKAPIs": [
     {
       "file": "ont_sdk.go",

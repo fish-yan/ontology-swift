@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "reviewedDeclarations": [
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk",
+      "previousStage": 4,
+      "stage": 5,
+      "status": "pending",
+      "reason": "Embeds ClientMgr and composes contract/credential services; network SDK composition, not an offline transaction codec."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "NewOntologySdk",
+      "previousStage": 4,
+      "stage": 5,
+      "status": "pending",
+      "reason": "Constructs the aggregate ClientMgr/contract service graph; implemented with network configuration in phase 5."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "Layer2Sdk",
+      "previousStage": 4,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Embeds Layer2ClientMgr and configures the Layer2 signing context; belongs to the planned Layer2 extension."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "NewLayer2Sdk",
+      "previousStage": 4,
+      "stage": 9,
+      "status": "pending",
+      "reason": "Creates Layer2ClientMgr and a Layer2 aggregate, not merely a different transaction hash."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.CreateWallet",
+      "previousStage": 4,
+      "stage": 3,
+      "status": "implemented",
+      "reason": "Only tests existence and delegates NewWallet; Keychain replacement is WalletRepository.create, now explicitly checked via SDK proxy in Go verifier."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.OpenWallet",
+      "previousStage": 4,
+      "stage": 3,
+      "status": "implemented",
+      "reason": "Directly delegates OpenWallet; WalletRepository.open implements the accepted storage replacement and opening semantics."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.SetCredContractAddress",
+      "previousStage": 4,
+      "stage": 8,
+      "status": "pending",
+      "reason": "Parses an address and mutates Credential service configuration; no transaction codec behavior."
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.SendTransaction",
+      "previousStage": 4,
+      "stage": 5,
+      "status": "pending",
+      "reason": "Direct delegation to ClientMgr.SendTransaction is a broadcasting operation in planned network phase 5."
+    }
+  ],
+  "scope": "All 770 original exported declarations retained; six service declarations remain pending."
+}

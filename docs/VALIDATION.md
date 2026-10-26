@@ -324,3 +324,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 最终 `bash Tools/verify-transaction-documents.sh` 退出码 0，日志 `.tools/stage4-documents-gate.log`。主包报告 96 项（95 项实际通过、普通宿主真实 Keychain 跳过 1 项），扩展包 16 项实际通过；全部已完成阶段 4 增量 Go 反验及两个当前 Xcode generic iOS Simulator 构建通过。
 - 自有 Swift 编译和格式通过，仅保留上游 BigInt manifest 既有 watchOS 弃用诊断。本轮修正上一增量 fixture adapter 的可选赋值上下文 #require 警告。C 恢复桥接在 arm64 / x86_64 iOS Simulator 构建通过，SDK deployment target 保持 iOS 16。
 - AST 清单新增五项，累计 277 / 770，46 个原 Go 测试清单保留。CI 已加入实际结果反验但未远端执行。阶段 4 尚需统一职责审计与验收；未新增最低 iOS 16 runtime、真机、共识或节点广播证据，后续阶段仍未完成。
+
+
+## 阶段 4：统一职责审计与本机验收（2026-10-27）
+
+- 对照函数体审计八项 ont_sdk.go 文件级误归类：CreateWallet/OpenWallet 两个纯代理映射至已实现 WalletRepository 并补查实际 Go SDK 代理；SDK/网络三项仍 pending 阶段 5、凭证一项仍 pending 阶段 8、Layer2 两项仍 pending 阶段 9。原 770 个声明身份集合逐项比较不变、46 个原 Go 测试保留；当前阶段 23 项映射闭合，累计 279 项实现，钱包当前 84 项（历史 82 项快照不重写）。
+- 完整 `bash Tools/verify-stage4.sh 04E8D21D-58EC-46F3-BA72-8E21F9369927` 退出码 0，日志 `.tools/stage4-acceptance.log`。包含阶段 0–3 全部门禁、全部阶段 4 fixture/实际输出反验、AST 重新生成比较、主包/扩展当前 iOS generic 构建及真实 Keychain。
+- 在 iOS 27.1 App 测试宿主额外运行原始 20 项原生交易测试；连同既有 8 项 Keychain/钱包测试共 28 项，xcresult 核对实际设备身份、测试名、零跳过/失败/运行警告及 Mach-O entitlement。SwiftPM 主机报告 96 项（95 项实际通过、普通宿主 Keychain 跳过 1 项），扩展 16 项实际通过。
+- 验收历史快照含 source SHA256 与完整宿主摘要，见 validation/stage4-local-acceptance.json；职责及明确验证边界见 STAGE4-AUDIT.md。新增宿主资源桥接仅在测试 target，不影响三个生产 Package。
+- 本地阶段 4 接受，不等于发布：Swift 6.1、iOS 16 runtime、真机、节点/共识及后续 5–9 功能仍待完成。没有真实资产转账/部署/撤销，未运行远端 CI。

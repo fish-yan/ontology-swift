@@ -21,9 +21,9 @@ import json
 from pathlib import Path
 entries=json.loads(Path('docs/go-api.json').read_text())
 wallet=[entry for entry in entries if entry['stage']==3]
-assert len(wallet)==82 and all(e['status']=='implemented' and e.get('swiftAPI') and e.get('test') for e in wallet), 'Incomplete phase 3 mapping'
+assert len(wallet)==84 and all(e['status']=='implemented' and e.get('swiftAPI') and e.get('test') for e in wallet), 'Incomplete phase 3 mapping'
 assert len(entries)==770, 'Full SDK scope changed'
 evidence=json.loads(Path('.tools/keychain-host-verified.json').read_text())
 assert evidence['summary']['passedTests']>=8 and evidence['summary']['skippedTests']==0 and evidence['summary']['failedTests']==0
-print('Stage 3 local gate passed: 82 declarations reconciled and real simulator Keychain verified; physical/minimum-runtime publishing checks remain separate')
+print('Stage 3 local gate passed: 84 declarations reconciled and real simulator Keychain verified; physical/minimum-runtime publishing checks remain separate')
 PY

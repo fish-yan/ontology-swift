@@ -96,6 +96,22 @@ func stage(path string) int {
 // declarations to the phase that supplies their complete production semantics;
 // foundational wire support can exist earlier without claiming API completion.
 func declarationStage(path, name string) int {
+	// Reviewed by behavior, not the mixed ont_sdk.go filename. Wallet proxy
+	// calls reuse the accepted repository semantics; these pending services
+	// remain in the full inventory until their own planned phases complete.
+	if path == "ont_sdk.go" {
+		switch name {
+		case "OntologySdk.CreateWallet", "OntologySdk.OpenWallet":
+			return 3
+		case "OntologySdk", "NewOntologySdk", "OntologySdk.SendTransaction":
+			return 5
+		case "OntologySdk.SetCredContractAddress":
+			return 8
+		case "Layer2Sdk", "NewLayer2Sdk":
+			return 9
+		}
+	}
+
 	// Generic offline invocation construction is phase 4; contract-specific
 	// business methods and network operations retain their later phases.
 	if (path == "native_contract.go" && name == "NativeContract.NewNativeInvokeTransaction") ||

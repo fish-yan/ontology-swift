@@ -56,3 +56,6 @@ bash Tools/verify-keychain-host.sh SIMULATOR_UDID
 ```
 
 宿主依赖和设备状态处理见 `Tools/KeychainHost/README.md`。测试只使用随机独立 service / ID 和公开测试密钥，不接触用户钱包 service、不连接节点、不广播交易。普通 swift test 的跳过不能替代实际 Keychain 运行；--verify-outputs 仅复核已有输出，不能单独当成完整阶段门禁。
+
+
+阶段 4 职责审计补齐 ont_sdk.go 的 CreateWallet / OpenWallet 两个纯代理映射，当前共 84 项；历史 82 项验收报告保持为当时快照。Go 钱包 verifier 直接调用 SDK 代理，另检查创建已存在/不存在、保存后打开及 missing 文件；Swift 对应既有 repository 原子 create/open 与错误/会话测试。Go create 到 Save 才写文件，Swift 按已批准的 Keychain 规则立即保存初始快照，不恢复 wallet.dat 磁盘存储。完整当前门禁通过 verify-stage4 执行，见 STAGE4-AUDIT.md。

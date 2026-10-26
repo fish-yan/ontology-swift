@@ -30,6 +30,15 @@ tests.add_file_references([
   sources.new_file(File.join(__dir__, 'HostedWalletTests.swift'))
 ])
 
+if ENV['ONT_STAGE4_HOSTED'] == '1'
+  names = %w[TransactionDraftTests TransactionSigningTests TransactionSigningVectors ContractParameterTests NativePayloadTests EthereumTransactionTests TransactionDocumentTests TransactionDocumentVectors]
+  tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
+  tests.add_file_references([sources.new_file(File.join(__dir__, 'Stage4Bundle.swift'))])
+  fixtures = sources.new_file(File.join(root, 'Tests/OntMigrationTests/Fixtures'))
+  fixtures.last_known_file_type = 'folder'
+  tests.resources_build_phase.add_file_reference(fixtures)
+end
+
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
 package.relative_path = '../..'
 project.root_object.package_references << package

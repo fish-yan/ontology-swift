@@ -60,7 +60,27 @@ func open(raw, passwordHex, privateHex string) *sdk.Account {
 	_, err = file.WriteString(raw)
 	check(err)
 	check(file.Close())
-	wallet, err := sdk.OpenWallet(path)
+	client := sdk.NewOntologySdk()
+	if _, err := client.CreateWallet(path); err == nil {
+		panic("SDK CreateWallet overwrote existing wallet")
+	}
+	newPath := path + "-created"
+	defer os.Remove(newPath)
+	created, err := client.CreateWallet(newPath)
+	check(err)
+	check(created.Save())
+	if _, err := client.CreateWallet(newPath); err == nil {
+		panic("SDK duplicate creation accepted")
+	}
+	reopened, err := client.OpenWallet(newPath)
+	check(err)
+	if reopened.GetAccountCount() != 0 {
+		panic("SDK created wallet was not empty")
+	}
+	if _, err := client.OpenWallet(path + "-missing"); err == nil {
+		panic("SDK missing wallet opened")
+	}
+	wallet, err := client.OpenWallet(path)
 	check(err)
 	if wallet.GetAccountCount() != 1 || wallet.GetIdentityCount() != 1 {
 		panic("Go wallet entry counts differ")
