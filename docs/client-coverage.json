@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 5,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress: HTTP transports and complete raw query operation interface; typed client manager, broadcasting service, wait, aggregates and contract services pending",
+  "status": "in progress: bounded HTTP, typed node queries, explicit broadcast/pre-execution and monotonic block wait implemented; SDK aggregates and common contract services pending",
   "implementedSDKAPIs": [
     {
       "file": "client/rpc.go",
@@ -57,6 +57,162 @@
       "name": "OntologyClient",
       "swift": "NodeQueryClient / NodeQuery read operations and explicit submit(serializedTransaction:preExecute:)",
       "test": "httpQueriesAndEnvelopesMatchPinnedGoCaptures; urlSessionTransportExercisesActualLoopbackHTTP"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.SetDefaultClient",
+      "swift": "NodeClient.NodeClient.init(backend:signingDomain:expectedEthereumChainID:context:limits:) immutable backend selection",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetCurrentBlockHeight",
+      "swift": "NodeClient.currentBlockHeight()",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetCurrentBlockHash",
+      "swift": "NodeClient.currentBlockHash()",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetBlockByHeight",
+      "swift": "NodeClient.block(.height(_:))",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetBlockInfoByHeight",
+      "swift": "NodeClient.blockInfo(height:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetBlockByHash",
+      "swift": "NodeClient.block(.hash(_:))",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetTransaction",
+      "swift": "NodeClient.transaction(_:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetBlockHash",
+      "swift": "NodeClient.blockHash(height:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetBlockHeightByTxHash",
+      "swift": "NodeClient.blockHeight(transaction:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetBlockTxHashesByHeight",
+      "swift": "NodeClient.blockTransactions(height:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetStorage",
+      "swift": "NodeClient.storage(contract:key:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetSmartContract",
+      "swift": "NodeClient.contract(_:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetSmartContractEvent",
+      "swift": "NodeClient.events(transaction:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetSmartContractEventByBlock",
+      "swift": "NodeClient.eventsInBlock(height:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetMerkleProof",
+      "swift": "NodeClient.merkleProof(transaction:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetCrossStatesProof",
+      "swift": "NodeClient.crossStatesProof(height:key:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetCrossStatesLeafHashes",
+      "swift": "NodeClient.crossStatesLeafHashes(height:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetCrossChainMsg",
+      "swift": "NodeClient.crossChainMessage(height:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetMemPoolTxState",
+      "swift": "NodeClient.mempoolState(transaction:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetMemPoolTxCount",
+      "swift": "NodeClient.mempoolCount()",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetVersion",
+      "swift": "NodeClient.version()",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetNetworkId",
+      "swift": "NodeClient.networkID()",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.SendTransaction",
+      "swift": "NodeClient.broadcast(_:) / broadcastUnverified(_:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeBroadcastIsExplicitChecksHashAndPreservesUncertainty; nodeCancellationDiscardsLateQueriesAndPreservesDispatchedBroadcastHash"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.PreExecTransaction",
+      "swift": "NodeClient.preExecute(_:)",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeBroadcastIsExplicitChecksHashAndPreservesUncertainty"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.WaitForGenerateBlock",
+      "swift": "NodeClient.waitForBlocks(_:clock:)",
+      "test": "blockWaitUsesMonotonicClockIgnoresTransientFailureAndRollback; blockWaitTimeoutAndCancellationReleaseClockSleepers; blockWaitDeadlineCancelsInFlightInitialQuery"
+    },
+    {
+      "file": "client/client.go",
+      "name": "CrossStatesLeafHashes",
+      "swift": "CrossStateLeafHashes",
+      "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeCancellationDiscardsLateQueriesAndPreservesDispatchedBroadcastHash"
     }
   ]
 }

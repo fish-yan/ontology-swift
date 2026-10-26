@@ -344,3 +344,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - CI 复用路径 `--after-stage4` 也实际通过，日志 `.tools/stage5-http-ci-path.log`；它只补跑 live loopback 测试并核对已有实际输出，不代替主包完整回归。独立脚本和最初探针的任务私有 server 均已停止，日志保留。
 - 九个公开声明新增映射，累计 288/770，46 个原 Go 测试仍保留。阶段 4 脚本改为检查已验收覆盖不回退，允许后续阶段新增实现；历史 279/770 和 source-hash 报告保持不变。远端 CI 尚未运行。
 - 本轮没有 HTTP iOS runtime、真机、真实节点、广播接纳或最终发布证据；阶段 5 和后续 6–9 仍未完成。
+
+
+## 阶段 5：类型化节点、显式广播与单调时钟等待（2026-10-27，阶段未验收）
+
+- 新增 NodeClient 与 CrossStateLeafHashes；查询直接返回已有区块/交易、合约、事件、mempool、证明响应和无损 JSON 模型。后台选择不可变，SDK 不整体 MainActor，无不安全 Sendable 标注。预执行/广播显式分离，派发前核对签名域或 Ethereum chain ID；广播异常保留已知 hash 和 underlyingError，收到 hash 必须与本地一致，不自动重试。
+- 单调 NodeClock 可注入；初次查询和在途轮询计入 deadline，结构化子任务响应取消并清理。测试覆盖高度回退、UInt32.max、初次/暂时查询失败、超时、取消和时钟 waiter 清理；补验迟到查询丢弃、派发前取消、派发后广播取消保留 hash，以及正确/错误 chain ID 的预执行和广播。
+- Go nodeclient 工具实际运行锁定 ClientMgr + httptest，151 条固定记录包含 75 条 Go 接受、73 条 Swift 接受；两个差异为 null block count 下溢与合约尾随数据拒绝。Swift RPC 及 REST 支持的方法逐项核对，实际输出交回 Go 比较 151 条结果。继承 core.json 的精度差异样本仍由既有核心测试验证；没有新采样签名或访问真实节点。
+- 完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-node-gate.log`：主包报告 109 项（108 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展包 16 项实际通过；Go HTTP 53 操作/30 响应固定检查、53 实际操作/10 结果反验、新增类型化固定/实际输出检查及严格格式检查通过；两个当前 Xcode generic iOS Simulator 构建成功（arm64/x86_64，iOS 16 deployment target）。只有上游 BigInt 清单已有 watchOS 弃用诊断，自有代码无编译/并发警告。
+- 完整回归之后补充 Ethereum chain ID 派发前校验场景，同一测试单独重跑通过，日志 `.tools/stage5-node-chain-tests.log`。源码逻辑未因此改变。
+- CI 增加 ONT_NODE_CLIENT_RECORDS 与输出归档，沿用阶段 4 的完整测试输出，不重复高开销 KDF。--after-stage4 本地复用路径的本轮结果见 `.tools/stage5-node-ci-path.log`，远端 CI 未运行。
+- 新增 26 项声明映射，累计 314/770；逐项核对全部 770 个 API 身份与 46 个原 Go 测试未丢失，阶段 4 既有映射保留。主类型/工厂聚合和合约服务仍 pending。此为阶段 5 增量，不是阶段 5 验收。
+- 没有新增 iOS 网络 runtime、iOS 16 实际运行、真机、节点接纳或共识结果；阶段 6–9 与最终发布门槛保持待完成。

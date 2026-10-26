@@ -32,6 +32,7 @@ public enum NodeQuery: Sendable, Equatable {
     case storeProof(key: Data)
 }
 
+/// Implementations must honor cancellation and avoid implicit submission retries.
 public protocol NodeQueryClient: Sendable {
     func query(_ query: NodeQuery) async throws -> JSONValue
     func submit(serializedTransaction: Data, preExecute: Bool) async throws -> JSONValue

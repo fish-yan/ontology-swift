@@ -180,4 +180,13 @@ Go Ethereum core 只接受 legacy 交易，nonce / gas / wei 单位限制保持�
 
 Swift 用不可变构造与可注入 HTTPTransport 替代 Go 客户端的可变地址/http.Client setter，必须显式给出 http(s) URL。完整 21 个读取操作、RPC/REST 请求字段和不支持的 REST 操作保留；UUID 前缀自动 ID 与 Go 顺序字符串不同，但仍是协议允许的字符串，可显式指定。
 
-Swift 增加 HTTP 状态、RPC ID、缺失 result、歧义大小写字段、大小上限和取消检查；Go 会忽略部分这些错误。RPC count=0 不再下溢。REST action/version 等已知字符串字段保持 Go 类型校验，null error/desc 使用零值；数字通过 JSONValue 保持 UInt64/任意整数精度。默认不重定向、不缓存、不保存 cookies/credentials、不做 SDK 层重试，避免发送语义被隐式改变。高层广播超时/hash 处理仍 pending。
+Swift 增加 HTTP 状态、RPC ID、缺失 result、歧义大小写字段、大小上限和取消检查；Go 会忽略部分这些错误。RPC count=0 不再下溢。REST action/version 等已知字符串字段保持 Go 类型校验，null error/desc 使用零值；数字通过 JSONValue 保持 UInt64/任意整数精度。默认不重定向、不缓存、不保存 cookies/credentials、不做 SDK 层重试，避免发送语义被隐式改变。NodeClient 已提供派发后 BroadcastFailure，保留本地 hash 与原始错误；不自动重试。
+
+
+## 类型化节点与出块等待（阶段 5 进行中）
+
+NodeClient 沿用 Go 查询/预执行的响应语义；合约完整 payload 拒绝 Go 忽略的尾随数据。返回 hash 必须等于本地提交 hash，修复 Go 只解析而不比对的情况。广播一旦进入派发便保留 hash 和 underlyingError，取消后也不能把交易视为肯定未提交。
+
+等待使用单调时钟、正 Duration 和可取消的结构化 deadline；初次及在途查询计入总超时。0 blockCount 仍表示默认两块；轮询失败忽略，初次失败传播。拒绝非正 timeout/interval；不复刻 Go 最少等待一整秒及高度回退导致 UInt32 下溢的假成功。Swift 的精确截止不承诺在截止时再发最后一次查询。
+
+新增 Go 查询 fixture 明确标注 null 区块计数下溢和合约尾随数据的拒绝差异；预执行 Gas 与事件数字保持无损。没有把 proof 查询结果升级为可信证明验证，后者仍属于阶段 9。

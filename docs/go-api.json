@@ -1247,7 +1247,9 @@
     "kind": "function",
     "name": "ClientMgr.SetDefaultClient",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.NodeClient.init(backend:signingDomain:expectedEthereumChainID:context:limits:) immutable backend selection",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1255,7 +1257,9 @@
     "kind": "function",
     "name": "ClientMgr.GetCurrentBlockHeight",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.currentBlockHeight()",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1263,7 +1267,9 @@
     "kind": "function",
     "name": "ClientMgr.GetCurrentBlockHash",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.currentBlockHash()",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1271,7 +1277,9 @@
     "kind": "function",
     "name": "ClientMgr.GetBlockByHeight",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.block(.height(_:))",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1287,7 +1295,9 @@
     "kind": "function",
     "name": "ClientMgr.GetBlockInfoByHeight",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.blockInfo(height:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1295,7 +1305,9 @@
     "kind": "function",
     "name": "ClientMgr.GetBlockByHash",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.block(.hash(_:))",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1311,7 +1323,9 @@
     "kind": "function",
     "name": "ClientMgr.GetTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.transaction(_:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1319,7 +1333,9 @@
     "kind": "function",
     "name": "ClientMgr.GetBlockHash",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.blockHash(height:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1327,7 +1343,9 @@
     "kind": "function",
     "name": "ClientMgr.GetBlockHeightByTxHash",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.blockHeight(transaction:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1335,7 +1353,9 @@
     "kind": "function",
     "name": "ClientMgr.GetBlockTxHashesByHeight",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.blockTransactions(height:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1343,7 +1363,9 @@
     "kind": "function",
     "name": "ClientMgr.GetStorage",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.storage(contract:key:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1351,7 +1373,9 @@
     "kind": "function",
     "name": "ClientMgr.GetSmartContract",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.contract(_:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1359,7 +1383,9 @@
     "kind": "function",
     "name": "ClientMgr.GetSmartContractEvent",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.events(transaction:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1367,7 +1393,9 @@
     "kind": "function",
     "name": "ClientMgr.GetSmartContractEventByBlock",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.eventsInBlock(height:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1375,7 +1403,9 @@
     "kind": "function",
     "name": "ClientMgr.GetMerkleProof",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.merkleProof(transaction:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1383,7 +1413,9 @@
     "kind": "function",
     "name": "ClientMgr.GetCrossStatesProof",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.crossStatesProof(height:key:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1391,7 +1423,9 @@
     "kind": "type",
     "name": "CrossStatesLeafHashes",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CrossStateLeafHashes",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeCancellationDiscardsLateQueriesAndPreservesDispatchedBroadcastHash"
   },
   {
     "file": "client/client.go",
@@ -1399,7 +1433,9 @@
     "kind": "function",
     "name": "ClientMgr.GetCrossStatesLeafHashes",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.crossStatesLeafHashes(height:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1407,7 +1443,9 @@
     "kind": "function",
     "name": "ClientMgr.GetCrossChainMsg",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.crossChainMessage(height:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1415,7 +1453,9 @@
     "kind": "function",
     "name": "ClientMgr.GetMemPoolTxState",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.mempoolState(transaction:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1423,7 +1463,9 @@
     "kind": "function",
     "name": "ClientMgr.GetMemPoolTxCount",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.mempoolCount()",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1431,7 +1473,9 @@
     "kind": "function",
     "name": "ClientMgr.GetVersion",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.version()",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1439,7 +1483,9 @@
     "kind": "function",
     "name": "ClientMgr.GetNetworkId",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.networkID()",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules; nodeQueriesReuseFrozenDocumentsAndDecodeLargeHexWithoutJSONRecopy"
   },
   {
     "file": "client/client.go",
@@ -1447,7 +1493,9 @@
     "kind": "function",
     "name": "ClientMgr.SendTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.broadcast(_:) / broadcastUnverified(_:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeBroadcastIsExplicitChecksHashAndPreservesUncertainty; nodeCancellationDiscardsLateQueriesAndPreservesDispatchedBroadcastHash"
   },
   {
     "file": "client/client.go",
@@ -1455,7 +1503,9 @@
     "kind": "function",
     "name": "ClientMgr.PreExecTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.preExecute(_:)",
+    "test": "typedNodeResultsMatchActualPinnedGoClientManager; nodeBroadcastIsExplicitChecksHashAndPreservesUncertainty"
   },
   {
     "file": "client/client.go",
@@ -1487,7 +1537,9 @@
     "kind": "function",
     "name": "ClientMgr.WaitForGenerateBlock",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NodeClient.waitForBlocks(_:clock:)",
+    "test": "blockWaitUsesMonotonicClockIgnoresTransientFailureAndRollback; blockWaitTimeoutAndCancellationReleaseClockSleepers; blockWaitDeadlineCancelsInFlightInitialQuery"
   },
   {
     "file": "client/define.go",

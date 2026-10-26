@@ -26,8 +26,10 @@ assert urlparse(url).hostname=='127.0.0.1'
 print(url)
 PY
 )"
+export ONT_NODE_CLIENT_RECORDS="$root/.tools/swift-node-client.json"
 export ONT_HTTP_WIRE_RECORDS="$root/.tools/swift-http-wire.json"
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./httpwire -verify ../../Tests/OntMigrationTests/Fixtures/http-wire.json
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./nodeclient -verify ../../Tests/OntMigrationTests/Fixtures/node-client.json
 swift_bin="${ONT_SWIFT:-swift}"
 if [[ "${1:-}" == "--after-stage4" ]]; then
     "$swift_bin" test --filter urlSessionTransportExercisesActualLoopbackHTTP
@@ -36,6 +38,7 @@ else
     "$swift_bin" test --package-path Packages/ont-crypto-extra
 fi
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./httpwire -verify-swift ../../.tools/swift-http-wire.json
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./nodeclient -verify-swift ../../.tools/swift-node-client.json
 "$swift_bin" format lint --strict --recursive Sources Tests/OntMigrationTests
 if [[ "${1:-}" == "--after-stage4" ]]; then exit 0; fi
 xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build
