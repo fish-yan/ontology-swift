@@ -1,0 +1,4211 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "coins": [
+    {
+      "goName": "TypeBitcoin",
+      "swiftName": "bitcoin",
+      "value": 2147483648
+    },
+    {
+      "goName": "TypeTestnet",
+      "swiftName": "testnet",
+      "value": 2147483649
+    },
+    {
+      "goName": "TypeLitecoin",
+      "swiftName": "litecoin",
+      "value": 2147483650
+    },
+    {
+      "goName": "TypeDogecoin",
+      "swiftName": "dogecoin",
+      "value": 2147483651
+    },
+    {
+      "goName": "TypeReddcoin",
+      "swiftName": "reddcoin",
+      "value": 2147483652
+    },
+    {
+      "goName": "TypeDash",
+      "swiftName": "dash",
+      "value": 2147483653
+    },
+    {
+      "goName": "TypePeercoin",
+      "swiftName": "peercoin",
+      "value": 2147483654
+    },
+    {
+      "goName": "TypeNamecoin",
+      "swiftName": "namecoin",
+      "value": 2147483655
+    },
+    {
+      "goName": "TypeFeathercoin",
+      "swiftName": "feathercoin",
+      "value": 2147483656
+    },
+    {
+      "goName": "TypeCounterparty",
+      "swiftName": "counterparty",
+      "value": 2147483657
+    },
+    {
+      "goName": "TypeBlackcoin",
+      "swiftName": "blackcoin",
+      "value": 2147483658
+    },
+    {
+      "goName": "TypeNuShares",
+      "swiftName": "nuShares",
+      "value": 2147483659
+    },
+    {
+      "goName": "TypeNuBits",
+      "swiftName": "nuBits",
+      "value": 2147483660
+    },
+    {
+      "goName": "TypeMazacoin",
+      "swiftName": "mazacoin",
+      "value": 2147483661
+    },
+    {
+      "goName": "TypeViacoin",
+      "swiftName": "viacoin",
+      "value": 2147483662
+    },
+    {
+      "goName": "TypeClearingHouse",
+      "swiftName": "clearingHouse",
+      "value": 2147483663
+    },
+    {
+      "goName": "TypeRubycoin",
+      "swiftName": "rubycoin",
+      "value": 2147483664
+    },
+    {
+      "goName": "TypeGroestlcoin",
+      "swiftName": "groestlcoin",
+      "value": 2147483665
+    },
+    {
+      "goName": "TypeDigitalcoin",
+      "swiftName": "digitalcoin",
+      "value": 2147483666
+    },
+    {
+      "goName": "TypeCannacoin",
+      "swiftName": "cannacoin",
+      "value": 2147483667
+    },
+    {
+      "goName": "TypeDigiByte",
+      "swiftName": "digiByte",
+      "value": 2147483668
+    },
+    {
+      "goName": "TypeOpenAssets",
+      "swiftName": "openAssets",
+      "value": 2147483669
+    },
+    {
+      "goName": "TypeMonacoin",
+      "swiftName": "monacoin",
+      "value": 2147483670
+    },
+    {
+      "goName": "TypeClams",
+      "swiftName": "clams",
+      "value": 2147483671
+    },
+    {
+      "goName": "TypePrimecoin",
+      "swiftName": "primecoin",
+      "value": 2147483672
+    },
+    {
+      "goName": "TypeNeoscoin",
+      "swiftName": "neoscoin",
+      "value": 2147483673
+    },
+    {
+      "goName": "TypeJumbucks",
+      "swiftName": "jumbucks",
+      "value": 2147483674
+    },
+    {
+      "goName": "TypeziftrCOIN",
+      "swiftName": "ziftrCoin",
+      "value": 2147483675
+    },
+    {
+      "goName": "TypeVertcoin",
+      "swiftName": "vertcoin",
+      "value": 2147483676
+    },
+    {
+      "goName": "TypeNXT",
+      "swiftName": "nxt",
+      "value": 2147483677
+    },
+    {
+      "goName": "TypeBurst",
+      "swiftName": "burst",
+      "value": 2147483678
+    },
+    {
+      "goName": "TypeMonetaryUnit",
+      "swiftName": "monetaryUnit",
+      "value": 2147483679
+    },
+    {
+      "goName": "TypeZoom",
+      "swiftName": "zoom",
+      "value": 2147483680
+    },
+    {
+      "goName": "TypeVpncoin",
+      "swiftName": "vpnCoin",
+      "value": 2147483681
+    },
+    {
+      "goName": "TypeCanadaeCoin",
+      "swiftName": "canadaeCoin",
+      "value": 2147483682
+    },
+    {
+      "goName": "TypeShadowCash",
+      "swiftName": "shadowCash",
+      "value": 2147483683
+    },
+    {
+      "goName": "TypeParkByte",
+      "swiftName": "parkByte",
+      "value": 2147483684
+    },
+    {
+      "goName": "TypePandacoin",
+      "swiftName": "pandacoin",
+      "value": 2147483685
+    },
+    {
+      "goName": "TypeStartCOIN",
+      "swiftName": "startCoin",
+      "value": 2147483686
+    },
+    {
+      "goName": "TypeMOIN",
+      "swiftName": "moin",
+      "value": 2147483687
+    },
+    {
+      "goName": "TypeArgentum",
+      "swiftName": "argentum",
+      "value": 2147483693
+    },
+    {
+      "goName": "TypeGlobalCurrencyReserve",
+      "swiftName": "globalCurrencyReserve",
+      "value": 2147483697
+    },
+    {
+      "goName": "TypeNovacoin",
+      "swiftName": "novacoin",
+      "value": 2147483698
+    },
+    {
+      "goName": "TypeAsiacoin",
+      "swiftName": "asiacoin",
+      "value": 2147483699
+    },
+    {
+      "goName": "TypeBitcoindark",
+      "swiftName": "bitcoinDark",
+      "value": 2147483700
+    },
+    {
+      "goName": "TypeDopecoin",
+      "swiftName": "dopecoin",
+      "value": 2147483701
+    },
+    {
+      "goName": "TypeTemplecoin",
+      "swiftName": "templecoin",
+      "value": 2147483702
+    },
+    {
+      "goName": "TypeAIB",
+      "swiftName": "aib",
+      "value": 2147483703
+    },
+    {
+      "goName": "TypeEDRCoin",
+      "swiftName": "edrCoin",
+      "value": 2147483704
+    },
+    {
+      "goName": "TypeSyscoin",
+      "swiftName": "syscoin",
+      "value": 2147483705
+    },
+    {
+      "goName": "TypeSolarcoin",
+      "swiftName": "solarcoin",
+      "value": 2147483706
+    },
+    {
+      "goName": "TypeSmileycoin",
+      "swiftName": "smileycoin",
+      "value": 2147483707
+    },
+    {
+      "goName": "TypeEther",
+      "swiftName": "ether",
+      "value": 2147483708
+    },
+    {
+      "goName": "TypeEtherClassic",
+      "swiftName": "etherClassic",
+      "value": 2147483709
+    },
+    {
+      "goName": "TypeOpenChain",
+      "swiftName": "openChain",
+      "value": 2147483712
+    },
+    {
+      "goName": "TypeOKCash",
+      "swiftName": "okCash",
+      "value": 2147483717
+    },
+    {
+      "goName": "TypeDogecoinDark",
+      "swiftName": "dogecoinDark",
+      "value": 2147483725
+    },
+    {
+      "goName": "TypeElectronicGulden",
+      "swiftName": "electronicGulden",
+      "value": 2147483726
+    },
+    {
+      "goName": "TypeClubCoin",
+      "swiftName": "clubCoin",
+      "value": 2147483727
+    },
+    {
+      "goName": "TypeRichCoin",
+      "swiftName": "richCoin",
+      "value": 2147483728
+    },
+    {
+      "goName": "TypePotcoin",
+      "swiftName": "potcoin",
+      "value": 2147483729
+    },
+    {
+      "goName": "TypeQuarkcoin",
+      "swiftName": "quarkcoin",
+      "value": 2147483730
+    },
+    {
+      "goName": "TypeTerracoin",
+      "swiftName": "terracoin",
+      "value": 2147483731
+    },
+    {
+      "goName": "TypeGridcoin",
+      "swiftName": "gridcoin",
+      "value": 2147483732
+    },
+    {
+      "goName": "TypeAuroracoin",
+      "swiftName": "auroracoin",
+      "value": 2147483733
+    },
+    {
+      "goName": "TypeIXCoin",
+      "swiftName": "ixCoin",
+      "value": 2147483734
+    },
+    {
+      "goName": "TypeGulden",
+      "swiftName": "gulden",
+      "value": 2147483735
+    },
+    {
+      "goName": "TypeBitBean",
+      "swiftName": "bitBean",
+      "value": 2147483736
+    },
+    {
+      "goName": "TypeBata",
+      "swiftName": "bata",
+      "value": 2147483737
+    },
+    {
+      "goName": "TypeMyriadcoin",
+      "swiftName": "myriadcoin",
+      "value": 2147483738
+    },
+    {
+      "goName": "TypeBitSend",
+      "swiftName": "bitSend",
+      "value": 2147483739
+    },
+    {
+      "goName": "TypeUnobtanium",
+      "swiftName": "unobtanium",
+      "value": 2147483740
+    },
+    {
+      "goName": "TypeMasterTrader",
+      "swiftName": "masterTrader",
+      "value": 2147483741
+    },
+    {
+      "goName": "TypeGoldBlocks",
+      "swiftName": "goldBlocks",
+      "value": 2147483742
+    },
+    {
+      "goName": "TypeSaham",
+      "swiftName": "saham",
+      "value": 2147483743
+    },
+    {
+      "goName": "TypeChronos",
+      "swiftName": "chronos",
+      "value": 2147483744
+    },
+    {
+      "goName": "TypeUbiquoin",
+      "swiftName": "ubiquoin",
+      "value": 2147483745
+    },
+    {
+      "goName": "TypeEvotion",
+      "swiftName": "evotion",
+      "value": 2147483746
+    },
+    {
+      "goName": "TypeSaveTheOcean",
+      "swiftName": "saveTheOcean",
+      "value": 2147483747
+    },
+    {
+      "goName": "TypeBigUp",
+      "swiftName": "bigUp",
+      "value": 2147483748
+    },
+    {
+      "goName": "TypeGameCredits",
+      "swiftName": "gameCredits",
+      "value": 2147483749
+    },
+    {
+      "goName": "TypeDollarcoins",
+      "swiftName": "dollarcoins",
+      "value": 2147483750
+    },
+    {
+      "goName": "TypeZayedcoin",
+      "swiftName": "zayedcoin",
+      "value": 2147483751
+    },
+    {
+      "goName": "TypeDubaicoin",
+      "swiftName": "dubaicoin",
+      "value": 2147483752
+    },
+    {
+      "goName": "TypeStratis",
+      "swiftName": "stratis",
+      "value": 2147483753
+    },
+    {
+      "goName": "TypeShilling",
+      "swiftName": "shilling",
+      "value": 2147483754
+    },
+    {
+      "goName": "TypePiggyCoin",
+      "swiftName": "piggyCoin",
+      "value": 2147483766
+    },
+    {
+      "goName": "TypeMonero",
+      "swiftName": "monero",
+      "value": 2147483776
+    },
+    {
+      "goName": "TypeNavCoin",
+      "swiftName": "navCoin",
+      "value": 2147483778
+    },
+    {
+      "goName": "TypeFactomFactoids",
+      "swiftName": "factomFactoids",
+      "value": 2147483779
+    },
+    {
+      "goName": "TypeFactomEntryCredits",
+      "swiftName": "factomEntryCredits",
+      "value": 2147483780
+    },
+    {
+      "goName": "TypeZcash",
+      "swiftName": "zcash",
+      "value": 2147483781
+    },
+    {
+      "goName": "TypeLisk",
+      "swiftName": "lisk",
+      "value": 2147483782
+    },
+    {
+      "goName": "TypeFactomIdentity",
+      "swiftName": "factomIdentity",
+      "value": 2147483929
+    }
+  ],
+  "keys": [
+    {
+      "id": "P224",
+      "native": false,
+      "serializedPublicHex": "120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21"
+    },
+    {
+      "id": "P256",
+      "native": true,
+      "serializedPublicHex": "036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"
+    },
+    {
+      "id": "P384",
+      "native": true,
+      "serializedPublicHex": "120303aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7"
+    },
+    {
+      "id": "P521",
+      "native": true,
+      "serializedPublicHex": "12040200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66"
+    },
+    {
+      "id": "secp256k1",
+      "native": true,
+      "serializedPublicHex": "12050279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+    },
+    {
+      "id": "SM2",
+      "native": false,
+      "serializedPublicHex": "13140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7"
+    },
+    {
+      "id": "Ed25519",
+      "native": true,
+      "serializedPublicHex": "141903a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8"
+    },
+    {
+      "id": "Ethereum",
+      "native": true,
+      "serializedPublicHex": "150479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8"
+    },
+    {
+      "id": "SM2-P256",
+      "native": true,
+      "serializedPublicHex": "1302036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"
+    },
+    {
+      "id": "ECDSA-SM2",
+      "native": false,
+      "serializedPublicHex": "12140232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7"
+    },
+    {
+      "id": "negative-P256",
+      "native": true,
+      "serializedPublicHex": "026b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"
+    },
+    {
+      "id": "negative-P384",
+      "native": true,
+      "serializedPublicHex": "120302aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7"
+    },
+    {
+      "id": "negative-P521",
+      "native": true,
+      "serializedPublicHex": "12040300c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66"
+    },
+    {
+      "id": "negative-k1",
+      "native": true,
+      "serializedPublicHex": "12050379be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798"
+    },
+    {
+      "id": "negative-SM2",
+      "native": false,
+      "serializedPublicHex": "13140332c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7"
+    },
+    {
+      "id": "negative-Ethereum",
+      "native": true,
+      "serializedPublicHex": "150479be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798b7c52588d95c3b9aa25b0403f1eef75702e84bb7597aabe663b82f6f04ef2777"
+    }
+  ],
+  "equalities": [
+    {
+      "left": [],
+      "right": [],
+      "native": true,
+      "expected": true
+    },
+    {
+      "left": [
+        "P256"
+      ],
+      "right": [
+        "P256"
+      ],
+      "native": true,
+      "expected": true
+    },
+    {
+      "left": [
+        "P256"
+      ],
+      "right": [],
+      "native": true,
+      "expected": false
+    },
+    {
+      "left": [
+        "P256",
+        "P384"
+      ],
+      "right": [
+        "P384",
+        "P256"
+      ],
+      "native": true,
+      "expected": true
+    },
+    {
+      "left": [
+        "P256",
+        "P256",
+        "P384"
+      ],
+      "right": [
+        "P384",
+        "P256",
+        "P256"
+      ],
+      "native": true,
+      "expected": true
+    },
+    {
+      "left": [
+        "P256",
+        "P256",
+        "P384"
+      ],
+      "right": [
+        "P384",
+        "P384",
+        "P256"
+      ],
+      "native": true,
+      "expected": false
+    },
+    {
+      "left": [
+        "P256"
+      ],
+      "right": [
+        "negative-P256"
+      ],
+      "native": true,
+      "expected": false
+    },
+    {
+      "left": [
+        "P256"
+      ],
+      "right": [
+        "SM2-P256"
+      ],
+      "native": true,
+      "expected": false
+    },
+    {
+      "left": [
+        "P224",
+        "P256",
+        "P384",
+        "P521",
+        "secp256k1",
+        "SM2",
+        "Ed25519",
+        "Ethereum",
+        "SM2-P256",
+        "ECDSA-SM2",
+        "negative-P256",
+        "negative-P384",
+        "negative-P521",
+        "negative-k1",
+        "negative-SM2",
+        "negative-Ethereum"
+      ],
+      "right": [
+        "negative-Ethereum",
+        "negative-SM2",
+        "negative-k1",
+        "negative-P521",
+        "negative-P384",
+        "negative-P256",
+        "ECDSA-SM2",
+        "SM2-P256",
+        "Ethereum",
+        "Ed25519",
+        "SM2",
+        "secp256k1",
+        "P521",
+        "P384",
+        "P256",
+        "P224"
+      ],
+      "native": false,
+      "expected": true
+    }
+  ],
+  "signatures": [
+    {
+      "id": "P224/0/message//0/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0013670cd670c706585870d949ee53f6e431073fb6b15ae2998faffc77c0e701776585b63ad38f4ed7e82fd58c26a5d4fe27c8854d4e0a648f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/0/message//0/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/0/message//0/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0013670cd670c706585870d949ee53f6e431073fb6b15ae2998faffc77c0e701776585b63ad38f4ed7e82fd58c26a5d4fe27c8854d4e0a648f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/0/message//0/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0013670cd670c706585870d949ee53f6e431073fb6b15ae2998faffc77c0e701776585b63ad38f4ed7e82fd58c26a5d4fe27c8854d4e0a648f"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/1/message//1/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0117de42a054bf0bbf685b148e97cfdc3052b9150c7ab3d3face9298ac45d0601e45849a4e6b3ff993ffd9fb5f62f32ea66c5b9835e9b7be84"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/1/message//1/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/1/message//1/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0117de42a054bf0bbf685b148e97cfdc3052b9150c7ab3d3face9298ac45d0601e45849a4e6b3ff993ffd9fb5f62f32ea66c5b9835e9b7be84"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/1/message//1/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0117de42a054bf0bbf685b148e97cfdc3052b9150c7ab3d3face9298ac45d0601e45849a4e6b3ff993ffd9fb5f62f32ea66c5b9835e9b7be84"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/2/message//2/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "02ff0ea2e92a87c8718a0c50e8ea169d56e14b3ee8f3c32fc004a1199fe1f1522e77657afc5a705085860a3240ac194ba4dd95aafd9f94887d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/2/message//2/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/2/message//2/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "02ff0ea2e92a87c8718a0c50e8ea169d56e14b3ee8f3c32fc004a1199fe1f1522e77657afc5a705085860a3240ac194ba4dd95aafd9f94887d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/2/message//2/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "02ff0ea2e92a87c8718a0c50e8ea169d56e14b3ee8f3c32fc004a1199fe1f1522e77657afc5a705085860a3240ac194ba4dd95aafd9f94887d"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/3/message//3/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "039e474e68d3347264f79969a7123d5f41819f964ee3fe370143eb4269498b5e2b1ff2fc0710839de946c44afa7bb7bf11246e169a650fa774"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/3/message//3/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/3/message//3/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "039e474e68d3347264f79969a7123d5f41819f964ee3fe370143eb4269498b5e2b1ff2fc0710839de946c44afa7bb7bf11246e169a650fa774"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/3/message//3/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "039e474e68d3347264f79969a7123d5f41819f964ee3fe370143eb4269498b5e2b1ff2fc0710839de946c44afa7bb7bf11246e169a650fa774"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/4/message//4/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0441a4c0a4adf8fba78fe96dfea6cdba2592ce6d19081e994b55f89dcb8fd289056fca4ef5ab50b69e83039a693b239a133fb604718cc9f9ca"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/4/message//4/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/4/message//4/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0441a4c0a4adf8fba78fe96dfea6cdba2592ce6d19081e994b55f89dcb8fd289056fca4ef5ab50b69e83039a693b239a133fb604718cc9f9ca"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/4/message//4/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0441a4c0a4adf8fba78fe96dfea6cdba2592ce6d19081e994b55f89dcb8fd289056fca4ef5ab50b69e83039a693b239a133fb604718cc9f9ca"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/5/message//5/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "05532508b40a454c8f2410c12504e8732e40ee59c65b507ddeb5f140decd9ec84c6ad65d5739b315685943c86c91ca83b4eec2d03f79f9eb78"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/5/message//5/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/5/message//5/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "05532508b40a454c8f2410c12504e8732e40ee59c65b507ddeb5f140decd9ec84c6ad65d5739b315685943c86c91ca83b4eec2d03f79f9eb78"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/5/message//5/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "05532508b40a454c8f2410c12504e8732e40ee59c65b507ddeb5f140decd9ec84c6ad65d5739b315685943c86c91ca83b4eec2d03f79f9eb78"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/6/message//6/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "062fa601053d5c28c5bd8167b43365019b31fbfa0a3942745849362011a978cc422667a20e0cb09433431b49240dc7caa550137d424a442a33"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/6/message//6/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/6/message//6/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "062fa601053d5c28c5bd8167b43365019b31fbfa0a3942745849362011a978cc422667a20e0cb09433431b49240dc7caa550137d424a442a33"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/6/message//6/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "062fa601053d5c28c5bd8167b43365019b31fbfa0a3942745849362011a978cc422667a20e0cb09433431b49240dc7caa550137d424a442a33"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/7/message//7/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "07927704034604264c8975112a5be5ed2153979c6099dde3583ed5a5c076eca76e90492fdb05b06d0e87a6119c0eb9978e71f70a9c16ce3c7f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/7/message//7/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/7/message//7/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "07927704034604264c8975112a5be5ed2153979c6099dde3583ed5a5c076eca76e90492fdb05b06d0e87a6119c0eb9978e71f70a9c16ce3c7f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/7/message//7/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "07927704034604264c8975112a5be5ed2153979c6099dde3583ed5a5c076eca76e90492fdb05b06d0e87a6119c0eb9978e71f70a9c16ce3c7f"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/8/message//8/0",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0862b94ed2d3f3d276f09d616f1dca51561e2532912442392f580e8c95ea55445c689a867fef7f8722ccf7cd6c4b240c89005ccb3bd2cfaf38"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/8/message//8/1",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P224/8/message//8/2",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0862b94ed2d3f3d276f09d616f1dca51561e2532912442392f580e8c95ea55445c689a867fef7f8722ccf7cd6c4b240c89005ccb3bd2cfaf38"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P224/8/message//8/tampered",
+      "keyID": "P224",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0862b94ed2d3f3d276f09d616f1dca51561e2532912442392f580e8c95ea55445c689a867fef7f8722ccf7cd6c4b240c89005ccb3bd2cfaf38"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/0/message//9/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0076fbcd983f98054f90fd464d507f099c7e3cf7b2fbf88be01e0ffed8c729e621b602aeeb3ba20432f84563e9354805df2c86aca33ff3564f690a0b9b07350a31"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/0/message//9/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/0/message//9/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0076fbcd983f98054f90fd464d507f099c7e3cf7b2fbf88be01e0ffed8c729e621b602aeeb3ba20432f84563e9354805df2c86aca33ff3564f690a0b9b07350a31"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/0/message//9/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0076fbcd983f98054f90fd464d507f099c7e3cf7b2fbf88be01e0ffed8c729e621b602aeeb3ba20432f84563e9354805df2c86aca33ff3564f690a0b9b07350a31"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/1/message//10/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "67e8adde4a1ada5fd831454229e8f04fbc71d12465d52d7bd0b4315dca3390a6483a4afbf30eca7a8589f7b976418091c46458a8e750961be2bad108ea452804"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/1/message//10/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/1/message//10/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "67e8adde4a1ada5fd831454229e8f04fbc71d12465d52d7bd0b4315dca3390a6483a4afbf30eca7a8589f7b976418091c46458a8e750961be2bad108ea452804"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/1/message//10/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "67e8adde4a1ada5fd831454229e8f04fbc71d12465d52d7bd0b4315dca3390a6483a4afbf30eca7a8589f7b976418091c46458a8e750961be2bad108ea452804"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/2/message//11/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0241b40321b686478b6b8e1c87c8b7046c15360da531c4bf42da218ba07bf3672ea0bea7ff3b91927f2400271092edda039b09fb225756c2d70fc0a23bbd9913f3"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/2/message//11/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/2/message//11/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0241b40321b686478b6b8e1c87c8b7046c15360da531c4bf42da218ba07bf3672ea0bea7ff3b91927f2400271092edda039b09fb225756c2d70fc0a23bbd9913f3"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/2/message//11/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0241b40321b686478b6b8e1c87c8b7046c15360da531c4bf42da218ba07bf3672ea0bea7ff3b91927f2400271092edda039b09fb225756c2d70fc0a23bbd9913f3"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/3/message//12/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "035e722b2350e9582e7dfcb7931053a1c6dc9ce31d59af5099d109591f16bc19284afbc401b7424d926805f7ba6fe4e0114d16d309e2d65c15004aa4fe55bf1172"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/3/message//12/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/3/message//12/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "035e722b2350e9582e7dfcb7931053a1c6dc9ce31d59af5099d109591f16bc19284afbc401b7424d926805f7ba6fe4e0114d16d309e2d65c15004aa4fe55bf1172"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/3/message//12/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "035e722b2350e9582e7dfcb7931053a1c6dc9ce31d59af5099d109591f16bc19284afbc401b7424d926805f7ba6fe4e0114d16d309e2d65c15004aa4fe55bf1172"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/4/message//13/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "04e6206d6d67ac98c9875a7a3ea50f786ccd01798f1707b7e30fb8b0434a8a237bb7850b48a9e1bbc87d63003310e59f8fd9f32725e2efc95bcced4fe67083a381"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/4/message//13/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/4/message//13/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "04e6206d6d67ac98c9875a7a3ea50f786ccd01798f1707b7e30fb8b0434a8a237bb7850b48a9e1bbc87d63003310e59f8fd9f32725e2efc95bcced4fe67083a381"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/4/message//13/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "04e6206d6d67ac98c9875a7a3ea50f786ccd01798f1707b7e30fb8b0434a8a237bb7850b48a9e1bbc87d63003310e59f8fd9f32725e2efc95bcced4fe67083a381"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/5/message//14/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "050aa403dd9381eb109959c291573cc42087c174f4604f53e23070cc3f047fbd38c013ef84432125fea36d101b49b51b387fd0582a1ecfbcf9d68ca85d4356069a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/5/message//14/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/5/message//14/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "050aa403dd9381eb109959c291573cc42087c174f4604f53e23070cc3f047fbd38c013ef84432125fea36d101b49b51b387fd0582a1ecfbcf9d68ca85d4356069a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/5/message//14/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "050aa403dd9381eb109959c291573cc42087c174f4604f53e23070cc3f047fbd38c013ef84432125fea36d101b49b51b387fd0582a1ecfbcf9d68ca85d4356069a"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/6/message//15/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0659bbee79687dc04038c49fe3b75fb393fe3c2714a33742c0c1bb893afc901d2076d082abb42b75235684184cf939aee10ebb371375ba0d94534cb1888256815e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/6/message//15/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/6/message//15/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0659bbee79687dc04038c49fe3b75fb393fe3c2714a33742c0c1bb893afc901d2076d082abb42b75235684184cf939aee10ebb371375ba0d94534cb1888256815e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/6/message//15/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0659bbee79687dc04038c49fe3b75fb393fe3c2714a33742c0c1bb893afc901d2076d082abb42b75235684184cf939aee10ebb371375ba0d94534cb1888256815e"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/7/message//16/0",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "076462e841451f8314d15c749f8daf8b00960b30dba5ba4d0949f2ea3f361dadad3cf810348c87b158abb06e8088eb334ae76e91eb33ed0f33e774e5916851f8d5"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/7/message//16/1",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/7/message//16/2",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "076462e841451f8314d15c749f8daf8b00960b30dba5ba4d0949f2ea3f361dadad3cf810348c87b158abb06e8088eb334ae76e91eb33ed0f33e774e5916851f8d5"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/7/message//16/tampered",
+      "keyID": "P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "076462e841451f8314d15c749f8daf8b00960b30dba5ba4d0949f2ea3f361dadad3cf810348c87b158abb06e8088eb334ae76e91eb33ed0f33e774e5916851f8d5"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/8/message//17/0",
+      "keyID": "P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "08ba07576e0234e3c32a4c060d94310464507f102d1e3645c018bdf79ed61e8ebb2b1de762fc160d2955b95a4def3da8797c72734cc74b4dba9cdc2e1c60bb9a20"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/8/message//17/1",
+      "keyID": "P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P256/8/message//17/2",
+      "keyID": "P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "08ba07576e0234e3c32a4c060d94310464507f102d1e3645c018bdf79ed61e8ebb2b1de762fc160d2955b95a4def3da8797c72734cc74b4dba9cdc2e1c60bb9a20"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P256/8/message//17/tampered",
+      "keyID": "P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "08ba07576e0234e3c32a4c060d94310464507f102d1e3645c018bdf79ed61e8ebb2b1de762fc160d2955b95a4def3da8797c72734cc74b4dba9cdc2e1c60bb9a20"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/0/message//18/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "006ea419c82f364c10662e88564b68f52a90071d8356be416f2e975c01e4ed748d601573b8e2c935e5dfeed632bf9fbec48027cd3088cdbd8a2cf3eca486c8395aa513cd3f3a4d4fa98edee813302048de92728868dcda4f5390bc7108005c3dc6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/0/message//18/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/0/message//18/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "006ea419c82f364c10662e88564b68f52a90071d8356be416f2e975c01e4ed748d601573b8e2c935e5dfeed632bf9fbec48027cd3088cdbd8a2cf3eca486c8395aa513cd3f3a4d4fa98edee813302048de92728868dcda4f5390bc7108005c3dc6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/0/message//18/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "006ea419c82f364c10662e88564b68f52a90071d8356be416f2e975c01e4ed748d601573b8e2c935e5dfeed632bf9fbec48027cd3088cdbd8a2cf3eca486c8395aa513cd3f3a4d4fa98edee813302048de92728868dcda4f5390bc7108005c3dc6"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/1/message//19/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "01604e1ff079106ea08a52313635029bed29be41ba8c60b8781d75a39f38197276385bff4f027f6f47e9fa82d82a6fbee4985d3aeee079fb1c1f66844d936c376d8939772ed32deff25ecc7c418b0ff6bd35b6d7e5cfb5407e2746fa5cf782ec02"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/1/message//19/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/1/message//19/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "01604e1ff079106ea08a52313635029bed29be41ba8c60b8781d75a39f38197276385bff4f027f6f47e9fa82d82a6fbee4985d3aeee079fb1c1f66844d936c376d8939772ed32deff25ecc7c418b0ff6bd35b6d7e5cfb5407e2746fa5cf782ec02"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/1/message//19/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "01604e1ff079106ea08a52313635029bed29be41ba8c60b8781d75a39f38197276385bff4f027f6f47e9fa82d82a6fbee4985d3aeee079fb1c1f66844d936c376d8939772ed32deff25ecc7c418b0ff6bd35b6d7e5cfb5407e2746fa5cf782ec02"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/2/message//20/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "02d85126f2de2bb9dc54a0bc2af0072267b573219e81a064e5f17733e307c37eba630321a1fd209f43123cbe48463fa345919a19261ed5c58f5b95d4adbe97a8be06d19f2d77a1b18a0270ff88ed718d370a07ead6790a1805504aae65fa4cb329"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/2/message//20/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/2/message//20/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "02d85126f2de2bb9dc54a0bc2af0072267b573219e81a064e5f17733e307c37eba630321a1fd209f43123cbe48463fa345919a19261ed5c58f5b95d4adbe97a8be06d19f2d77a1b18a0270ff88ed718d370a07ead6790a1805504aae65fa4cb329"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/2/message//20/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "02d85126f2de2bb9dc54a0bc2af0072267b573219e81a064e5f17733e307c37eba630321a1fd209f43123cbe48463fa345919a19261ed5c58f5b95d4adbe97a8be06d19f2d77a1b18a0270ff88ed718d370a07ead6790a1805504aae65fa4cb329"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/3/message//21/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0344b9042ad50eb63f1e0cfb81f6efc714c2ce16fdee42c89d59cf804079784d0f11f6a9e044639330a73168af558cae35cf1605898242b94e4e1078ab18b9d98e7c1b81ed84728a7186d997801357e064cd973e6f54ecddb46e6194dab2dc0a7f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/3/message//21/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/3/message//21/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0344b9042ad50eb63f1e0cfb81f6efc714c2ce16fdee42c89d59cf804079784d0f11f6a9e044639330a73168af558cae35cf1605898242b94e4e1078ab18b9d98e7c1b81ed84728a7186d997801357e064cd973e6f54ecddb46e6194dab2dc0a7f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/3/message//21/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0344b9042ad50eb63f1e0cfb81f6efc714c2ce16fdee42c89d59cf804079784d0f11f6a9e044639330a73168af558cae35cf1605898242b94e4e1078ab18b9d98e7c1b81ed84728a7186d997801357e064cd973e6f54ecddb46e6194dab2dc0a7f"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/4/message//22/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "04723c5235ddc2fe4337afbac685001ff5639e25c975a888d7d4e5b9f7dc606de8b92836b59ea36231adbe8f79e290ef30ec25b124f41e3572dba44b5cd7cf5a2c5601866097879c8ee830b9dc7e54a619f82131ee077474c07251d164de7c7e77"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/4/message//22/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/4/message//22/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "04723c5235ddc2fe4337afbac685001ff5639e25c975a888d7d4e5b9f7dc606de8b92836b59ea36231adbe8f79e290ef30ec25b124f41e3572dba44b5cd7cf5a2c5601866097879c8ee830b9dc7e54a619f82131ee077474c07251d164de7c7e77"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/4/message//22/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "04723c5235ddc2fe4337afbac685001ff5639e25c975a888d7d4e5b9f7dc606de8b92836b59ea36231adbe8f79e290ef30ec25b124f41e3572dba44b5cd7cf5a2c5601866097879c8ee830b9dc7e54a619f82131ee077474c07251d164de7c7e77"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/5/message//23/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "05120ff44f9193d3cd3a1bd116d7f425eee08ac53fe6c8269ed491713f9d3b6464c7a6b544219c737f413e9ac066ace5d7cfc381b7764205dea67fd3e4869fa189fd42474d61bd8545bb38c55988a952f30900df3e2704519e905ad35b83f3f08f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/5/message//23/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/5/message//23/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "05120ff44f9193d3cd3a1bd116d7f425eee08ac53fe6c8269ed491713f9d3b6464c7a6b544219c737f413e9ac066ace5d7cfc381b7764205dea67fd3e4869fa189fd42474d61bd8545bb38c55988a952f30900df3e2704519e905ad35b83f3f08f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/5/message//23/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "05120ff44f9193d3cd3a1bd116d7f425eee08ac53fe6c8269ed491713f9d3b6464c7a6b544219c737f413e9ac066ace5d7cfc381b7764205dea67fd3e4869fa189fd42474d61bd8545bb38c55988a952f30900df3e2704519e905ad35b83f3f08f"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/6/message//24/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0626f3d3109ad7c6352de62bc9cfd44fea9c78d0f2761b9b58c72247c0dc4c0e6efa71e660dc51d66912c3c2126c434d95269494d8b7f469633f0b5088f5612ee1cc47bf3fdc19085f28529efb60444433005c5b2ec6603df667a03c3785f2ac9e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/6/message//24/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/6/message//24/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0626f3d3109ad7c6352de62bc9cfd44fea9c78d0f2761b9b58c72247c0dc4c0e6efa71e660dc51d66912c3c2126c434d95269494d8b7f469633f0b5088f5612ee1cc47bf3fdc19085f28529efb60444433005c5b2ec6603df667a03c3785f2ac9e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/6/message//24/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0626f3d3109ad7c6352de62bc9cfd44fea9c78d0f2761b9b58c72247c0dc4c0e6efa71e660dc51d66912c3c2126c434d95269494d8b7f469633f0b5088f5612ee1cc47bf3fdc19085f28529efb60444433005c5b2ec6603df667a03c3785f2ac9e"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/7/message//25/0",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "071352f54484fd45eb43a7820e8c82abf15ccdffe27f358eb7f0fb39bcad8f7a3c67847de4bb242306f5a62382a074cfa1d5806394a807825fdc742df124b95aea62b387a15dfc4c084fb3a93bf41f1ecc8f86ff5f36005f1382ab20dd6a6bb452"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/7/message//25/1",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/7/message//25/2",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "071352f54484fd45eb43a7820e8c82abf15ccdffe27f358eb7f0fb39bcad8f7a3c67847de4bb242306f5a62382a074cfa1d5806394a807825fdc742df124b95aea62b387a15dfc4c084fb3a93bf41f1ecc8f86ff5f36005f1382ab20dd6a6bb452"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/7/message//25/tampered",
+      "keyID": "P384",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "071352f54484fd45eb43a7820e8c82abf15ccdffe27f358eb7f0fb39bcad8f7a3c67847de4bb242306f5a62382a074cfa1d5806394a807825fdc742df124b95aea62b387a15dfc4c084fb3a93bf41f1ecc8f86ff5f36005f1382ab20dd6a6bb452"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/8/message//26/0",
+      "keyID": "P384",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "08a6d7281b40d17a6863c4da9365e997df7826d0b8a5ac9c5c4eee7452cf35b816667a8c146217575c2c5d9d769779ac00f2b58e2728b3742d18eab3b6818f4ae7c0af3cd97fb48f68b82fe0ea3cd4d040d702fb77bbdf8eae524784060dcc03e6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/8/message//26/1",
+      "keyID": "P384",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P384/8/message//26/2",
+      "keyID": "P384",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "08a6d7281b40d17a6863c4da9365e997df7826d0b8a5ac9c5c4eee7452cf35b816667a8c146217575c2c5d9d769779ac00f2b58e2728b3742d18eab3b6818f4ae7c0af3cd97fb48f68b82fe0ea3cd4d040d702fb77bbdf8eae524784060dcc03e6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P384/8/message//26/tampered",
+      "keyID": "P384",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "08a6d7281b40d17a6863c4da9365e997df7826d0b8a5ac9c5c4eee7452cf35b816667a8c146217575c2c5d9d769779ac00f2b58e2728b3742d18eab3b6818f4ae7c0af3cd97fb48f68b82fe0ea3cd4d040d702fb77bbdf8eae524784060dcc03e6"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/0/message//27/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0001f970152972534e13d3f22ebcb1bc2bd15a2de3053d35a2c19ac9f09182de82993d5fafc46629dd2b0d287a93c7b45da9b0fd3729f445ad7202ffcb30f116e2d7f5009867450bd3ab8fdd27c1657b4048dcf758264ac811b479435e4724c3a50bf8eacf492db3f06677cbf048ee5898e75222271fab8de7651974a309f694968ce4ddfe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/0/message//27/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/0/message//27/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0001f970152972534e13d3f22ebcb1bc2bd15a2de3053d35a2c19ac9f09182de82993d5fafc46629dd2b0d287a93c7b45da9b0fd3729f445ad7202ffcb30f116e2d7f5009867450bd3ab8fdd27c1657b4048dcf758264ac811b479435e4724c3a50bf8eacf492db3f06677cbf048ee5898e75222271fab8de7651974a309f694968ce4ddfe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/0/message//27/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0001f970152972534e13d3f22ebcb1bc2bd15a2de3053d35a2c19ac9f09182de82993d5fafc46629dd2b0d287a93c7b45da9b0fd3729f445ad7202ffcb30f116e2d7f5009867450bd3ab8fdd27c1657b4048dcf758264ac811b479435e4724c3a50bf8eacf492db3f06677cbf048ee5898e75222271fab8de7651974a309f694968ce4ddfe"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/1/message//28/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0101e279580b6017e4abd261f3548629d6f43b7bcdddbf66dd1153e799221721686de9e3dd210cddccd128c2150b5db2e63257638d2d150ec381a2a415c98bfe0b83a00084916c9bcf6815c01f04d529fe0f56447ee714ebd7dafdd68083edf430c65d53f91eb628dff7b6a40dcb915b22f466cb8af758aa60927f7694071dda965c575715"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/1/message//28/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/1/message//28/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0101e279580b6017e4abd261f3548629d6f43b7bcdddbf66dd1153e799221721686de9e3dd210cddccd128c2150b5db2e63257638d2d150ec381a2a415c98bfe0b83a00084916c9bcf6815c01f04d529fe0f56447ee714ebd7dafdd68083edf430c65d53f91eb628dff7b6a40dcb915b22f466cb8af758aa60927f7694071dda965c575715"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/1/message//28/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0101e279580b6017e4abd261f3548629d6f43b7bcdddbf66dd1153e799221721686de9e3dd210cddccd128c2150b5db2e63257638d2d150ec381a2a415c98bfe0b83a00084916c9bcf6815c01f04d529fe0f56447ee714ebd7dafdd68083edf430c65d53f91eb628dff7b6a40dcb915b22f466cb8af758aa60927f7694071dda965c575715"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/2/message//29/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "02017836685ddc6db17629e9de67065399c76fea619634a6397974f01e0fa8501342957978912f21d6e30ca1e42ce7c8f10a02cab2eb9164b6390cc3903263589a8040010a36ebd666e28670d4629d78fe2e177a66fa5201ccf0bd564c3df4c3fc4d0db08db7ea36dead36d5ff85970b9394cb50ddb570987ed1adbfe1fd6498dd6cb1cec2"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/2/message//29/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/2/message//29/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "02017836685ddc6db17629e9de67065399c76fea619634a6397974f01e0fa8501342957978912f21d6e30ca1e42ce7c8f10a02cab2eb9164b6390cc3903263589a8040010a36ebd666e28670d4629d78fe2e177a66fa5201ccf0bd564c3df4c3fc4d0db08db7ea36dead36d5ff85970b9394cb50ddb570987ed1adbfe1fd6498dd6cb1cec2"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/2/message//29/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "02017836685ddc6db17629e9de67065399c76fea619634a6397974f01e0fa8501342957978912f21d6e30ca1e42ce7c8f10a02cab2eb9164b6390cc3903263589a8040010a36ebd666e28670d4629d78fe2e177a66fa5201ccf0bd564c3df4c3fc4d0db08db7ea36dead36d5ff85970b9394cb50ddb570987ed1adbfe1fd6498dd6cb1cec2"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/3/message//30/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "03013e61b2a16d99eafb4433f61da4cf9f488883c2519bac0d606f72f9d1d26cfdd94d6b902ae1f7b45c7e4b6ac57a885d938d70d30e201b83e94c66001f5df0c4d602016c49a13edab9ef8fc13e9da1ead499886d1188cd56611567a0fd57941640264c56c65eeac47b89248434c4b918200bfcc80659036110c3f6ecba0898afc84e8988"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/3/message//30/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/3/message//30/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "03013e61b2a16d99eafb4433f61da4cf9f488883c2519bac0d606f72f9d1d26cfdd94d6b902ae1f7b45c7e4b6ac57a885d938d70d30e201b83e94c66001f5df0c4d602016c49a13edab9ef8fc13e9da1ead499886d1188cd56611567a0fd57941640264c56c65eeac47b89248434c4b918200bfcc80659036110c3f6ecba0898afc84e8988"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/3/message//30/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "03013e61b2a16d99eafb4433f61da4cf9f488883c2519bac0d606f72f9d1d26cfdd94d6b902ae1f7b45c7e4b6ac57a885d938d70d30e201b83e94c66001f5df0c4d602016c49a13edab9ef8fc13e9da1ead499886d1188cd56611567a0fd57941640264c56c65eeac47b89248434c4b918200bfcc80659036110c3f6ecba0898afc84e8988"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/4/message//31/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0401658019b769e48a87eb3a800a31d0a6e9a576b10a725900794222c7ac761e8dae3f51de2f3e47b76204e8ddab28cf0a5d2340330c592ad15f49a3b5f17da4a7d0fd01a45dccbb79a5cd9580a065f285f933421cf526bb5d01cb119918b2241d56ecb378dacf517dc7ea98215efde520763dca91d4449a22f72a41e2bc450da316c0ae64"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/4/message//31/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/4/message//31/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0401658019b769e48a87eb3a800a31d0a6e9a576b10a725900794222c7ac761e8dae3f51de2f3e47b76204e8ddab28cf0a5d2340330c592ad15f49a3b5f17da4a7d0fd01a45dccbb79a5cd9580a065f285f933421cf526bb5d01cb119918b2241d56ecb378dacf517dc7ea98215efde520763dca91d4449a22f72a41e2bc450da316c0ae64"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/4/message//31/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0401658019b769e48a87eb3a800a31d0a6e9a576b10a725900794222c7ac761e8dae3f51de2f3e47b76204e8ddab28cf0a5d2340330c592ad15f49a3b5f17da4a7d0fd01a45dccbb79a5cd9580a065f285f933421cf526bb5d01cb119918b2241d56ecb378dacf517dc7ea98215efde520763dca91d4449a22f72a41e2bc450da316c0ae64"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/5/message//32/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "05013e08d23d9784ed2b2b4dd3cfffb6fe731fb4027701b3d0b0a390bae6c6d978de721b192139487ca49a4b8eb4f81753874eac84075b7ce5787277323bf6e65aae5001bf34a3c9dcc495517e32653b91c03c250a398edbfe7540f3ff6a039f8eb2507e3c19d8507cb74e1aaa6b65410319c2323c04da7411deeee122964dff47a4149d6b"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/5/message//32/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/5/message//32/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "05013e08d23d9784ed2b2b4dd3cfffb6fe731fb4027701b3d0b0a390bae6c6d978de721b192139487ca49a4b8eb4f81753874eac84075b7ce5787277323bf6e65aae5001bf34a3c9dcc495517e32653b91c03c250a398edbfe7540f3ff6a039f8eb2507e3c19d8507cb74e1aaa6b65410319c2323c04da7411deeee122964dff47a4149d6b"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/5/message//32/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "05013e08d23d9784ed2b2b4dd3cfffb6fe731fb4027701b3d0b0a390bae6c6d978de721b192139487ca49a4b8eb4f81753874eac84075b7ce5787277323bf6e65aae5001bf34a3c9dcc495517e32653b91c03c250a398edbfe7540f3ff6a039f8eb2507e3c19d8507cb74e1aaa6b65410319c2323c04da7411deeee122964dff47a4149d6b"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/6/message//33/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0601b564c9dc8d629ea31d1d781bfd811091288d1fe8a04e31f0189816e77bb94416e346f09f44a71a962f9c60402908a09c13fb3b1d3c6a9fb78b70b13d1da6da66f3013a6670c2cfdd7f7965f9b24ca28586fe0eeaf0f7145f918289aa24e910980f1ec2a81d2434bb589413878a995c2d1477414b620d0bab23af9733d244ca299599c6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/6/message//33/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/6/message//33/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0601b564c9dc8d629ea31d1d781bfd811091288d1fe8a04e31f0189816e77bb94416e346f09f44a71a962f9c60402908a09c13fb3b1d3c6a9fb78b70b13d1da6da66f3013a6670c2cfdd7f7965f9b24ca28586fe0eeaf0f7145f918289aa24e910980f1ec2a81d2434bb589413878a995c2d1477414b620d0bab23af9733d244ca299599c6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/6/message//33/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0601b564c9dc8d629ea31d1d781bfd811091288d1fe8a04e31f0189816e77bb94416e346f09f44a71a962f9c60402908a09c13fb3b1d3c6a9fb78b70b13d1da6da66f3013a6670c2cfdd7f7965f9b24ca28586fe0eeaf0f7145f918289aa24e910980f1ec2a81d2434bb589413878a995c2d1477414b620d0bab23af9733d244ca299599c6"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/7/message//34/0",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "07017c50aa67d592943045e1c7c9e52007890649a4eb200792970b12a01ad28edccb35574cd40dd829b3f151e30a2d710a52a93e5d28132e55d039f10516d1be0da12900fb8ffd54aa26e1af81034f9eb6f4737e66f492a03526ccf8d07416722305ed75a5c41385cab8669efdd2d49a21dda5d570de6f28668aced14cff33f3e4ffca2de5"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/7/message//34/1",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/7/message//34/2",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "07017c50aa67d592943045e1c7c9e52007890649a4eb200792970b12a01ad28edccb35574cd40dd829b3f151e30a2d710a52a93e5d28132e55d039f10516d1be0da12900fb8ffd54aa26e1af81034f9eb6f4737e66f492a03526ccf8d07416722305ed75a5c41385cab8669efdd2d49a21dda5d570de6f28668aced14cff33f3e4ffca2de5"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/7/message//34/tampered",
+      "keyID": "P521",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "07017c50aa67d592943045e1c7c9e52007890649a4eb200792970b12a01ad28edccb35574cd40dd829b3f151e30a2d710a52a93e5d28132e55d039f10516d1be0da12900fb8ffd54aa26e1af81034f9eb6f4737e66f492a03526ccf8d07416722305ed75a5c41385cab8669efdd2d49a21dda5d570de6f28668aced14cff33f3e4ffca2de5"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/8/message//35/0",
+      "keyID": "P521",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "080027eb8b1d8f6f51b6a366ccce92096bb46a1b5331a4bc979c1a1cd376df2d255377c577011aeacec8564aea75f897d63f0dda150e9aa7755ab726ad1af8742ecb4200d18517c2d296860b21bf8869d5bc1d23f77965bcad89588eec56e2ac88f1fca0b05b504ab85d78140b3ac5e6279fc71703d6f4fed528784fd9483fa07e39ae8bc3"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/8/message//35/1",
+      "keyID": "P521",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "P521/8/message//35/2",
+      "keyID": "P521",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "080027eb8b1d8f6f51b6a366ccce92096bb46a1b5331a4bc979c1a1cd376df2d255377c577011aeacec8564aea75f897d63f0dda150e9aa7755ab726ad1af8742ecb4200d18517c2d296860b21bf8869d5bc1d23f77965bcad89588eec56e2ac88f1fca0b05b504ab85d78140b3ac5e6279fc71703d6f4fed528784fd9483fa07e39ae8bc3"
+      ],
+      "expected": true
+    },
+    {
+      "id": "P521/8/message//35/tampered",
+      "keyID": "P521",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "080027eb8b1d8f6f51b6a366ccce92096bb46a1b5331a4bc979c1a1cd376df2d255377c577011aeacec8564aea75f897d63f0dda150e9aa7755ab726ad1af8742ecb4200d18517c2d296860b21bf8869d5bc1d23f77965bcad89588eec56e2ac88f1fca0b05b504ab85d78140b3ac5e6279fc71703d6f4fed528784fd9483fa07e39ae8bc3"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/0/message//36/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "001cb71332699bc45a099283aa51a6731aeade14f4a872b2ab73c60953e082372b121dabef9f943e0cf7ba8a891aef685e407fe590c3fcfc0327698c3068e9a8d6af"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/0/message//36/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/0/message//36/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "001cb71332699bc45a099283aa51a6731aeade14f4a872b2ab73c60953e082372b121dabef9f943e0cf7ba8a891aef685e407fe590c3fcfc0327698c3068e9a8d6af"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/0/message//36/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "001cb71332699bc45a099283aa51a6731aeade14f4a872b2ab73c60953e082372b121dabef9f943e0cf7ba8a891aef685e407fe590c3fcfc0327698c3068e9a8d6af"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/1/message//37/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "011cd12a27f3eb4ce672873f4f8e22e382c04ea385c42d3735f931b543a430e082876d515f7f3e36b5aa586b10074269d845318356cb958b2ca16be18a4a0fc1c93d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/1/message//37/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/1/message//37/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "011cd12a27f3eb4ce672873f4f8e22e382c04ea385c42d3735f931b543a430e082876d515f7f3e36b5aa586b10074269d845318356cb958b2ca16be18a4a0fc1c93d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/1/message//37/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "011cd12a27f3eb4ce672873f4f8e22e382c04ea385c42d3735f931b543a430e082876d515f7f3e36b5aa586b10074269d845318356cb958b2ca16be18a4a0fc1c93d"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/2/message//38/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "021c9fba133fdcb60e6d51cc18d83dba96ecf7ac46019cc5585f3fd020ea929c3b8128ae930f2b4907348ccc4bb9dad25dedc99202bafe3574a8734e9d21293859f6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/2/message//38/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/2/message//38/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "021c9fba133fdcb60e6d51cc18d83dba96ecf7ac46019cc5585f3fd020ea929c3b8128ae930f2b4907348ccc4bb9dad25dedc99202bafe3574a8734e9d21293859f6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/2/message//38/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "021c9fba133fdcb60e6d51cc18d83dba96ecf7ac46019cc5585f3fd020ea929c3b8128ae930f2b4907348ccc4bb9dad25dedc99202bafe3574a8734e9d21293859f6"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/3/message//39/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "031b58715d63a42594d60853081c1cad0d7f9bf28ea7be852ee0d856ee52ea366dab037a15102c5d6f0a6ef44f0fd02268533df034952171ca68ca2f829bcd9f9c96"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/3/message//39/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/3/message//39/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "031b58715d63a42594d60853081c1cad0d7f9bf28ea7be852ee0d856ee52ea366dab037a15102c5d6f0a6ef44f0fd02268533df034952171ca68ca2f829bcd9f9c96"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/3/message//39/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "031b58715d63a42594d60853081c1cad0d7f9bf28ea7be852ee0d856ee52ea366dab037a15102c5d6f0a6ef44f0fd02268533df034952171ca68ca2f829bcd9f9c96"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/4/message//40/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "041c5ad7c9e84b02fa2aaab7892c547d14a7eea568d0fc7dcbabf5d5ef786b35dfec785951b4e80420177cd2bd2835d5fdf301681fb206e32ebe25cde0d965438039"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/4/message//40/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/4/message//40/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "041c5ad7c9e84b02fa2aaab7892c547d14a7eea568d0fc7dcbabf5d5ef786b35dfec785951b4e80420177cd2bd2835d5fdf301681fb206e32ebe25cde0d965438039"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/4/message//40/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "041c5ad7c9e84b02fa2aaab7892c547d14a7eea568d0fc7dcbabf5d5ef786b35dfec785951b4e80420177cd2bd2835d5fdf301681fb206e32ebe25cde0d965438039"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/5/message//41/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "051c42951ed26784df6b391cf50fa7bd592102232520d7a44817951b346b8f96dad71b176fb13bcb32f94989cf648fa6ec8b95bcd855332b0a2fd2023ce4c0e7a034"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/5/message//41/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/5/message//41/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "051c42951ed26784df6b391cf50fa7bd592102232520d7a44817951b346b8f96dad71b176fb13bcb32f94989cf648fa6ec8b95bcd855332b0a2fd2023ce4c0e7a034"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/5/message//41/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "051c42951ed26784df6b391cf50fa7bd592102232520d7a44817951b346b8f96dad71b176fb13bcb32f94989cf648fa6ec8b95bcd855332b0a2fd2023ce4c0e7a034"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/6/message//42/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "061c723133a4aaf8e18abd219b18f175f1762f0b538d504feb190b8117499f0733b37f91ad2f0160f70c832fe5b9b37b4ace4ba82eef47a7d6bb4b20f43b80570b76"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/6/message//42/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/6/message//42/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "061c723133a4aaf8e18abd219b18f175f1762f0b538d504feb190b8117499f0733b37f91ad2f0160f70c832fe5b9b37b4ace4ba82eef47a7d6bb4b20f43b80570b76"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/6/message//42/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "061c723133a4aaf8e18abd219b18f175f1762f0b538d504feb190b8117499f0733b37f91ad2f0160f70c832fe5b9b37b4ace4ba82eef47a7d6bb4b20f43b80570b76"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/7/message//43/0",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "071c71c2593dbc2d8829691be9b81e692d279d07fc5336611161f98be86914d1133a42fdec49dbb4b0da7c7632b00600618310102f3ffe77def0e738785b377a9341"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/7/message//43/1",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/7/message//43/2",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "071c71c2593dbc2d8829691be9b81e692d279d07fc5336611161f98be86914d1133a42fdec49dbb4b0da7c7632b00600618310102f3ffe77def0e738785b377a9341"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/7/message//43/tampered",
+      "keyID": "secp256k1",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "071c71c2593dbc2d8829691be9b81e692d279d07fc5336611161f98be86914d1133a42fdec49dbb4b0da7c7632b00600618310102f3ffe77def0e738785b377a9341"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/8/message//44/0",
+      "keyID": "secp256k1",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "081c8737f57b9be178032791d80cb617b1214ea87110f3589b1304cadd1edfbf4b050bba5036b4f98388e4f879e1af4ad41da4379883954feb0bc38d5abf71a44754"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/8/message//44/1",
+      "keyID": "secp256k1",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "secp256k1/8/message//44/2",
+      "keyID": "secp256k1",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "081c8737f57b9be178032791d80cb617b1214ea87110f3589b1304cadd1edfbf4b050bba5036b4f98388e4f879e1af4ad41da4379883954feb0bc38d5abf71a44754"
+      ],
+      "expected": true
+    },
+    {
+      "id": "secp256k1/8/message//44/tampered",
+      "keyID": "secp256k1",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "081c8737f57b9be178032791d80cb617b1214ea87110f3589b1304cadd1edfbf4b050bba5036b4f98388e4f879e1af4ad41da4379883954feb0bc38d5abf71a44754"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/9/message//45/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "09006c13fa1e4a77c2906b88be87642e313089800715f35deeccc45b89ad6c261f668d747298a9bf863587c56d3fde264c0600b15926730f9565d58922c4418928bc"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/9/message//45/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/9/message//45/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "09006c13fa1e4a77c2906b88be87642e313089800715f35deeccc45b89ad6c261f668d747298a9bf863587c56d3fde264c0600b15926730f9565d58922c4418928bc"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/9/message//45/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "09006c13fa1e4a77c2906b88be87642e313089800715f35deeccc45b89ad6c261f668d747298a9bf863587c56d3fde264c0600b15926730f9565d58922c4418928bc"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/9/message/6f6e746f6c6f67792d7377696674/46/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "096f6e746f6c6f67792d7377696674008a0e154726b5d5a61b838cc3fdf59cfc445599480cc428b7f94074046620f0180ee88c2cac678b62cdddc0380684b4ea58e9f18bb23925fca5a2650cf1880a8a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/9/message/6f6e746f6c6f67792d7377696674/46/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/9/message/6f6e746f6c6f67792d7377696674/46/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "096f6e746f6c6f67792d7377696674008a0e154726b5d5a61b838cc3fdf59cfc445599480cc428b7f94074046620f0180ee88c2cac678b62cdddc0380684b4ea58e9f18bb23925fca5a2650cf1880a8a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/9/message/6f6e746f6c6f67792d7377696674/46/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "096f6e746f6c6f67792d7377696674008a0e154726b5d5a61b838cc3fdf59cfc445599480cc428b7f94074046620f0180ee88c2cac678b62cdddc0380684b4ea58e9f18bb23925fca5a2650cf1880a8a"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/9/message/e69cace4bd93/47/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "09e69cace4bd930025d47cbc7d8cced339113cc75b04b04ec27eda99b5724aaa74801a6cb45f50f17cdf17212d90f8a9a7386e87aec9f2d3b3966316b7aab7d83cbc7552cc1d1161"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/9/message/e69cace4bd93/47/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/9/message/e69cace4bd93/47/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "09e69cace4bd930025d47cbc7d8cced339113cc75b04b04ec27eda99b5724aaa74801a6cb45f50f17cdf17212d90f8a9a7386e87aec9f2d3b3966316b7aab7d83cbc7552cc1d1161"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/9/message/e69cace4bd93/47/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "09e69cace4bd930025d47cbc7d8cced339113cc75b04b04ec27eda99b5724aaa74801a6cb45f50f17cdf17212d90f8a9a7386e87aec9f2d3b3966316b7aab7d83cbc7552cc1d1161"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ed25519/10/message//48/0",
+      "keyID": "Ed25519",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0a6e40fbf3773e7bf500984dff9ce9dd2a0931a9cdbab41668a318d94084e6f9c6ae8187b1ad2febc60685f5eeb6dba97021894db193fafa3fa478458d38243f09"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ed25519/10/message//48/1",
+      "keyID": "Ed25519",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ed25519/10/message//48/2",
+      "keyID": "Ed25519",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0a6e40fbf3773e7bf500984dff9ce9dd2a0931a9cdbab41668a318d94084e6f9c6ae8187b1ad2febc60685f5eeb6dba97021894db193fafa3fa478458d38243f09"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ed25519/10/message//48/tampered",
+      "keyID": "Ed25519",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0a6e40fbf3773e7bf500984dff9ce9dd2a0931a9cdbab41668a318d94084e6f9c6ae8187b1ad2febc60685f5eeb6dba97021894db193fafa3fa478458d38243f09"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/message//49/0",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b3",
+      "signatures": [
+        "0b0748cbd694465373afc03cfcc14cb3f47d4329b2b286392c4e0eb1296d85e401032eb4610ec8253388dd67610674f9178653cc75c276dbd743092dc296c9d9bd00"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/message//49/1",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b3",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/message//49/2",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b3",
+      "signatures": [
+        "",
+        "ff",
+        "0b0748cbd694465373afc03cfcc14cb3f47d4329b2b286392c4e0eb1296d85e401032eb4610ec8253388dd67610674f9178653cc75c276dbd743092dc296c9d9bd00"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/message//49/tampered",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b301",
+      "signatures": [
+        "0b0748cbd694465373afc03cfcc14cb3f47d4329b2b286392c4e0eb1296d85e401032eb4610ec8253388dd67610674f9178653cc75c276dbd743092dc296c9d9bd00"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/ethereumDigest//50/0",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b3",
+      "signatures": [
+        "0b0748cbd694465373afc03cfcc14cb3f47d4329b2b286392c4e0eb1296d85e401032eb4610ec8253388dd67610674f9178653cc75c276dbd743092dc296c9d9bd00"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/ethereumDigest//50/1",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b3",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/ethereumDigest//50/2",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b3",
+      "signatures": [
+        "",
+        "ff",
+        "0b0748cbd694465373afc03cfcc14cb3f47d4329b2b286392c4e0eb1296d85e401032eb4610ec8253388dd67610674f9178653cc75c276dbd743092dc296c9d9bd00"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/ethereumDigest//50/tampered",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "7c86bdeb795c2ba1bc36d57236e29a305e11852a189c7a62133819a74890a1b301",
+      "signatures": [
+        "0b0748cbd694465373afc03cfcc14cb3f47d4329b2b286392c4e0eb1296d85e401032eb4610ec8253388dd67610674f9178653cc75c276dbd743092dc296c9d9bd00"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/message//51/0",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "1874b9acfaca383a76e8f7253bdb183902f36254b1e5e452ac78228db63e93f3",
+      "signatures": [
+        "0b917fee7c1923a8f3c11cdfbdd16bc0c296f0a1f71c51b6740209d082c423d60b0820330764892e0b137f126098cd3b41681bde39c27cda2bde7237c09e57387601"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/message//51/1",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "1874b9acfaca383a76e8f7253bdb183902f36254b1e5e452ac78228db63e93f3",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/message//51/2",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "1874b9acfaca383a76e8f7253bdb183902f36254b1e5e452ac78228db63e93f3",
+      "signatures": [
+        "",
+        "ff",
+        "0b917fee7c1923a8f3c11cdfbdd16bc0c296f0a1f71c51b6740209d082c423d60b0820330764892e0b137f126098cd3b41681bde39c27cda2bde7237c09e57387601"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/message//51/tampered",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "1874b9acfaca383a76e8f7253bdb183902f36254b1e5e452ac78228db63e93f301",
+      "signatures": [
+        "0b917fee7c1923a8f3c11cdfbdd16bc0c296f0a1f71c51b6740209d082c423d60b0820330764892e0b137f126098cd3b41681bde39c27cda2bde7237c09e57387601"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/message//52/0",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "016f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0ba82f409d841bbef681d56e2761dc9c09f82e76a81e16d4b09aa798c8116564f57c23b0e17a25da4f667f7294f22a66a12ecd6b8d142c0f6cd7848c842abf342800"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/message//52/1",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "016f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "Ethereum/11/message//52/2",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "016f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0ba82f409d841bbef681d56e2761dc9c09f82e76a81e16d4b09aa798c8116564f57c23b0e17a25da4f667f7294f22a66a12ecd6b8d142c0f6cd7848c842abf342800"
+      ],
+      "expected": true
+    },
+    {
+      "id": "Ethereum/11/message//52/tampered",
+      "keyID": "Ethereum",
+      "native": true,
+      "inputHex": "016f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0ba82f409d841bbef681d56e2761dc9c09f82e76a81e16d4b09aa798c8116564f57c23b0e17a25da4f667f7294f22a66a12ecd6b8d142c0f6cd7848c842abf342800"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/0/message//53/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "00347826fefd0ebe8c4ee293feccf814806b79fe4f8e894c9b957873114a45ac16f750fa1a29e4474e38ca06c09c65a3e550ca33dfc6226112494f948ad34c8193"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/0/message//53/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/0/message//53/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "00347826fefd0ebe8c4ee293feccf814806b79fe4f8e894c9b957873114a45ac16f750fa1a29e4474e38ca06c09c65a3e550ca33dfc6226112494f948ad34c8193"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/0/message//53/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "00347826fefd0ebe8c4ee293feccf814806b79fe4f8e894c9b957873114a45ac16f750fa1a29e4474e38ca06c09c65a3e550ca33dfc6226112494f948ad34c8193"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/1/message//54/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "7b3d573848a09a1a741d04506f4980685fcd1706664a40355a40c6e765101b0099b62aa7205485bf0188b8ac44761395fd6067a5f25b8e16c43675895643bc7d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/1/message//54/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/1/message//54/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "7b3d573848a09a1a741d04506f4980685fcd1706664a40355a40c6e765101b0099b62aa7205485bf0188b8ac44761395fd6067a5f25b8e16c43675895643bc7d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/1/message//54/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "7b3d573848a09a1a741d04506f4980685fcd1706664a40355a40c6e765101b0099b62aa7205485bf0188b8ac44761395fd6067a5f25b8e16c43675895643bc7d"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/2/message//55/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "026ede0d93a4f91841a3ba8391f62d35e2b6c2e05980af37008500415d09852e9111f2d91e03a829361ef7dced0d413fe943ce9d92010acaa304387bd0e227e3b7"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/2/message//55/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/2/message//55/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "026ede0d93a4f91841a3ba8391f62d35e2b6c2e05980af37008500415d09852e9111f2d91e03a829361ef7dced0d413fe943ce9d92010acaa304387bd0e227e3b7"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/2/message//55/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "026ede0d93a4f91841a3ba8391f62d35e2b6c2e05980af37008500415d09852e9111f2d91e03a829361ef7dced0d413fe943ce9d92010acaa304387bd0e227e3b7"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/3/message//56/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0379b13e378f2f48a9b8b94f7c12c9ddac941766045ba0a4a923d80b1dddeb2495c2b53b30fa5cb88797b80cf67b53e8269093ea37f487fbda5965ff9944175bd7"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/3/message//56/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/3/message//56/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0379b13e378f2f48a9b8b94f7c12c9ddac941766045ba0a4a923d80b1dddeb2495c2b53b30fa5cb88797b80cf67b53e8269093ea37f487fbda5965ff9944175bd7"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/3/message//56/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0379b13e378f2f48a9b8b94f7c12c9ddac941766045ba0a4a923d80b1dddeb2495c2b53b30fa5cb88797b80cf67b53e8269093ea37f487fbda5965ff9944175bd7"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/4/message//57/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0444f0d9881785ae9cda042f237520077121e5cd28227b32577c66ac498130035728e0259a3db83eee419728d0f1aaa2397d2845fae3eea41bc723ab450a855161"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/4/message//57/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/4/message//57/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0444f0d9881785ae9cda042f237520077121e5cd28227b32577c66ac498130035728e0259a3db83eee419728d0f1aaa2397d2845fae3eea41bc723ab450a855161"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/4/message//57/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0444f0d9881785ae9cda042f237520077121e5cd28227b32577c66ac498130035728e0259a3db83eee419728d0f1aaa2397d2845fae3eea41bc723ab450a855161"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/5/message//58/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "058303d1a22b28a6feaee6749f8a2cf84ba3d696e95e9803ab884c2fcaa6518568c79ead53a095cc6a1a318ae3d9f1c5423113d7058240a0cd3bdda15daaa8937a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/5/message//58/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/5/message//58/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "058303d1a22b28a6feaee6749f8a2cf84ba3d696e95e9803ab884c2fcaa6518568c79ead53a095cc6a1a318ae3d9f1c5423113d7058240a0cd3bdda15daaa8937a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/5/message//58/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "058303d1a22b28a6feaee6749f8a2cf84ba3d696e95e9803ab884c2fcaa6518568c79ead53a095cc6a1a318ae3d9f1c5423113d7058240a0cd3bdda15daaa8937a"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/6/message//59/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "06714d2047666b63fd8e2c79a4c6c58443d1220d2bfaa03c753e3e82bf9baf595a447fe910bdd474fad252d1f9bbc950a19443b159d77180d4f4b42b86ead2fb2c"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/6/message//59/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/6/message//59/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "06714d2047666b63fd8e2c79a4c6c58443d1220d2bfaa03c753e3e82bf9baf595a447fe910bdd474fad252d1f9bbc950a19443b159d77180d4f4b42b86ead2fb2c"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/6/message//59/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "06714d2047666b63fd8e2c79a4c6c58443d1220d2bfaa03c753e3e82bf9baf595a447fe910bdd474fad252d1f9bbc950a19443b159d77180d4f4b42b86ead2fb2c"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/7/message//60/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "072041d6d95cc0176955092996561e18144908940c3ccfc83ba69d2034971966f796bf2548ea00b8d535d673b8e5fe433bd22c12b9b00d561ab26e1bd1fe7b2d1d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/7/message//60/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/7/message//60/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "072041d6d95cc0176955092996561e18144908940c3ccfc83ba69d2034971966f796bf2548ea00b8d535d673b8e5fe433bd22c12b9b00d561ab26e1bd1fe7b2d1d"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/7/message//60/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "072041d6d95cc0176955092996561e18144908940c3ccfc83ba69d2034971966f796bf2548ea00b8d535d673b8e5fe433bd22c12b9b00d561ab26e1bd1fe7b2d1d"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/8/message//61/0",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "08246b22d1558cb5d0d594c34cfcd3e7cd1abb3c9aff51cabf4b2b4bf448d1584202891152692e146e3515f13e8223c505281203d5e3f1faa0d9fdf2732cdc4ae9"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/8/message//61/1",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2/8/message//61/2",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "08246b22d1558cb5d0d594c34cfcd3e7cd1abb3c9aff51cabf4b2b4bf448d1584202891152692e146e3515f13e8223c505281203d5e3f1faa0d9fdf2732cdc4ae9"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2/8/message//61/tampered",
+      "keyID": "SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "08246b22d1558cb5d0d594c34cfcd3e7cd1abb3c9aff51cabf4b2b4bf448d1584202891152692e146e3515f13e8223c505281203d5e3f1faa0d9fdf2732cdc4ae9"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/0/message//62/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0038b4c30807ea6f40b03a9bbecf7c96871b68594cffa70d2d606c3fbba22ca3af832fdf941d8bf2d08cdc8c008f6a2efee2f3a572576c3d115532c771322f94bc"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/0/message//62/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/0/message//62/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0038b4c30807ea6f40b03a9bbecf7c96871b68594cffa70d2d606c3fbba22ca3af832fdf941d8bf2d08cdc8c008f6a2efee2f3a572576c3d115532c771322f94bc"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/0/message//62/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0038b4c30807ea6f40b03a9bbecf7c96871b68594cffa70d2d606c3fbba22ca3af832fdf941d8bf2d08cdc8c008f6a2efee2f3a572576c3d115532c771322f94bc"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/1/message//63/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "a55e3734df3766d19b09a13a3be3e4cf00d8bdd493dac06ec2f9ecbfb0e8c36d84a144eb4cb539d7036e50a97b0ed617c68ad6f7ad1fc43a6ce2e09140dcef5a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/1/message//63/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/1/message//63/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "a55e3734df3766d19b09a13a3be3e4cf00d8bdd493dac06ec2f9ecbfb0e8c36d84a144eb4cb539d7036e50a97b0ed617c68ad6f7ad1fc43a6ce2e09140dcef5a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/1/message//63/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "a55e3734df3766d19b09a13a3be3e4cf00d8bdd493dac06ec2f9ecbfb0e8c36d84a144eb4cb539d7036e50a97b0ed617c68ad6f7ad1fc43a6ce2e09140dcef5a"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/2/message//64/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "029653a94c6570977e692a8e0889d5d4a2a2b13732031783076e85d66e512344a38e3fb67f503ad0292ef6bf54bd6f785f3569d48c7a8f29cdf48299d3bf79198f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/2/message//64/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/2/message//64/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "029653a94c6570977e692a8e0889d5d4a2a2b13732031783076e85d66e512344a38e3fb67f503ad0292ef6bf54bd6f785f3569d48c7a8f29cdf48299d3bf79198f"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/2/message//64/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "029653a94c6570977e692a8e0889d5d4a2a2b13732031783076e85d66e512344a38e3fb67f503ad0292ef6bf54bd6f785f3569d48c7a8f29cdf48299d3bf79198f"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/3/message//65/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "039bb6a8ad2fbf75d23da5ee95d797969a5b2c837c46c17339520a4eb49e9d37ac85d4ce986511e522604fba0e0c9bd04d93403763b63bc184f10a970695105435"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/3/message//65/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/3/message//65/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "039bb6a8ad2fbf75d23da5ee95d797969a5b2c837c46c17339520a4eb49e9d37ac85d4ce986511e522604fba0e0c9bd04d93403763b63bc184f10a970695105435"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/3/message//65/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "039bb6a8ad2fbf75d23da5ee95d797969a5b2c837c46c17339520a4eb49e9d37ac85d4ce986511e522604fba0e0c9bd04d93403763b63bc184f10a970695105435"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/4/message//66/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "040cff6402617a834f7f1d4d3cd01e2f4076080133411d585725a804244da48449e30148948ef3249ac2ee2e08eed0698bd600c7e51970f8541a76ed1e6a671a8e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/4/message//66/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/4/message//66/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "040cff6402617a834f7f1d4d3cd01e2f4076080133411d585725a804244da48449e30148948ef3249ac2ee2e08eed0698bd600c7e51970f8541a76ed1e6a671a8e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/4/message//66/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "040cff6402617a834f7f1d4d3cd01e2f4076080133411d585725a804244da48449e30148948ef3249ac2ee2e08eed0698bd600c7e51970f8541a76ed1e6a671a8e"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/5/message//67/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "05f6ff1e53d6206430a16add74da5eb0e8e9e72b3c9a9c54cd0c131cb9f9a23ab97a20e5c753eb457b5b603809d31aa139c1534e5043efa4233f16ca90775bbfb6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/5/message//67/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/5/message//67/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "05f6ff1e53d6206430a16add74da5eb0e8e9e72b3c9a9c54cd0c131cb9f9a23ab97a20e5c753eb457b5b603809d31aa139c1534e5043efa4233f16ca90775bbfb6"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/5/message//67/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "05f6ff1e53d6206430a16add74da5eb0e8e9e72b3c9a9c54cd0c131cb9f9a23ab97a20e5c753eb457b5b603809d31aa139c1534e5043efa4233f16ca90775bbfb6"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/6/message//68/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "06f23bad1445d15d30603a6705f63ed8d27f9f46015c68138c0080c2f7b5e2f7ef5b7fead9f8dc425afeb67c851e2904767163743d9abc190e3c3eaa65f0d6ebfe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/6/message//68/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/6/message//68/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "06f23bad1445d15d30603a6705f63ed8d27f9f46015c68138c0080c2f7b5e2f7ef5b7fead9f8dc425afeb67c851e2904767163743d9abc190e3c3eaa65f0d6ebfe"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/6/message//68/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "06f23bad1445d15d30603a6705f63ed8d27f9f46015c68138c0080c2f7b5e2f7ef5b7fead9f8dc425afeb67c851e2904767163743d9abc190e3c3eaa65f0d6ebfe"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/7/message//69/0",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "073228d446f9d828ba3b5d6fcf393f9f0760d9970cd80d1d388622f9b708876375f68b55792aafa544acf9d064af47955143fcc95537e6a0f0ad1fe20ea8db9069"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/7/message//69/1",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/7/message//69/2",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "073228d446f9d828ba3b5d6fcf393f9f0760d9970cd80d1d388622f9b708876375f68b55792aafa544acf9d064af47955143fcc95537e6a0f0ad1fe20ea8db9069"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/7/message//69/tampered",
+      "keyID": "SM2-P256",
+      "native": true,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "073228d446f9d828ba3b5d6fcf393f9f0760d9970cd80d1d388622f9b708876375f68b55792aafa544acf9d064af47955143fcc95537e6a0f0ad1fe20ea8db9069"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/8/message//70/0",
+      "keyID": "SM2-P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "089205860a6b3ed214a8f1f3881dbd28035ff29e81403f6078a2b6eae25b74f4559e462eff264e7cddc6c9efaced58f5e721cd723f3253d5ab339518742d427f12"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/8/message//70/1",
+      "keyID": "SM2-P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "SM2-P256/8/message//70/2",
+      "keyID": "SM2-P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "089205860a6b3ed214a8f1f3881dbd28035ff29e81403f6078a2b6eae25b74f4559e462eff264e7cddc6c9efaced58f5e721cd723f3253d5ab339518742d427f12"
+      ],
+      "expected": true
+    },
+    {
+      "id": "SM2-P256/8/message//70/tampered",
+      "keyID": "SM2-P256",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "089205860a6b3ed214a8f1f3881dbd28035ff29e81403f6078a2b6eae25b74f4559e462eff264e7cddc6c9efaced58f5e721cd723f3253d5ab339518742d427f12"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/0/message//71/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0075dea7f33182e613456129ade16433274a020d17bf06fc50acc5cf7c4db539e37d469abbe368f589e003022daea0bc0d4f169c756c7202bab8a929abb95c0323"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/0/message//71/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/0/message//71/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0075dea7f33182e613456129ade16433274a020d17bf06fc50acc5cf7c4db539e37d469abbe368f589e003022daea0bc0d4f169c756c7202bab8a929abb95c0323"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/0/message//71/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0075dea7f33182e613456129ade16433274a020d17bf06fc50acc5cf7c4db539e37d469abbe368f589e003022daea0bc0d4f169c756c7202bab8a929abb95c0323"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/1/message//72/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "1cdfff9dbfc54fc70d444680af2dfcf0130b7344c6d5d3d5fc1e0a3a42fc1f7844a509750d60a6a3d899ed8e6890634356b9a8c5aeebee85d21daf8bd312c486"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/1/message//72/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/1/message//72/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "1cdfff9dbfc54fc70d444680af2dfcf0130b7344c6d5d3d5fc1e0a3a42fc1f7844a509750d60a6a3d899ed8e6890634356b9a8c5aeebee85d21daf8bd312c486"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/1/message//72/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "1cdfff9dbfc54fc70d444680af2dfcf0130b7344c6d5d3d5fc1e0a3a42fc1f7844a509750d60a6a3d899ed8e6890634356b9a8c5aeebee85d21daf8bd312c486"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/2/message//73/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "02da51cb25366166eef3521bdf2a52bd596d8b6916ac68701c1112043b8d89f36e8142a540035e24c9b2c07836dd7c11f905fb9b79e83ac303ae0cc96e6a041e2a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/2/message//73/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/2/message//73/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "02da51cb25366166eef3521bdf2a52bd596d8b6916ac68701c1112043b8d89f36e8142a540035e24c9b2c07836dd7c11f905fb9b79e83ac303ae0cc96e6a041e2a"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/2/message//73/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "02da51cb25366166eef3521bdf2a52bd596d8b6916ac68701c1112043b8d89f36e8142a540035e24c9b2c07836dd7c11f905fb9b79e83ac303ae0cc96e6a041e2a"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/3/message//74/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "03faa2fae7ba35335c9f502197bd377bdddc0ce493230ad733b47467fe8685a4cfddb136a837d21eb6c540f9528091c0d6fd49ef11143ac14aaa73bf1245129045"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/3/message//74/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/3/message//74/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "03faa2fae7ba35335c9f502197bd377bdddc0ce493230ad733b47467fe8685a4cfddb136a837d21eb6c540f9528091c0d6fd49ef11143ac14aaa73bf1245129045"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/3/message//74/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "03faa2fae7ba35335c9f502197bd377bdddc0ce493230ad733b47467fe8685a4cfddb136a837d21eb6c540f9528091c0d6fd49ef11143ac14aaa73bf1245129045"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/4/message//75/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "049eda08c10cf1486c966bea6e213e8b37d44f9a1c8321675fbcc1877c4c4122911b26464b7f3269fc8a611c1002bd67dea4bd3359c5c96371d654f45a2bbf6684"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/4/message//75/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/4/message//75/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "049eda08c10cf1486c966bea6e213e8b37d44f9a1c8321675fbcc1877c4c4122911b26464b7f3269fc8a611c1002bd67dea4bd3359c5c96371d654f45a2bbf6684"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/4/message//75/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "049eda08c10cf1486c966bea6e213e8b37d44f9a1c8321675fbcc1877c4c4122911b26464b7f3269fc8a611c1002bd67dea4bd3359c5c96371d654f45a2bbf6684"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/5/message//76/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "059d7f6888f5e948363ab67ab2d2bde77c80123d5435a5757acbb8830628d88287190c0a2dfbf82cfa2e2d452cbfe0ab96c5b094b11bf008e451244848d9c1d89e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/5/message//76/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/5/message//76/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "059d7f6888f5e948363ab67ab2d2bde77c80123d5435a5757acbb8830628d88287190c0a2dfbf82cfa2e2d452cbfe0ab96c5b094b11bf008e451244848d9c1d89e"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/5/message//76/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "059d7f6888f5e948363ab67ab2d2bde77c80123d5435a5757acbb8830628d88287190c0a2dfbf82cfa2e2d452cbfe0ab96c5b094b11bf008e451244848d9c1d89e"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/6/message//77/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "06d211e1a5002708fad6e8ac0e6fbcfd4af7c4cfeebc8fe0ad50b04f21fe70982c14d60f3e8b7dd50d2f2df23cea837cfe1e3d5a4c6015bfd92678c826ce729140"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/6/message//77/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/6/message//77/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "06d211e1a5002708fad6e8ac0e6fbcfd4af7c4cfeebc8fe0ad50b04f21fe70982c14d60f3e8b7dd50d2f2df23cea837cfe1e3d5a4c6015bfd92678c826ce729140"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/6/message//77/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "06d211e1a5002708fad6e8ac0e6fbcfd4af7c4cfeebc8fe0ad50b04f21fe70982c14d60f3e8b7dd50d2f2df23cea837cfe1e3d5a4c6015bfd92678c826ce729140"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/7/message//78/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0771798fd195c56bcc654fced4b71ea8268b1b954c59c3b7eb214549438d63602fd9a76cd83bd73bf7e8fd0579d62b764db9851f28bac8b009e9a1de82cf600e62"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/7/message//78/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/7/message//78/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0771798fd195c56bcc654fced4b71ea8268b1b954c59c3b7eb214549438d63602fd9a76cd83bd73bf7e8fd0579d62b764db9851f28bac8b009e9a1de82cf600e62"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/7/message//78/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0771798fd195c56bcc654fced4b71ea8268b1b954c59c3b7eb214549438d63602fd9a76cd83bd73bf7e8fd0579d62b764db9851f28bac8b009e9a1de82cf600e62"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/8/message//79/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "0809a2d27680aea503d18bab5d968f3836d16e5d7c421d8ddeeb5ae3b26e95bef34745dda08bc750e98498227d12daa2f74ae51bec847f914b7e3a0409a0fe8a34"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/8/message//79/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/8/message//79/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "0809a2d27680aea503d18bab5d968f3836d16e5d7c421d8ddeeb5ae3b26e95bef34745dda08bc750e98498227d12daa2f74ae51bec847f914b7e3a0409a0fe8a34"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/8/message//79/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "0809a2d27680aea503d18bab5d968f3836d16e5d7c421d8ddeeb5ae3b26e95bef34745dda08bc750e98498227d12daa2f74ae51bec847f914b7e3a0409a0fe8a34"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/9/message//80/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "09004ede2ef05f02d08a4b5670d9b178d59f1d65843b7530a8c9854ecfffb6e452b72e048f39efaca5426924bf7860327a7fdd89e3b86e2f3d7fadbb5b2a3bc1a711"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/9/message//80/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/9/message//80/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "09004ede2ef05f02d08a4b5670d9b178d59f1d65843b7530a8c9854ecfffb6e452b72e048f39efaca5426924bf7860327a7fdd89e3b86e2f3d7fadbb5b2a3bc1a711"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/9/message//80/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "09004ede2ef05f02d08a4b5670d9b178d59f1d65843b7530a8c9854ecfffb6e452b72e048f39efaca5426924bf7860327a7fdd89e3b86e2f3d7fadbb5b2a3bc1a711"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/9/message/6f6e746f6c6f67792d7377696674/81/0",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "096f6e746f6c6f67792d7377696674005209932c03c0cfc9d4807a268fcbb14f5f38bed343e7ac8ee5de8bdecc57ee0a61d3ec2a5977e4380060cdfbed151eccea07d1b641d4c966ec350f1835c2f645"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/9/message/6f6e746f6c6f67792d7377696674/81/1",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff"
+      ],
+      "expected": false
+    },
+    {
+      "id": "ECDSA-SM2/9/message/6f6e746f6c6f67792d7377696674/81/2",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f7273007631",
+      "signatures": [
+        "",
+        "ff",
+        "096f6e746f6c6f67792d7377696674005209932c03c0cfc9d4807a268fcbb14f5f38bed343e7ac8ee5de8bdecc57ee0a61d3ec2a5977e4380060cdfbed151eccea07d1b641d4c966ec350f1835c2f645"
+      ],
+      "expected": true
+    },
+    {
+      "id": "ECDSA-SM2/9/message/6f6e746f6c6f67792d7377696674/81/tampered",
+      "keyID": "ECDSA-SM2",
+      "native": false,
+      "inputHex": "6f6e746f6c6f67792053776966742063727970746f20766563746f727300763101",
+      "signatures": [
+        "096f6e746f6c6f67792d7377696674005209932c03c0cfc9d4807a268fcbb14f5f38bed343e7ac8ee5de8bdecc57ee0a61d3ec2a5977e4380060cdfbed151eccea07d1b641d4c966ec350f1835c2f645"
+      ],
+      "expected": false
+    }
+  ]
+}

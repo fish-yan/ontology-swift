@@ -87,6 +87,11 @@ public struct OpenSSLProvider: P256PublicKeyTweakProvider {
         guard supports(key: descriptor, scheme: scheme) else { throw CryptoError.unsupportedOperation }
         guard privateKey.count == descriptor.curve.scalarByteCount else { throw CryptoError.invalidPrivateKey }
         try validateIdentity(sm2Identity, scheme: scheme)
+        if scheme == .sm3SM2 {
+            let allowed = ont_extra_sm2_can_sign(Array(privateKey), privateKey.count)
+            guard allowed >= 0 else { throw CryptoError.backendFailure }
+            guard allowed == 1 else { throw CryptoError.invalidPrivateKey }
+        }
         let size = descriptor.curve.scalarByteCount * 2
         var output = [UInt8](repeating: 0, count: size)
         guard

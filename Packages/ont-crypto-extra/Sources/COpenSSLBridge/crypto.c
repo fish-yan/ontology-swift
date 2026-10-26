@@ -10,6 +10,18 @@
 static int curve_nid(int curve) { return curve == 1 ? NID_secp224r1 : curve == 20 ? NID_sm2 : NID_undef; }
 static size_t scalar_size(int curve) { return curve == 1 ? 28 : curve == 20 ? 32 : 0; }
 
+int ont_extra_sm2_can_sign(const uint8_t *secret, size_t secret_length) {
+    if (!secret || secret_length != 32) return 0;
+    int result = -1;
+    EC_GROUP *group = EC_GROUP_new_by_curve_name(NID_sm2);
+    BIGNUM *bound = group ? BN_dup(EC_GROUP_get0_order(group)) : NULL;
+    BIGNUM *scalar = BN_secure_new();
+    if (!group || !bound || !scalar || !BN_bin2bn(secret, 32, scalar) || BN_sub_word(bound, 1) != 1) goto cleanup;
+    result = !BN_is_zero(scalar) && BN_cmp(scalar, bound) < 0;
+cleanup:
+    BN_clear_free(scalar); BN_free(bound); EC_GROUP_free(group); return result;
+}
+
 int ont_extra_p256_tweak(const uint8_t public33[33], const uint8_t tweak32[32], uint8_t output33[33]) {
     if (!public33 || !tweak32 || !output33 || (public33[0] != 2 && public33[0] != 3)) return 0;
     int result = -1;
@@ -80,17 +92,21 @@ int ont_extra_generate(int curve, uint8_t *output, size_t output_length) {
     int result = 0;
     EC_GROUP *group = EC_GROUP_new_by_curve_name(curve_nid(curve));
     BIGNUM *secret = BN_secure_new();
-    if (!group || !secret) goto cleanup;
+    BIGNUM *bound = group ? BN_dup(EC_GROUP_get0_order(group)) : NULL;
+    if (!group || !secret || !bound) goto cleanup;
+    // SM2 signing needs inverse(1+d) mod N; d=N-1 has no inverse.
+    // Imports still permit that scalar for valid ECDSA-on-SM2-curve use.
+    if (curve == 20 && BN_sub_word(bound, 1) != 1) goto cleanup;
     BN_set_flags(secret, BN_FLG_CONSTTIME);
     for (int attempt = 0; attempt < 128; attempt++) {
-        if (BN_priv_rand_range(secret, EC_GROUP_get0_order(group)) != 1) goto cleanup;
+        if (BN_priv_rand_range(secret, bound) != 1) goto cleanup;
         if (!BN_is_zero(secret)) {
             result = BN_bn2binpad(secret, output, (int)size) == (int)size;
             break;
         }
     }
 cleanup:
-    BN_clear_free(secret); EC_GROUP_free(group); return result;
+    BN_clear_free(secret); BN_free(bound); EC_GROUP_free(group); return result;
 }
 
 int ont_extra_public(int curve, const uint8_t *secret, size_t secret_length, uint8_t *output, size_t output_length) {
@@ -189,6 +205,7 @@ int ont_extra_sign(int curve, int sm2, const uint8_t *secret, size_t secret_leng
     size_t size = scalar_size(curve);
     if (!secret || !output || size == 0 || secret_length != size || output_length != size * 2
         || (!payload && payload_length) || (!sm2 && (payload_length == 0 || payload_length > 64))) return 0;
+    if (sm2 && (curve != 20 || ont_extra_sm2_can_sign(secret, secret_length) != 1)) return 0;
     uint8_t public_key[67], der[256]; size_t der_length = sizeof(der);
     EVP_PKEY *key = NULL; EVP_PKEY_CTX *context = NULL; EVP_MD_CTX *digest = NULL;
     int result = 0;

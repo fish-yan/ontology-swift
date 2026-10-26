@@ -215,7 +215,9 @@
     "kind": "const",
     "name": "TypeBitcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.bitcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -223,7 +225,9 @@
     "kind": "const",
     "name": "TypeTestnet",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.testnet",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -231,7 +235,9 @@
     "kind": "const",
     "name": "TypeLitecoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.litecoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -239,7 +245,9 @@
     "kind": "const",
     "name": "TypeDogecoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.dogecoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -247,7 +255,9 @@
     "kind": "const",
     "name": "TypeReddcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.reddcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -255,7 +265,9 @@
     "kind": "const",
     "name": "TypeDash",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.dash",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -263,7 +275,9 @@
     "kind": "const",
     "name": "TypePeercoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.peercoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -271,7 +285,9 @@
     "kind": "const",
     "name": "TypeNamecoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.namecoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -279,7 +295,9 @@
     "kind": "const",
     "name": "TypeFeathercoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.feathercoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -287,7 +305,9 @@
     "kind": "const",
     "name": "TypeCounterparty",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.counterparty",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -295,7 +315,9 @@
     "kind": "const",
     "name": "TypeBlackcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.blackcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -303,7 +325,9 @@
     "kind": "const",
     "name": "TypeNuShares",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.nuShares",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -311,7 +335,9 @@
     "kind": "const",
     "name": "TypeNuBits",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.nuBits",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -319,7 +345,9 @@
     "kind": "const",
     "name": "TypeMazacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.mazacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -327,7 +355,9 @@
     "kind": "const",
     "name": "TypeViacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.viacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -335,7 +365,9 @@
     "kind": "const",
     "name": "TypeClearingHouse",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.clearingHouse",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -343,7 +375,9 @@
     "kind": "const",
     "name": "TypeRubycoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.rubycoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -351,7 +385,9 @@
     "kind": "const",
     "name": "TypeGroestlcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.groestlcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -359,7 +395,9 @@
     "kind": "const",
     "name": "TypeDigitalcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.digitalcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -367,7 +405,9 @@
     "kind": "const",
     "name": "TypeCannacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.cannacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -375,7 +415,9 @@
     "kind": "const",
     "name": "TypeDigiByte",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.digiByte",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -383,7 +425,9 @@
     "kind": "const",
     "name": "TypeOpenAssets",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.openAssets",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -391,7 +435,9 @@
     "kind": "const",
     "name": "TypeMonacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.monacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -399,7 +445,9 @@
     "kind": "const",
     "name": "TypeClams",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.clams",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -407,7 +455,9 @@
     "kind": "const",
     "name": "TypePrimecoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.primecoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -415,7 +465,9 @@
     "kind": "const",
     "name": "TypeNeoscoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.neoscoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -423,7 +475,9 @@
     "kind": "const",
     "name": "TypeJumbucks",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.jumbucks",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -431,7 +485,9 @@
     "kind": "const",
     "name": "TypeziftrCOIN",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.ziftrCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -439,7 +495,9 @@
     "kind": "const",
     "name": "TypeVertcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.vertcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -447,7 +505,9 @@
     "kind": "const",
     "name": "TypeNXT",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.nxt",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -455,7 +515,9 @@
     "kind": "const",
     "name": "TypeBurst",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.burst",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -463,7 +525,9 @@
     "kind": "const",
     "name": "TypeMonetaryUnit",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.monetaryUnit",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -471,7 +535,9 @@
     "kind": "const",
     "name": "TypeZoom",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.zoom",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -479,7 +545,9 @@
     "kind": "const",
     "name": "TypeVpncoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.vpnCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -487,7 +555,9 @@
     "kind": "const",
     "name": "TypeCanadaeCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.canadaeCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -495,7 +565,9 @@
     "kind": "const",
     "name": "TypeShadowCash",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.shadowCash",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -503,7 +575,9 @@
     "kind": "const",
     "name": "TypeParkByte",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.parkByte",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -511,7 +585,9 @@
     "kind": "const",
     "name": "TypePandacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.pandacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -519,7 +595,9 @@
     "kind": "const",
     "name": "TypeStartCOIN",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.startCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -527,7 +605,9 @@
     "kind": "const",
     "name": "TypeMOIN",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.moin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -535,7 +615,9 @@
     "kind": "const",
     "name": "TypeArgentum",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.argentum",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -543,7 +625,9 @@
     "kind": "const",
     "name": "TypeGlobalCurrencyReserve",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.globalCurrencyReserve",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -551,7 +635,9 @@
     "kind": "const",
     "name": "TypeNovacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.novacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -559,7 +645,9 @@
     "kind": "const",
     "name": "TypeAsiacoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.asiacoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -567,7 +655,9 @@
     "kind": "const",
     "name": "TypeBitcoindark",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.bitcoinDark",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -575,7 +665,9 @@
     "kind": "const",
     "name": "TypeDopecoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.dopecoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -583,7 +675,9 @@
     "kind": "const",
     "name": "TypeTemplecoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.templecoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -591,7 +685,9 @@
     "kind": "const",
     "name": "TypeAIB",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.aib",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -599,7 +695,9 @@
     "kind": "const",
     "name": "TypeEDRCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.edrCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -607,7 +705,9 @@
     "kind": "const",
     "name": "TypeSyscoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.syscoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -615,7 +715,9 @@
     "kind": "const",
     "name": "TypeSolarcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.solarcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -623,7 +725,9 @@
     "kind": "const",
     "name": "TypeSmileycoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.smileycoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -631,7 +735,9 @@
     "kind": "const",
     "name": "TypeEther",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.ether",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -639,7 +745,9 @@
     "kind": "const",
     "name": "TypeEtherClassic",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.etherClassic",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -647,7 +755,9 @@
     "kind": "const",
     "name": "TypeOpenChain",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.openChain",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -655,7 +765,9 @@
     "kind": "const",
     "name": "TypeOKCash",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.okCash",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -663,7 +775,9 @@
     "kind": "const",
     "name": "TypeDogecoinDark",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.dogecoinDark",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -671,7 +785,9 @@
     "kind": "const",
     "name": "TypeElectronicGulden",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.electronicGulden",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -679,7 +795,9 @@
     "kind": "const",
     "name": "TypeClubCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.clubCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -687,7 +805,9 @@
     "kind": "const",
     "name": "TypeRichCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.richCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -695,7 +815,9 @@
     "kind": "const",
     "name": "TypePotcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.potcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -703,7 +825,9 @@
     "kind": "const",
     "name": "TypeQuarkcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.quarkcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -711,7 +835,9 @@
     "kind": "const",
     "name": "TypeTerracoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.terracoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -719,7 +845,9 @@
     "kind": "const",
     "name": "TypeGridcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.gridcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -727,7 +855,9 @@
     "kind": "const",
     "name": "TypeAuroracoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.auroracoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -735,7 +865,9 @@
     "kind": "const",
     "name": "TypeIXCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.ixCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -743,7 +875,9 @@
     "kind": "const",
     "name": "TypeGulden",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.gulden",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -751,7 +885,9 @@
     "kind": "const",
     "name": "TypeBitBean",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.bitBean",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -759,7 +895,9 @@
     "kind": "const",
     "name": "TypeBata",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.bata",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -767,7 +905,9 @@
     "kind": "const",
     "name": "TypeMyriadcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.myriadcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -775,7 +915,9 @@
     "kind": "const",
     "name": "TypeBitSend",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.bitSend",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -783,7 +925,9 @@
     "kind": "const",
     "name": "TypeUnobtanium",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.unobtanium",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -791,7 +935,9 @@
     "kind": "const",
     "name": "TypeMasterTrader",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.masterTrader",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -799,7 +945,9 @@
     "kind": "const",
     "name": "TypeGoldBlocks",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.goldBlocks",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -807,7 +955,9 @@
     "kind": "const",
     "name": "TypeSaham",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.saham",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -815,7 +965,9 @@
     "kind": "const",
     "name": "TypeChronos",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.chronos",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -823,7 +975,9 @@
     "kind": "const",
     "name": "TypeUbiquoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.ubiquoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -831,7 +985,9 @@
     "kind": "const",
     "name": "TypeEvotion",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.evotion",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -839,7 +995,9 @@
     "kind": "const",
     "name": "TypeSaveTheOcean",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.saveTheOcean",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -847,7 +1005,9 @@
     "kind": "const",
     "name": "TypeBigUp",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.bigUp",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -855,7 +1015,9 @@
     "kind": "const",
     "name": "TypeGameCredits",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.gameCredits",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -863,7 +1025,9 @@
     "kind": "const",
     "name": "TypeDollarcoins",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.dollarcoins",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -871,7 +1035,9 @@
     "kind": "const",
     "name": "TypeZayedcoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.zayedcoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -879,7 +1045,9 @@
     "kind": "const",
     "name": "TypeDubaicoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.dubaicoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -887,7 +1055,9 @@
     "kind": "const",
     "name": "TypeStratis",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.stratis",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -895,7 +1065,9 @@
     "kind": "const",
     "name": "TypeShilling",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.shilling",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -903,7 +1075,9 @@
     "kind": "const",
     "name": "TypePiggyCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.piggyCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -911,7 +1085,9 @@
     "kind": "const",
     "name": "TypeMonero",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.monero",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -919,7 +1095,9 @@
     "kind": "const",
     "name": "TypeNavCoin",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.navCoin",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -927,7 +1105,9 @@
     "kind": "const",
     "name": "TypeFactomFactoids",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.factomFactoids",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -935,7 +1115,9 @@
     "kind": "const",
     "name": "TypeFactomEntryCredits",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.factomEntryCredits",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -943,7 +1125,9 @@
     "kind": "const",
     "name": "TypeZcash",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.zcash",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -951,7 +1135,9 @@
     "kind": "const",
     "name": "TypeLisk",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.lisk",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -959,7 +1145,9 @@
     "kind": "const",
     "name": "TypeFactomIdentity",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "HDCoinType.factomIdentity",
+    "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
   },
   {
     "file": "bip44/bip44.go",
@@ -5845,7 +6033,9 @@
     "kind": "function",
     "name": "HasAlreadySig",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "PublicKey.hasValidSignature(for:among:)",
+    "test": "completeKeyHelpersMatchGo"
   },
   {
     "file": "utils/utils.go",
@@ -5853,7 +6043,9 @@
     "kind": "function",
     "name": "PubKeysEqual",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "PublicKey.sameMultiset(_:_:)",
+    "test": "completeKeyHelpersMatchGo"
   },
   {
     "file": "utils/websocket.go",

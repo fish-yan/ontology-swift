@@ -37,36 +37,9 @@ jobs:
           swift --version
           xcodebuild -version
           go version
-      - name: Foundational protocol gate and iOS deployment build
+      - name: Core and crypto complete acceptance gate
         working-directory: ont-sdk
-        run: bash Tools/verify-stage1.sh
-      - name: Native crypto production interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-crypto-native.sh
-      - name: Extended crypto iOS build
-        working-directory: ont-sdk/Packages/ont-crypto-extra
-        run: xcodebuild -scheme ont-crypto-extra -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../.tools/ExtraDerivedData CODE_SIGNING_ALLOWED=NO build
-      - name: Extended crypto production interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-crypto-extra.sh
-      - name: WIF production interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-wif.sh
-      - name: Address and multisignature interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-addresses.sh
-      - name: Mnemonic and P256 HD interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-hd.sh
-      - name: Protected key interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-protection.sh
-      - name: Account and encrypted account interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-accounts.sh
-      - name: P256 public HD interoperability
-        working-directory: ont-sdk
-        run: bash Tools/verify-hd-public.sh
+        run: bash Tools/verify-stage2.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,3 +60,4 @@ jobs:
             ont-sdk/.tools/account-native-signatures.json
             ont-sdk/.tools/account-extra-signatures.json
             ont-sdk/.tools/swift-hd-public.json
+            ont-sdk/.tools/swift-key-helpers.json

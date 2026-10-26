@@ -1,8 +1,8 @@
 # 迁移验证记录
 
-状态：**阶段 0 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 1 基础格式本机验收通过，阶段 2 实施中，阶段 3–9 待完成。**
+状态：**阶段 0–2 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 3–9 待完成，最低环境与真机发布检查仍未完成。**
 
-最新阶段 1 验收见 `STAGE1.md`。本文件保留执行历史；下方早期阻塞、pending 状态与测试数量是当时的快照。
+最新验收见 `STAGE1.md` / `STAGE2.md`。本文件保留执行历史；下方早期阻塞、pending 状态与测试数量是当时的快照。
 
 ## 已完成
 
@@ -228,3 +228,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 本轮补充 HD 依赖类型能力，SDK 声明映射维持 76 / 770。阶段 2 尚有 coin 目录、PubKeysEqual / HasAlreadySig 及全量审计，不进入阶段 3。最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络没有新增验收结果。
 
 执行了 `verify-hd-public.sh` 的 fixture/Swift 测试/Go 反向核对子步骤；最终全量回归由带 ONT_HD_PUBLIC_RECORDS 的 `verify-stage1.sh` 承载。日志 `.tools/stage2-hd-public-tests.log`、`.tools/stage2-hd-public-regression.log`、`.tools/stage2-hd-public-extra-ios.log` 均退出码 0；公开 HD 门禁已加入 CI。
+
+## 阶段 2：目录、签名辅助与完整验收（2026-10-27）
+
+- 补齐 94 个 Go coin 常量的 typed hardened 目录和两个签名辅助接口，Go 验证 9 个多重集、328 个签名集合案例。阶段 2 全部 124 声明映射闭合，累计 172 / 770；没有用集合去重替代重复次数，也没有让 coin 标签改变 P256 派生曲线。
+- 审计发现 SM2 d=N-1 在实际后端签名中不能及时返回。通过进程状态确认并仅终止本次工作区测试进程后，生成器排除 N-1，Swift/C 在 SM2 签名前增加成熟 BN 范围检查。新定向测试证明同一导入密钥的 ECDSA-on-SM2 仍有效，SM2 签名明确报 invalidPrivateKey。失败/终止的早期日志不作为验收通过证据。
+- `bash Tools/verify-stage2.sh` 完整执行，退出码 0。所有固定数据先由 Go 独立验证，再由主包 53 项、扩展包 12 项测试生成实际输出并交给 Go 核对；包括两个 45+37 签名分组、WIF、HD、公开 HD、地址、保护格式、账户、全部工厂和目录/helper 表。
+- Go 接受 10 个密钥/82 个冻结签名、3 组 WIF、12 种子/108 私有 HD 节点、24 公开 HD 节点、16 公钥/6 多签/12 RIPEMD160 向量、20 保护数据、19 账户、11 工厂方案、94 coin/9 多重集/328 签名集合场景。签名数据重复使用但分别验证低层原语与账户服务；账户默认 SM2 ID 与底层自定义 ID 期待没有混淆。
+- AST/依赖/源码与词表/共享数据和测试适配器核对、格式及两个包当前 Xcode generic iOS Simulator 构建通过。CI 合并使用同一个完整阶段 2 门禁，保留独立子门禁便于定位，远端 CI 尚未执行。自有 crypto 代码未发现 unchecked Sendable、nonisolated(unsafe) 或整体 MainActor 标注。
+- Swift tools 6.1 / Swift 6 / iOS 16 声明保持不变；实际验收编译器为用户指定的当前 Xcode 27.1 / Swift 6.4。Swift 6.1 配套 SDK、iOS 16 实际运行、真机和网络结果仍未新增，不因此声明满足发布要求。
+- 阶段 2 当前工具链本机验收通过，下一阶段为 Keychain 钱包及导入导出生命周期，完整阶段 3–9 范围保持不变。
+
+最终证据：`.tools/stage2-acceptance.log` 退出码 0。详见 `STAGE2.md`；Go 对照工作区保持未修改。

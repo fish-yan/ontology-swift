@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 2,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress; native and OpenSSL production primitives implemented, account features pending",
+  "status": "accepted on current Xcode for stage 2 crypto/account semantics; minimum compiler/runtime/device publishing checks pending",
   "implementedSDKAPIs": [
     {
       "file": "account.go",
@@ -171,6 +171,582 @@
       "name": "GetCurveName",
       "swift": "KeyCurve.legacyName(inPublicKeyEncoding:)",
       "test": "accountDataAndHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBitcoin",
+      "swift": "HDCoinType.bitcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeTestnet",
+      "swift": "HDCoinType.testnet",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeLitecoin",
+      "swift": "HDCoinType.litecoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDogecoin",
+      "swift": "HDCoinType.dogecoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeReddcoin",
+      "swift": "HDCoinType.reddcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDash",
+      "swift": "HDCoinType.dash",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypePeercoin",
+      "swift": "HDCoinType.peercoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNamecoin",
+      "swift": "HDCoinType.namecoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeFeathercoin",
+      "swift": "HDCoinType.feathercoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeCounterparty",
+      "swift": "HDCoinType.counterparty",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBlackcoin",
+      "swift": "HDCoinType.blackcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNuShares",
+      "swift": "HDCoinType.nuShares",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNuBits",
+      "swift": "HDCoinType.nuBits",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMazacoin",
+      "swift": "HDCoinType.mazacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeViacoin",
+      "swift": "HDCoinType.viacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeClearingHouse",
+      "swift": "HDCoinType.clearingHouse",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeRubycoin",
+      "swift": "HDCoinType.rubycoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeGroestlcoin",
+      "swift": "HDCoinType.groestlcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDigitalcoin",
+      "swift": "HDCoinType.digitalcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeCannacoin",
+      "swift": "HDCoinType.cannacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDigiByte",
+      "swift": "HDCoinType.digiByte",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeOpenAssets",
+      "swift": "HDCoinType.openAssets",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMonacoin",
+      "swift": "HDCoinType.monacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeClams",
+      "swift": "HDCoinType.clams",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypePrimecoin",
+      "swift": "HDCoinType.primecoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNeoscoin",
+      "swift": "HDCoinType.neoscoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeJumbucks",
+      "swift": "HDCoinType.jumbucks",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeziftrCOIN",
+      "swift": "HDCoinType.ziftrCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeVertcoin",
+      "swift": "HDCoinType.vertcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNXT",
+      "swift": "HDCoinType.nxt",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBurst",
+      "swift": "HDCoinType.burst",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMonetaryUnit",
+      "swift": "HDCoinType.monetaryUnit",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeZoom",
+      "swift": "HDCoinType.zoom",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeVpncoin",
+      "swift": "HDCoinType.vpnCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeCanadaeCoin",
+      "swift": "HDCoinType.canadaeCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeShadowCash",
+      "swift": "HDCoinType.shadowCash",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeParkByte",
+      "swift": "HDCoinType.parkByte",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypePandacoin",
+      "swift": "HDCoinType.pandacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeStartCOIN",
+      "swift": "HDCoinType.startCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMOIN",
+      "swift": "HDCoinType.moin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeArgentum",
+      "swift": "HDCoinType.argentum",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeGlobalCurrencyReserve",
+      "swift": "HDCoinType.globalCurrencyReserve",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNovacoin",
+      "swift": "HDCoinType.novacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeAsiacoin",
+      "swift": "HDCoinType.asiacoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBitcoindark",
+      "swift": "HDCoinType.bitcoinDark",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDopecoin",
+      "swift": "HDCoinType.dopecoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeTemplecoin",
+      "swift": "HDCoinType.templecoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeAIB",
+      "swift": "HDCoinType.aib",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeEDRCoin",
+      "swift": "HDCoinType.edrCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeSyscoin",
+      "swift": "HDCoinType.syscoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeSolarcoin",
+      "swift": "HDCoinType.solarcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeSmileycoin",
+      "swift": "HDCoinType.smileycoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeEther",
+      "swift": "HDCoinType.ether",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeEtherClassic",
+      "swift": "HDCoinType.etherClassic",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeOpenChain",
+      "swift": "HDCoinType.openChain",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeOKCash",
+      "swift": "HDCoinType.okCash",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDogecoinDark",
+      "swift": "HDCoinType.dogecoinDark",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeElectronicGulden",
+      "swift": "HDCoinType.electronicGulden",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeClubCoin",
+      "swift": "HDCoinType.clubCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeRichCoin",
+      "swift": "HDCoinType.richCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypePotcoin",
+      "swift": "HDCoinType.potcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeQuarkcoin",
+      "swift": "HDCoinType.quarkcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeTerracoin",
+      "swift": "HDCoinType.terracoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeGridcoin",
+      "swift": "HDCoinType.gridcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeAuroracoin",
+      "swift": "HDCoinType.auroracoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeIXCoin",
+      "swift": "HDCoinType.ixCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeGulden",
+      "swift": "HDCoinType.gulden",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBitBean",
+      "swift": "HDCoinType.bitBean",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBata",
+      "swift": "HDCoinType.bata",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMyriadcoin",
+      "swift": "HDCoinType.myriadcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBitSend",
+      "swift": "HDCoinType.bitSend",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeUnobtanium",
+      "swift": "HDCoinType.unobtanium",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMasterTrader",
+      "swift": "HDCoinType.masterTrader",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeGoldBlocks",
+      "swift": "HDCoinType.goldBlocks",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeSaham",
+      "swift": "HDCoinType.saham",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeChronos",
+      "swift": "HDCoinType.chronos",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeUbiquoin",
+      "swift": "HDCoinType.ubiquoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeEvotion",
+      "swift": "HDCoinType.evotion",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeSaveTheOcean",
+      "swift": "HDCoinType.saveTheOcean",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeBigUp",
+      "swift": "HDCoinType.bigUp",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeGameCredits",
+      "swift": "HDCoinType.gameCredits",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDollarcoins",
+      "swift": "HDCoinType.dollarcoins",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeZayedcoin",
+      "swift": "HDCoinType.zayedcoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeDubaicoin",
+      "swift": "HDCoinType.dubaicoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeStratis",
+      "swift": "HDCoinType.stratis",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeShilling",
+      "swift": "HDCoinType.shilling",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypePiggyCoin",
+      "swift": "HDCoinType.piggyCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeMonero",
+      "swift": "HDCoinType.monero",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeNavCoin",
+      "swift": "HDCoinType.navCoin",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeFactomFactoids",
+      "swift": "HDCoinType.factomFactoids",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeFactomEntryCredits",
+      "swift": "HDCoinType.factomEntryCredits",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeZcash",
+      "swift": "HDCoinType.zcash",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeLisk",
+      "swift": "HDCoinType.lisk",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "bip44/bip44.go",
+      "name": "TypeFactomIdentity",
+      "swift": "HDCoinType.factomIdentity",
+      "test": "historicalCoinsAndNativeKeyHelpersMatchGo"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "PubKeysEqual",
+      "swift": "PublicKey.sameMultiset(_:_:)",
+      "test": "completeKeyHelpersMatchGo"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "HasAlreadySig",
+      "swift": "PublicKey.hasValidSignature(for:among:)",
+      "test": "completeKeyHelpersMatchGo"
     }
   ],
   "protocolSupport": [
@@ -186,7 +762,8 @@
     "Source-pinned English BIP39 entropy/checksum/seed and P256 Nist256p1 HD private derivation; Go-compatible extended private/public serialization",
     "Go ProtectedKey JSON, scrypt/AES-GCM encryption/decryption and reencryption, legacy CTR import with address validation",
     "Software Account async signer and AccountData with authenticated key/public/address binding, copy-on-write metadata updates and Go factory/helper semantics",
-    "P256 public HD derivation through optional mature OpenSSL point arithmetic; Go public-decompression bug corrected against private CKD/neutering"
+    "P256 public HD derivation through optional mature OpenSSL point arithmetic; Go public-decompression bug corrected against private CKD/neutering",
+    "Historical 94-entry hardened BIP44 coin catalog and Go multiset/signature collection helpers"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
@@ -212,11 +789,13 @@
     "accountFactorySchemes": 11,
     "accountHelperCases": 179,
     "publicHDRecords": 24,
-    "publicHDFixture": "Tests/OntMigrationTests/Fixtures/hd-public.json"
+    "publicHDFixture": "Tests/OntMigrationTests/Fixtures/hd-public.json",
+    "keyHelperFixture": "Tests/OntMigrationTests/Fixtures/key-helpers.json",
+    "historicalCoinConstants": 94,
+    "multisetCases": 9,
+    "signatureHelperCases": 328
   },
   "remaining": [
-    "Stage 2 full acceptance; minimum compiler/runtime/device release checks",
-    "BIP44 coin constant catalog mappings; full stage 2 coverage audit",
-    "Remaining utils key/signature helper mappings and final stage 2 audit"
+    "Swift 6.1 paired environment, iOS 16 runtime and physical-device publishing validation"
   ]
 }

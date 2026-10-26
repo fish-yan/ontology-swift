@@ -1,6 +1,6 @@
 # 阶段 2 Crypto API 状态
 
-状态：阶段 2 进行中。账户、加密账户交换模型及 native / OpenSSL 原语已实现；钱包和交易 API 尚未完成。
+状态：阶段 2 当前 Xcode 本机验收通过。账户、加密账户交换模型及 native / OpenSSL 原语已实现；钱包和交易 API 尚未完成。
 
 ## 已实现与互通证据
 
@@ -49,8 +49,6 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 
 ## 剩余范围
 
-- BIP44 coin 常量目录映射与完整覆盖审计。
-- 其余 utils key/signature helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。
 
 当前仅按用户要求使用当前 Xcode 工具链验证；不提前开始阶段 3。
@@ -156,3 +154,11 @@ let child = try publicNode.child(at: 0)
 锁定 Go fork 的 `expandPublicKey` 使用 `x^3 + B` 恢复 Y，遗漏 P256 方程中的 `-3x`，之后又把错误点传给 P256 Add。Swift 不复制这段错误公式；使用成熟后端完成正确 P256 公开派生，并与 Go **私钥 CKD 后 PublicKey()** 的结果逐字节核对。零/N tweak 按已有 Go 私有派生的模规则处理，最终无穷远/零子密钥抛错，不偷偷跳到其他索引。
 
 `Tools/verify-hd-public.sh` 覆盖 24 个节点，包括 root/已 hardened 父节点、最大普通索引和多层普通路径。Go 验证实际 Swift xpub 与正确私有路径，另独立探测其旧公开分支；当前 24 个案例均未与私有路径相符。原始错误分支只作为差异证据保存，不用于制造错误期待值。测试另覆盖后端缺失、hardened、depth 255、格式、zero/N/N+1 tweak、无穷远和 16 个并发公开派生。每次点运算独立分配释放 C context，不实现 Swift 椭圆曲线。
+
+## Coin 目录与签名集合
+
+`HDCoinType` 固定 Go SDK 原有 94 个 hardened coin 值，不据此声明为当前 SLIP44 目录，也不让 coin 名称选择曲线；Ontology HD 始终采用 Go 的 P256。`coinIndex` 返回未 hardened 数值，`rawValue` 保留原始高位，HDPath 的 typed / UInt32 两种入口均可用。
+
+`PublicKey.sameMultiset` 忽略顺序但保留重复次数，匹配 Go PubKeysEqual 的序列化语义。`hasValidSignature(for:among:)` 跳过错误签名框架和不匹配方案，找到有效项才返回 true；缺少加密后端仍抛错。Ethereum 输入仍显式区分原消息/已算摘要；fixture 将 Go Verify 的 32 字节直接摘要规则转换成明确的 SigningInput。
+
+SM2 新生成密钥排除 N-1，SM2 签名前通过成熟 BN 范围检查验证 d<=N-2；Swift 和 C 都在后端前拦截，以避免 `(1+d)` 无逆元时的签名停滞。既有 N-1 点保留 ECDSA-on-SM2 的合法导入/签名能力。阶段 2 完整验收和发布边界见 `STAGE2.md`。
