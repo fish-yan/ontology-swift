@@ -368,3 +368,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - CI 新增 ONT_VM_CONTRACT_RECORDS 与实际输出归档；本地 --after-stage4 复用路径记录见 `.tools/stage5-vm-ci-path.log`，远端 CI 未运行。共享测试参数类型仅调整测试 target 的可见性，没有修改生产参数编码。
 - 新增 9 项声明映射，累计 323/770；NeoVM/WASM 的 11 项公开声明映射闭合（另 2 项构造此前阶段 4 已实现）。原 770 项 API 身份及 46 个 Go 测试保留。SDK 聚合、ONT/ONG/OEP4 与后续阶段仍 pending。
 - 没有实际部署、真实节点广播接纳、VM 执行、iOS 网络 runtime、iOS 16 实际运行或真机证据。本轮不构成完整阶段 5 验收或发布验收。
+
+
+## 阶段 5：ONT/ONG V1/V2 与通用原生合约服务（2026-10-27，阶段未验收）
+
+- 新增 NativeContract 通用调用/预执行，以及 NativeTokenContract(asset:format:node:)：覆盖 ONT/ONG 的单笔/批量转账、委托转账、授权、余额、额度、name/symbol、decimals、供应量和 ONG 提取/unbound。V2 仅切换方法后缀，原生合约 version 默认仍为 0；BigInt 基本单位金额，无浮点缩放。同步 draft 不签名或发送，异步操作接受 TransactionSigner 和可选 payer，签名前固定列表，沿用节点的签名域和不重试行为。
+- Go nativecontracts 工具实际运行公开构造/查询接口：58 组交易复用原测试公开私钥和 native-payload.json 原 V2 金额，新增 0/UInt64.max/-1/2^200、空批次与角色边界；286 条查询由 httptest 捕获原始预执行请求，nonce 显式归一。Go 接受 182 项，Swift 接受 126 项，56 项差异是拒绝数值截断或失败 State；另外 26 项 missing Result 在 Go panic，Swift 报错。Go 原状态/数值保留在 fixture。
+- Swift 实际输出交回 Go：逐项比较 58 笔 unsigned、付款人/ExtraSigners 后字节、hash 和签名授权，286 条预执行 bytes、接受状态和返回数值/原始字符串字节。所有实际发送由本地测试后端处理，没有运行真实节点调用。
+- 四项新增测试还覆盖 V1 非法金额、错误资产 ONG API、空 signers、签名拒绝、参数限制、取消前拒绝、超时保留 hash/单次发送、UTF-8 错误/原始字节接口、nil/相同 payer、Layer2 域及通用 version=255 的原始方法调用。通用预执行保留 State=0，资产 typed 查询主动返回 executionFailed。
+- 最终完整 `bash Tools/verify-http-clients.sh` 退出码 0，日志 `.tools/stage5-native-gate.log`：主包报告 116 项（115 项实际通过、普通宿主 Keychain 默认跳过 1 项），扩展 16 项实际通过；HTTP、类型化节点、VM 服务和原生资产的固定/实际输出 Go 核验、严格格式检查均通过；两个当前 Xcode generic iOS Simulator 构建成功，自有代码无编译/并发警告，只有上游 BigInt 清单既有诊断。
+- CI 增加两份原生资产 Swift 实际输出并合并交给 Go 核对；本地 --after-stage4 复用路径日志 `.tools/stage5-native-ci-path.log`，远端 CI 未运行。
+- 新增 62 项声明映射，累计 385/770；ONT/ONG 的全部 60 项公开声明及两个通用原生网络方法映射闭合。原 770 个 API 身份、46 个 Go 测试及既有阶段 4 映射保持不变；SDK 聚合和 OEP4 仍 pending，完整阶段 5 未验收。
+- 无真实转账、授权或 ONG 提取；离线验签与构造不证明合约会接受负金额或满足全部执行授权，也不证明余额、节点接纳或共识。iOS 16 runtime、真机、实际网络运行和最终发布检查仍待完成。

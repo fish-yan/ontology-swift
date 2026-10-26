@@ -3979,7 +3979,9 @@
     "kind": "function",
     "name": "NativeContract.InvokeNativeContract",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeContract.invoke(contract:version:method:parameters:gasPrice:gasLimit:signers:nonce:policy:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -3987,7 +3989,9 @@
     "kind": "function",
     "name": "NativeContract.PreExecInvokeNativeContract",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeContract.preExecute(contract:version:method:parameters:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -3995,7 +3999,9 @@
     "kind": "type",
     "name": "Ont",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1 / .v2, node:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4003,7 +4009,9 @@
     "kind": "function",
     "name": "Ont.NewTransferTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).transferDraft(from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4011,7 +4019,9 @@
     "kind": "function",
     "name": "Ont.NewTransferTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).transferDraft(from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4019,7 +4029,9 @@
     "kind": "function",
     "name": "Ont.Transfer",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).transfer(from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4027,7 +4039,9 @@
     "kind": "function",
     "name": "Ont.TransferV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).transfer(from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4035,7 +4049,9 @@
     "kind": "function",
     "name": "Ont.NewMultiTransferTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).multiTransferDraft(_:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4043,7 +4059,9 @@
     "kind": "function",
     "name": "Ont.NewMultiTransferTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).multiTransferDraft(_:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4051,7 +4069,9 @@
     "kind": "function",
     "name": "Ont.MultiTransfer",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).multiTransfer(_:gasPrice:gasLimit:signers:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4059,7 +4079,9 @@
     "kind": "function",
     "name": "Ont.MultiTransferV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).multiTransfer(_:gasPrice:gasLimit:signers:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4067,7 +4089,9 @@
     "kind": "function",
     "name": "Ont.NewTransferFromTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).transferFromDraft(sender:from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4075,7 +4099,9 @@
     "kind": "function",
     "name": "Ont.NewTransferFromTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).transferFromDraft(sender:from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4083,7 +4109,9 @@
     "kind": "function",
     "name": "Ont.TransferFrom",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).transferFrom(sender:from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4091,7 +4119,9 @@
     "kind": "function",
     "name": "Ont.TransferFromV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).transferFrom(sender:from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4099,7 +4129,9 @@
     "kind": "function",
     "name": "Ont.NewApproveTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).approveDraft(owner:spender:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4107,7 +4139,9 @@
     "kind": "function",
     "name": "Ont.NewApproveTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).approveDraft(owner:spender:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4115,7 +4149,9 @@
     "kind": "function",
     "name": "Ont.Approve",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).approve(owner:spender:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4123,7 +4159,9 @@
     "kind": "function",
     "name": "Ont.ApproveV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).approve(owner:spender:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4131,7 +4169,9 @@
     "kind": "function",
     "name": "Ont.Allowance",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).allowance(owner:spender:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4139,7 +4179,9 @@
     "kind": "function",
     "name": "Ont.AllowanceV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).allowance(owner:spender:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4147,7 +4189,9 @@
     "kind": "function",
     "name": "Ont.Symbol",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).symbol(nonce:) / symbolBytes(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4155,7 +4199,9 @@
     "kind": "function",
     "name": "Ont.BalanceOf",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).balance(of:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4163,7 +4209,9 @@
     "kind": "function",
     "name": "Ont.BalanceOfV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).balance(of:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4171,7 +4219,9 @@
     "kind": "function",
     "name": "Ont.Name",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).name(nonce:) / nameBytes(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4179,7 +4229,9 @@
     "kind": "function",
     "name": "Ont.Decimals",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).decimals(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4187,7 +4239,9 @@
     "kind": "function",
     "name": "Ont.DecimalsV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).decimals(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4195,7 +4249,9 @@
     "kind": "function",
     "name": "Ont.TotalSupply",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v1).totalSupply(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4203,7 +4259,9 @@
     "kind": "function",
     "name": "Ont.TotalSupplyV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ont, format: .v2).totalSupply(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4211,7 +4269,9 @@
     "kind": "type",
     "name": "Ong",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1 / .v2, node:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4219,7 +4279,9 @@
     "kind": "function",
     "name": "Ong.NewTransferTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).transferDraft(from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4227,7 +4289,9 @@
     "kind": "function",
     "name": "Ong.NewTransferTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).transferDraft(from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4235,7 +4299,9 @@
     "kind": "function",
     "name": "Ong.Transfer",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).transfer(from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4243,7 +4309,9 @@
     "kind": "function",
     "name": "Ong.TransferV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).transfer(from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4251,7 +4319,9 @@
     "kind": "function",
     "name": "Ong.NewMultiTransferTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).multiTransferDraft(_:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4259,7 +4329,9 @@
     "kind": "function",
     "name": "Ong.NewMultiTransferTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).multiTransferDraft(_:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4267,7 +4339,9 @@
     "kind": "function",
     "name": "Ong.MultiTransfer",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).multiTransfer(_:gasPrice:gasLimit:signers:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4275,7 +4349,9 @@
     "kind": "function",
     "name": "Ong.MultiTransferV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).multiTransfer(_:gasPrice:gasLimit:signers:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4283,7 +4359,9 @@
     "kind": "function",
     "name": "Ong.NewTransferFromTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).transferFromDraft(sender:from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4291,7 +4369,9 @@
     "kind": "function",
     "name": "Ong.NewTransferFromTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).transferFromDraft(sender:from:to:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4299,7 +4379,9 @@
     "kind": "function",
     "name": "Ong.TransferFrom",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).transferFrom(sender:from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4307,7 +4389,9 @@
     "kind": "function",
     "name": "Ong.TransferFromV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).transferFrom(sender:from:to:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4315,7 +4399,9 @@
     "kind": "function",
     "name": "Ong.NewWithdrawONGTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).withdrawalDraft(for:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4323,7 +4409,9 @@
     "kind": "function",
     "name": "Ong.NewWithdrawONGTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).withdrawalDraft(for:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4331,7 +4419,9 @@
     "kind": "function",
     "name": "Ong.WithdrawONG",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).withdrawONG(account:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4339,7 +4429,9 @@
     "kind": "function",
     "name": "Ong.WithdrawONGV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).withdrawONG(account:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4347,7 +4439,9 @@
     "kind": "function",
     "name": "Ong.NewApproveTransaction",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).approveDraft(owner:spender:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4355,7 +4449,9 @@
     "kind": "function",
     "name": "Ong.NewApproveTransactionV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).approveDraft(owner:spender:amount:gasPrice:gasLimit:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4363,7 +4459,9 @@
     "kind": "function",
     "name": "Ong.Approve",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).approve(owner:spender:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4371,7 +4469,9 @@
     "kind": "function",
     "name": "Ong.ApproveV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).approve(owner:spender:amount:gasPrice:gasLimit:payer:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4379,7 +4479,9 @@
     "kind": "function",
     "name": "Ong.Allowance",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).allowance(owner:spender:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4387,7 +4489,9 @@
     "kind": "function",
     "name": "Ong.AllowanceV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).allowance(owner:spender:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4395,7 +4499,9 @@
     "kind": "function",
     "name": "Ong.UnboundONG",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).unboundONG(for:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4403,7 +4509,9 @@
     "kind": "function",
     "name": "Ong.UnboundONGV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).unboundONG(for:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4411,7 +4519,9 @@
     "kind": "function",
     "name": "Ong.Symbol",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).symbol(nonce:) / symbolBytes(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4419,7 +4529,9 @@
     "kind": "function",
     "name": "Ong.BalanceOf",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).balance(of:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4427,7 +4539,9 @@
     "kind": "function",
     "name": "Ong.BalanceOfV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).balance(of:nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4435,7 +4549,9 @@
     "kind": "function",
     "name": "Ong.Name",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).name(nonce:) / nameBytes(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4443,7 +4559,9 @@
     "kind": "function",
     "name": "Ong.Decimals",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).decimals(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4451,7 +4569,9 @@
     "kind": "function",
     "name": "Ong.DecimalsV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).decimals(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4459,7 +4579,9 @@
     "kind": "function",
     "name": "Ong.TotalSupply",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v1).totalSupply(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",
@@ -4467,7 +4589,9 @@
     "kind": "function",
     "name": "Ong.TotalSupplyV2",
     "stage": 5,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "NativeTokenContract(asset: .ong, format: .v2).totalSupply(nonce:)",
+    "test": "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats; nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers; nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures; nativeStringsPreserveBytesAndGenericServiceUsesExplicitNativeVersion"
   },
   {
     "file": "native_contract.go",

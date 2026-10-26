@@ -1,6 +1,6 @@
 # 阶段 5：网络与常用合约（进行中）
 
-阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待和 NeoVM/WASM 合约服务；SDK 聚合、ONT/ONG V1/V2 和 OEP4 服务仍待完成，不能将当前增量视为阶段 5 验收。
+阶段 4 已通过当前工具链本机验收。本阶段已提供完整原始 HTTP 操作接口、类型化节点查询、显式预执行/广播、出块等待、NeoVM/WASM 及 ONT/ONG V1/V2 合约服务；SDK 聚合和 OEP4 服务仍待完成，不能将当前增量视为阶段 5 验收。
 
 ## HTTP 配置与传输
 
@@ -34,7 +34,7 @@ bash Tools/verify-http-clients.sh
 
 门禁创建独立回环服务，退出时只停止自己的 PID，保留日志；运行完整主包/扩展测试、Go 固定/实际输出比较、格式和两个 generic iOS Simulator 构建。CI 先运行阶段 0–4 统一门禁，再用 --after-stage4 复用其实际输出，只补跑真实 URLSession 测试，避免重复高开销 KDF。
 
-累计 44 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 323/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
+累计 106 个客户端/合约服务声明映射见 client-coverage.json，总覆盖 385/770；ClientMgr 的 RPC/REST/WS 工厂代理仍待聚合阶段审计，不靠类型声明提前计入完成。后续六项 SDK 服务继续 pending。阶段 4 验收脚本只要求既有覆盖不回退，并允许后续阶段增加实现；历史 stage4-local-acceptance.json 保留当时 279/770 和源码快照。
 
 当前没有真实区块链节点、网络共识、交易广播、iOS HTTP runtime 或真机结果。HTTP 默认系统安全策略由宿主 App 管理，实际 http 地址可能需要其 ATS 配置；SDK 不修改宿主 Info.plist。完整阶段 5 和最终发布门槛不变。
 
@@ -90,3 +90,32 @@ let estimate = try await node.preExecute(draft)
 ```
 
 测试另覆盖参数字节上限、WASM code 超限、签名拒绝、空签名者、取消前拒绝、节点拒绝单次派发、预执行错误传播、Layer2 签名域和去重后的 ExtraSigners。构造函数接受的是部署数据，不执行或模拟 VM；Go 反验中的 WASM 模块静态校验也不证明链上执行结果。没有访问真实节点，没有发起实际部署或使用资产。
+
+
+## 原生 ONT / ONG 服务
+
+NativeContract 提供通用 invocation/preExecute/invoke，继续保持构造、预执行与广播分离。NativeTokenContract 用 asset=.ont/.ong 和 format=.v1/.v2 选择 Go 两个资产的全部方法，避免复制两套同构封装。format 只决定 transferV2、allowanceV2 等方法后缀，contractVersion 默认仍为 0；name/symbol 不添加 V2。所有金额均为合约基本单位的 BigInt，不使用浮点或自动换算精度。V1 输入必须落在 UInt64 范围，V2 构造保留 Go signed BigInt 编码（包括负值），编码成功不表示合约会接受该金额。
+
+transferDraft/multiTransferDraft/transferFromDraft/approveDraft/withdrawalDraft 返回不可变 TransactionDraft。批量结构、嵌套 TransferFrom、空数组均按 Go 编码。withdrawalDraft 仅用于 ONG，等价于 sender=owner、from=ONT 合约、to=owner 的 ONG transferFrom，unboundONG 等价于该 owner 对 ONT 合约的 allowance。
+
+异步 transfer/approve/transferFrom/withdrawONG 接收 TransactionSigner，可选 payer；省略时由操作 signer 支付，重复 payer 自动去重。multiTransfer 显式接收完整 signers 数组，既支持 Go ONT 的 payer+signer，也支持 Go ONG 批量的单 signer。所有签名者在首次签名前固定，使用 node.signingDomain。调用方仍负责提供合约执行所需的全部授权；离线验签不模拟合约状态。
+
+balance/allowance/totalSupply 返回无损 BigInt：V1 查询拒绝超出 UInt64 的值，V2 保留 signed BigInt；decimals 要求 UInt8 精确可表示。修复 Go 对负数和超大数调用 Uint64()/byte 后截断的行为。资产查询先要求 State=1，缺失 Result 返回类型化错误，避免 Go 的 nil pointer panic；通用 preExecute 保留完整原始 State，不在底层掩盖失败信息。nameBytes/symbolBytes 保留 Go 任意字符串字节，name/symbol 要求有效 UTF-8。
+
+native-contracts.json 由 Go 实际公开构造及本地 httptest 查询导出 58 组交易、286 组响应。使用原 ont_sdk_test.go 的公开测试私钥和 native-payload.json 中已有原始 V2 金额，补充 V1 0/UInt64.max、V2 -1/2^200、空批次以及委托/授权/ONG 提取。nonce 明确归一，Go 仅派生公开地址和预定签名者列表，不重新采样签名。
+
+286 个查询逐项核对零 gas 原始请求字节、方法名、版本及响应转换，包含两种资产/格式的 balance、allowance、totalSupply、decimals、name、symbol，以及 ONG unbound。每项覆盖 11 种响应：空、1、UInt64.max、溢出、负数、非法 hex/array、missing/null 和失败 State。Go 接受 182 项，Swift 接受 126 项；56 项差异为明确拒绝截断或失败状态。另有 26 项 missing Result 在 Go panic，Swift 安全报错。原 Go 数值和接受状态均留在 fixture，没有覆盖成 Swift 预期。
+
+Swift 导出实际 58 笔签名交易及全部查询结果，Go 再检查 unsigned/hash、payer/ExtraSigners、签名授权与返回值。附加测试覆盖签名拒绝、空 signers、超限、取消、超时 hash 保留、不重试、UTF-8/原始字节、nil/重复 payer 和 Layer2 签名域。所有请求都由本地测试后端处理，没有真实资产操作。
+
+```swift
+import OntSDK
+
+let ong = NativeTokenContract(asset: .ong, format: .v2, node: node)
+let balance = try await ong.balance(of: owner)
+let draft = try ong.transferDraft(
+    from: owner, to: recipient, amount: 100,
+    gasPrice: 500, gasLimit: 20_000)
+let simulation = try await node.preExecute(draft)
+// 确认后显式调用 ong.transfer，或自行签名再广播。
+```

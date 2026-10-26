@@ -197,3 +197,12 @@ NodeClient 沿用 Go 查询/预执行的响应语义；合约完整 payload 拒�
 invocation/deployment 仅同步构造，preExecute/invoke/deploy 才显式联网。invoke/deploy 使用 TransactionSigner 及节点明确的签名域，完整确定 payer/ExtraSigners 后签名，保留广播错误 hash，不重试。Go 参数为空时的编码、WASM method 第一参数、元数据原始字节及对应 VM 标志保持一致。needStorage 在 Go 未使用，Swift 不保留该无效开关。
 
 Go 的两个部署 convenience wrapper 均覆盖了构造返回的 error，并把 nil transaction 传入 SignToTransaction；固定探针以 253 字节名称实测 panic。Swift 先构造有效 DeploymentMetadata/ContractDeployment 并传播错误；不会把该 panic 当作兼容要求。WASM 部署仅包装二进制，完整 VM 执行与共识不属于本 SDK；使用原 Go OEP4.wasm 通过静态 payload 反验，不代表实际链上部署通过。
+
+
+## ONT/ONG V1/V2 原生服务（阶段 5 进行中）
+
+统一 NativeTokenContract(asset:format:node:) 覆盖两种资产的全部接口；format=.v2 只变更方法后缀，原生 version 默认仍为 0。V1 金额输入限制 UInt64，V2 保留原 Go signed BigInt ABI；不做浮点数转换或精度缩放。ONG 提取和 unbound 分别按原 transferFrom/allowance 角色编码，批量 signers 由调用方明确给出，默认 payer 与去重规则对齐 Go。
+
+Go typed 查询对 negative/overflow 调用 big.Int.Uint64()/byte 会取绝对值低位或截断；Swift 的 V1 结果及 decimals 要求精确可表示，拒绝这些输入。资产 typed 查询拒绝 State!=1，missing Result 返回 missingResult，修复 Go 错误解释失败状态和 nil pointer panic；通用预执行仍返回全部状态。nameBytes/symbolBytes 兼容任意 Go 字符串字节，name/symbol 对非法 UTF-8 报错。
+
+58 个实际构造和 286 个查询固定向量保留 Go 原始接受、panic 和数值结果；56 项成功语义差异为上述严格拒绝，另 26 项 Go panic 改为错误。签名授权与请求字节通过 Go 核验，不等于原生合约执行或链上交易接纳。
