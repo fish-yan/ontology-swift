@@ -69,7 +69,8 @@
     "Strict compressed ECDSA P256 WIF import/export; original Go test and deterministic boundary scalars",
     "Default RIPEMD160 from unmodified release-pinned Bitcoin Core v28.0 primitive",
     "Single-key, contract, multisignature and bookkeeper addresses; exact Go algorithm/curve/X/Y public key ordering",
-    "Source-pinned English BIP39 entropy/checksum/seed and P256 Nist256p1 HD private derivation; Go-compatible extended private/public serialization"
+    "Source-pinned English BIP39 entropy/checksum/seed and P256 Nist256p1 HD private derivation; Go-compatible extended private/public serialization",
+    "Go ProtectedKey JSON, scrypt/AES-GCM encryption/decryption and reencryption, legacy CTR import with address validation"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
@@ -87,7 +88,9 @@
     "originalGoSortTests": 1,
     "hdFixture": "Tests/OntMigrationTests/Fixtures/hd.json",
     "mnemonicRecords": 12,
-    "hdNodeRecords": 108
+    "hdNodeRecords": 108,
+    "protectionFixture": "Tests/OntMigrationTests/Fixtures/protection.json",
+    "protectedKeyRecords": 20
   },
   "remaining": [
     "Complete Account and key/protected-key helper mappings and Go interop",

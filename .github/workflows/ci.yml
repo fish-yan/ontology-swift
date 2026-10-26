@@ -58,6 +58,9 @@ jobs:
       - name: Mnemonic and P256 HD interoperability
         working-directory: ont-sdk
         run: bash Tools/verify-hd.sh
+      - name: Protected key interoperability
+        working-directory: ont-sdk
+        run: bash Tools/verify-protection.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -72,3 +75,4 @@ jobs:
             ont-sdk/.tools/swift-wif.json
             ont-sdk/.tools/swift-addresses.json
             ont-sdk/.tools/swift-hd.json
+            ont-sdk/.tools/swift-protection.json

@@ -1,0 +1,285 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "records": [
+    {
+      "id": "P224-GCM",
+      "native": false,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "12010000000000000000000000000000000000000000000000000000000102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qSWqCIF1xQkWHtdh7FeNBMo=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-224\"}}"
+    },
+    {
+      "id": "P224-CTR",
+      "native": false,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "12010000000000000000000000000000000000000000000000000000000102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AGR2BpPHguy6HSpVoEPmp8cxURWddukeP2\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Nw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-224\"}}"
+    },
+    {
+      "id": "P256-GCM",
+      "native": true,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}"
+    },
+    {
+      "id": "P256-CTR",
+      "native": true,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"3g==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-256\"}}"
+    },
+    {
+      "id": "P256-GCM-DK32",
+      "native": true,
+      "source": "derived minimum Go DKLen",
+      "privateHex": "12020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 32
+      },
+      "protectedJSON": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"4U7apd3SfanCyjN7Ckt7e3k=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}"
+    },
+    {
+      "id": "P384-GCM",
+      "native": true,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "120300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qTwAohfmXU+HunjoAV5Rxt4=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-384\"}}"
+    },
+    {
+      "id": "P384-CTR",
+      "native": true,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "120300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000103aa87ca22be8b05378eb1c71ef320ad746e1d3b628ba79b9859f741e082542a385502f25dbf55296c3a545e3872760ab7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AQfaVfxt2oFuTSi9oXrPdWrvQHTZPHsLyT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"1A==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-384\"}}"
+    },
+    {
+      "id": "P521-GCM",
+      "native": true,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "12040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qRTtsDn1tiY9U+/Jx6vbnPg=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-521\"}}"
+    },
+    {
+      "id": "P521-CTR",
+      "native": true,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "12040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200c6858e06b70404e9cd9e3ecb662395b4429c648139053fb521f828af606b4d3dbaa14b5e77efe75928fe1dc127a2ffa8de3348b3c1856a429bf97e7e31c2e5bd66",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AMJ4UbSQdGwqUw1XJ9LU2oJyxx4PHZ14g8\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Iw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"P-521\"}}"
+    },
+    {
+      "id": "secp256k1-GCM",
+      "native": true,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "120500000000000000000000000000000000000000000000000000000000000000010279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXvZG9kG/2PtTbyVWBOqrqw=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"secp256k1\"}}"
+    },
+    {
+      "id": "secp256k1-CTR",
+      "native": true,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "120500000000000000000000000000000000000000000000000000000000000000010279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AKFC9JWgx1HFedoHD41eL7Z4XizyZX4xdX\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"tw==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"secp256k1\"}}"
+    },
+    {
+      "id": "SM2-GCM",
+      "native": false,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "131400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qWJhuI5gAQnIehPGMfTD3qM=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"}}"
+    },
+    {
+      "id": "SM2-CTR",
+      "native": false,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "131400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"Aai6S1ANCd7eLJKF3czRmZ1cc9v1EwYQsx\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"jw==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"sm2p256v1\"}}"
+    },
+    {
+      "id": "Ed25519-GCM",
+      "native": true,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "1419000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qAsgttzwXip7IJSL2SLD0qI0c7YGI/BkHdHX6F92J1eavHw/RX6DQRDyqKiOrCVLr1gQFRj9yjJkvc7OuKggRGgytkatKzjke2lnhf6ZInQ=\",\"algorithm\":\"Ed25519\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}"
+    },
+    {
+      "id": "Ed25519-CTR",
+      "native": true,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "1419000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"ATY5qBK9jNXM2PU1HJzcuJDkZ6h8S8JUtT\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"zFdIFtfd6O2D3YOh8l03o9gGYPBwtSoI1EFK3ir9nI4f5SicHfLi9/3uZEbk3WA8qfL2Ldkh+7sDT02zJ5HeJw==\",\"algorithm\":\"Ed25519\"}"
+    },
+    {
+      "id": "SM2-P256-GCM",
+      "native": true,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "13020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qa1sAn9fP3MJpYmYc3Np83I=\",\"algorithm\":\"SM2\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"P-256\"}}"
+    },
+    {
+      "id": "SM2-P256-CTR",
+      "native": true,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "13020000000000000000000000000000000000000000000000000000000000000001036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"ARq6mPkn8p5gKGT7Sb2dbCqvzt1GARzNdM\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"nQ==\",\"algorithm\":\"SM2\",\"parameters\":{\"curve\":\"P-256\"}}"
+    },
+    {
+      "id": "ECDSA-SM2-GCM",
+      "native": false,
+      "source": "derived fixed scalar/seed and salt; Go EncryptWithCustomScrypt",
+      "privateHex": "121400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qXmvVlxulNS7WHVzStGLEzA=\",\"algorithm\":\"ECDSA\",\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\",\"parameters\":{\"curve\":\"sm2p256v1\"}}"
+    },
+    {
+      "id": "ECDSA-SM2-CTR",
+      "native": false,
+      "source": "derived legacy CTR bytes using pinned Go scrypt/AES and address salt",
+      "privateHex": "121400000000000000000000000000000000000000000000000000000000000000010232c4ae2c1f1981195f9904466a39c9948fe30bbff2660be1715a4589334c74c7",
+      "passwordHex": "00ff802a",
+      "parameters": {
+        "p": 1,
+        "n": 16,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"AVBRP9t4ZpAFvsNubtj1TNG1zzh9XJ1cTZ\",\"enc-alg\":\"aes-256-ctr\",\"key\":\"Dg==\",\"algorithm\":\"ECDSA\",\"parameters\":{\"curve\":\"sm2p256v1\"}}"
+    },
+    {
+      "id": "original-default",
+      "native": true,
+      "source": "ontology-crypto v1.2.2/keypair/encrypt_test.go TestDecrypt; original JSON/password/scalar",
+      "privateHex": "12023e47428fd73f915a7937bf1f8d3bffc27a45dbb6ef4e57bd9513c1a8bfbcbfd4022011aaed7ae37e6d90282940091361454d841a3044364604cb08d3ead2104796",
+      "passwordHex": "746573742070617373776f7264",
+      "parameters": {
+        "p": 8,
+        "n": 16384,
+        "r": 8,
+        "dkLen": 64
+      },
+      "protectedJSON": "{\"address\":\"test address\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"7qt5d2sdRb40QfH55KaRkNBbcAN9bKhurGwUVQ/7d68bsbGJSgldC/SoKNaqEp6t\",\"algorithm\":\"ECDSA\",\"salt\":\"f9IdwXxGK77/4x1whpBl1g==\",\"parameters\":{\"curve\":\"P-256\"}}"
+    }
+  ]
+}

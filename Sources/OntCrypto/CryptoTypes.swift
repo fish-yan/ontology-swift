@@ -9,6 +9,11 @@ public enum CryptoError: Error, Equatable, Sendable {
     case invalidDerivationPath
     case invalidDerivedKey
     case invalidExtendedKey
+    case invalidScryptParameters
+    case resourceLimitExceeded
+    case invalidProtectedKey
+    case invalidPassword
+    case decryptionFailed
     case derivationDepthExceeded
     case invalidPrivateKey
     case invalidPublicKey

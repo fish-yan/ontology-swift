@@ -95,3 +95,24 @@ Go SDK `GetPrivateKeyFromMnemonicCodesStrBip44` 对任何非空原字符串调�
 `HDPrivateKey` 描述/Mirror 隐藏 scalar 和 chain code。私钥、xprv、chain code 和种子均通过显式 export 返回；这些值只在内存中使用，不自动写文件或加入钱包。不承诺 Swift 内存副本绝对清零，也不宣称 BigInt 的 HD scalar 运算恒定时间。当前同步原语供构造使用；阶段 3 的钱包和签名服务仍须通过受控工作队列处理高开销派生。
 
 `Tools/verify-hd.sh` 检查完整 12 组 phrase/entropy/seed 和 108 个 HD 节点，包括原始 Go `TestGenerateMemory` 的四个私钥、不同熵长度、Unicode passphrase、普通/hardened child、UInt32 最大索引、元数据、xprv/xpub 与地址；Go 核对实际 Swift 输出。测试另覆盖 checksum、路径、depth 255、无效扩展格式、IL=N、零子密钥和显示脱敏。正常验证不会重写 fixture。
+
+## 受保护密钥交换格式
+
+`ProtectedKey` / `ScryptParameters` 实现 Go keypair 的加密数据格式、GCM 解密、密码与参数修改，以及旧 CTR 导入。接口同步 throws，返回不可变 Sendable 值；没有文件、Keychain 或密码缓存操作。阶段 3 钱包必须用受控工作队列承接高开销 scrypt。
+
+```swift
+let parameters = try ScryptParameters() // N=16384, r=8, p=8, dkLen=64
+let protected = try ProtectedKey.encrypt(privateKey, password: passwordData, parameters: parameters)
+let json = try protected.encoded()
+let restored = try ProtectedKey(json: json).decrypt(password: passwordData, parameters: parameters)
+```
+
+新加密始终产生随机 16 字节 salt，使用 scrypt 前 12 字节作 nonce，末 32 字节作 AES-256-GCM key。JSON `key` 是 ciphertext || 16 字节 tag；address 的原 UTF-8 为 AAD。EC plaintext 为 scalar 的最短大端编码，Ed25519 为 seed32 || public32；解密校验实际 scalar/公钥一致性。兼容 Go 的 DKLen=32 及 EC 算法标签/曲线组合。Ethereum wrapper 在 Go 中不支持此保护格式，Swift 返回 unsupportedKey。
+
+`ProtectedKey(json:)` / `jsonValue` 保留未知扩展字段及无损数字。密码修改返回新值，随机生成 salt，并保留未知顶层/parameters 字段；失败不修改源对象。识别 Go 的字段大小写与旧空曲线名 secp256k1，拒绝歧义的重复字段别名。known 字段类型、Base64、长度和算法均先校验。scrypt 参数存放在钱包根对象，调用方应将对应参数显式传入；未提供则使用 Go 默认参数。JSON 参数省略 dkLen 会被拒绝，与 Go 零值不足 32 的失败规则一致。
+
+`ScryptLimits` 在调用 CryptoSwift 前检查整数溢出、估算工作缓冲、N*r*p 工作量及派生长度。默认预算为 256 MiB 估算缓冲、2^24 工作单位和 1024 字节派生输出；可由调用方明确调整。该估算不等于进程峰值 RSS 或执行时间保证。仅支持非空 salt，符合 Go 自带加密生成的 GCM salt 和旧 CTR 地址 salt；不将不支持的输入转成另一套派生参数。新加密拒绝空密码，避免 Go 能写入却无法解密的文件。
+
+旧 CTR 没有认证标签。解密后会验证计算地址与保存地址一致，拒绝解出不同密钥的错误密码；改密时自动输出 GCM。短 plaintext 仍可能发生错误密码恰好解出相同密钥：公开 scalar-1 测试数据只有 1 字节 plaintext，密码 `[1]` 与原测试密码碰巧得到同一字节，已用 Go 独立确认并保留边界测试。地址核对不能为 CTR 提供完整密码认证。GCM 按 Go 允许任意 address AAD 标识；完整 Account/钱包层仍需校验账户公钥和地址元数据。
+
+`Tools/verify-protection.sh` 使用 20 组 Go 数据，包含原始 `keypair/encrypt_test.go TestDecrypt` 默认参数记录、全部支持的密钥曲线/标签、GCM/CTR、最短 scalar、Ed25519 64 字节和 DKLen=32。Go 导出器仅在离线测试进程替换随机源以固定 salt，并确认实际 salt；不修改 Go 对照库。Swift 固定 salt 入口为 internal，仅供测试使用。正式 API 的盐来自 Security 系统随机源。Go 会解析并解密实际 Swift 输出，按完整集合核对所有元数据和加密字节。

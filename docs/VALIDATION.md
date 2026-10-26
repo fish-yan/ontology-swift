@@ -193,3 +193,15 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - SDK 实现声明映射累计 57 / 770。阶段 2 尚有公开 HD 子派生、coin 常量目录、Account/protected-key 和 helper 映射及最终审计；阶段 3 未开始。最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络验证没有新增结果。
 
 日志：`.tools/stage2-hd-gate.log`、`.tools/stage2-hd-regression.log`、`.tools/stage2-hd-extra-ios.log`，均退出码 0。
+
+## 阶段 2：密钥保护交换格式（2026-10-27）
+
+- 新增不可变 `ProtectedKey`、`ScryptParameters` / `ScryptLimits`，实现 scrypt + AES-GCM 加解密、旧 CTR 导入与改密升级。使用 CryptoSwift scrypt/CTR、CryptoKit GCM 和 Security salt；没有新依赖、密码缓存、磁盘钱包或 Keychain 操作。
+- Go 的 nonce/key 截取、原始地址 AAD、EC 最短大端 scalar、Ed25519 seed||public64、旧 CTR 地址 salt、默认参数和 DKLen=32 均有固定向量。SM2/P224 通过明确注入 OpenSSL context 解密；Go 不支持的 Ethereum wrapper 返回错误。
+- `Tools/verify-protection.sh` 退出码 0，Go 接受 20 组 Swift 保护数据，逐项核对元数据、密文并实际解密。包含 ontology-crypto `TestDecrypt` 原始 JSON、密码、scalar 和默认 scrypt 参数；其他记录为固定公开 scalar/seed/salt 的派生数据。共享 fixture / 测试适配器由门禁比较一致。
+- 最终主包 49 项测试通过；扩展包 7 项测试通过。覆盖错误密码、GCM address/key/salt 篡改、空密码拒绝、密码修改、源值不变、EC/Ed25519 未知元数据保留、字段别名歧义、schema、scrypt 溢出和资源预算。Go 20 组反向比对再次通过。
+- 固定 scalar-1 的旧 CTR 明文只有一个字节，测试密码 `[1]` 恰好解出原 scalar；独立 Go 检查确认，并已固化在导出器和 Swift 测试。地址核对可拒绝解出不同密钥的错误密码，不能对无 MAC 的 CTR 声称完整密码认证。所有新加密和改密输出 GCM。支持边界及与 Go 的非法输入差异见 `CRYPTO.md` / `COMPATIBILITY.md`。
+- 阶段 0/1 全量回归、覆盖 AST 比对、Go 原 base/extra 反向验签和主包 iOS 构建通过；最终元数据保留检查后，主包 49 项及两个包 generic iOS Simulator 构建再次通过。自有 Swift 格式、shell 语法和 diff 检查通过。iOS 构建无新增警告/错误；既有 BigInt 清单警告仍属于第三方 SwiftPM 清单。
+- 本轮为密钥保护原语及交换数据实现，AccountData/钱包整合尚未完成，SDK 声明映射仍为 57 / 770。阶段 2 另有公开 HD 子派生、coin 目录与 helper 审计；未进入阶段 3。最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络没有新增验证。
+
+日志：`.tools/stage2-protection-gate.log`、`.tools/stage2-protection-regression.log`、`.tools/stage2-protection-final-tests.log`、`.tools/stage2-protection-final-ios.log`、`.tools/stage2-protection-final-extra-ios.log`，均退出码 0。
