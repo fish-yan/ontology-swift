@@ -1,0 +1,156 @@
+// Package main inventories the pinned Go source without importing or running it.
+package main
+
+import (
+	"encoding/json"
+	"flag"
+	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+)
+
+type entry struct {
+	File   string `json:"file"`
+	Line   int    `json:"line"`
+	Kind   string `json:"kind"`
+	Name   string `json:"name"`
+	Stage  int    `json:"stage"`
+	Status string `json:"status"`
+}
+
+func stage(path string) int {
+	switch {
+	case strings.Contains(path, "layer2") || strings.Contains(path, "store_proof"):
+		return 9
+	case strings.HasPrefix(path, "cred"):
+		return 8
+	case strings.Contains(path, "websocket") || path == "client/ws.go":
+		return 7
+	case path == "native_contract.go":
+		return 6
+	case path == "wallet.go" || path == "identity.go":
+		return 3
+	case path == "account.go" || strings.HasPrefix(path, "bip44/"):
+		return 2
+	case path == "ont_sdk.go":
+		return 4
+	case strings.HasPrefix(path, "client/") || strings.HasPrefix(path, "oep4/") || strings.Contains(path, "contract.go"):
+		return 5
+	default:
+		return 1
+	}
+}
+func main() {
+	source := flag.String("source", "../ontology-go-sdk", "Go checkout")
+	output := flag.String("output", "docs", "inventory directory")
+	flag.Parse()
+	var api, tests []entry
+	set := token.NewFileSet()
+	err := filepath.WalkDir(*source, func(path string, d os.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			if strings.HasPrefix(d.Name(), ".") {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if !strings.HasSuffix(path, ".go") {
+			return nil
+		}
+		relative, _ := filepath.Rel(*source, path)
+		relative = filepath.ToSlash(relative)
+		file, err := parser.ParseFile(set, path, nil, 0)
+		if err != nil {
+			return err
+		}
+		testFile := strings.HasSuffix(path, "_test.go")
+		add := func(kind, name string, pos token.Pos) {
+			e := entry{relative, set.Position(pos).Line, kind, name, stage(relative), "pending"}
+			if testFile {
+				tests = append(tests, e)
+			} else {
+				api = append(api, e)
+			}
+		}
+		for _, declaration := range file.Decls {
+			switch node := declaration.(type) {
+			case *ast.FuncDecl:
+				if testFile {
+					if strings.HasPrefix(node.Name.Name, "Test") {
+						add("test", node.Name.Name, node.Pos())
+					}
+					continue
+				}
+				if !node.Name.IsExported() {
+					continue
+				}
+				name := node.Name.Name
+				if node.Recv != nil {
+					receiver := node.Recv.List[0].Type
+					if pointer, ok := receiver.(*ast.StarExpr); ok {
+						receiver = pointer.X
+					}
+					if id, ok := receiver.(*ast.Ident); ok {
+						name = id.Name + "." + name
+					}
+				}
+				add("function", name, node.Pos())
+				if relative == "native_contract.go" && (strings.HasPrefix(name, "Ont.") || strings.HasPrefix(name, "Ong.")) {
+					api[len(api)-1].Stage = 5
+				}
+			case *ast.GenDecl:
+				if testFile {
+					continue
+				}
+				for _, spec := range node.Specs {
+					switch value := spec.(type) {
+					case *ast.TypeSpec:
+						if value.Name.IsExported() {
+							add("type", value.Name.Name, value.Pos())
+						}
+					case *ast.ValueSpec:
+						for _, name := range value.Names {
+							if name.IsExported() {
+								add(node.Tok.String(), name.Name, name.Pos())
+							}
+						}
+					}
+				}
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		panic(err)
+	}
+	for _, item := range []struct {
+		name string
+		data []entry
+	}{{"go-api.json", api}, {"go-tests.json", tests}} {
+		sort.Slice(item.data, func(i, j int) bool {
+			a, b := item.data[i], item.data[j]
+			if a.File == b.File {
+				return a.Line < b.Line
+			}
+			return a.File < b.File
+		})
+		encoded, err := json.MarshalIndent(item.data, "", "  ")
+		if err != nil {
+			panic(err)
+		}
+		if err = os.MkdirAll(*output, 0755); err != nil {
+			panic(err)
+		}
+		if err = os.WriteFile(filepath.Join(*output, item.name), append(encoded, '\n'), 0644); err != nil {
+			panic(err)
+		}
+	}
+	fmt.Printf("Inventoried %d exported declarations and %d upstream tests (all pending)\n", len(api), len(tests))
+}

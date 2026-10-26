@@ -1,0 +1,30 @@
+# 兼容性边界
+
+## 基准与数据来源
+
+`baseline.json` 固定 Go SDK、协议提交、go.mod/go.sum 摘要及 Swift 依赖。`go-api.json` 使用 Go AST 记录导出声明；`go-tests.json` 记录上游 46 个测试函数，所有业务实现状态仍为 pending。原测试部分涉及节点访问，不直接批量运行。
+
+主 fixtures 由 `Tools/GoFixtures` 通过 Go SDK 生成。私钥均为公开测试数据，严禁用于真实资产。向量标注为从原测试场景派生，不冒充原始固定向量。签名采样一次后固定；重新导出属于显式更新，不在正常验证中执行。
+
+`compatibility.json` 包含 12 个算法/曲线签名向量、3 个 HD 向量、一个 scrypt 向量和离线 ONT 转账。扩展包携带相同副本，验证脚本比较两者一致性。
+
+## 已确定的协议差异点
+
+- ontio/go-bip32 使用 P-256 与 `Nist256p1 seed`，不是 Bitcoin 的 secp256k1 / `Bitcoin seed`。
+- SDK 路径为 m/44'/1024'/0'/0/index，BIP39 passphrase 为空。
+- P-256/SHA256 的 64 字节 r||s 省略方案头；其他方案按 Go 编码。
+- secp256k1 ECDSA 的 Go compact 格式为 scheme || (27 + recoveryID) || r || s；不可持久化第三方库内部 opaque representation。
+- SM2 包含终止的 ID 字段；空 ID 对应默认身份 1234567812345678。
+- ExtraSigners 必须在签名前固定，多账户集合与多签地址分别处理。
+- 凭证签名依赖 Go JSON 的字段顺序、省略和转义规则；JWT Header/Payload 使用标准 Base64。后续不能直接用通用 JWT 库替代。
+- Layer2 只验证指定版本证明；state root 的可信性由调用方提供。
+
+## 用户提供的 OntSwift 参考
+
+只读检查 `Sources/OntSwift/RFC6979.swift`、`Signer.swift`、`PrivateKey.swift` 和对应测试。默认签名仍采用 CryptoKit，新增对旧库固定签名向量的验签测试。
+
+旧 RFC6979 使用 CryptoKit HMAC，但签名运算采用自定义曲线实现。其 bits2octets/输入归约和 bits2int 的位宽截断需要额外边界验证，不直接移植。当前要求为跨语言验签兼容，没有要求确定性签名或与旧签名逐字节相等。
+
+## 尚未声称完成
+
+这些是阶段 0 的依赖探针，不是完整密钥/签名业务 API，也不覆盖所有合法参数组合。尚未进行用户 Keychain、网络广播、真实资产或生产验证。缺少最低 Swift/iOS 环境的结果不得从当前工具链编译结果推导。

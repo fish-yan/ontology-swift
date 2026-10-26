@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "ont_sdk_test.go:TestParseNativeTxPayload, TestOntologySdk_GenerateMnemonicCodesStr; ontology-crypto v1.2.2",
+  "classification": "derived-from-upstream-scenarios; fixed public test keys; signatures sampled once",
+  "crypto": [
+    {
+      "name": "SHA224withECDSA/P-224",
+      "scheme": 0,
+      "curve": "P-224",
+      "privateKeyHex": "fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "1201034d3c99f2247849dc493fa79e4a5a922649e6558fdcd54ffef4f3684e",
+      "rawPublicKeyHex": "034d3c99f2247849dc493fa79e4a5a922649e6558fdcd54ffef4f3684e",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "00102b3dc0dc0b7fc74411c927a65932f9f895aaddef93725e430ffe92ce4807db0ff7cee42c278f35d063bd24119d11de7b1c3e8f5deaa7a9"
+    },
+    {
+      "name": "SHA256withECDSA/P-256",
+      "scheme": 1,
+      "curve": "P-256",
+      "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+      "rawPublicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "8f4f237d000f9b090ce1e0361230964a972818fc5fa95ed3c6da5f2e13d61872b6edf617087634b7a5b627219a0fc5f328559cb7acbe79db10dc0e7622823ab6"
+    },
+    {
+      "name": "SHA384withECDSA/P-384",
+      "scheme": 2,
+      "curve": "P-384",
+      "privateKeyHex": "0000000000000000000000000000000075de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "1203033688620e37b7deee491f9b4ae21d763bcb3c18e5bd77db5fcdfc42d6f5f12a6379d9ff41a5e3fc0b7591dc6faa120d1a",
+      "rawPublicKeyHex": "033688620e37b7deee491f9b4ae21d763bcb3c18e5bd77db5fcdfc42d6f5f12a6379d9ff41a5e3fc0b7591dc6faa120d1a",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "027bd2490b7fbd6cda88d2127664cad662c5aee36eb2d186d3776adc35da49317021d719c9802c2d46867827a83c839d3f0e74be4164057ca5baaf71d93b1eb5209aafdd7ed1cc649c05a84b7e47cb5e153ffbe0c25e6235d91a5957d245d01a35"
+    },
+    {
+      "name": "SHA512withECDSA/P-521",
+      "scheme": 3,
+      "curve": "P-521",
+      "privateKeyHex": "0000000000000000000000000000000000000000000000000000000000000000000075de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "12040301d305070745706c368693acf66b8a0af3039f42f1ffba08060e03f94145febfa4fd977e2df32b531d9a6b3c2e1b2dba4927277fc05a57f0917f9f56399912bddd07",
+      "rawPublicKeyHex": "0301d305070745706c368693acf66b8a0af3039f42f1ffba08060e03f94145febfa4fd977e2df32b531d9a6b3c2e1b2dba4927277fc05a57f0917f9f56399912bddd07",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "03019e36c144b51449b1f4164cd3eaf3bc1240adbf225876abbd6bf97a9fd2df1b8b12d6bc5fe56492361d4f0094d57a486265da5dc5423f8c3547ab32b3f57780ea9d00301513be6750bae85985c580812379316b01ee64d6069c286e6b897aea4cfbcfcf03d50c33fea29aaa4a48d79112a0b520e56ff3f5dfd9ffe23d89f8993b59ac67"
+    },
+    {
+      "name": "SHA3-224withECDSA/P-224",
+      "scheme": 4,
+      "curve": "P-224",
+      "privateKeyHex": "fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "1201034d3c99f2247849dc493fa79e4a5a922649e6558fdcd54ffef4f3684e",
+      "rawPublicKeyHex": "034d3c99f2247849dc493fa79e4a5a922649e6558fdcd54ffef4f3684e",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "04a873e839cde4eaa9eac8dda5b66bdb455fd813381dde26c75464c14642897789cfc84cb7a063696376c460c6f54186093d065e81722a9d96"
+    },
+    {
+      "name": "SHA3-256withECDSA/P-256",
+      "scheme": 5,
+      "curve": "P-256",
+      "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+      "rawPublicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "05878deb22e6f9adf1fd34368a0297c30bc1529cb57870ac23bdd0d0be0dc0ffc444e3cf8b2542af6661372369b4cfbee15f51c2cf20392680a2bc2272f88cf1c5"
+    },
+    {
+      "name": "SHA3-384withECDSA/P-384",
+      "scheme": 6,
+      "curve": "P-384",
+      "privateKeyHex": "0000000000000000000000000000000075de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "1203033688620e37b7deee491f9b4ae21d763bcb3c18e5bd77db5fcdfc42d6f5f12a6379d9ff41a5e3fc0b7591dc6faa120d1a",
+      "rawPublicKeyHex": "033688620e37b7deee491f9b4ae21d763bcb3c18e5bd77db5fcdfc42d6f5f12a6379d9ff41a5e3fc0b7591dc6faa120d1a",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "06e162f8f624efeb24f715c4c59a6af880329c0e12ac21cf701d8f8bfb45d3821ae7ef53aa698414762035e09e76fb9e1028825c3f784c09a5a64fc97bdcfefd9668c605c4304a3746f1d75ca7b32fbf3127a66bf1b8e44b7f39cf4c0f7d56e71f"
+    },
+    {
+      "name": "SHA3-512withECDSA/P-521",
+      "scheme": 7,
+      "curve": "P-521",
+      "privateKeyHex": "0000000000000000000000000000000000000000000000000000000000000000000075de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "12040301d305070745706c368693acf66b8a0af3039f42f1ffba08060e03f94145febfa4fd977e2df32b531d9a6b3c2e1b2dba4927277fc05a57f0917f9f56399912bddd07",
+      "rawPublicKeyHex": "0301d305070745706c368693acf66b8a0af3039f42f1ffba08060e03f94145febfa4fd977e2df32b531d9a6b3c2e1b2dba4927277fc05a57f0917f9f56399912bddd07",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "0701b880972418f72f07c214ec2f1d489f6f559cc6ebb37d5e3533f6c180034d188889ccbc6356be78beeab018900aedf442f505ee62309d9b9189ad59ba8df77e4bcb0124e4bfdbe8530b76f44a4a50989d654361049611e2332e45c4b323b2748d631c1e7d78194a56d893fb2f5ca38b5165ce442afca0b525d8aad8d2d14a3456118195"
+    },
+    {
+      "name": "RIPEMD160withECDSA/P-256",
+      "scheme": 8,
+      "curve": "P-256",
+      "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+      "rawPublicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "08c171d3648c0cb5b9768593ba7465b56fe8c46fce2c8e2f6a3299370f710524441237d443c81492ed85a8735cef5caad87ef1506878758b0d3d12f56041a7d794"
+    },
+    {
+      "name": "SM3withSM2/sm2p256v1",
+      "scheme": 9,
+      "curve": "sm2p256v1",
+      "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "131403bae890b76161cd3d4a3a1b12f86ae323d64abd1b5e3c10591951f819382cb459",
+      "rawPublicKeyHex": "03bae890b76161cd3d4a3a1b12f86ae323d64abd1b5e3c10591951f819382cb459",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "090092511156ad89a30c705f5da69f239489a8a61636142fabff87d2fe4b6c0cf9ec57a5c15f5cf32fde1cf0146fb036c9c88ac90942781d22597bc23dc992b79187"
+    },
+    {
+      "name": "SHA512withEdDSA/ed25519",
+      "scheme": 10,
+      "curve": "ed25519",
+      "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "14191956313f432035cb17cf51fd4e0163d92811f32d62a61fe1756365e656c546c6",
+      "rawPublicKeyHex": "1956313f432035cb17cf51fd4e0163d92811f32d62a61fe1756365e656c546c6",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "0afe24f2f372a19f71e64cc659dba4f15e26b0556122fbd83480386be4e118dc8afdfd402a67f20c2b0588e8346944b04ed8e5c73a6d7afa5cf0a9b30519398108"
+    },
+    {
+      "name": "SHA256withECDSA/secp256k1",
+      "scheme": 1,
+      "curve": "secp256k1",
+      "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+      "publicKeyHex": "120502a3e4d02cefe4dfd36cf620d3fb899a9a6418fb49d30b75b3fc50365c5aa6c78a",
+      "rawPublicKeyHex": "02a3e4d02cefe4dfd36cf620d3fb899a9a6418fb49d30b75b3fc50365c5aa6c78a",
+      "messageHex": "6f6e746f6c6f67792d737769667420636f6d7061746962696c6974792070726f6265",
+      "signatureHex": "011bfe96582cd5ad44fa0f8c398ebc1e09bfba427768b75206a6b3ce140312dd751404faa617ef7141e4ff85697e1d304ca306dfd29a76b0dda40f54d97538bb3bc1"
+    }
+  ],
+  "hd": [
+    {
+      "address": "AZMgu1jizeCvwKx89qtKq3Rd92iPXHJQ9W",
+      "index": 0,
+      "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      "passphrase": "",
+      "path": "m/44'/1024'/0'/0/0",
+      "privateKeyHex": "2bb8128f41f0b48b544eff7cf715624db3a0654fbdb4f42e6d9e36bd9fd5a1ff",
+      "publicKeyHex": "0367757733952d363a67c678e367f21509d6d58a8df7c3220045ef92e442ac05c1"
+    },
+    {
+      "address": "AHWLr5UTGb1V3EUYNBTMAUAyzADQmyfDD9",
+      "index": 1,
+      "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      "passphrase": "",
+      "path": "m/44'/1024'/0'/0/1",
+      "privateKeyHex": "ff5c4ed54affdaa8bd8a195949b159969d5f161eb73a304e7f34406634a70050",
+      "publicKeyHex": "03a58d0b46017c97bd2446ebe79919b9bd68813466f1879462f68ab6524181e035"
+    },
+    {
+      "address": "ALzvXePPxuYX9rDRcUGPGDFwSR6a9dJpCg",
+      "index": 10,
+      "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+      "passphrase": "",
+      "path": "m/44'/1024'/0'/0/10",
+      "privateKeyHex": "8414eddadeebc70c67ab41b643de6315c195ada0e28e813e7323a3e79cee8512",
+      "publicKeyHex": "02989678b6551c7faa724209384b9631039dc626e902f64941d7e8144212260a10"
+    }
+  ],
+  "scrypt": {
+    "derivedKeyHex": "27b418c674c769d12501fbb1f53bac32df6514c0f28d043872b148b348961a79057a6861cc3553246aa0ddb63bc074450b924022547a799538d603396835dd62",
+    "length": 64,
+    "n": 1024,
+    "p": 1,
+    "password": "password",
+    "r": 8,
+    "saltHex": "4e61436c"
+  },
+  "transfer": {
+    "address": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+    "addressHex": "d2c124dd088190f709b684e0bc676d70c41b3776",
+    "amount": 100,
+    "gasLimit": 20000,
+    "gasPrice": 2500,
+    "hashHex": "e90a7fd25889e5c4d8ace8f7964c380cc14f732d3ea7bfd0b5fb85384cbbb2be",
+    "nonce": 287454020,
+    "payloadHex": "7200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc801646a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+    "privateKeyHex": "75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf",
+    "publicKeyHex": "035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0",
+    "rawTransactionHex": "00d144332211c409000000000000204e000000000000d2c124dd088190f709b684e0bc676d70c41b37767200c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc801646a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b650000"
+  }
+}

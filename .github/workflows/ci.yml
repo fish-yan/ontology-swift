@@ -1,0 +1,57 @@
+name: Compatibility baseline
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compatibility:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            xcode: '16.4'
+          - runner: macos-latest
+            xcode: latest-stable
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: ont-sdk
+      - uses: actions/checkout@v4
+        with:
+          repository: ontio/ontology-go-sdk
+          ref: 7be3a87f67896f1f18a0c404107896d244d00f4a
+          path: ontology-go-sdk
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: ${{ matrix.xcode }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.12'
+          cache-dependency-path: ont-sdk/Tools/GoFixtures/go.sum
+      - name: Toolchain evidence
+        run: |
+          swift --version
+          xcodebuild -version
+          go version
+      - name: Offline compatibility and reverse signature verification
+        working-directory: ont-sdk
+        run: bash Tools/verify-stage0.sh
+      - name: iOS minimum deployment build
+        working-directory: ont-sdk
+        run: xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build
+      - name: Extended crypto iOS build
+        working-directory: ont-sdk/Packages/ont-crypto-extra
+        run: xcodebuild -scheme OntCryptoExtra -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../.tools/ExtraDerivedData CODE_SIGNING_ALLOWED=NO build
+      - name: Test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: compatibility-${{ matrix.runner }}
+          include-hidden-files: true
+          path: |
+            ont-sdk/.tools/swift-signatures.json
+            ont-sdk/.tools/extra-signatures.json

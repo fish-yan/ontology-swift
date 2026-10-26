@@ -1,0 +1,8 @@
+.build/
+.swiftpm/
+.tools/
+.DS_Store
+*.xcresult
+DerivedData/
+__pycache__/
+*.pyc

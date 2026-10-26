@@ -1,0 +1,45 @@
+# 分阶段迁移与验收
+
+## 完成规则
+
+阶段 0 未验收前不进入阶段 1。测试探针不是业务 API 实现。每阶段独立提交；未完成的算法、接口或运行环境检查保留 pending，不以删减范围代替验收。
+
+| 阶段 | 模块与范围 | 状态 |
+| --- | --- | --- |
+| 0 | 锁定基准、三个 Package、依赖互通、Go fixtures、清单、CI | in progress |
+| 1 | OntCore：地址、编码、哈希、大整数、区块与区块头 | pending |
+| 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | pending |
+| 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | pending |
+| 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | pending |
+| 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | pending |
+| 6 | ONT ID、Auth、GlobalParams、当前 Governance 接口 | pending |
+| 7 | WebSocket、心跳、重连、订阅、异步事件 | pending |
+| 8 | OntCredentials：JSON/JWT VC/VP 全流程 | pending |
+| 9 | OntLayer2：固定 IAVL v0.14.0 证明及最终发布验证 | pending |
+
+## 架构约束
+
+- 主包不依赖扩展包。扩展包使用主包协议注入。
+- 默认 P-256（secp256r1）签名和公钥运算使用 CryptoKit；secp256k1 仅由 swift-secp256k1 实现。
+- CryptoSwift 提供 scrypt/PBKDF2 和补充摘要；OpenSSL 提供 P224、SM2 与系统无法覆盖的方案组合。
+- 基础值类型和纯构造同步 throws；网络、钱包与签名服务 async throws。
+- 钱包/WebSocket 状态 actor 隔离；跨域模型 Sendable；不整体使用 MainActor。
+- 受控工作队列桥接 Keychain 与高开销派生。事件 AsyncThrowingStream，可取消，不阻塞等待。
+- 不默认重试广播。交易构造与发送分离。Signer 不强制提供私钥。
+
+## 钱包阶段约束
+
+Generic Password，以可配置 service 和稳定 wallet ID 隔离；每钱包一个版本化完整快照。默认 WhenUnlockedThisDeviceOnly，不同步 iCloud，不默认共享 access group。
+
+Keychain 保存 Go 兼容加密密钥及元数据，保留钱包密码，密码不持久化，不默认缓存明文私钥。导入先验证后写入；密码修改成功持久化后更新内存；失败不破坏原状态。快照过大明确报错，不回退磁盘。
+
+导出显式返回加密数据，不自动写 wallet.dat。保留未知扩展字段；不承诺 Swift 内存副本完全清零。
+
+## 最终发布门槛
+
+- 现有 Go SDK API、算法与原测试场景逐项映射并闭合；修复非法输入问题时记录差异。
+- Swift 6.1 和当前工具链编译，自有代码无警告；iOS 16 模拟器测试。
+- 真机 Keychain、签名、网络冒烟验证。
+- 共享 fixtures、Go 导出工具、示例、兼容差异和依赖清单齐全。
+- 转账、部署、撤销等网络测试显式开启，不默认执行，不使用生产资产。
+- 编译、主机测试、模拟器测试、真机和链上验证分别报告。

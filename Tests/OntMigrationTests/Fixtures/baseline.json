@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "protocolVersion": "v1.18.0-go-sdk",
+  "source": "go.mod"
+}
