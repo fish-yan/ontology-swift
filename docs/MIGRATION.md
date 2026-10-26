@@ -6,7 +6,7 @@
 
 | 阶段 | 模块与范围 | 状态 |
 | --- | --- | --- |
-| 0 | 锁定基准、三个 Package、依赖互通、Go fixtures、清单、CI | in progress |
+| 0 | 锁定基准、三个 Package、依赖互通、Go fixtures、清单、CI | 本机验收通过（当前 Xcode）；发布环境检查见验证记录 |
 | 1 | OntCore：地址、编码、哈希、大整数、区块与区块头 | pending |
 | 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | pending |
 | 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | pending |
@@ -16,6 +16,8 @@
 | 7 | WebSocket、心跳、重连、订阅、异步事件 | pending |
 | 8 | OntCredentials：JSON/JWT VC/VP 全流程 | pending |
 | 9 | OntLayer2：固定 IAVL v0.14.0 证明及最终发布验证 | pending |
+
+2026-10-26：官方 OpenSSL 归档重新下载并校验成功，完整离线门禁及主包/扩展包 iOS 模拟器目标构建通过。按用户指定使用当前 Xcode；Swift 6.1、iOS 16 实际运行与真机验证仍未完成，详见 [VALIDATION.md](VALIDATION.md)。
 
 ## 架构约束
 

@@ -1,6 +1,8 @@
 # 阶段 0 验证记录（2026-10-26）
 
-状态：**基础实现和探针已落地，阶段 0 尚未验收；阶段 1–9 未开始。**
+状态：**阶段 0 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 1–9 未开始。**
+
+最新结果见文末“重新下载后的正式验收”。下方早期阻塞记录保留为历史，不代表当前下载状态。
 
 ## 已完成
 
@@ -61,3 +63,15 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - 当前工作区及 Go 对照源码均保持既定基准；再次请求官方 GitHub release API 返回 HTTP 403，正式 OpenSSL 下载阻塞未解除。
 - 新增核心协议 Go 导出器及 `core.json`，覆盖地址、NeoVM 整数、VarUInt 与哈希；连续两次独立导出结果完全一致，来源基准检查、shell 语法检查及 diff 检查通过。
 - 按原阶段顺序，OntCore 仍未实现。用户已明确选择“严格等待阶段 0 全部通过”，不提前实施独立 OntCore；最终覆盖与正式验收要求不变。
+
+
+## 重新下载后的正式验收（2026-10-26）
+
+- 官方 `OpenSSL.xcframework.zip` 3.6.5000 重新下载成功，SHA256 为 `f50188506490c643715489217d32e458d06cee5579399ff616f0ce2038169fea`，与锁定值一致；`unzip -tq` 完整性检查通过。未修改依赖版本、来源或 TLS 校验。
+- SwiftPM 也成功获取正式二进制依赖；`bash Tools/verify-stage0.sh` 完整执行，退出码 0。基准与清单锁定检查、Go 门禁测试、核心 fixture 重导出比对、主包 5 项测试、扩展包 1 项测试、OntLayer2 骨架构建均通过。
+- 正式 OpenSSL 测试验证 7 组 Go 签名，并拒绝篡改消息；Go 接受其生成的 7 组 Swift 签名。主包的另外 5 组签名也通过 Go 验证。此前系统 OpenSSL 补充测试不再是唯一证据。
+- 当前 Xcode 下主包 `OntSDK` 和扩展包 `ont-crypto-extra` 的 generic iOS Simulator 构建均成功。扩展包实际 scheme 是 `ont-crypto-extra`；原 CI 中的 `OntCryptoExtra` 不存在，已修正并使用实际 scheme 重验通过。
+- 此轮正式离线门禁仅出现 BigInt 第三方清单的 watchOS 目标弃用警告；两个 iOS 构建日志均无编译警告或错误。
+- 验证使用 Xcode 27.1 / Swift 6.4，包最低声明仍为 Swift tools 6.1 / iOS 16。Swift 6.1 配套环境、iOS 16 模拟器实际运行、真机与远端 CI 尚未验证，不据此宣称这些发布项通过。阶段 1 尚未实施。
+
+本次本机日志位于忽略目录 `.tools/stage0-redownload.log`、`.tools/ios-main-redownload.log` 和 `.tools/ios-extra-redownload.log`；已校验归档位于 `.tools/downloads/OpenSSL-retry.zip`。
