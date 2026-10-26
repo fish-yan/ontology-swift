@@ -49,6 +49,7 @@
   "additionalDependency": {
     "url": "https://github.com/krzyzanowskim/OpenSSL-Package.git",
     "version": "3.6.5000",
-    "artifactSHA256": "f50188506490c643715489217d32e458d06cee5579399ff616f0ce2038169fea"
+    "artifactSHA256": "f50188506490c643715489217d32e458d06cee5579399ff616f0ce2038169fea",
+    "revision": "4ac3f9a68731cb3cf736a591814bad9a7a2008c8"
   }
 }

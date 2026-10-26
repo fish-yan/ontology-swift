@@ -28,3 +28,7 @@
 ## 尚未声称完成
 
 这些是阶段 0 的依赖探针，不是完整密钥/签名业务 API，也不覆盖所有合法参数组合。尚未进行用户 Keychain、网络广播、真实资产或生产验证。缺少最低 Swift/iOS 环境的结果不得从当前工具链编译结果推导。
+
+## 验证工具完整性
+
+Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并与规范 fixture 的完整集合比较。`check-package-locks.py` 验证所有包清单及锁定 revision，防止仅文档声明最低版本而实际配置漂移。

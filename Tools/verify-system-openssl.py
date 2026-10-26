@@ -41,5 +41,5 @@ for vector in fixture['crypto']:
     records.append(vector)
 path = root/'.tools/system-openssl-signatures.json'
 path.write_text(json.dumps(records))
-subprocess.run([str(root/'Tools/go-env.sh'), '-C', str(root/'Tools/GoFixtures'), 'run', '-mod=readonly', '.', '-verify-swift', str(path)], check=True)
+subprocess.run([str(root/'Tools/go-env.sh'), '-C', str(root/'Tools/GoFixtures'), 'run', '-mod=readonly', '.', '-verify-group', 'extra', '-verify-swift', str(path)], check=True)
 print('Supplemental host probe passed; official SwiftPM OpenSSL artifact is NOT validated.')

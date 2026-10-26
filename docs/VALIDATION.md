@@ -34,7 +34,7 @@ python3 Tools/verify-system-openssl.py
 
 1. 官方 OpenSSL XCFramework 下载多次发生网络连接中断，最后一次约在 45.1 / 45.4 MB 时失败；GitHub API 替代入口返回 HTTP 403。没有改用未经核验的镜像或改写正式依赖。
 2. 因此 `Tools/verify-stage0.sh` 在 OpenSSL 获取阶段失败，尚未验证正式扩展包的构建、Swift 测试和 iOS 构建。不能将系统 OpenSSL 的补充结果算作通过。
-3. Swift 6.1 实际编译、iOS 16 模拟器运行与真机验证尚未执行。CI 已配置 Xcode 16.4 / 最新稳定 Xcode，但未在远端触发或声称通过。
+3. Swift 6.1.3 官方工具链已下载并通过 Apple 开发者签名和公证验证，仅解包在工作区。已实际尝试编译：本机 Xcode 27 的 SDK 头文件与 Swift 6.1 不兼容，报错 `-target-arch-variant` 和 `_c_standard_library_obsolete`；这不是最低工具链验收通过。需要配套旧 SDK / Xcode 16.4。iOS 16 模拟器运行与真机验证仍未执行。CI 未在远端触发或声称通过。
 4. 全部业务 API 尚未实现。阶段 0 通过后才进入阶段 1。
 
 网络恢复后的正式门禁：
@@ -44,3 +44,14 @@ bash Tools/verify-stage0.sh
 ```
 
 Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有随机性，重新导出后须审阅差异，不在正常验证中重写 fixtures。
+
+## 后续复核与门禁修正
+
+- 官方工具链安装包在受限沙盒中最初显示签名无效；允许访问系统信任服务后，pkgutil 确认受信任开发者签名、时间戳和 Apple 公证。未执行未验证的工具链。来源及哈希记录在 `swift61-validation.json`。
+- OpenSSL 再次尝试断点恢复、IPv4/TLS 1.2、使用系统可信根的 Python 分段下载，以及 GitHub 官方兼容 CDN；随后只读发现现有 Clash 配置并仅为下载复用其 HTTP 代理，仍在 TLS 握手阶段 EOF/超时。未关闭 TLS 验证，未改用第三方镜像，也未修改依赖版本。
+- Go 反向验签现在强制覆盖 base=5 / extra=7 个向量，并逐项核对规范 fixture 的名称、方案、曲线、公钥和消息；缺项、重复、替换来源、坏签名不能通过。
+- Go 门禁测试 12 个场景通过；原 5 项 Swift 测试、Go 对 5 组 Swift 签名的验证，以及系统 OpenSSL 的 7 组补充双向验证再次通过。
+- 新增清单门禁，实际解析三个 Package，检查 Swift 6 / tools 6.1 / iOS 16、精确依赖来源与版本、所有锁定 revision、扩展包依赖方向。真实清单通过；语言、平台、工具链、浮动依赖、锁定 revision 和重复 pin 的 6 种篡改被拒绝。
+- `verify-stage0.sh` 会执行上述门禁，并支持 `ONT_SWIFT=/absolute/path/to/swift` 选择配套工具链。它仍要求正式 OpenSSL 包验证，不能通过开关跳过。
+
+按用户最新要求，后续使用当前 Xcode 自带 Swift 6.4，不再把安装旧 Xcode/SDK 作为阶段 0 的前置条件。包声明保留 Swift tools 6.1 / Swift 6 / iOS 16；Swift 6.1 实际运行结果仍如实记录为未通过环境验证。阶段 0 剩余阻塞是正式 OpenSSL 归档与对应包的构建/互通验证，未通过前不进入阶段 1。

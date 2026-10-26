@@ -56,20 +56,18 @@ func fromHex(value string) []byte { return must(hex.DecodeString(value)) }
 func main() {
 	output := flag.String("output", "Tests/OntMigrationTests/Fixtures/compatibility.json", "fixture output")
 	verify := flag.String("verify-swift", "", "verify Swift-generated signature records")
+	group := flag.String("verify-group", "", "required signature group: base or extra")
+	reference := flag.String("reference", "../../Tests/OntMigrationTests/Fixtures/compatibility.json", "canonical fixture")
 	flag.Parse()
 	if *verify != "" {
 		var records []cryptoVector
 		must(0, json.Unmarshal(must(os.ReadFile(*verify)), &records))
-		if len(records) == 0 {
-			panic("empty Swift signature records")
+		var canonical fixture
+		must(0, json.Unmarshal(must(os.ReadFile(*reference)), &canonical))
+		if canonical.GoSDKRevision != revision {
+			panic("reference revision differs from baseline")
 		}
-		for _, record := range records {
-			public := must(keypair.DeserializePublicKey(fromHex(record.PublicKeyHex)))
-			sig := must(signature.Deserialize(fromHex(record.SignatureHex)))
-			if !signature.Verify(public, fromHex(record.MessageHex), sig) {
-				panic("Swift signature rejected: " + record.Name)
-			}
-		}
+		must(0, verifyRecords(records, canonical.Crypto, *group))
 		fmt.Printf("Go accepted %d Swift signatures\n", len(records))
 		return
 	}
@@ -134,4 +132,68 @@ func main() {
 	must(0, os.MkdirAll(filepath.Dir(*output), 0755))
 	must(0, os.WriteFile(*output, append(encoded, '\n'), 0644))
 	fmt.Printf("Exported %d signature vectors, %d HD vectors and an offline transfer\n", len(result.Crypto), len(result.HD))
+}
+
+// verifyRecords binds successful cryptography to the complete expected test set.
+func verifyRecords(records, reference []cryptoVector, group string) error {
+	if group != "base" && group != "extra" {
+		return fmt.Errorf("verify-group must be base or extra")
+	}
+	expected := make(map[string]cryptoVector)
+	for _, vector := range reference {
+		base := (vector.Scheme == 1 && (vector.Curve == "P-256" || vector.Curve == "secp256k1")) ||
+			(vector.Scheme == 2 && vector.Curve == "P-384") ||
+			(vector.Scheme == 3 && vector.Curve == "P-521") ||
+			(vector.Scheme == 10 && vector.Curve == "ed25519")
+		if (group == "base") == base {
+			expected[vector.Name] = vector
+		}
+	}
+	required := 5
+	if group == "extra" {
+		required = 7
+	}
+	if len(expected) != required || len(records) != required {
+		return fmt.Errorf("%s requires exactly %d vectors", group, required)
+	}
+	seen := make(map[string]bool)
+	for _, record := range records {
+		original, ok := expected[record.Name]
+		if !ok || seen[record.Name] {
+			return fmt.Errorf("unexpected or duplicate vector: %s", record.Name)
+		}
+		seen[record.Name] = true
+		if record.Scheme != original.Scheme || record.Curve != original.Curve ||
+			record.PublicKeyHex != original.PublicKeyHex || record.RawPublicKeyHex != original.RawPublicKeyHex ||
+			record.MessageHex != original.MessageHex {
+			return fmt.Errorf("vector provenance mismatch: %s", record.Name)
+		}
+		publicBytes, err := hex.DecodeString(record.PublicKeyHex)
+		if err != nil {
+			return fmt.Errorf("invalid public key hex: %w", err)
+		}
+		public, err := keypair.DeserializePublicKey(publicBytes)
+		if err != nil {
+			return err
+		}
+		signatureBytes, err := hex.DecodeString(record.SignatureHex)
+		if err != nil {
+			return fmt.Errorf("invalid signature hex: %w", err)
+		}
+		sig, err := signature.Deserialize(signatureBytes)
+		if err != nil {
+			return err
+		}
+		if byte(sig.Scheme) != record.Scheme {
+			return fmt.Errorf("signature scheme mismatch: %s", record.Name)
+		}
+		message, err := hex.DecodeString(record.MessageHex)
+		if err != nil {
+			return err
+		}
+		if !signature.Verify(public, message, sig) {
+			return fmt.Errorf("Swift signature rejected: %s", record.Name)
+		}
+	}
+	return nil
 }

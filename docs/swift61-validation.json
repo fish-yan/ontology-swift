@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "source": "https://download.swift.org/swift-6.1.3-release/xcode/swift-6.1.3-RELEASE/swift-6.1.3-RELEASE-osx.pkg",
+  "releaseListing": "https://www.swift.org/install/macos/",
+  "sha256": "f8999f27a651923baaba57ce2c89b625c4412f6945cd097a0133b61e562f5103",
+  "size": 1530372506,
+  "installerSignature": "Developer ID Installer: Swift Open Source (V9AUD2URP3)",
+  "notarization": "trusted by Apple notary service",
+  "compiler": "Apple Swift version 6.1.3 (swift-6.1.3-RELEASE)",
+  "execution": "toolchain extracted inside ignored workspace .tools; system Xcode unchanged",
+  "hostSDK": "Xcode 27.1 / MacOSX27.0.sdk",
+  "result": "blocked by incompatible host SDK headers; minimum compiler acceptance NOT passed",
+  "diagnostics": [
+    "unknown argument: -target-arch-variant",
+    "module _c_standard_library_obsolete requires feature found_incompatible_headers__check_search_paths"
+  ],
+  "userDecision": "Use the current Xcode bundled Swift toolchain for subsequent builds; do not require installation of an older Xcode/SDK",
+  "acceptanceCompiler": "Xcode 27.1 / Swift 6.4"
+}
