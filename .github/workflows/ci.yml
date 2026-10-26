@@ -42,6 +42,8 @@ jobs:
         env:
           ONT_IDENTITY_NATIVE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-identity-native.json
           ONT_IDENTITY_EXTRA_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-identity-extra.json
+          ONT_WALLET_NATIVE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-wallet-native.json
+          ONT_WALLET_EXTRA_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-wallet-extra.json
         run: bash Tools/verify-stage2.sh
       - name: Wallet foundation checks (stage 3 in progress)
         working-directory: ont-sdk
@@ -49,6 +51,9 @@ jobs:
       - name: Controller and identity exchange verification
         working-directory: ont-sdk
         run: bash Tools/verify-identity.sh --verify-outputs
+      - name: Wallet business and exchange verification (Keychain runtime pending)
+        working-directory: ont-sdk
+        run: bash Tools/verify-wallet.sh --verify-outputs
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -73,3 +78,5 @@ jobs:
             ont-sdk/.tools/swift-identity-id.json
             ont-sdk/.tools/swift-identity-native.json
             ont-sdk/.tools/swift-identity-extra.json
+            ont-sdk/.tools/swift-wallet-native.json
+            ont-sdk/.tools/swift-wallet-extra.json

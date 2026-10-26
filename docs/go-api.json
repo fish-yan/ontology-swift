@@ -6171,7 +6171,9 @@
     "kind": "var",
     "name": "DEFAULT_WALLET_NAME",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument.defaultName / init(name:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6179,7 +6181,9 @@
     "kind": "var",
     "name": "DEFAULT_WALLET_VERSION",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument.defaultVersion / init(version:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6187,7 +6191,9 @@
     "kind": "var",
     "name": "ERR_ACCOUNT_NOT_FOUND",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletError.accountNotFound",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6195,7 +6201,9 @@
     "kind": "var",
     "name": "ERR_IDENTITY_NOT_FOUND",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletError.identityNotFound",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6203,7 +6211,9 @@
     "kind": "var",
     "name": "ERR_CONTROLLER_NOT_FOUND",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletError.controllerNotFound",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6211,7 +6221,9 @@
     "kind": "type",
     "name": "Wallet",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet actor / WalletRepository",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6219,7 +6231,9 @@
     "kind": "function",
     "name": "NewWallet",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument.init + WalletRepository.create(walletID:document:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6227,7 +6241,9 @@
     "kind": "function",
     "name": "OpenWallet",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletRepository.importWallet(walletID:json:passwords:limits:) / open(walletID:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6235,7 +6251,9 @@
     "kind": "function",
     "name": "Wallet.NewAccount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.newAccount(password:descriptor:scheme:label:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6243,7 +6261,9 @@
     "kind": "function",
     "name": "Wallet.NewDefaultSettingAccount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.newAccount(password:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6251,7 +6271,9 @@
     "kind": "function",
     "name": "Wallet.NewAccountFromWIF",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.newAccount(wif:password:label:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6259,7 +6281,9 @@
     "kind": "function",
     "name": "Wallet.AddAccountData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.addAccount(_:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6267,7 +6291,9 @@
     "kind": "function",
     "name": "Wallet.DeleteAccount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.removeAccount(address:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6275,7 +6301,9 @@
     "kind": "function",
     "name": "Wallet.SetDefaultAccount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.setDefaultAccount(address:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6283,7 +6311,9 @@
     "kind": "function",
     "name": "Wallet.GetDefaultAccount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.defaultAccount(password:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6291,7 +6321,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountByAddress",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.account(address:password:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6299,7 +6331,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountByLabel",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.account(label:password:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6307,7 +6341,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountByIndex",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.account(goIndex:password:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6315,7 +6351,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountCount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().accounts.count",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6323,7 +6361,9 @@
     "kind": "function",
     "name": "Wallet.GetDefaultAccountData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().defaultAccount",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6331,7 +6371,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountDataByAddress",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().account(address:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6339,7 +6381,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountDataByLabel",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().account(label:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6347,7 +6391,9 @@
     "kind": "function",
     "name": "Wallet.GetAccountDataByIndex",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().account(goIndex:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6355,7 +6401,9 @@
     "kind": "function",
     "name": "Wallet.SetLabel",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.updateAccount(address:label:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6363,7 +6411,9 @@
     "kind": "function",
     "name": "Wallet.SetSigScheme",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.updateAccount(address:scheme:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6371,7 +6421,9 @@
     "kind": "function",
     "name": "Wallet.ChangeAccountPassword",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.changeAccountPassword(address:oldPassword:newPassword:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6379,7 +6431,9 @@
     "kind": "function",
     "name": "Wallet.ImportAccounts",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.importAccounts(_:passwords:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6387,7 +6441,9 @@
     "kind": "function",
     "name": "Wallet.ExportAccounts",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.exportAccounts(addresses:passwords:parameters:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6395,7 +6451,9 @@
     "kind": "function",
     "name": "Wallet.NewIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.newIdentity(password:descriptor:scheme:limits:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6403,7 +6461,9 @@
     "kind": "function",
     "name": "Wallet.NewDefaultSettingIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.newIdentity(password:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6411,7 +6471,9 @@
     "kind": "function",
     "name": "Wallet.GetDefaultIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().defaultIdentity",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6419,7 +6481,9 @@
     "kind": "function",
     "name": "Wallet.SetDefaultIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.setDefaultIdentity(id:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6427,7 +6491,9 @@
     "kind": "function",
     "name": "Wallet.AddIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.addIdentity(_:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6435,7 +6501,9 @@
     "kind": "function",
     "name": "Wallet.DeleteIdentity",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.removeIdentity(id:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6443,7 +6511,9 @@
     "kind": "function",
     "name": "Wallet.GetIdentityById",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().identity(id:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6451,7 +6521,9 @@
     "kind": "function",
     "name": "Wallet.GetIdentityByLabel",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().identity(label:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6459,7 +6531,9 @@
     "kind": "function",
     "name": "Wallet.GetIdentityByIndex",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().identity(goIndex:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6467,7 +6541,9 @@
     "kind": "function",
     "name": "Wallet.SetIdentityLabel",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.updateIdentity(id:label:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6475,7 +6551,9 @@
     "kind": "function",
     "name": "Wallet.GetIdentityCount",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Wallet.snapshot().identities.count",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6483,7 +6561,9 @@
     "kind": "function",
     "name": "Wallet.Save",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletRepository.create + automatic atomic snapshot commit after every Wallet mutation (Keychain, no file)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6491,7 +6571,9 @@
     "kind": "type",
     "name": "WalletData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6499,7 +6581,9 @@
     "kind": "function",
     "name": "NewWalletData",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument.init(name:version:parameters:context:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6507,7 +6591,9 @@
     "kind": "function",
     "name": "WalletData.Clone",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument value semantics",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6515,7 +6601,9 @@
     "kind": "function",
     "name": "WalletData.Save",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument.encoded() / Wallet.exportJSON() (caller-controlled encrypted export)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6523,7 +6611,9 @@
     "kind": "function",
     "name": "WalletData.Load",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WalletDocument.init(json:context:)",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wallet.go",
@@ -6531,7 +6621,9 @@
     "kind": "function",
     "name": "ScryptEqual",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ScryptParameters.==",
+    "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
   },
   {
     "file": "wasmvm_contract.go",

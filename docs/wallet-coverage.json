@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 3,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "in progress; Controller/Identity and storage foundations implemented; full wallet lifecycle and platform acceptance pending",
+  "status": "81 of 82 stage 3 declarations mapped; IsFileExist platform helper, entitled Keychain runtime and complete phase acceptance pending",
   "implementedSDKAPIs": [
     {
       "file": "identity.go",
@@ -213,6 +213,282 @@
       "name": "IdentityData",
       "swift": "Identity",
       "test": "nativeControllersAndIdentitiesMatchGo; extraControllersAndIdentitiesMatchGo; identityEditsKeepExtensionsAndRejectDuplicates; controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields; identityControllerFactoryInheritsScryptParameters"
+    },
+    {
+      "file": "wallet.go",
+      "name": "DEFAULT_WALLET_NAME",
+      "swift": "WalletDocument.defaultName / init(name:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "DEFAULT_WALLET_VERSION",
+      "swift": "WalletDocument.defaultVersion / init(version:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "ERR_ACCOUNT_NOT_FOUND",
+      "swift": "WalletError.accountNotFound",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "ERR_IDENTITY_NOT_FOUND",
+      "swift": "WalletError.identityNotFound",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "ERR_CONTROLLER_NOT_FOUND",
+      "swift": "WalletError.controllerNotFound",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet",
+      "swift": "Wallet actor / WalletRepository",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "NewWallet",
+      "swift": "WalletDocument.init + WalletRepository.create(walletID:document:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "OpenWallet",
+      "swift": "WalletRepository.importWallet(walletID:json:passwords:limits:) / open(walletID:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.NewAccount",
+      "swift": "Wallet.newAccount(password:descriptor:scheme:label:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.NewDefaultSettingAccount",
+      "swift": "Wallet.newAccount(password:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.NewAccountFromWIF",
+      "swift": "Wallet.newAccount(wif:password:label:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.AddAccountData",
+      "swift": "Wallet.addAccount(_:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.DeleteAccount",
+      "swift": "Wallet.removeAccount(address:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.SetDefaultAccount",
+      "swift": "Wallet.setDefaultAccount(address:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetDefaultAccount",
+      "swift": "Wallet.defaultAccount(password:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountByAddress",
+      "swift": "Wallet.account(address:password:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountByLabel",
+      "swift": "Wallet.account(label:password:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountByIndex",
+      "swift": "Wallet.account(goIndex:password:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountCount",
+      "swift": "Wallet.snapshot().accounts.count",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetDefaultAccountData",
+      "swift": "Wallet.snapshot().defaultAccount",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountDataByAddress",
+      "swift": "Wallet.snapshot().account(address:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountDataByLabel",
+      "swift": "Wallet.snapshot().account(label:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetAccountDataByIndex",
+      "swift": "Wallet.snapshot().account(goIndex:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.SetLabel",
+      "swift": "Wallet.updateAccount(address:label:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.SetSigScheme",
+      "swift": "Wallet.updateAccount(address:scheme:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.ChangeAccountPassword",
+      "swift": "Wallet.changeAccountPassword(address:oldPassword:newPassword:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.ImportAccounts",
+      "swift": "Wallet.importAccounts(_:passwords:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.ExportAccounts",
+      "swift": "Wallet.exportAccounts(addresses:passwords:parameters:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.NewIdentity",
+      "swift": "Wallet.newIdentity(password:descriptor:scheme:limits:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.NewDefaultSettingIdentity",
+      "swift": "Wallet.newIdentity(password:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetDefaultIdentity",
+      "swift": "Wallet.snapshot().defaultIdentity",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.SetDefaultIdentity",
+      "swift": "Wallet.setDefaultIdentity(id:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.AddIdentity",
+      "swift": "Wallet.addIdentity(_:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.DeleteIdentity",
+      "swift": "Wallet.removeIdentity(id:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetIdentityById",
+      "swift": "Wallet.snapshot().identity(id:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetIdentityByLabel",
+      "swift": "Wallet.snapshot().identity(label:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetIdentityByIndex",
+      "swift": "Wallet.snapshot().identity(goIndex:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.SetIdentityLabel",
+      "swift": "Wallet.updateIdentity(id:label:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.GetIdentityCount",
+      "swift": "Wallet.snapshot().identities.count",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "Wallet.Save",
+      "swift": "WalletRepository.create + automatic atomic snapshot commit after every Wallet mutation (Keychain, no file)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "WalletData",
+      "swift": "WalletDocument",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "NewWalletData",
+      "swift": "WalletDocument.init(name:version:parameters:context:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "WalletData.Clone",
+      "swift": "WalletDocument value semantics",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "WalletData.Save",
+      "swift": "WalletDocument.encoded() / Wallet.exportJSON() (caller-controlled encrypted export)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "WalletData.Load",
+      "swift": "WalletDocument.init(json:context:)",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "wallet.go",
+      "name": "ScryptEqual",
+      "swift": "ScryptParameters.==",
+      "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
     }
   ]
 }

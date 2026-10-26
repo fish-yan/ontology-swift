@@ -14,6 +14,8 @@ public enum WalletStorageError: Error, Equatable, Sendable {
 
 /// Stores one complete serialized snapshot per stable wallet ID. Creation and
 /// replacement are distinct to avoid an import silently overwriting a wallet.
+/// Implementations must atomically replace a snapshot: throwing must preserve
+/// the previous bytes. Once committed, return success even after cancellation.
 public protocol WalletStorage: Sendable {
     func load(walletID: String) async throws -> Data?
     func create(walletID: String, snapshot: Data) async throws

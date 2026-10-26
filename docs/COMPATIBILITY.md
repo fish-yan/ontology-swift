@@ -123,3 +123,11 @@ CreateID 使用 RIPEMD160(nonce) 直接作为 20 字节标识，版本 0x41，�
 ## Controller / Identity（阶段 3）
 
 Swift 保留 Go IdentityData 的 Extra 和 IsDefault，修复 Go 恢复/导出时遗漏字段的问题；新增控制者继承身份的自定义 scrypt，修复 Go NewController 总是使用默认参数导致 AddControllerData 参数不匹配。空 ID、含糊字段别名、同一点的重复规范公钥、元数据与实际密钥不符均明确拒绝。Go 的索引从 1 开始，兼容入口明确命名为 goIndex；Swift at 索引从 0 开始。ControllerData 的未知字段不会被当作 AccountData 的 label / lock 等元数据解释，保留可往返的控制者专有扩展。
+
+## 完整钱包业务（阶段 3）
+
+自动持久化替代 Go 手动 Save，文件路径换为 stable wallet ID + 可配置 Keychain service。导出只返回加密 Data，不写磁盘；WalletDocument 仍可单独构造/解析未持久化数据。Go 全局可变默认名称/版本换为不可变默认值和逐实例初始化参数。
+
+修复 Go SetLabel / SetIdentityLabel 留下旧标签索引、AddIdentity 未校验唯一性及更新标签索引、SetSigScheme 判断反向、导入无 flags 后可删除实际默认账户、批量导入/导出新 AccountData 未关联 scrypt、导入标签判断反向及部分提交等遗漏。Swift 保留重复账户地址不新增语义，拒绝重复身份，所有非空标签唯一；批量变更先全部校验再提交。Go OpenWallet 未拒绝重复地址/身份映射覆盖及 null 条目，Swift 提前拒绝，避免后续不可确定的查询和崩溃。
+
+同一 service 使用一个 WalletRepository，统一管理各钱包 actor。原子快照提交和 revision 只覆盖该所有者内的会话；没有跨独立仓库或跨进程 CAS 保证。带密码的导入解密验证全部账户和控制者；不带密码只保证格式/元数据合法，不宣称密文认证。

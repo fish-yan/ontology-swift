@@ -256,3 +256,11 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - `Tools/verify-identity.sh` 完整门禁退出码 0。主包报告 66 项（65 项实际通过、1 项真实 Keychain 默认跳过），扩展包 13 项通过；两个当前 Xcode generic iOS Simulator 目标构建通过。自有 Swift 格式和并发编译通过，仅保留既有 BigInt manifest 的上游 watchOS 弃用诊断。最后类型化初始化新增后另做定向回归。
 - 累计 207 / 770 声明映射。6 个 DDO / 密钥状态声明根据 native_contract.go 的实际引用归到阶段 6，仍为 pending，总范围不变；未用移除接口制造完成。CI 在现有两套完整回归后检查身份输出，避免重复高开销派生；远端尚未执行。
 - 证据为 `.tools/stage3-identity-gate.log` 与 `.tools/stage3-identity-final-targeted.log`。真实 Keychain 仍受已记录宿主 entitlement 限制；钱包 actor、完整文档、Go 钱包往返和阶段 3 全量验收未完成，后续 4–9 范围不变。
+
+## 阶段 3：完整钱包业务与 actor 事务（2026-10-27，平台验收 pending）
+
+- 实现完整 WalletDocument、Wallet actor 和 WalletRepository：字段/默认/标签/重复校验、账户和身份工厂/查询/编辑/删除、WIF、改密、密码可选的完整导入、批量导入与加密导出。单一仓库管理唯一会话，变更在 await 期间排队；提交成功后更新内存，写入失败保留旧快照，取消按实际提交结果处理。
+- 50 个并发变更全部保留 revision，覆盖写入失败、错误密码、取消、批量原子性、导入前完整解密、旧会话失效及字段保留。没有密码/私钥缓存；不把内存故障注入存储当作真实 Keychain 验证。
+- `Tools/verify-wallet.sh` 退出码 0：主包报告 75 项（74 项实际通过、1 项真实 Keychain 默认跳过），扩展包 14 项通过。真实 Go OpenWallet 接受 19 个实际 Swift 完整钱包与账户签名，分别验证账户与控制者的私钥恢复；未知 9007199254740993 边界用 UseNumber 完整比较。两个当前 Xcode iOS Simulator 目标编译通过。
+- 累计 253 / 770 声明有映射，阶段 3 共 82 个声明，81 个业务声明有映射；utils.IsFileExist 的平台替代仍 pending。阶段 3 仍未验收：Keychain entitled 运行与完整阶段审计未完成；最低工具链/运行时、真机、远端 CI 和网络结果未新增。下一步构建并运行真正的 Keychain 测试宿主。
+- 证据 `.tools/stage3-wallet-tests.log`、`.tools/stage3-wallet-extra-tests.log`、`.tools/stage3-wallet-gate.log`。Go 对照源码未修改；CI 仅新增钱包输出复核，未声称远端运行成功。

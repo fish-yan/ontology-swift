@@ -9,6 +9,17 @@ public enum WalletError: Error, Equatable, Sendable {
     case controllerNotFound
     case indexOutOfRange
     case scryptMismatch
+    case duplicateAccount
+    case duplicateAccountLabel
+    case duplicateIdentity
+    case duplicateIdentityLabel
+    case multipleDefaultAccounts
+    case multipleDefaultIdentities
+    case accountNotFound
+    case identityNotFound
+    case cannotDeleteDefault
+    case walletClosed
+    case passwordCountMismatch
 }
 
 /// Go JSON field folding, rejecting ambiguous aliases rather than depending on
