@@ -8,7 +8,7 @@
 | [CryptoSwift](https://github.com/krzyzanowskim/CryptoSwift) | 1.10.0 | SHA224、SHA3、Keccak、scrypt/PBKDF2 原语 |
 | [swift-secp256k1](https://github.com/21-DOT-DEV/swift-secp256k1) | 0.23.2 | secp256k1 与 Ethereum；生产桥接使用同一版本公开 `libsecp256k1` product |
 | CryptoKit | 系统框架 | P256/P384/P521、Ed25519 和 SHA2；最低系统保持 iOS 16 |
-| [OpenSSL-Package](https://github.com/krzyzanowskim/OpenSSL-Package) | 3.6.5000 | 可选 `OntCryptoExtra`，P224/SM2、SM3 和摘要互验 |
+| [OpenSSL-Package](https://github.com/krzyzanowskim/OpenSSL-Package) | 3.6.5000 | 可选 `OntCryptoExtra`，P224/SM2、SM3、摘要互验及 P256 公开 HD 点运算 |
 | [Bitcoin Core](https://github.com/bitcoin/bitcoin/tree/v28.0/src/crypto) | v28.0，`110183746150428e6385880c79f8c5733b1361ba` | 主包 RIPEMD160 的最小源码子集 |
 | [go-bip39 英语词表](https://github.com/tyler-smith/go-bip39/tree/dbb3b84ba2ef) | SDK 锁定的 `v1.0.1-0.20181017060643-dbb3b84ba2ef` | 仅提取英语词表数据及 MIT 许可证；不移植 Go 加密实现 |
 

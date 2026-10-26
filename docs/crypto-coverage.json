@@ -185,7 +185,8 @@
     "Single-key, contract, multisignature and bookkeeper addresses; exact Go algorithm/curve/X/Y public key ordering",
     "Source-pinned English BIP39 entropy/checksum/seed and P256 Nist256p1 HD private derivation; Go-compatible extended private/public serialization",
     "Go ProtectedKey JSON, scrypt/AES-GCM encryption/decryption and reencryption, legacy CTR import with address validation",
-    "Software Account async signer and AccountData with authenticated key/public/address binding, copy-on-write metadata updates and Go factory/helper semantics"
+    "Software Account async signer and AccountData with authenticated key/public/address binding, copy-on-write metadata updates and Go factory/helper semantics",
+    "P256 public HD derivation through optional mature OpenSSL point arithmetic; Go public-decompression bug corrected against private CKD/neutering"
   ],
   "evidence": {
     "fixture": "Tests/OntMigrationTests/Fixtures/cryptography.json",
@@ -209,12 +210,13 @@
     "accountFixture": "Tests/OntMigrationTests/Fixtures/accounts.json",
     "encryptedAccounts": 19,
     "accountFactorySchemes": 11,
-    "accountHelperCases": 179
+    "accountHelperCases": 179,
+    "publicHDRecords": 24,
+    "publicHDFixture": "Tests/OntMigrationTests/Fixtures/hd-public.json"
   },
   "remaining": [
     "Stage 2 full acceptance; minimum compiler/runtime/device release checks",
     "BIP44 coin constant catalog mappings; full stage 2 coverage audit",
-    "Public HD node child derivation and verification",
     "Remaining utils key/signature helper mappings and final stage 2 audit"
   ]
 }

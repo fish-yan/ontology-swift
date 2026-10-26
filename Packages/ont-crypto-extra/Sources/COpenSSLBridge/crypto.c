@@ -10,6 +10,29 @@
 static int curve_nid(int curve) { return curve == 1 ? NID_secp224r1 : curve == 20 ? NID_sm2 : NID_undef; }
 static size_t scalar_size(int curve) { return curve == 1 ? 28 : curve == 20 ? 32 : 0; }
 
+int ont_extra_p256_tweak(const uint8_t public33[33], const uint8_t tweak32[32], uint8_t output33[33]) {
+    if (!public33 || !tweak32 || !output33 || (public33[0] != 2 && public33[0] != 3)) return 0;
+    int result = -1;
+    EC_GROUP *group = EC_GROUP_new_by_curve_name(NID_X9_62_prime256v1);
+    BN_CTX *context = BN_CTX_new();
+    BIGNUM *tweak = BN_bin2bn(tweak32, 32, NULL);
+    EC_POINT *parent = group ? EC_POINT_new(group) : NULL;
+    EC_POINT *delta = group ? EC_POINT_new(group) : NULL;
+    EC_POINT *child = group ? EC_POINT_new(group) : NULL;
+    if (!group || !context || !tweak || !parent || !delta || !child) goto cleanup;
+    if (EC_POINT_oct2point(group, parent, public33, 33, context) != 1
+        || EC_POINT_is_on_curve(group, parent, context) != 1) { result = 0; goto cleanup; }
+    // OpenSSL performs scalar reduction and all curve arithmetic, including
+    // zero/N tweaks; infinity as a final result is not a valid child key.
+    if (EC_POINT_mul(group, delta, tweak, NULL, NULL, context) != 1
+        || EC_POINT_add(group, child, parent, delta, context) != 1) goto cleanup;
+    if (EC_POINT_is_at_infinity(group, child)) { result = 0; goto cleanup; }
+    result = EC_POINT_point2oct(group, child, POINT_CONVERSION_COMPRESSED, output33, 33, context) == 33 ? 1 : -1;
+cleanup:
+    EC_POINT_free(child); EC_POINT_free(delta); EC_POINT_free(parent);
+    BN_clear_free(tweak); BN_CTX_free(context); EC_GROUP_free(group); return result;
+}
+
 // OpenSSL 3's EC key manager rejects NID_sm2, while Go permits ECDSA on
 // this curve. Use OpenSSL's maintained compatibility API for this combination
 // only; do not implement ECDSA or change the curve/domain parameters ourselves.

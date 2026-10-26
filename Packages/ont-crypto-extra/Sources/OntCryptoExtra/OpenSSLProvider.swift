@@ -4,8 +4,18 @@ import OntCrypto
 
 /// Explicit extension primitives. Native NIST/secp256k1 operations retain their
 /// built-in provider; this provider owns no persistent C handles or mutable state.
-public struct OpenSSLProvider: CryptoProvider {
+public struct OpenSSLProvider: P256PublicKeyTweakProvider {
     public init() {}
+
+    public func addingP256Tweak(_ tweak: Data, to publicKey: Data) throws -> Data {
+        guard tweak.count == 32 else { throw CryptoError.invalidDerivedKey }
+        let normalized = try PublicKey(rawRepresentation: publicKey, descriptor: .p256).rawRepresentation
+        var output = [UInt8](repeating: 0, count: 33)
+        let result = ont_extra_p256_tweak(Array(normalized), Array(tweak), &output)
+        guard result >= 0 else { throw CryptoError.backendFailure }
+        guard result == 1 else { throw CryptoError.invalidDerivedKey }
+        return Data(output)
+    }
 
     public func supports(key: KeyDescriptor, scheme: SignatureScheme?) -> Bool {
         guard key.algorithm == .ecdsa || key.algorithm == .sm2,

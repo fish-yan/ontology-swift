@@ -29,6 +29,12 @@ extension CryptoProvider {
     }
 }
 
+/// Optional mature-backend operation needed by P256 public HD derivation.
+/// CryptoKit retains ordinary P256 key and signature operations.
+public protocol P256PublicKeyTweakProvider: CryptoProvider {
+    func addingP256Tweak(_ tweak: Data, to publicKey: Data) throws -> Data
+}
+
 /// Built-in ECDSA/Ed25519 operations take priority. Unsupported schemes can use
 /// explicit extensions; no mutable global provider registry is used.
 public struct CryptoContext: Sendable {
@@ -36,6 +42,13 @@ public struct CryptoContext: Sendable {
 
     public init(additionalProviders: [any CryptoProvider] = []) {
         providers = [SystemCryptoProvider()] + additionalProviders
+    }
+
+    func addingP256Tweak(_ tweak: Data, to publicKey: Data) throws -> Data {
+        guard let provider = providers.compactMap({ $0 as? any P256PublicKeyTweakProvider }).first else {
+            throw CryptoError.unsupportedOperation
+        }
+        return try provider.addingP256Tweak(tweak, to: publicKey)
     }
 
     public func digest(_ data: Data, algorithm: DigestAlgorithm) throws -> Data {

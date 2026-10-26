@@ -64,6 +64,9 @@ jobs:
       - name: Account and encrypted account interoperability
         working-directory: ont-sdk
         run: bash Tools/verify-accounts.sh
+      - name: P256 public HD interoperability
+        working-directory: ont-sdk
+        run: bash Tools/verify-hd-public.sh
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,3 +86,4 @@ jobs:
             ont-sdk/.tools/generated-accounts.json
             ont-sdk/.tools/account-native-signatures.json
             ont-sdk/.tools/account-extra-signatures.json
+            ont-sdk/.tools/swift-hd-public.json

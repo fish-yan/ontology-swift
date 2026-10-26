@@ -217,3 +217,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 基础阶段全量回归、源码/词表/依赖校验、AST 覆盖对比、原 base/extra Go 反向验签通过。两个包当前 Xcode generic iOS Simulator 构建通过，自有格式及 shell/diff 检查通过。未新增最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 或网络验证结果。
 
 本轮执行账户门禁的全部校验子步骤；最终测试由带账户导出环境变量的 `Tools/verify-stage1.sh` 完整回归承载，随后重新执行 Go 账户/工厂/签名核对。日志 `.tools/stage2-account-regression.log`、`.tools/stage2-account-extra-ios.log` 均退出码 0；`Tools/verify-accounts.sh` 已加入 CI。
+
+## 阶段 2：P256 公开 HD 派生（2026-10-27）
+
+- 新增 `HDPublicKey`、`HDPrivateKey.publicNode(context:)` 和可选 `P256PublicKeyTweakProvider`，支持 xpub 导入/导出、普通 child/path、链码及元数据。主包可独立导入/查看，派生通过明确注入 OpenSSLProvider 完成点运算。P256 普通 key/signature 仍由 CryptoKit 优先处理；没有改变包依赖方向或新增第三方依赖。
+- Go fork 的公开分支仍按 x^3+B 解压 P256，遗漏 -3x，之后可能返回错误或 panic。测试独立保存该错误分支是否匹配正确结果；Swift 使用上游 OpenSSL 点乘/点加，以 Go 私有 CKD 后 PublicKey() 的字节作为正确期待，未实现自有椭圆曲线或复制错误公式。
+- 24 组实际 Swift 公开派生与 Go 私有路径的公钥、链码、父指纹、深度、child index、xpub 完全一致。Go 正常解析 Swift xpub；其原公开分支在全部 24 个案例中都未得到正确私有路径结果。数据来源为既有固定种子，无节点或随机采样依赖。
+- 测试覆盖 root/已 hardened 私有父节点、中间普通路径、最大普通索引、缺少公开后端、hardened 拒绝、depth 255、格式、zero/N/N+1 tweak、结果无穷远及 16 个并发公开派生。zero/N 规则与已接受的私有模派生一致，零子密钥仍报错。
+- 主包 52 项、扩展包 10 项测试通过，基础阶段完整回归、AST 映射及两个包 generic iOS Simulator 构建通过。Go 再次接受最终输出的全部 24 节点。自有格式、shell/diff 检查及 C 桥接 Wall/Wextra/Werror 语法检查通过；单独 C 语法检查使用本机 Homebrew 头文件，正式测试/构建使用锁定 XCFramework。
+- 本轮补充 HD 依赖类型能力，SDK 声明映射维持 76 / 770。阶段 2 尚有 coin 目录、PubKeysEqual / HasAlreadySig 及全量审计，不进入阶段 3。最低 Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 与网络没有新增验收结果。
+
+执行了 `verify-hd-public.sh` 的 fixture/Swift 测试/Go 反向核对子步骤；最终全量回归由带 ONT_HD_PUBLIC_RECORDS 的 `verify-stage1.sh` 承载。日志 `.tools/stage2-hd-public-tests.log`、`.tools/stage2-hd-public-regression.log`、`.tools/stage2-hd-public-extra-ios.log` 均退出码 0；公开 HD 门禁已加入 CI。

@@ -1,0 +1,450 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "derived deterministic P256 public CKD expectations from pinned Go private CKD/neutering; legacy public branch outcome retained separately because expandPublicKey omits P256 -3x",
+  "records": [
+    {
+      "id": "0/0/0",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [],
+      "path": [
+        0
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFeVrrUWDkEFNm54ypeWxxqnEq9jQNfJMjsq319x3MVEBCMxkYmNWKMow82EQ43Siww7wdXS1QMm2jHjPxhWnMaVdMHbBsyw",
+      "xpub": "xpub68DntnQYXj18HiVdTDPmnDoH99DvwSgUBmpPAmy4mpdTFUDVzXXdep3MHa2nMrxdvSukZhBewxvYUf94R5WjDZwAe4rx6S8t6e4xMwthDm2",
+      "publicHex": "02ea22dcffda6bfa50c937d1c0bc3cc1252491a6aae187d6b7b7ad948ce5296e5c",
+      "chainCodeHex": "a4c0f910727e3576798094dc7bf1e30bfba7a35f36df2cf147b5d0c0f00c1541",
+      "fingerprintHex": "2d422eb4",
+      "depth": 1,
+      "childIndex": 0,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/0/1",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [],
+      "path": [
+        1
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFeVrrUWDkEFNm54ypeWxxqnEq9jQNfJMjsq319x3MVEBCMxkYmNWKMow82EQ43Siww7wdXS1QMm2jHjPxhWnMaVdMHbBsyw",
+      "xpub": "xpub68DntnQYXj18M7R4CJrMxi7btYUpEwdEC1tX79aKMWg47y8KEXbqFNbP9wBxNkNuJ9ABvTPekkMbxG7uDzxGZL6rczfi91FVW5ZpouMN5p6",
+      "publicHex": "03ce215519398f50d50783c63b39c8889c93100f06d444655245d4751e7f7abab5",
+      "chainCodeHex": "f9c5bebebdb5a1039f33ac0d2262413aa0c51a344b5d2a437e4c3bc524d34faa",
+      "fingerprintHex": "2d422eb4",
+      "depth": 1,
+      "childIndex": 1,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/0/2",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [],
+      "path": [
+        2147483647
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFeVrrUWDkEFNm54ypeWxxqnEq9jQNfJMjsq319x3MVEBCMxkYmNWKMow82EQ43Siww7wdXS1QMm2jHjPxhWnMaVdMHbBsyw",
+      "xpub": "xpub68DntnQgsPY6RY7o37Yvu4sVcE7Le4QxpDaCVe1VMfBg5U9wruWe6SoD71FyzyvHd2RJCW1ySNeycgSmfYKnxDZhYxsrdT8vv6WoaemCAdS",
+      "publicHex": "0370655088f557b13c3ac5dc71900526ff3b2ff3e1361027519e83030d320c23f0",
+      "chainCodeHex": "adb1342ff7ccf892ae6942ef3c6c148354293f1b0802a5fd1320f6a993729867",
+      "fingerprintHex": "2d422eb4",
+      "depth": 1,
+      "childIndex": 2147483647,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/0/3",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [],
+      "path": [
+        1,
+        2,
+        1000
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFeVrrUWDkEFNm54ypeWxxqnEq9jQNfJMjsq319x3MVEBCMxkYmNWKMow82EQ43Siww7wdXS1QMm2jHjPxhWnMaVdMHbBsyw",
+      "xpub": "xpub6CeBFb8bo5ZuvVWk3Coi6uZxhRr9NLG88KkH7jRVc2Uxm7PwM2FTgVpVHfKKZgpm7LZtfSwvJ2Shifr1B2RnNUXKGNSCDJSeNBctodkskrt",
+      "publicHex": "03fbfe1d76b8c2f0f1a840c3a8b3f97065780b161b256b1279e6068f92e7fcc6b4",
+      "chainCodeHex": "adc34a0022e2dd290cf3e877d9a8761740c12a37544425ed201e12ba2e976ff0",
+      "fingerprintHex": "86a9ffa1",
+      "depth": 3,
+      "childIndex": 1000,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/1/0",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        0
+      ],
+      "parentXpub": "xpub6CvwEgtvecfMEsj3AiLBKTr6f5t5tva9cJ7VGy7FwUTyTbUXBN7XDwi6xYCXVzydF2q8GCP9FuFcJZmghXCL369V3yiuzbQNTbNGamEqw4d",
+      "xpub": "xpub6E1r8tsTeQVzhc561AGygnrDVQFmcvDTsquuyCktfbPZ537BQMcjjVraPNsczjh52Wzm8sGQiEtZGMxhVkDWrVkMxgy35aZgPqwspCAmHqD",
+      "publicHex": "03b12a5dbaee47ed9d213c3abeb9d74abd9f1f30ca0d7957a93641fa824f1a5b99",
+      "chainCodeHex": "1de89affbf20b883e8532a5d3005adff744df3c64317f8ac148efcb205f22b80",
+      "fingerprintHex": "418c3081",
+      "depth": 4,
+      "childIndex": 0,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/1/1",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        1
+      ],
+      "parentXpub": "xpub6CvwEgtvecfMEsj3AiLBKTr6f5t5tva9cJ7VGy7FwUTyTbUXBN7XDwi6xYCXVzydF2q8GCP9FuFcJZmghXCL369V3yiuzbQNTbNGamEqw4d",
+      "xpub": "xpub6E1r8tsTeQVzkk2QByj3rfgkGqzYCsWTe41RNFH5SZjxPDNh9UPbotnh1CBofBuF4fcsjLdNmtfpMArnZ9N3rYpz5bEfA3iHWS5vpH4Tc6T",
+      "publicHex": "02e722df0f6adaec8576262d3b5acd505a2e1a2afb9cd24b2d7c693cb56a644343",
+      "chainCodeHex": "5901df45ee4bd2229c23504f4949f186cf34867d7ceb634a36d61bf86114a5e7",
+      "fingerprintHex": "418c3081",
+      "depth": 4,
+      "childIndex": 1,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/1/2",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        2147483647
+      ],
+      "parentXpub": "xpub6CvwEgtvecfMEsj3AiLBKTr6f5t5tva9cJ7VGy7FwUTyTbUXBN7XDwi6xYCXVzydF2q8GCP9FuFcJZmghXCL369V3yiuzbQNTbNGamEqw4d",
+      "xpub": "xpub6E1r8tsbz52xrL7ztJaaCJ7yTwMLi42gj7urmvZZnFZUzZCcDN9svBc8TX1DBvyXxe1tWmTMh2nH8wq49VE1Dy51AD3wBpaQXjQFofWqaWD",
+      "publicHex": "03ffd3574ca70f95435ed49f0ee251793e58375df1f49ce2f3869b9bdb3778c352",
+      "chainCodeHex": "81a3131b5e84b3208f2c7546130dd9b99793668b5480baf30edf75b1db61f2d2",
+      "fingerprintHex": "418c3081",
+      "depth": 4,
+      "childIndex": 2147483647,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "0/1/3",
+      "seedHex": "3779b041fab425e9c0fd55846b2a03e9a388fb12784067bd8ebdb464c2574a05bcc7a8eb54d7b2a2c8420ff60f630722ea5132d28605dbc996c8ca7d7a8311c0",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        1,
+        2,
+        1000
+      ],
+      "parentXpub": "xpub6CvwEgtvecfMEsj3AiLBKTr6f5t5tva9cJ7VGy7FwUTyTbUXBN7XDwi6xYCXVzydF2q8GCP9FuFcJZmghXCL369V3yiuzbQNTbNGamEqw4d",
+      "xpub": "xpub6K3dREvDYJQyAH1SFUiwo6i3RmjuLZAuazrr9yycuZfPPphFzUpSGCGMz2bo7ZJMgmiCyExNw9ZSyozENZRY5WjUHzGCn1KuDYpJEdgrBFh",
+      "publicHex": "034a4ef16e87c7cb055a359c70e832583d2a958cc2b3d9f4fbf410dbb0bd5a6daa",
+      "chainCodeHex": "94073ac3846d4887f41323fa6cae1e8467baf390ab3e52461f4e877fd1bbb88d",
+      "fingerprintHex": "edfae241",
+      "depth": 6,
+      "childIndex": 1000,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/0/0",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [],
+      "path": [
+        0
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFPqzBgKYUXD9VHzb61heu9yLwewYKqwMbERRY8z3Ci1YnpBBS4MUbyznr9bMr8SXdeimHJVcSrVUE3mXYm9PgMMsPJo6AaD",
+      "xpub": "xpub69euMmtPAPMJG9ER424QsAcVg8MvTo1D9yX5faJqzCN1stmUtH975sRFgjzthfZ6pU8UVQkJ4vKWswCkms9fvYDahb5YYta4fgFBdyW7FKB",
+      "publicHex": "026c692ebba202ada4a43f9b87cfedb1a8d5491e61357b0ce950ce379e28f016a5",
+      "chainCodeHex": "b67fdec5da4af41d1b4e2accf0ed38bc9ce0337e4248c4b9b74dbabc95587ce3",
+      "fingerprintHex": "f036ba1d",
+      "depth": 1,
+      "childIndex": 0,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/0/1",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [],
+      "path": [
+        1
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFPqzBgKYUXD9VHzb61heu9yLwewYKqwMbERRY8z3Ci1YnpBBS4MUbyznr9bMr8SXdeimHJVcSrVUE3mXYm9PgMMsPJo6AaD",
+      "xpub": "xpub69euMmtPAPMJHeDdLp8BWQdiKieXm2jhhNTMtF9XPJ3J2XBo1QvAJ8e9ZU3Zfc6XwdMNrjLFUzFKvT5HKxZSW3oT8BGWhZGTcWbZBCW9dJn",
+      "publicHex": "030c3a49cb08c0e5b874a316a7194e6ee9b9e0d710c818adca216155ca217f0919",
+      "chainCodeHex": "4d236ea9c1c6ef3eaf21a60ddc6a8771201dd70c7bc837e612ca54aefcfa8f16",
+      "fingerprintHex": "f036ba1d",
+      "depth": 1,
+      "childIndex": 1,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/0/2",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [],
+      "path": [
+        2147483647
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFPqzBgKYUXD9VHzb61heu9yLwewYKqwMbERRY8z3Ci1YnpBBS4MUbyznr9bMr8SXdeimHJVcSrVUE3mXYm9PgMMsPJo6AaD",
+      "xpub": "xpub69euMmtXW3tGNLNp6jEaH1AiYN5p8LSqyxx7EzDaCdJEXrHEsbYe9HzCCUQhK9L1iMc8WeUZrvVKcxn2XL3Gtd66YiRuJ8wiBVUPoutt9Y5",
+      "publicHex": "022f64ab7d91cbcbae172758fdd9f066f751a509b30e78f2319b5dd9d01e27864a",
+      "chainCodeHex": "1bd2f7ef9632e6e3f5334702521dd77d3cc4ec4e5fcebec6bde02991af69a11c",
+      "fingerprintHex": "f036ba1d",
+      "depth": 1,
+      "childIndex": 2147483647,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/0/3",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [],
+      "path": [
+        1,
+        2,
+        1000
+      ],
+      "parentXpub": "xpub661MyMwAqRbcFPqzBgKYUXD9VHzb61heu9yLwewYKqwMbERRY8z3Ci1YnpBBS4MUbyznr9bMr8SXdeimHJVcSrVUE3mXYm9PgMMsPJo6AaD",
+      "xpub": "xpub6BrMuYue8ujX19km1LEz1Cnj3fML5GPFeVVUENRgJeEScKNsd8saas8DjWMv1HW2owhiAjGpD8S6BfTLdjwFpARda1yRT6XjT9xaFci6PcG",
+      "publicHex": "03b7b112f15254cc6e1875c24483ad39f5e3c02da5cc55ba4a46e6374c00777a2f",
+      "chainCodeHex": "e98afba6a3c09d73110d4597e96a562c721067694895728a28329c7799aec679",
+      "fingerprintHex": "1b31404d",
+      "depth": 3,
+      "childIndex": 1000,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/1/0",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        0
+      ],
+      "parentXpub": "xpub6CcW3gTXhHFTFxxu4E5vQJ1ty6aLLTUsRZL3McgaYQhhMN1JUGgA2KLFHVBdpiAvkRGEzUvqoq8xH7n4Q766PcJcjyRMFQsqwjRQfBHgzX6",
+      "xpub": "xpub6EBMM66XWUTFQ5DvSrrtQyGWzAWu6qJjXUowYDchcVXYaec6GtpZaE91azk2ywsbdobpczshPCoMCGyNadS4m7G4tSNLKcEy2VQJZvHiGSJ",
+      "publicHex": "02ba8da388a668c7ea47b439e759c2437b46028cf72e7300dba7fd6600657581ed",
+      "chainCodeHex": "427b2c801687e048a1c6e4c3116c8b7945082f61fdf65fd8ba0376daa34c06d3",
+      "fingerprintHex": "57d720d2",
+      "depth": 4,
+      "childIndex": 0,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/1/1",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        1
+      ],
+      "parentXpub": "xpub6CcW3gTXhHFTFxxu4E5vQJ1ty6aLLTUsRZL3McgaYQhhMN1JUGgA2KLFHVBdpiAvkRGEzUvqoq8xH7n4Q766PcJcjyRMFQsqwjRQfBHgzX6",
+      "xpub": "xpub6EBMM66XWUTFSGEN1DvnGfXw2BDBUgkcsJaDasWaB6d39MU7qNsAkMPxpipbWvYPPoY2gCkzPeCk7cFSCC6Vtw7oagYwxXd5bmi6hYwyP6r",
+      "publicHex": "03165170d950ca5409dfad0a46b8db58bac853926c8206b8876260904ce25ecaec",
+      "chainCodeHex": "1e6d4567c90b5b1ba9e1080c3f243b3bc6dda14ea9c1c4baf5a71261457eae10",
+      "fingerprintHex": "57d720d2",
+      "depth": 4,
+      "childIndex": 1,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/1/2",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        2147483647
+      ],
+      "parentXpub": "xpub6CcW3gTXhHFTFxxu4E5vQJ1ty6aLLTUsRZL3McgaYQhhMN1JUGgA2KLFHVBdpiAvkRGEzUvqoq8xH7n4Q766PcJcjyRMFQsqwjRQfBHgzX6",
+      "xpub": "xpub6EBMM66fr8zDY4HJ5d2Qo2RAuyCkwhA8MyJc2VNd8wmg9oxFySFv3TfaPZvHbyKvAJ2AUanL7qgUg5XDCp2ytESTzLdgVFmKecQDMdJ8wYX",
+      "publicHex": "029110443374000275803b5674ae2383c1014abcee2c531775967fcf0cff1172fb",
+      "chainCodeHex": "5bc20a304e82d83f6bd1afd27320a19fb7f270151b7f3ab250ec4c75d3973003",
+      "fingerprintHex": "57d720d2",
+      "depth": 4,
+      "childIndex": 2147483647,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "1/1/3",
+      "seedHex": "85a7ff16b142e4fe20330f991bfd55e44543aace2d3f4be68fbef96bde85db6e7cc839fecd8fa573ad501a4335aca11140f0d37a218e05e2de0a15fe5c69a8a9",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        1,
+        2,
+        1000
+      ],
+      "parentXpub": "xpub6CcW3gTXhHFTFxxu4E5vQJ1ty6aLLTUsRZL3McgaYQhhMN1JUGgA2KLFHVBdpiAvkRGEzUvqoq8xH7n4Q766PcJcjyRMFQsqwjRQfBHgzX6",
+      "xpub": "xpub6Jrmyo8LtfC4G1ZBwpaBLmSwQHHHD67QySRGQzYHBvGxRoTkFCLJdRyWER5U5C4XibWZUVHzNT9aN49eLKSPvkXx5jgBEmLPvFkqjwAQ4vr",
+      "publicHex": "02715f409d8af61f71b5ac319619ec6d42a2c377003eeed217a1dd8fc031732917",
+      "chainCodeHex": "f4e0aaa0b98ac3099894399132d829d6b473b43ee2849944320c46f3ed618211",
+      "fingerprintHex": "d486024b",
+      "depth": 6,
+      "childIndex": 1000,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/0/0",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [],
+      "path": [
+        0
+      ],
+      "parentXpub": "xpub661MyMwAqRbcEqbuZJpBb6w6xauBzJqN4Kjcgg76X5ae7NTB2e9VkzTBbMNgHvk7zqBCgHdWDjday9GnthZyahZQrbR1nRaypsqWFEdLD91",
+      "xpub": "xpub68AVftKqDDavqJ1oqnmYdy29PkTbUQTjcJPU7eb4neCdVBE6jFnFGJNGXptgNBRJoV7qk4AexvJ5MHeyrTqk6g7V7kCVL2Ne2KouXp7cFiT",
+      "publicHex": "038b28757df8cbc606709f565bf6f926dc4e294d75980067eb352bfdc43025bfaf",
+      "chainCodeHex": "8050944a270a170b93c0f38226c661634ba94be5078a274987431f106e5b184e",
+      "fingerprintHex": "25865e03",
+      "depth": 1,
+      "childIndex": 0,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/0/1",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [],
+      "path": [
+        1
+      ],
+      "parentXpub": "xpub661MyMwAqRbcEqbuZJpBb6w6xauBzJqN4Kjcgg76X5ae7NTB2e9VkzTBbMNgHvk7zqBCgHdWDjday9GnthZyahZQrbR1nRaypsqWFEdLD91",
+      "xpub": "xpub68AVftKqDDavtayYWLYvaaTCmqsVhz4WHGfP7SQ4xRjgdoTgVhDvDzaBbLrkT1L2TY6nYNGg9X8LDHyfKMFuXXeE4M4Rz1xK3f4xCn6ycHe",
+      "publicHex": "03a8bfca194eda96af6c0d92ae0bd124fe739e0f089ef52b84285ef0a5490cade1",
+      "chainCodeHex": "cb03076d00b3f558f37f62ae1bf3db544ce2f9de6e4b2f961eac323755bafcf1",
+      "fingerprintHex": "25865e03",
+      "depth": 1,
+      "childIndex": 1,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/0/2",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [],
+      "path": [
+        2147483647
+      ],
+      "parentXpub": "xpub661MyMwAqRbcEqbuZJpBb6w6xauBzJqN4Kjcgg76X5ae7NTB2e9VkzTBbMNgHvk7zqBCgHdWDjday9GnthZyahZQrbR1nRaypsqWFEdLD91",
+      "xpub": "xpub68AVftKyYt7tyoQv31TYHGj3VpERSTbrpPXm2DryKRVswN5s8cQBpuDXCuLGstPoTBZpDYCcHTtA7fFk6xb1fQ3YYHejEDSdHoRJHM681s3",
+      "publicHex": "03b11370f8c6ff1a3c572a4c7bac698acce94b24560a9f41b3c8e35ada67757e76",
+      "chainCodeHex": "ce2223bbf49b434cf692e54b30e4897b5faa234b7131124184cf842f4a461ab7",
+      "fingerprintHex": "25865e03",
+      "depth": 1,
+      "childIndex": 2147483647,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/0/3",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [],
+      "path": [
+        1,
+        2,
+        1000
+      ],
+      "parentXpub": "xpub661MyMwAqRbcEqbuZJpBb6w6xauBzJqN4Kjcgg76X5ae7NTB2e9VkzTBbMNgHvk7zqBCgHdWDjday9GnthZyahZQrbR1nRaypsqWFEdLD91",
+      "xpub": "xpub6DRorZVkBWiAtUzqssttdLw4Zi2wkTUus5RiUx6HG572sEKBLxDAK6Q7ijDNJCADQKNJvvYPc4ooyX3oeWEdxkhwWPaJdJ4qksntBcpwZYS",
+      "publicHex": "03167af636fc30318a2dfebe08b46e47e3ee346a39b987407828ee54562e04cba1",
+      "chainCodeHex": "a19365bc17a6a60d1722e3c0f28002bc19073ec601a2bea860afff68e34fbd26",
+      "fingerprintHex": "f1b38604",
+      "depth": 3,
+      "childIndex": 1000,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/1/0",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        0
+      ],
+      "parentXpub": "xpub6BxFEJvgai9q2UzVAMMLxJ5Ypv625jmUbcbi27ARP6XGXDQSDTn3GSmUU5Wd1tKJPMZHd5dpTszrWpzYasCfoPPYjvbpUVQoPepLbtgm83v",
+      "xpub": "xpub6EcDyddpj1jwsvyfD4Tx6HqqxVY8ZZ3nC9FkCUU9ps88ZjsjDuyCN2UgakZjoyXpLQiCLt9Z8feJgY1Z2UEmz4iSbBSTjzkrWs5U7hDUgMh",
+      "publicHex": "03c23f6cbd42da3346cd2a9f38651929b33c3fc321f744e7cc93ebbdbdb5dd4986",
+      "chainCodeHex": "2f12f7cdf1bfd7156ea6f60ade43daad919368752f126c4367306c4a3529b403",
+      "fingerprintHex": "922f5b0a",
+      "depth": 4,
+      "childIndex": 0,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/1/1",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        1
+      ],
+      "parentXpub": "xpub6BxFEJvgai9q2UzVAMMLxJ5Ypv625jmUbcbi27ARP6XGXDQSDTn3GSmUU5Wd1tKJPMZHd5dpTszrWpzYasCfoPPYjvbpUVQoPepLbtgm83v",
+      "xpub": "xpub6EcDyddpj1jww4sm2DbfyuWEC81TVvuzck56QGffyARJBzNdXrPfUZkosdQTXvEqt4kt8uBEL5b9He8QU7RGGwA9zXoWT3LJ26TaEvynKr4",
+      "publicHex": "03d44e509d8285d915befab3786e6c4f97ea8b12038ebdfd488026a94c81abc30c",
+      "chainCodeHex": "6a13ac59accf4c37455d133020ba9d6943fd01ff6906d6ed91b7b3a3399a4a17",
+      "fingerprintHex": "922f5b0a",
+      "depth": 4,
+      "childIndex": 1,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/1/2",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        2147483647
+      ],
+      "parentXpub": "xpub6BxFEJvgai9q2UzVAMMLxJ5Ypv625jmUbcbi27ARP6XGXDQSDTn3GSmUU5Wd1tKJPMZHd5dpTszrWpzYasCfoPPYjvbpUVQoPepLbtgm83v",
+      "xpub": "xpub6EcDyddy4gGv1XyPqV8AoawLKjZ2ZC1RNUsew4FbEMFiTCUtABGFK2xbXLLCCq5uJkmsFnLgH2z8ZUoXtzNMksryi1UUfXbFTRQyEVbXVfN",
+      "publicHex": "02ff55d0a0e01b99539232f1a31d95a8ba7b17d7d197e2be05fea7caaa7b92b0c7",
+      "chainCodeHex": "2224cc33103df32475ef188df1d7b330a6e8f6de03da5264934c423705a69abe",
+      "fingerprintHex": "922f5b0a",
+      "depth": 4,
+      "childIndex": 2147483647,
+      "goPublicMatchesPrivate": false
+    },
+    {
+      "id": "5/1/3",
+      "seedHex": "9aeec44e1e820788ce38ec160adff0a7e00334790861c4c327fa7f0cc37c7c77650cd4191d4adc8e5549808ec918d85fa588b4daf2424f7aef54e6e9697dc934",
+      "parentPath": [
+        2147483692,
+        2147484672,
+        2147483648
+      ],
+      "path": [
+        1,
+        2,
+        1000
+      ],
+      "parentXpub": "xpub6BxFEJvgai9q2UzVAMMLxJ5Ypv625jmUbcbi27ARP6XGXDQSDTn3GSmUU5Wd1tKJPMZHd5dpTszrWpzYasCfoPPYjvbpUVQoPepLbtgm83v",
+      "xpub": "xpub6HT6jyq5bkjdRP6o1owf4f4sdmXDdZb9KthLMbYZctkoxQwTELxMaL46xyPkX7zSzFoEb5LXFbzSn48J7Epn31745iGgjQabRmVuimNW1ZD",
+      "publicHex": "03b220bad3b5d13a854796f8663113264619196b8db4cee3140bc48492e7106135",
+      "chainCodeHex": "2f938118bee3ddfcf0032fccd921a875bd93dd09f3773889766a6f9051d32cdc",
+      "fingerprintHex": "14ef2784",
+      "depth": 6,
+      "childIndex": 1000,
+      "goPublicMatchesPrivate": false
+    }
+  ]
+}

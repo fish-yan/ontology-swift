@@ -23,6 +23,7 @@
 - Go BIP39 不进行 passphrase NFKD；Go 的 P256 BIP32 私钥 child 先对 IL+parent 取模而不因 IL>=N 跳过索引。Swift 保留这些派生规则；深度超过 255 时抛错，修复 Go 的 byte 回绕。扩展 key 的 xprv/xpub 前缀沿用 Go，不能据此前缀当作 secp256k1 节点。
 - 密钥保护的新加密拒绝空密码；Go Encrypt 可产生空密码数据，但其 Decrypt 明确拒绝空密码。旧 CTR 解密额外核对派生地址，修复 Go 对错误密码可能返回不同有效 scalar 的遗漏；CTR 无认证标签，短明文仍有密码碰撞边界，见 `CRYPTO.md`。GCM 保留 Go 的原地址字符串 AAD 规则。解密保留对非空 salt 的支持边界，资源预算拒绝后可明确调整，绝不静默修改 scrypt 参数。
 - AccountData 导入与解密会绑定实际公钥、地址、descriptor 和可签名方案，修复 Go GetAccount 只解密但忽略这些元数据的遗漏。新建数据遵循 Go 工厂限制，导入保留其他可恢复组合。CheckKeyTypeCurve 对未知类型默认 true 的错误改为拒绝；Value 类型的复制也消除了 Go Clone 对参数字典/指针的可变别名。无效原始私钥或不可能签名的组合在创建时提前报错。
+- Go BIP32 fork 的公开 CKD 解压公式遗漏 P256 的 -3x 项，可能错误或 panic。Swift 以 OpenSSL 成熟点运算修复，并以 Go 私有 CKD 后的公钥/元数据作为正确兼容期待。既有 Go 私有派生路径保持不变；不承诺复现错误公开分支生成的结果。公开 child 需要显式可选 provider，普通 P256 密钥/签名仍由 CryptoKit 处理。
 
 ## 用户提供的 OntSwift 参考
 

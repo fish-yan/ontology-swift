@@ -49,7 +49,7 @@ PrivateKey 的描述、调试描述及 Mirror 均不包含 scalar；PublicKey �
 
 ## 剩余范围
 
-- BIP44 coin 常量目录映射、公开 HD 节点派生能力与完整覆盖审计。
+- BIP44 coin 常量目录映射与完整覆盖审计。
 - 其余 utils key/signature helper 映射和阶段 2 全量验收。
 - 最低 Swift 6.1 配套环境、iOS 16 运行及真机验证仍是发布条件。
 
@@ -88,7 +88,7 @@ let address = try privateKey.publicKey.address()
 
 `HDPrivateKey` 使用 CryptoKit HMAC-SHA512、CryptoSwift PBKDF2、BigInt 的 scalar 相加/模运算和 CryptoKit P256 公钥原语。主密钥 HMAC 标签是 `Nist256p1 seed`。`HDPath.ontology(index:)` 为 `m/44'/1024'/0'/0/index`，SDK 兼容入口固定空 passphrase；UInt32 index 的高位与 Go 一样可以指定 hardened 地址。`.bip44(coin:account:chain:address:)` 接收含 hardened 位的原始 Go 索引。`derived(at:)` 相对于当前父节点应用这些索引，与 Go 的 master-key 方法一致。
 
-Go fork 对 IL 先与父 scalar 相加取模，再校验结果；IL >= N 不触发 BIP32 标准的跳过/重试，零结果仍抛错。Swift 保留此规则。深度最多 255，溢出会抛错，修复 Go 深度字节回绕问题。扩展私钥可导入/导出；公钥、chain code、父指纹、深度、child index 与公有 xpub 序列化可用。xprv/xpub 使用 Go 的版本前缀，但节点属于 P256，调用方不能只凭前缀推断曲线。公开 HD 父节点的子派生仍待实现和验收，不据此声明整个 BIP32 API 完成。
+Go fork 对 IL 先与父 scalar 相加取模，再校验结果；IL >= N 不触发 BIP32 标准的跳过/重试，零结果仍抛错。Swift 保留此规则。深度最多 255，溢出会抛错，修复 Go 深度字节回绕问题。扩展私钥可导入/导出；公钥、chain code、父指纹、深度、child index 与公有 xpub 序列化可用。xprv/xpub 使用 Go 的版本前缀，但节点属于 P256，调用方不能只凭前缀推断曲线。公开 HD 父节点的子派生通过下述可选后端提供。
 
 Go SDK `GetPrivateKeyFromMnemonicCodesStrBip44` 对任何非空原字符串调用未经校验的 `NewSeed`。`HDPrivateKey.ontology(goMnemonic:index:)` 显式保留这个恢复入口：不自动去空白，不检查 BIP39 校验和，空 passphrase。标准使用应传入已验证的 `Mnemonic`。Go 的 passphrase PBKDF2 使用原始 UTF-8，不做 NFKD，Swift 种子导出也保留此行为，组合/分解 Unicode 的差异已有固定向量。
 
@@ -140,3 +140,19 @@ let restored = try data.account(password: passwordData)
 `KeyAlgorithm.accountTypeName`、`KeyDescriptor.supportsAccountCreation`、`SignatureScheme.supportsAccountCreation` 和 `KeyCurve.legacyName(inPublicKeyEncoding:)` 映射 Go helper。修复 Go CheckKeyTypeCurve 对未知类型/不支持的 Ethereum 类型默认返回 true 的遗漏；具名 fixture 保留 Go 原结果和明确修正期待。legacyName 保留 Go 仅检查编码前缀的行为，包括 headerless P256 返回 nil；调用方需要真实曲线名时使用已验证 publicKey.descriptor.curve.name。
 
 `Tools/verify-accounts.sh` 检查完整 19 组加密账户、179 个 helper 案例及全部 11 个工厂方案；Go 解析/解密 Swift 输出，并验证工厂账户签名。另对 82 个既有签名场景调用账户接口，复核 Go 冻结签名并生成服务签名。Account.Sign 与 Go 一样使用默认 SM2 ID，这些输出显式标记空 ID，Go 验证器的 `-account-defaults` 模式只调整这个期待；底层自定义 ID 矩阵保持独立且完整。验证器现在同时检查实际签名内 ID 与 metadata，避免只核对标签而遗漏身份字段。
+
+## P256 公开 HD 子派生
+
+`HDPublicKey` 导入/导出 xpub、链码和元数据，支持相对普通 child/path 派生，拒绝 hardened 公开派生和 depth 溢出。`HDPrivateKey.publicNode(context:)` 生成对应的公开节点。该节点不持有私钥，描述与 Mirror 隐藏链码和 provider context。
+
+CryptoKit 提供 P256 点校验、密钥和签名，但没有用于公开 HD 的点加法接口。`P256PublicKeyTweakProvider` 是明确的可选能力；`OpenSSLProvider` 使用上游 EC_POINT_mul / EC_POINT_add 完成所有曲线运算。普通 P256 key/signature 的 provider 选择没有改变，继续优先使用 CryptoKit；主包没有反向依赖扩展。仅导入/查看 xpub 可使用主包，普通 child 派生需要显式注入该能力，未提供时抛 unsupportedOperation。
+
+```swift
+let context = CryptoContext(additionalProviders: [OpenSSLProvider()])
+let publicNode = try HDPublicKey(extendedPublicKey: xpub, context: context)
+let child = try publicNode.child(at: 0)
+```
+
+锁定 Go fork 的 `expandPublicKey` 使用 `x^3 + B` 恢复 Y，遗漏 P256 方程中的 `-3x`，之后又把错误点传给 P256 Add。Swift 不复制这段错误公式；使用成熟后端完成正确 P256 公开派生，并与 Go **私钥 CKD 后 PublicKey()** 的结果逐字节核对。零/N tweak 按已有 Go 私有派生的模规则处理，最终无穷远/零子密钥抛错，不偷偷跳到其他索引。
+
+`Tools/verify-hd-public.sh` 覆盖 24 个节点，包括 root/已 hardened 父节点、最大普通索引和多层普通路径。Go 验证实际 Swift xpub 与正确私有路径，另独立探测其旧公开分支；当前 24 个案例均未与私有路径相符。原始错误分支只作为差异证据保存，不用于制造错误期待值。测试另覆盖后端缺失、hardened、depth 255、格式、zero/N/N+1 tweak、无穷远和 16 个并发公开派生。每次点运算独立分配释放 C context，不实现 Swift 椭圆曲线。
