@@ -32,3 +32,11 @@
 ## 验证工具完整性
 
 Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并与规范 fixture 的完整集合比较。`check-package-locks.py` 验证所有包清单及锁定 revision，防止仅文档声明最低版本而实际配置漂移。
+
+## 核心协议向量
+
+`core.json` 使用同一个锁定 Go 协议依赖，独立导出且不重采样签名数据。包含 5 个地址、15 个非法地址、21 个 NeoVM 整数编码、10 个解码/符号扩展样例、12 个 VarUInt 边界、8 个非法 VarUInt 和 4 个哈希样例。
+
+其中 9 对整数值/字节直接复用 `common/bigint_test.go::TestBigInt` 的固定数据，其他条目标注为从原场景派生的固定边界。Go 导出器先断言原固定字节匹配，再生成 JSON。正式门禁重新运行 Go 导出并与受版本控制的文件逐字节比较。
+
+这些向量属于阶段 0 的测试基准准备，尚未证明 OntCore 已实现。用户对原阶段门禁顺序的调整决定尚未收到，Swift 业务实现状态保持 pending。

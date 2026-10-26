@@ -1,0 +1,121 @@
+// Package main exports OntCore protocol vectors; it never contacts a node.
+package main
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"math/big"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+
+	"github.com/ontio/ontology/common"
+)
+
+func check(err error) {
+	if err != nil {
+		panic(err)
+	}
+}
+func decode(value string) []byte { data, err := hex.DecodeString(value); check(err); return data }
+
+func main() {
+	output := flag.String("output", "../../Tests/OntMigrationTests/Fixtures/core.json", "fixture output")
+	flag.Parse()
+	data := map[string]any{
+		"schemaVersion":   1,
+		"goSDKRevision":   "7be3a87f67896f1f18a0c404107896d244d00f4a",
+		"protocolVersion": "v1.18.0-go-sdk",
+		"source":          "ontology common/address_test.go, bigint_test.go, zero_copy_source_test.go and uint256_test.go",
+		"classification":  "original TestBigInt pairs plus fixed boundary cases derived from upstream protocol scenarios",
+	}
+	addresses := []map[string]any{}
+	invalid := []map[string]any{}
+	for _, raw := range []string{
+		strings.Repeat("00", 20),
+		"0100000000000000000000000000000000000000",
+		"0200000000000000000000000000000000000000",
+		"000102030405060708090a0b0c0d0e0f10111213",
+		strings.Repeat("ff", 20),
+	} {
+		address, err := common.AddressParseFromBytes(decode(raw))
+		check(err)
+		addresses = append(addresses, map[string]any{"wireHex": raw, "displayHex": address.ToHexString(), "base58": address.ToBase58(), "source": "fixed input derived from TestAddress_Serialize and TestAddressFromBase58"})
+		encoded := address.ToBase58()
+		replacement := "A"
+		if strings.HasSuffix(encoded, "A") {
+			replacement = "B"
+		}
+		for _, candidate := range []string{"X" + encoded, encoded[1:10], encoded[:len(encoded)-1] + replacement} {
+			_, err := common.AddressFromBase58(candidate)
+			if err == nil {
+				panic("invalid address fixture accepted")
+			}
+			invalid = append(invalid, map[string]any{"base58": candidate, "accepted": false})
+		}
+	}
+	data["addresses"] = addresses
+	data["invalidAddresses"] = invalid
+	integers := []map[string]any{}
+	originals := [][2]string{{"-1", "ff"}, {"1", "01"}, {"120", "78"}, {"128", "8000"}, {"255", "ff00"}, {"1024", "0004"}, {"-9223372036854775808", "0000000000000080"}, {"9223372036854775807", "ffffffffffffff7f"}, {"90123123981293054321", "71e975a9c4a7b5e204"}}
+	for _, pair := range originals {
+		number, ok := new(big.Int).SetString(pair[0], 10)
+		if !ok {
+			panic("invalid test integer")
+		}
+		encoded := hex.EncodeToString(common.BigIntToNeoBytes(number))
+		if encoded != pair[1] {
+			panic("upstream TestBigInt expectation differs")
+		}
+		integers = append(integers, map[string]any{"decimal": pair[0], "neoHex": encoded, "source": "original common/bigint_test.go::TestBigInt"})
+	}
+	for _, value := range []string{"0", "-128", "-129", "-255", "-256", "256", "32767", "32768", "-32768", "-32769", "18446744073709551615", "340282366920938463463374607431768211455"} {
+		number, ok := new(big.Int).SetString(value, 10)
+		if !ok {
+			panic("invalid integer")
+		}
+		integers = append(integers, map[string]any{"decimal": value, "neoHex": hex.EncodeToString(common.BigIntToNeoBytes(number)), "source": "additional boundary input, output computed by pinned Go implementation"})
+	}
+	data["neoIntegers"] = integers
+	decodes := []map[string]any{}
+	for _, raw := range []string{"", "00", "0000", "ff", "ffff", "80", "8000", "0080", "0000000000000080", "7491324e0ed37bcf702ad3540b7a1dc724d31d5cdd9ff0803a2172d5da5c00ff"} {
+		value := common.BigIntFromNeoBytes(decode(raw))
+		decodes = append(decodes, map[string]any{"inputHex": raw, "decimal": value.String(), "canonicalHex": hex.EncodeToString(common.BigIntToNeoBytes(value)), "source": "TestBigIntFromBytes plus explicit sign extension boundaries"})
+	}
+	data["neoDecodings"] = decodes
+	variable := []map[string]any{}
+	for _, value := range []uint64{0, 1, 16, 252, 253, 254, 255, 65535, 65536, 4294967295, 4294967296, ^uint64(0)} {
+		sink := common.NewZeroCopySink(nil)
+		sink.WriteVarUint(value)
+		decoded, _, irregular, eof := common.NewZeroCopySource(sink.Bytes()).NextVarUint()
+		if decoded != value || irregular || eof {
+			panic("varuint roundtrip failed")
+		}
+		variable = append(variable, map[string]any{"decimal": strconv.FormatUint(value, 10), "wireHex": hex.EncodeToString(sink.Bytes())})
+	}
+	data["varUInts"] = variable
+	malformed := []map[string]any{}
+	for _, raw := range []string{"", "fd", "fd01", "fd0100", "fefeff0000", "fe010203", "ff0100000000000000", "ff01020304050607"} {
+		_, _, irregular, eof := common.NewZeroCopySource(decode(raw)).NextVarUint()
+		malformed = append(malformed, map[string]any{"wireHex": raw, "irregular": irregular, "eof": eof})
+	}
+	data["malformedVarUInts"] = malformed
+	hashes := []map[string]any{}
+	for _, raw := range []string{"", "616263", "00010203", strings.Repeat("ff", 32)} {
+		digest := sha256.Sum256(decode(raw))
+		double := sha256.Sum256(digest[:])
+		hash, err := common.Uint256ParseFromBytes(double[:])
+		check(err)
+		hashes = append(hashes, map[string]any{"inputHex": raw, "sha256Hex": hex.EncodeToString(digest[:]), "doubleSHA256Hex": hex.EncodeToString(double[:]), "hashDisplayHex": hash.ToHexString()})
+	}
+	data["hashes"] = hashes
+	encoded, err := json.MarshalIndent(data, "", "  ")
+	check(err)
+	check(os.MkdirAll(filepath.Dir(*output), 0755))
+	check(os.WriteFile(*output, append(encoded, '\n'), 0644))
+	fmt.Printf("Exported OntCore vectors: %d addresses, %d Neo integers, %d VarUInt boundaries\n", len(addresses), len(integers), len(variable))
+}

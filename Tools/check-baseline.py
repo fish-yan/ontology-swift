@@ -16,7 +16,7 @@ if revision != baseline['revision']:
 for name, field in [('go.mod', 'goModSHA256'), ('go.sum', 'goSumSHA256')]:
     if hashlib.sha256((source / name).read_bytes()).hexdigest() != baseline[field]:
         raise SystemExit(f'{name} differs from pinned baseline')
-for path in [root/'Tests/OntMigrationTests/Fixtures/compatibility.json', root/'Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/Fixtures/compatibility.json']:
+for path in [root/'Tests/OntMigrationTests/Fixtures/core.json', root/'Tests/OntMigrationTests/Fixtures/compatibility.json', root/'Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/Fixtures/compatibility.json']:
     if json.loads(path.read_text())['goSDKRevision'] != revision:
         raise SystemExit(f'Fixture revision mismatch: {path}')
 print('Pinned Go checkout and fixture provenance verified')

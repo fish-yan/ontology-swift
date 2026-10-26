@@ -55,3 +55,9 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - `verify-stage0.sh` 会执行上述门禁，并支持 `ONT_SWIFT=/absolute/path/to/swift` 选择配套工具链。它仍要求正式 OpenSSL 包验证，不能通过开关跳过。
 
 按用户最新要求，后续使用当前 Xcode 自带 Swift 6.4，不再把安装旧 Xcode/SDK 作为阶段 0 的前置条件。包声明保留 Swift tools 6.1 / Swift 6 / iOS 16；Swift 6.1 实际运行结果仍如实记录为未通过环境验证。阶段 0 剩余阻塞是正式 OpenSSL 归档与对应包的构建/互通验证，未通过前不进入阶段 1。
+
+## 本次继续复核
+
+- 当前工作区及 Go 对照源码均保持既定基准；再次请求官方 GitHub release API 返回 HTTP 403，正式 OpenSSL 下载阻塞未解除。
+- 新增核心协议 Go 导出器及 `core.json`，覆盖地址、NeoVM 整数、VarUInt 与哈希；连续两次独立导出结果完全一致，来源基准检查、shell 语法检查及 diff 检查通过。
+- 按原阶段顺序，OntCore 仍未实现。已向用户请求确认是否允许在阶段 0 保持未验收的前提下，先推进不依赖 OpenSSL 的独立核心能力；最终覆盖与正式验收要求不变。

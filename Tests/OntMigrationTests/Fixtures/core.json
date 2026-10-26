@@ -1,0 +1,388 @@
+{
+  "addresses": [
+    {
+      "base58": "AFmseVrdL9f9oyCzZefL9tG6UbvhPbdYzM",
+      "displayHex": "0000000000000000000000000000000000000000",
+      "source": "fixed input derived from TestAddress_Serialize and TestAddressFromBase58",
+      "wireHex": "0000000000000000000000000000000000000000"
+    },
+    {
+      "base58": "AFsAKgywkKtrLWoEdWNe8BWRutojP1KEFw",
+      "displayHex": "0000000000000000000000000000000000000001",
+      "source": "fixed input derived from TestAddress_Serialize and TestAddressFromBase58",
+      "wireHex": "0100000000000000000000000000000000000000"
+    },
+    {
+      "base58": "AFxSzt7GAW8Ys4PUhN5x6UkmMBgmVU6BWz",
+      "displayHex": "0000000000000000000000000000000000000002",
+      "source": "fixed input derived from TestAddress_Serialize and TestAddressFromBase58",
+      "wireHex": "0200000000000000000000000000000000000000"
+    },
+    {
+      "base58": "AFmtrXSFfVhd8wGYdLNkkJuWaHfDJo9afu",
+      "displayHex": "131211100f0e0d0c0b0a09080706050403020100",
+      "source": "fixed input derived from TestAddress_Serialize and TestAddressFromBase58",
+      "wireHex": "000102030405060708090a0b0c0d0e0f10111213"
+    },
+    {
+      "base58": "Af7Udc9v3L82dQM5b4zee1Xt77Be1DFb61",
+      "displayHex": "ffffffffffffffffffffffffffffffffffffffff",
+      "source": "fixed input derived from TestAddress_Serialize and TestAddressFromBase58",
+      "wireHex": "ffffffffffffffffffffffffffffffffffffffff"
+    }
+  ],
+  "classification": "original TestBigInt pairs plus fixed boundary cases derived from upstream protocol scenarios",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "hashes": [
+    {
+      "doubleSHA256Hex": "5df6e0e2761359d30a8275058e299fcc0381534545f55cf43e41983f5d4c9456",
+      "hashDisplayHex": "56944c5d3f98413ef45cf54545538103cc9f298e0575820ad3591376e2e0f65d",
+      "inputHex": "",
+      "sha256Hex": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "doubleSHA256Hex": "4f8b42c22dd3729b519ba6f68d2da7cc5b2d606d05daed5ad5128cc03e6c6358",
+      "hashDisplayHex": "58636c3ec08c12d55aedda056d602d5bcca72d8df6a69b519b72d32dc2428b4f",
+      "inputHex": "616263",
+      "sha256Hex": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "doubleSHA256Hex": "f7a355c00c89a08c80636bed35556a210b51786f6803a494f28fc5ba05959fc2",
+      "hashDisplayHex": "c29f9505bac58ff294a403686f78510b216a5535ed6b63808ca0890cc055a3f7",
+      "inputHex": "00010203",
+      "sha256Hex": "054edec1d0211f624fed0cbca9d4f9400b0e491c43742af2c5b0abebf0c990d8"
+    },
+    {
+      "doubleSHA256Hex": "71ca5049661b67d2babaf306cd9bc8090a93324c2d4ff1bb12a371a02cc23eb8",
+      "hashDisplayHex": "b83ec22ca071a312bbf14f2d4c32930a09c89bcd06f3babad2671b664950ca71",
+      "inputHex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "sha256Hex": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051"
+    }
+  ],
+  "invalidAddresses": [
+    {
+      "accepted": false,
+      "base58": "XAFmseVrdL9f9oyCzZefL9tG6UbvhPbdYzM"
+    },
+    {
+      "accepted": false,
+      "base58": "FmseVrdL9"
+    },
+    {
+      "accepted": false,
+      "base58": "AFmseVrdL9f9oyCzZefL9tG6UbvhPbdYzA"
+    },
+    {
+      "accepted": false,
+      "base58": "XAFsAKgywkKtrLWoEdWNe8BWRutojP1KEFw"
+    },
+    {
+      "accepted": false,
+      "base58": "FsAKgywkK"
+    },
+    {
+      "accepted": false,
+      "base58": "AFsAKgywkKtrLWoEdWNe8BWRutojP1KEFA"
+    },
+    {
+      "accepted": false,
+      "base58": "XAFxSzt7GAW8Ys4PUhN5x6UkmMBgmVU6BWz"
+    },
+    {
+      "accepted": false,
+      "base58": "FxSzt7GAW"
+    },
+    {
+      "accepted": false,
+      "base58": "AFxSzt7GAW8Ys4PUhN5x6UkmMBgmVU6BWA"
+    },
+    {
+      "accepted": false,
+      "base58": "XAFmtrXSFfVhd8wGYdLNkkJuWaHfDJo9afu"
+    },
+    {
+      "accepted": false,
+      "base58": "FmtrXSFfV"
+    },
+    {
+      "accepted": false,
+      "base58": "AFmtrXSFfVhd8wGYdLNkkJuWaHfDJo9afA"
+    },
+    {
+      "accepted": false,
+      "base58": "XAf7Udc9v3L82dQM5b4zee1Xt77Be1DFb61"
+    },
+    {
+      "accepted": false,
+      "base58": "f7Udc9v3L"
+    },
+    {
+      "accepted": false,
+      "base58": "Af7Udc9v3L82dQM5b4zee1Xt77Be1DFb6A"
+    }
+  ],
+  "malformedVarUInts": [
+    {
+      "eof": true,
+      "irregular": false,
+      "wireHex": ""
+    },
+    {
+      "eof": true,
+      "irregular": false,
+      "wireHex": "fd"
+    },
+    {
+      "eof": true,
+      "irregular": false,
+      "wireHex": "fd01"
+    },
+    {
+      "eof": false,
+      "irregular": true,
+      "wireHex": "fd0100"
+    },
+    {
+      "eof": false,
+      "irregular": true,
+      "wireHex": "fefeff0000"
+    },
+    {
+      "eof": true,
+      "irregular": false,
+      "wireHex": "fe010203"
+    },
+    {
+      "eof": false,
+      "irregular": true,
+      "wireHex": "ff0100000000000000"
+    },
+    {
+      "eof": true,
+      "irregular": false,
+      "wireHex": "ff01020304050607"
+    }
+  ],
+  "neoDecodings": [
+    {
+      "canonicalHex": "",
+      "decimal": "0",
+      "inputHex": "",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "",
+      "decimal": "0",
+      "inputHex": "00",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "",
+      "decimal": "0",
+      "inputHex": "0000",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "ff",
+      "decimal": "-1",
+      "inputHex": "ff",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "ff",
+      "decimal": "-1",
+      "inputHex": "ffff",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "80",
+      "decimal": "-128",
+      "inputHex": "80",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "8000",
+      "decimal": "128",
+      "inputHex": "8000",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "0080",
+      "decimal": "-32768",
+      "inputHex": "0080",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "0000000000000080",
+      "decimal": "-9223372036854775808",
+      "inputHex": "0000000000000080",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    },
+    {
+      "canonicalHex": "7491324e0ed37bcf702ad3540b7a1dc724d31d5cdd9ff0803a2172d5da5c00ff",
+      "decimal": "-451671988172519816190110473990306230152288884148959123685592388413393038988",
+      "inputHex": "7491324e0ed37bcf702ad3540b7a1dc724d31d5cdd9ff0803a2172d5da5c00ff",
+      "source": "TestBigIntFromBytes plus explicit sign extension boundaries"
+    }
+  ],
+  "neoIntegers": [
+    {
+      "decimal": "-1",
+      "neoHex": "ff",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "1",
+      "neoHex": "01",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "120",
+      "neoHex": "78",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "128",
+      "neoHex": "8000",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "255",
+      "neoHex": "ff00",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "1024",
+      "neoHex": "0004",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "-9223372036854775808",
+      "neoHex": "0000000000000080",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "9223372036854775807",
+      "neoHex": "ffffffffffffff7f",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "90123123981293054321",
+      "neoHex": "71e975a9c4a7b5e204",
+      "source": "original common/bigint_test.go::TestBigInt"
+    },
+    {
+      "decimal": "0",
+      "neoHex": "",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "-128",
+      "neoHex": "80",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "-129",
+      "neoHex": "7fff",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "-255",
+      "neoHex": "01ff",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "-256",
+      "neoHex": "00ff",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "256",
+      "neoHex": "0001",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "32767",
+      "neoHex": "ff7f",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "32768",
+      "neoHex": "008000",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "-32768",
+      "neoHex": "0080",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "-32769",
+      "neoHex": "ff7fff",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "18446744073709551615",
+      "neoHex": "ffffffffffffffff00",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    },
+    {
+      "decimal": "340282366920938463463374607431768211455",
+      "neoHex": "ffffffffffffffffffffffffffffffff00",
+      "source": "additional boundary input, output computed by pinned Go implementation"
+    }
+  ],
+  "protocolVersion": "v1.18.0-go-sdk",
+  "schemaVersion": 1,
+  "source": "ontology common/address_test.go, bigint_test.go, zero_copy_source_test.go and uint256_test.go",
+  "varUInts": [
+    {
+      "decimal": "0",
+      "wireHex": "00"
+    },
+    {
+      "decimal": "1",
+      "wireHex": "01"
+    },
+    {
+      "decimal": "16",
+      "wireHex": "10"
+    },
+    {
+      "decimal": "252",
+      "wireHex": "fc"
+    },
+    {
+      "decimal": "253",
+      "wireHex": "fdfd00"
+    },
+    {
+      "decimal": "254",
+      "wireHex": "fdfe00"
+    },
+    {
+      "decimal": "255",
+      "wireHex": "fdff00"
+    },
+    {
+      "decimal": "65535",
+      "wireHex": "fdffff"
+    },
+    {
+      "decimal": "65536",
+      "wireHex": "fe00000100"
+    },
+    {
+      "decimal": "4294967295",
+      "wireHex": "feffffffff"
+    },
+    {
+      "decimal": "4294967296",
+      "wireHex": "ff0000000001000000"
+    },
+    {
+      "decimal": "18446744073709551615",
+      "wireHex": "ffffffffffffffffff"
+    }
+  ]
+}
