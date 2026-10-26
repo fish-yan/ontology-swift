@@ -131,3 +131,7 @@ Swift 保留 Go IdentityData 的 Extra 和 IsDefault，修复 Go 恢复/导出�
 修复 Go SetLabel / SetIdentityLabel 留下旧标签索引、AddIdentity 未校验唯一性及更新标签索引、SetSigScheme 判断反向、导入无 flags 后可删除实际默认账户、批量导入/导出新 AccountData 未关联 scrypt、导入标签判断反向及部分提交等遗漏。Swift 保留重复账户地址不新增语义，拒绝重复身份，所有非空标签唯一；批量变更先全部校验再提交。Go OpenWallet 未拒绝重复地址/身份映射覆盖及 null 条目，Swift 提前拒绝，避免后续不可确定的查询和崩溃。
 
 同一 service 使用一个 WalletRepository，统一管理各钱包 actor。原子快照提交和 revision 只覆盖该所有者内的会话；没有跨独立仓库或跨进程 CAS 保证。带密码的导入解密验证全部账户和控制者；不带密码只保证格式/元数据合法，不宣称密文认证。
+
+## 文件存在性与 Keychain 宿主验收（阶段 3）
+
+Go utils.IsFileExist 直接使用 Foundation.FileManager.fileExists(atPath:)，8 个文件系统边界输入由 Go 与 Swift 双向核对；没有新增钱包磁盘存储。当前 iOS 27.1 模拟器专用 App 宿主已完成真实 Keychain 验证，独立 xctest/CLI 仍可能缺少权限。模拟器权限实际位于 Mach-O 的 __TEXT,__entitlements，codesign 输出空字典不能替代实际权限和运行检查。SDK/App 最低 iOS 16 不变；测试 bundle 匹配当前测试框架 minimum=17，不将这一开发工具设置用作 iOS 16 运行证明。

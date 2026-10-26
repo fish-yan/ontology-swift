@@ -264,3 +264,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - `Tools/verify-wallet.sh` 退出码 0：主包报告 75 项（74 项实际通过、1 项真实 Keychain 默认跳过），扩展包 14 项通过。真实 Go OpenWallet 接受 19 个实际 Swift 完整钱包与账户签名，分别验证账户与控制者的私钥恢复；未知 9007199254740993 边界用 UseNumber 完整比较。两个当前 Xcode iOS Simulator 目标编译通过。
 - 累计 253 / 770 声明有映射，阶段 3 共 82 个声明，81 个业务声明有映射；utils.IsFileExist 的平台替代仍 pending。阶段 3 仍未验收：Keychain entitled 运行与完整阶段审计未完成；最低工具链/运行时、真机、远端 CI 和网络结果未新增。下一步构建并运行真正的 Keychain 测试宿主。
 - 证据 `.tools/stage3-wallet-tests.log`、`.tools/stage3-wallet-extra-tests.log`、`.tools/stage3-wallet-gate.log`。Go 对照源码未修改；CI 仅新增钱包输出复核，未声称远端运行成功。
+
+## 阶段 3：真实 Keychain 与完整本机验收（2026-10-27）
+
+- utils.IsFileExist 用 Foundation 原生 API 替代，8 个文件/目录/链接边界场景双向一致；阶段 3 全部 82 声明映射闭合，累计 254 / 770。
+- 普通 macOS CLI 与 iOS 独立 xctest 实际返回 -34018，OntSDK 产品 scheme 的空 TestConfigurations 也未被算作测试成功。新增 xcodeproj 1.25.1 生成的专用 App 宿主，链接生产 OntSDK，并复用存储测试。
+- `Tools/verify-stage3.sh` 全部执行退出码 0，证据 `.tools/stage3-acceptance.log`：主包报告 76 项（75 项实际通过、1 项宿主专用测试默认跳过），扩展包 14 项通过；此前全部 Go/core/crypto 门禁、身份、钱包、8 个文件系统案例以及两个 iOS 目标构建通过。
+- iOS 27.1 arm64 专用宿主执行 8 项，xcresult 确认零失败/跳过；包括真实 Generic Password 属性、CRUD、Keychain 钱包改密、失败不改变原数据、重新打开和签名。检查实际 Mach-O 模拟权限与隔离访问组后才更新验证文件，没有读取用户钱包 service。可复核摘要 `validation/stage3-keychain-simulator.json`。
+- 最后仅将测试 bundle 配置为当前 XCTest/Testing 框架所需 minimum=17（由框架 plist 读取），SDK 和宿主 App 保持 iOS 16；`.tools/stage3-keychain-final.log` 再次完成 8 项实际测试。自有 Swift 没有编译/并发警告；Xcode 无 AppIntents 元数据提示和上游 manifest 诊断未全局屏蔽。
+- 阶段 3 在当前 Xcode 本机验收通过，可以继续阶段 4。Swift 6.1 配套环境、iOS 16 实际运行、真机、远端 CI 和网络集成仍待最终发布验收，不宣称完整 SDK 迁移完成。

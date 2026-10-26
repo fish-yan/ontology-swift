@@ -1,0 +1,77 @@
+"""Reject zero/skipped tests and verify the actual simulator host entitlements."""
+import argparse
+import json
+import platform
+import plistlib
+import re
+import subprocess
+from pathlib import Path
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--result", required=True, type=Path)
+parser.add_argument("--host", required=True, type=Path)
+parser.add_argument("--output", required=True, type=Path)
+parser.add_argument("--udid", required=True)
+arguments = parser.parse_args()
+
+
+def result_data(kind):
+    return json.loads(subprocess.check_output([
+        "xcrun", "xcresulttool", "get", "test-results", kind,
+        "--path", str(arguments.result)
+    ], text=True))
+
+
+summary = result_data("summary")
+tests = result_data("tests")
+assert summary["result"] == "Passed", summary
+assert summary["failedTests"] == 0 and summary["skippedTests"] == 0, summary
+assert summary["expectedFailures"] == 0 and summary["passedTests"] >= 8, summary
+assert not summary.get("runtimeWarnings"), summary.get("runtimeWarnings")
+devices = [entry["device"] for entry in summary["devicesAndConfigurations"]]
+assert devices and all(d["deviceId"] == arguments.udid and d["platform"] == "iOS Simulator" for d in devices), devices
+
+
+def cases(nodes):
+    for node in nodes:
+        if node.get("nodeType") == "Test Case":
+            yield node
+        yield from cases(node.get("children", []))
+
+
+actual = {node["name"]: node["result"] for node in cases(tests["testNodes"])}
+required = {
+    "keychainWalletRoundTripAndAttributes()", "hostedKeychainWalletLifecycle()",
+    "walletSnapshotPreservesExtensionsAndRevision()", "walletSnapshotRejectsInvalidEnvelopes()",
+    "keychainConfigurationRejectsInputBeforeAccess()", "walletWorkerReportsActualCommitAfterCancellation()",
+    "walletWorkerDiscardsCancelledComputation()", "walletWorkerRejectsCancellationBeforeDispatch()"
+}
+assert all(actual.get(name) == "Passed" for name in required), actual
+
+# Simulator permissions live in the executable's Mach-O section, while
+# codesign --entitlements may show an empty dictionary. Inspect the built binary.
+executable = arguments.host / "KeychainHost"
+lipo = subprocess.check_output(["xcrun", "lipo", "-info", str(executable)], text=True)
+if not lipo.startswith("Non-fat file:"):
+    thin = arguments.output.parent / "KeychainHost-thin"
+    subprocess.run(["xcrun", "lipo", str(executable), "-thin", platform.machine(), "-output", str(thin)], check=True)
+    executable = thin
+load_commands = subprocess.check_output(["otool", "-l", str(executable)], text=True)
+entitlements = None
+for section in load_commands.split("Section\n")[1:]:
+    if not re.search(r"^\s*sectname __entitlements$", section, re.M):
+        continue
+    assert re.search(r"^\s*segname __TEXT$", section, re.M), section
+    size = int(re.search(r"^\s*size (\S+)", section, re.M).group(1), 16)
+    offset = int(re.search(r"^\s*offset (\d+)", section, re.M).group(1))
+    entitlements = plistlib.loads(executable.read_bytes()[offset:offset + size].rstrip(b"\0"))
+    break
+assert entitlements is not None, "Missing simulator host entitlements section"
+assert entitlements.get("application-identifier") == "org.ont-sdk.tests.KeychainHost", entitlements
+assert entitlements.get("keychain-access-groups") == ["org.ont-sdk.tests.KeychainHost"], entitlements
+
+arguments.output.write_text(json.dumps({
+    "summary": summary, "requiredTests": actual, "simulatorEntitlements": entitlements,
+    "scope": "Current iOS Simulator only; minimum iOS 16 and physical device remain separate"
+}, indent=2) + "\n")
+print(f"Verified {summary['passedTests']} actual hosted simulator tests, zero skipped/failed, and isolated host access group")

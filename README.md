@@ -2,7 +2,7 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-**阶段 0–2 已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；已提供密钥/签名、地址/多签、WIF、助记词、P256 HD 私有/公开派生、Account/加密 AccountData 和异步 signer；钱包、交易构造、网络及合约业务 API 尚未完成，不能用于生产钱包。**
+**阶段 0–3 已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；已提供密钥/签名、地址/多签、WIF、助记词、P256 HD 私有/公开派生、Account/加密 AccountData 和异步 signer；已提供完整 Go 钱包文档、Keychain 钱包 actor、账户/身份管理与改密/导入导出，并完成当前模拟器上的真实 Keychain 验证；交易构造、网络及合约业务 API 尚未完成，最低运行时和真机验收仍待完成，不能用于生产钱包。**
 
 ## 包
 
@@ -16,12 +16,12 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 
 ```sh
 swift test
-bash Tools/verify-stage1.sh
+bash Tools/verify-stage3.sh SIMULATOR_UDID
 ```
 
 完整互通验证需要 Go 1.23+，以及同级的锁定 `ontology-go-sdk` 源码。工具优先使用 `.tools/go/bin/go`，否则使用 PATH 中的 Go。工具链和下载缓存不纳入版本控制。
 
-`verify-stage0.sh` 不连接节点、不广播交易、不读取用户 Keychain，不重新生成随机签名 fixtures。
+`verify-stage0.sh` 不连接节点、不广播交易、不读取用户 Keychain，不重新生成随机签名 fixtures。阶段 3 门禁使用随机独立测试 service 和公开测试数据访问模拟器 Keychain，需要 xcodeproj 1.25.1；实际运行/零跳过检查见 [测试宿主说明](Tools/KeychainHost/README.md)。
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 
@@ -41,3 +41,17 @@ try reader.requireEnd()
 ```
 
 `RawBlockHeader`、`RawTransaction`、`RawBlock` 提供结构解析、哈希与交易 Merkle 根校验，不认证共识节点或交易签名；EIP155 的 RLP、发送者和 chain ID 语义尚未验证。阶段 1 基础格式验收见 [docs/STAGE1.md](docs/STAGE1.md)；逐项覆盖与剩余工作见 [docs/core-coverage.json](docs/core-coverage.json)。
+
+## 钱包入口
+
+```swift
+import OntSDK
+
+let configuration = try KeychainWalletConfiguration(service: "your.application.ont-wallet")
+let repository = WalletRepository(configuration: configuration)
+let document = try WalletDocument()
+let wallet = try await repository.create(walletID: "stable-wallet-id", document: document)
+let encryptedExport = try await wallet.exportJSON()
+```
+
+每个 service 保持一个 repository 所有者，通过它复用每个钱包 actor。构造 WalletDocument 不写存储，create/import 和后续成功变更会持久化完整快照；导出返回加密 Data，由调用方处理。带密码的导入验证所有加密项，不带密码只校验结构/元数据。完整 API、Go 差异及发布验证边界见 [STAGE3.md](docs/STAGE3.md)。

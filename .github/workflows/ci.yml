@@ -37,23 +37,28 @@ jobs:
           swift --version
           xcodebuild -version
           go version
-      - name: Core and crypto gate with wallet regression outputs
+      - name: Install pinned test project generator
+        run: gem install xcodeproj --version 1.25.1 --user-install --no-document
+      - name: Choose available iOS Simulator
+        id: simulator
+        run: |
+          xcrun simctl list devices available -j > simulator-devices.json
+          python3 - <<'PYTHON'
+          import json, os, uuid
+          data=json.load(open('simulator-devices.json'))
+          devices=[d for runtime,items in data['devices'].items() if '.iOS-' in runtime for d in items if d['isAvailable']]
+          assert devices, 'No available iOS Simulator runtime'
+          devices.sort(key=lambda d: d['state'] != 'Booted')
+          selected=devices[0]['udid']
+          uuid.UUID(selected)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as output:
+              output.write('udid='+selected+'\n')
+          PYTHON
+      - name: Core, crypto and wallet complete local gate
         working-directory: ont-sdk
         env:
-          ONT_IDENTITY_NATIVE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-identity-native.json
-          ONT_IDENTITY_EXTRA_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-identity-extra.json
-          ONT_WALLET_NATIVE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-wallet-native.json
-          ONT_WALLET_EXTRA_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-wallet-extra.json
-        run: bash Tools/verify-stage2.sh
-      - name: Wallet foundation checks (stage 3 in progress)
-        working-directory: ont-sdk
-        run: bash Tools/verify-wallet-foundation.sh
-      - name: Controller and identity exchange verification
-        working-directory: ont-sdk
-        run: bash Tools/verify-identity.sh --verify-outputs
-      - name: Wallet business and exchange verification (Keychain runtime pending)
-        working-directory: ont-sdk
-        run: bash Tools/verify-wallet.sh --verify-outputs
+          ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
+        run: bash Tools/verify-stage3.sh "$ONT_TEST_SIMULATOR_UDID"
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -80,3 +85,6 @@ jobs:
             ont-sdk/.tools/swift-identity-extra.json
             ont-sdk/.tools/swift-wallet-native.json
             ont-sdk/.tools/swift-wallet-extra.json
+            ont-sdk/.tools/swift-file-existence.json
+            ont-sdk/.tools/keychain-host-verified.json
+            ont-sdk/.tools/keychain-host.*/Result.xcresult

@@ -1,0 +1,38 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "derived platform boundary inputs for utils.IsFileExist: file, directory, live and dangling symlinks, missing path; SDK has no original fixed test for this helper",
+  "records": [
+    {
+      "path": "file",
+      "exists": true
+    },
+    {
+      "path": "directory",
+      "exists": true
+    },
+    {
+      "path": "file-link",
+      "exists": true
+    },
+    {
+      "path": "directory-link",
+      "exists": true
+    },
+    {
+      "path": "dangling-link",
+      "exists": false
+    },
+    {
+      "path": "absent",
+      "exists": false
+    },
+    {
+      "path": "directory/absent",
+      "exists": false
+    },
+    {
+      "path": "file/child",
+      "exists": false
+    }
+  ]
+}

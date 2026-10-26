@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 3,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "81 of 82 stage 3 declarations mapped; IsFileExist platform helper, entitled Keychain runtime and complete phase acceptance pending",
+  "status": "accepted on current Xcode / iOS 27.1 Simulator: 82 declarations reconciled and real hosted Keychain verified; minimum toolchain/runtime/device publishing checks pending",
   "implementedSDKAPIs": [
     {
       "file": "identity.go",
@@ -489,6 +489,12 @@
       "name": "ScryptEqual",
       "swift": "ScryptParameters.==",
       "test": "nativeWalletRoundTripsMatchGo; extraWalletRoundTripsMatchGo; walletDocumentDefaultsLabelsAndMetadataStayConsistent; walletIdentityDefaultsAndLabelsAreValidated; walletActorSerializesMutationsAndSharesSessions; walletFailedWritesAndPasswordsPreserveCommittedSnapshot; walletCancellationAfterCommitKeepsMemoryAndQueuedChangesConsistent; walletRepositoryValidatesImportAndRemovalDoesNotExposeStaleSession; walletImportAuthenticatesBeforeWritingAndBulkChangesAreAtomic; walletFactoriesAndIdentityChangesPersistEncryptedValues"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "IsFileExist",
+      "swift": "Foundation.FileManager.fileExists(atPath:) (direct platform mapping; no wallet disk backend)",
+      "test": "callerManagedFileExistenceMatchesGo"
     }
   ]
 }

@@ -6095,7 +6095,9 @@
     "kind": "function",
     "name": "IsFileExist",
     "stage": 3,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Foundation.FileManager.fileExists(atPath:) (direct platform mapping; no wallet disk backend)",
+    "test": "callerManagedFileExistenceMatchesGo"
   },
   {
     "file": "utils/utils.go",

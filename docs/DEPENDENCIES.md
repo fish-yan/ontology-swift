@@ -23,3 +23,7 @@ CryptoKit 与目前锁定的 CryptoSwift 不提供 RIPEMD160。主包的普通/�
 许可证以各上游仓库和随包文件为准；不以本文件替代第三方许可证。
 
 `Sources/OntCrypto/Wordlist` 固定英语词表数据和许可证的 SHA256，同样由 `check-vendored.py` 验证。SwiftPM 只将 `english.txt` 作为 OntCrypto 资源；首次载入时再次验证摘要、2048 个唯一单词及索引。BIP39/HD 的摘要、HMAC、PBKDF2 和公钥运算使用上表成熟原语，未新增浮动分支或加密依赖。
+
+## 仅开发测试使用
+
+Keychain 测试宿主项目由本机已安装的 CocoaPods `xcodeproj` 1.25.1 生成（Ruby gem，SDK 不链接该依赖）。版本在生成脚本和 CI 安装步骤中固定。生成的 Xcode 项目、ad-hoc 签名 App、xcresult 仅位于忽略目录 `.tools`。宿主 App 和 SDK 维持 iOS 16，测试 bundle 的最低版本匹配当前 Xcode 自带 XCTest/Testing（本机为 17）；这不替代 SDK 的 iOS 16 运行验收。
