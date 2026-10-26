@@ -1,6 +1,6 @@
 # 阶段 0 验证记录（2026-10-26）
 
-状态：**阶段 0 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 1–9 未开始。**
+状态：**阶段 0 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 1 实施中，阶段 2–9 未开始。**
 
 最新结果见文末“重新下载后的正式验收”。下方早期阻塞记录保留为历史，不代表当前下载状态。
 
@@ -75,3 +75,16 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - 验证使用 Xcode 27.1 / Swift 6.4，包最低声明仍为 Swift tools 6.1 / iOS 16。Swift 6.1 配套环境、iOS 16 模拟器实际运行、真机与远端 CI 尚未验证，不据此宣称这些发布项通过。阶段 1 尚未实施。
 
 本次本机日志位于忽略目录 `.tools/stage0-redownload.log`、`.tools/ios-main-redownload.log` 和 `.tools/ios-extra-redownload.log`；已校验归档位于 `.tools/downloads/OpenSSL-retry.zip`。
+
+
+## 阶段 1：首批 OntCore 实现（2026-10-26）
+
+- 实现 `Address`、`Hash256`、`Hashing`、`Hex`、`Base58Check`、`NeoInteger`、`BinaryReader`/`BinaryWriter`、`MerkleTree` 和 `RawBlockHeader`；从聚合入口 `OntSDK` 可直接访问。
+- 所有公开值类型符合 `Sendable`，同步纯编码不引入 actor、主线程隔离或不安全并发标注。读取操作失败不消耗偏移；限制输入、字节串和集合长度，拒绝非规范 VarUInt、非法布尔值与截断输入。
+- 在原有 75 组核心向量上增加 6 组 Go Merkle 根和 4 组 Go 区块头。高度 321 的空字段区块头直接复用 `TestHeader_Serialize`，其余使用固定输入由锁定 Go 实现导出。
+- 主包现在共 15 项测试通过；正式 `verify-stage0.sh` 全部回归通过，包括 12 组 Swift→Go 验签、OpenSSL 扩展测试和两个扩展包构建。主包当前 Xcode generic iOS Simulator 构建通过。
+- 区块头对全部截断位置、尾随字节、非规范长度、超限集合和 payload 有失败测试；Go 编码、unsigned 编码及 hash 逐字节匹配。公钥和签名只保留原始编码，认证仍未实现。
+- 5 个 SDK 地址/哈希辅助 API 有已实现映射；协议依赖支持与剩余范围记录在 `core-coverage.json`。`GoInventory` 重新生成清单时读取该映射，不能以重新生成掩盖状态。
+- 阶段 1 保持 in progress：区块体、完整公钥/区块头验证、脚本地址摘要和其余结果类型仍未完成，不进入阶段 2。本次不增加 iOS 16 运行、Swift 6.1 环境、真机或链上验证声明。
+
+日志：`.tools/stage1-gate.log`、`.tools/stage1-ios-build.log`（忽略目录）。

@@ -7,7 +7,7 @@
 | 阶段 | 模块与范围 | 状态 |
 | --- | --- | --- |
 | 0 | 锁定基准、三个 Package、依赖互通、Go fixtures、清单、CI | 本机验收通过（当前 Xcode）；发布环境检查见验证记录 |
-| 1 | OntCore：地址、编码、哈希、大整数、区块与区块头 | pending |
+| 1 | OntCore：地址、编码、哈希、大整数、区块与区块头 | in progress：基础类型、Merkle 根、原始区块头通过；区块体等仍待实现 |
 | 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | pending |
 | 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | pending |
 | 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | pending |

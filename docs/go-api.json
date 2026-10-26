@@ -5629,7 +5629,9 @@
     "kind": "function",
     "name": "AddressFromHexString",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Address.init(hex:)",
+    "test": "addressesMatchPinnedGo"
   },
   {
     "file": "utils/utils.go",
@@ -5637,7 +5639,9 @@
     "kind": "function",
     "name": "AddressParseFromBytes",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Address.init(wireBytes:)",
+    "test": "addressesMatchPinnedGo"
   },
   {
     "file": "utils/utils.go",
@@ -5645,7 +5649,9 @@
     "kind": "function",
     "name": "AddressFromBase58",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Address.init(base58:)",
+    "test": "addressesMatchPinnedGo"
   },
   {
     "file": "utils/utils.go",
@@ -5653,7 +5659,9 @@
     "kind": "function",
     "name": "Uint256ParseFromBytes",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Hash256.init(wireBytes:)",
+    "test": "hashesMatchPinnedGo"
   },
   {
     "file": "utils/utils.go",
@@ -5661,7 +5669,9 @@
     "kind": "function",
     "name": "Uint256FromHexString",
     "stage": 1,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Hash256.init(hex:)",
+    "test": "hashesMatchPinnedGo"
   },
   {
     "file": "utils/utils.go",

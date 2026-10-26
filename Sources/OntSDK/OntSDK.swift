@@ -1,3 +1,6 @@
+// The umbrella product exposes the same value types as its component modules.
+@_exported import OntCore
+
 /// The immutable upstream revision used by migration tools and fixtures.
 public enum OntBaseline {
     public static let goSDKRevision = "7be3a87f67896f1f18a0c404107896d244d00f4a"

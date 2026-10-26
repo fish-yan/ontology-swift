@@ -2,7 +2,7 @@
 
 ## 基准与数据来源
 
-`baseline.json` 固定 Go SDK、协议提交、go.mod/go.sum 摘要及 Swift 依赖。`go-api.json` 使用 Go AST 记录导出声明；`go-tests.json` 记录上游 46 个测试函数，所有业务实现状态仍为 pending。原测试部分涉及节点访问，不直接批量运行。
+`baseline.json` 固定 Go SDK、协议提交、go.mod/go.sum 摘要及 Swift 依赖。`go-api.json` 使用 Go AST 记录导出声明；`go-tests.json` 记录上游 46 个测试函数，首批 5 个地址/哈希 API 已有实现和测试映射，其他条目仍为 pending；详见 `core-coverage.json`。原测试部分涉及节点访问，不直接批量运行。
 
 主 fixtures 由 `Tools/GoFixtures` 通过 Go SDK 生成。私钥均为公开测试数据，严禁用于真实资产。向量标注为从原测试场景派生，不冒充原始固定向量。签名采样一次后固定；重新导出属于显式更新，不在正常验证中执行。
 
@@ -27,7 +27,7 @@
 
 ## 尚未声称完成
 
-这些是阶段 0 的依赖探针，不是完整密钥/签名业务 API，也不覆盖所有合法参数组合。尚未进行用户 Keychain、网络广播、真实资产或生产验证。缺少最低 Swift/iOS 环境的结果不得从当前工具链编译结果推导。
+阶段 0 的加密依赖测试仍是探针，不是完整密钥/签名业务 API，也不覆盖所有合法参数组合；阶段 1 的核心类型状态另见 `core-coverage.json`。尚未进行用户 Keychain、网络广播、真实资产或生产验证。缺少最低 Swift/iOS 环境的结果不得从当前工具链编译结果推导。
 
 ## 验证工具完整性
 
@@ -39,4 +39,14 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 
 其中 9 对整数值/字节直接复用 `common/bigint_test.go::TestBigInt` 的固定数据，其他条目标注为从原场景派生的固定边界。Go 导出器先断言原固定字节匹配，再生成 JSON。正式门禁重新运行 Go 导出并与受版本控制的文件逐字节比较。
 
-这些向量属于阶段 0 的测试基准准备，尚未证明 OntCore 已实现。用户已明确选择“严格等待阶段 0 全部通过”，不调整阶段顺序；Swift 业务实现状态保持 pending。
+阶段 0 正式验收后，OntCore 已使用这些向量验证首批实现。新增 6 组 Merkle 根和 4 组区块头向量；区块体与其余待迁移类型仍不计入覆盖。阶段 1 尚未验收，不进入阶段 2。
+
+
+## OntCore 明确差异
+
+- Swift 值类型不缓存可变哈希，不存在 Go 可变 Header 修改后缓存 hash 过期的问题。
+- 二进制顶层初始化拒绝尾随字节；嵌套读取通过 `inout BinaryReader` 明确消费边界。Go 某些顶层便捷函数允许残留字节。
+- 单次读取失败不修改偏移；错误通过 `throws` 表达，不返回默认值加多个标志。
+- 字符串使用合法 UTF-8；若协议字段需要保留任意 Go string 字节，应使用 VarBytes。非法 UTF-8 不静默替换。
+- NeoVM 整数解码保留 Go 的符号扩展行为；VarUInt 必须规范编码。可配置解码长度限制是资源边界，不改变规范编码。
+- `RawBlockHeader` 对应 Go RawHeader 的结构读取边界；不能将其成功解析解释为公钥合法、签名有效或 state root 可信。

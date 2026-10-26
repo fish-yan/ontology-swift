@@ -13,7 +13,9 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/ontio/ontology-crypto/keypair"
 	"github.com/ontio/ontology/common"
+	"github.com/ontio/ontology/core/types"
 )
 
 func check(err error) {
@@ -30,7 +32,7 @@ func main() {
 		"schemaVersion":   1,
 		"goSDKRevision":   "7be3a87f67896f1f18a0c404107896d244d00f4a",
 		"protocolVersion": "v1.18.0-go-sdk",
-		"source":          "ontology common/address_test.go, bigint_test.go, zero_copy_source_test.go and uint256_test.go",
+		"source":          "ontology common/address_test.go, bigint_test.go, zero_copy_source_test.go, uint256_test.go, merkle_tree.go and core/types/header_test.go",
 		"classification":  "original TestBigInt pairs plus fixed boundary cases derived from upstream protocol scenarios",
 	}
 	addresses := []map[string]any{}
@@ -113,6 +115,58 @@ func main() {
 		hashes = append(hashes, map[string]any{"inputHex": raw, "sha256Hex": hex.EncodeToString(digest[:]), "doubleSHA256Hex": hex.EncodeToString(double[:]), "hashDisplayHex": hash.ToHexString()})
 	}
 	data["hashes"] = hashes
+	merkle := []map[string]any{}
+	for _, count := range []int{0, 1, 2, 3, 5, 8} {
+		leaves := make([]common.Uint256, count)
+		leafHex := make([]string, count)
+		for index := range leaves {
+			leaves[index] = sha256.Sum256([]byte{byte(index)})
+			leafHex[index] = hex.EncodeToString(leaves[index][:])
+		}
+		root := common.ComputeMerkleRoot(leaves)
+		merkle = append(merkle, map[string]any{"leafWireHex": leafHex, "rootHex": root.ToHexString(), "source": "fixed leaves processed by pinned common.ComputeMerkleRoot"})
+	}
+	data["merkleRoots"] = merkle
+	publicKey, err := keypair.DeserializePublicKey(decode("035384561673e76c7e3003e705e4aa7aee67714c8b68d62dd1fb3221f48c5d3da0"))
+	check(err)
+	// Height 321 and otherwise empty is the original TestHeader_Serialize input.
+	// Additional cases exercise hashes, VarBytes lengths and preserved signatures.
+	headers := []*types.Header{{Height: 321}}
+	for _, size := range []int{1, 253, 65536} {
+		headers = append(headers, &types.Header{
+			Version: 1, Height: uint32(size), Timestamp: 1700000000,
+			PrevBlockHash:    sha256.Sum256([]byte("previous")),
+			TransactionsRoot: sha256.Sum256([]byte("transactions")),
+			BlockRoot:        sha256.Sum256([]byte("block")), ConsensusData: ^uint64(0),
+			ConsensusPayload: []byte(strings.Repeat("x", size)),
+			NextBookkeeper:   common.Address{1}, Bookkeepers: []keypair.PublicKey{publicKey},
+			SigData: [][]byte{{1, 2, 3}, {4, 5}},
+		})
+	}
+	headerVectors := []map[string]any{}
+	for index, header := range headers {
+		if _, err := types.HeaderFromRawBytes(header.ToArray()); err != nil {
+			panic(err)
+		}
+		keys := []string{}
+		for _, key := range header.Bookkeepers {
+			keys = append(keys, hex.EncodeToString(keypair.SerializePublicKey(key)))
+		}
+		signatures := []string{}
+		for _, signature := range header.SigData {
+			signatures = append(signatures, hex.EncodeToString(signature))
+		}
+		headerVectors = append(headerVectors, map[string]any{
+			"wireHex": hex.EncodeToString(header.ToArray()), "unsignedHex": hex.EncodeToString(header.ToArrayUnsigned()),
+			"hashHex": header.Hash().ToHexString(), "height": header.Height, "version": header.Version,
+			"timestamp": header.Timestamp, "consensusData": strconv.FormatUint(header.ConsensusData, 10),
+			"previousHashHex": header.PrevBlockHash.ToHexString(), "transactionsRootHex": header.TransactionsRoot.ToHexString(),
+			"blockRootHex": header.BlockRoot.ToHexString(), "nextBookkeeperHex": header.NextBookkeeper.ToHexString(),
+			"consensusPayloadHex": hex.EncodeToString(header.ConsensusPayload), "bookkeeperHex": keys,
+			"signatureHex": signatures, "source": "core/types/header_test.go::TestHeader_Serialize (index 0); additional deterministic cases (index > 0)", "index": index,
+		})
+	}
+	data["headers"] = headerVectors
 	encoded, err := json.MarshalIndent(data, "", "  ")
 	check(err)
 	check(os.MkdirAll(filepath.Dir(*output), 0755))

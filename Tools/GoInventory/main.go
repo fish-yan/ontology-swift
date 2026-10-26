@@ -15,12 +15,58 @@ import (
 )
 
 type entry struct {
-	File   string `json:"file"`
-	Line   int    `json:"line"`
-	Kind   string `json:"kind"`
-	Name   string `json:"name"`
-	Stage  int    `json:"stage"`
-	Status string `json:"status"`
+	File     string `json:"file"`
+	Line     int    `json:"line"`
+	Kind     string `json:"kind"`
+	Name     string `json:"name"`
+	Stage    int    `json:"stage"`
+	Status   string `json:"status"`
+	SwiftAPI string `json:"swiftAPI,omitempty"`
+	Test     string `json:"test,omitempty"`
+}
+
+// Apply the reviewed implementation map so regenerating the AST inventory does
+// not silently reset implemented APIs to pending. The map itself is not proof
+// of compatibility; named tests and validation records supply that evidence.
+func applyCoreCoverage(api []entry, path string) {
+	data, err := os.ReadFile(path)
+	if os.IsNotExist(err) {
+		return
+	}
+	if err != nil {
+		panic(err)
+	}
+	var coverage struct {
+		ImplementedSDKAPIs []struct {
+			File  string `json:"file"`
+			Name  string `json:"name"`
+			Swift string `json:"swift"`
+			Test  string `json:"test"`
+		} `json:"implementedSDKAPIs"`
+	}
+	if err := json.Unmarshal(data, &coverage); err != nil {
+		panic(err)
+	}
+	seen := map[string]bool{}
+	for _, mapped := range coverage.ImplementedSDKAPIs {
+		key := mapped.File + ":" + mapped.Name
+		if seen[key] || mapped.Swift == "" || mapped.Test == "" {
+			panic("invalid coverage mapping: " + key)
+		}
+		seen[key] = true
+		found := false
+		for index := range api {
+			if api[index].File == mapped.File && api[index].Name == mapped.Name {
+				api[index].Status = "implemented"
+				api[index].SwiftAPI = mapped.Swift
+				api[index].Test = mapped.Test
+				found = true
+			}
+		}
+		if !found {
+			panic("coverage API absent from source: " + key)
+		}
+	}
 }
 
 func stage(path string) int {
@@ -72,7 +118,7 @@ func main() {
 		}
 		testFile := strings.HasSuffix(path, "_test.go")
 		add := func(kind, name string, pos token.Pos) {
-			e := entry{relative, set.Position(pos).Line, kind, name, stage(relative), "pending"}
+			e := entry{File: relative, Line: set.Position(pos).Line, Kind: kind, Name: name, Stage: stage(relative), Status: "pending"}
 			if testFile {
 				tests = append(tests, e)
 			} else {
@@ -130,6 +176,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	applyCoreCoverage(api, filepath.Join(*output, "core-coverage.json"))
 	for _, item := range []struct {
 		name string
 		data []entry
@@ -152,5 +199,11 @@ func main() {
 			panic(err)
 		}
 	}
-	fmt.Printf("Inventoried %d exported declarations and %d upstream tests (all pending)\n", len(api), len(tests))
+	implemented := 0
+	for _, item := range api {
+		if item.Status == "implemented" {
+			implemented++
+		}
+	}
+	fmt.Printf("Inventoried %d exported declarations (%d implemented) and %d upstream tests\n", len(api), implemented, len(tests))
 }

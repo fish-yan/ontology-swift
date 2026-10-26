@@ -36,7 +36,7 @@ let package = Package(
         .testTarget(
             name: "OntMigrationTests",
             dependencies: [
-                "OntSDK", "OntCrypto", .product(name: "BigInt", package: "BigInt"),
+                "OntSDK", "OntCore", "OntCrypto", .product(name: "BigInt", package: "BigInt"),
                 .product(name: "CryptoSwift", package: "CryptoSwift"),
                 .product(name: "P256K", package: "swift-secp256k1"),
             ],

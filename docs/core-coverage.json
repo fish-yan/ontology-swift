@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "stage": 1,
+  "status": "in progress",
+  "implementedSDKAPIs": [
+    {
+      "file": "utils/utils.go",
+      "name": "AddressFromHexString",
+      "swift": "Address.init(hex:)",
+      "test": "addressesMatchPinnedGo"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "AddressParseFromBytes",
+      "swift": "Address.init(wireBytes:)",
+      "test": "addressesMatchPinnedGo"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "AddressFromBase58",
+      "swift": "Address.init(base58:)",
+      "test": "addressesMatchPinnedGo"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "Uint256ParseFromBytes",
+      "swift": "Hash256.init(wireBytes:)",
+      "test": "hashesMatchPinnedGo"
+    },
+    {
+      "file": "utils/utils.go",
+      "name": "Uint256FromHexString",
+      "swift": "Hash256.init(hex:)",
+      "test": "hashesMatchPinnedGo"
+    }
+  ],
+  "protocolSupport": [
+    {
+      "go": "common.Address / Uint256 serialization and display",
+      "swift": "Address / Hash256 / BinaryReader / BinaryWriter",
+      "status": "implemented"
+    },
+    {
+      "go": "common.BigIntToNeoBytes / BigIntFromNeoBytes",
+      "swift": "NeoInteger",
+      "status": "implemented"
+    },
+    {
+      "go": "common.ZeroCopySource / Sink: integers, booleans, VarUint, VarBytes, strings",
+      "swift": "BinaryReader / BinaryWriter",
+      "status": "implemented"
+    },
+    {
+      "go": "common.ComputeMerkleRoot",
+      "swift": "MerkleTree.root(of:)",
+      "status": "implemented"
+    },
+    {
+      "go": "core/types.RawHeader and Header binary fields/hash",
+      "swift": "RawBlockHeader",
+      "status": "structural encoding implemented; key/signature authentication pending"
+    }
+  ],
+  "remaining": [
+    "Block body parsing, duplicate transaction detection and transaction root validation",
+    "Typed public keys, full Header validation and signature verification",
+    "GetContractAddress and RIPEMD160-based script hashing",
+    "Remaining SDK common/result model mappings in go-api.json; stage routing review"
+  ],
+  "validationBoundary": "Host tests and current Xcode generic iOS Simulator build only; iOS 16 runtime, Swift 6.1 environment and device checks remain pending"
+}
