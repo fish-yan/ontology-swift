@@ -40,6 +40,9 @@ jobs:
       - name: Foundational protocol gate and iOS deployment build
         working-directory: ont-sdk
         run: bash Tools/verify-stage1.sh
+      - name: Native crypto production interoperability
+        working-directory: ont-sdk
+        run: bash Tools/verify-crypto-native.sh
       - name: Extended crypto iOS build
         working-directory: ont-sdk/Packages/ont-crypto-extra
         run: xcodebuild -scheme ont-crypto-extra -destination 'generic/platform=iOS Simulator' -derivedDataPath ../../.tools/ExtraDerivedData CODE_SIGNING_ALLOWED=NO build

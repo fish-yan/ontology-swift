@@ -2,7 +2,7 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-**阶段 0、阶段 1 的基础格式已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；阶段 2–9 尚待完成。尚未提供正式密钥、钱包、交易构造、网络或合约业务 API，不能用于生产钱包。**
+**阶段 0、阶段 1 的基础格式已通过当前 Xcode 下的本机验收。已提供 OntCore 值类型、编解码和原始区块/查询结果；阶段 2 实施中，已提供 native 密钥/签名原语和异步 signer；扩展算法、钱包、交易构造、网络及合约业务 API 尚未完成，不能用于生产钱包。**
 
 ## 包
 
@@ -10,7 +10,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 - `Packages/ont-crypto-extra`：`OntCryptoExtra`，独立 OpenSSL 依赖。
 - `Packages/ont-layer2`：`OntLayer2`，独立 Layer2 功能。
 
-普通入口将为 `import OntSDK`；完整功能显式增加 `OntCryptoExtra` 和 `OntLayer2`。目前空模块仅预留依赖边界，不代表功能实现。
+统一入口为 `import OntSDK`；完整功能显式增加 `OntCryptoExtra` 和 `OntLayer2`。目前空模块仅预留依赖边界，不代表功能实现。
 
 ## 验证
 

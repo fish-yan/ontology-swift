@@ -1,6 +1,6 @@
-# 迁移验证记录（2026-10-26）
+# 迁移验证记录
 
-状态：**阶段 0 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 1 基础格式本机验收通过，阶段 2–9 待完成。**
+状态：**阶段 0 已按用户指定的当前 Xcode 工具链通过本机验收；阶段 1 基础格式本机验收通过，阶段 2 实施中，阶段 3–9 待完成。**
 
 最新阶段 1 验收见 `STAGE1.md`。本文件保留执行历史；下方早期阻塞、pending 状态与测试数量是当时的快照。
 
@@ -133,3 +133,18 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 - CI 已切换阶段 1 门禁入口；没有声称远端执行通过。验证仍使用 Xcode 27.1 / Swift 6.4，没有新增最低 Swift 6.1、iOS 16 运行或真机验证声明。
 
 最终日志：`.tools/stage1-acceptance.log`。详细需求与验证边界见 `STAGE1.md`。
+
+
+## 阶段 2：正式 native Crypto API（2026-10-27）
+
+- 新增 KeyDescriptor、SignatureScheme、Signature、PublicKey、PrivateKey、CryptoContext / CryptoProvider，以及不要求导出私钥的异步 TransactionSigner 和 KeySigner actor。
+- NIST P-256/P-384/P-521 由 CryptoKit 执行密钥与 ECDSA；SHA224/SHA3 由锁定 CryptoSwift 计算后交给 CryptoKit Digest API；Ed25519 使用 CryptoKit。secp256k1/Ethereum 始终使用锁定 swift-secp256k1。
+- 新增来自 Go 的 10 组密钥编码、82 个固定签名样本、12 个方案名称和 4 个签名拒绝场景；Go 校验冻结数据与完整确定性规格一致，不在常规验证时重采样签名。
+- 本机正式 API 验证 45 个 Go 签名并产生 45 个 Swift 签名，Go 全部接受。覆盖 native 曲线多种摘要、SM2 标签的 P256 密钥执行 ECDSA、Ethereum 原消息/已算摘要及 32/非 32 字节消息。
+- 主包共 38 项测试通过，包含并发签名、无私钥导出接口、私钥显示脱敏、密钥编码往返、零/越界私钥、离曲线公钥、坏恢复 ID 和无效 compact 签名不会终止进程。
+- 原阶段 0 的 5 个 base 反向验签现在使用正式 API 产生签名；额外 7 个 OpenSSL 探针仍是依赖探针，不作为生产扩展完成证据。
+- 当前剩余 37 组签名需要生产 OpenSSL provider；RIPEMD160 地址、多签地址、WIF、助记词/HD 和完整 Account 映射尚未完成，不进入阶段 3。
+
+native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-native-gate.log`。详细编码和 C 桥接边界见 `CRYPTO.md`。
+
+最终验证：`.tools/stage2-native-gate.log` 退出码 0（10 个 Go 密钥编码、82 个 Go 签名、38 项主包测试、45 组正式 native 反向验签）；`.tools/stage2-regression.log` 退出码 0（原 base/extra 双向探针、AST/格式与 iOS 目标构建）。C 桥接使用 `clang -Wall -Wextra -Werror -fsyntax-only` 检查通过。远端 CI 已配置 native 门禁但未声称执行通过；未增加最低 Swift/iOS 运行与真机验证声明。

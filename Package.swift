@@ -20,6 +20,10 @@ let package = Package(
     ],
     targets: [
         .target(
+            name: "CSecpBridge",
+            dependencies: [.product(name: "libsecp256k1", package: "swift-secp256k1")],
+            linkerSettings: [.linkedFramework("Security")]),
+        .target(
             name: "OntCore",
             dependencies: [
                 .product(name: "BigInt", package: "BigInt"),
@@ -28,7 +32,7 @@ let package = Package(
         .target(
             name: "OntCrypto",
             dependencies: [
-                "OntCore", .product(name: "CryptoSwift", package: "CryptoSwift"),
+                "OntCore", "CSecpBridge", .product(name: "CryptoSwift", package: "CryptoSwift"),
                 .product(name: "P256K", package: "swift-secp256k1"),
             ]),
         .target(name: "OntWallet", dependencies: ["OntCore", "OntCrypto"]),

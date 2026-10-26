@@ -28,7 +28,7 @@ type entry struct {
 // Apply the reviewed implementation map so regenerating the AST inventory does
 // not silently reset implemented APIs to pending. The map itself is not proof
 // of compatibility; named tests and validation records supply that evidence.
-func applyCoreCoverage(api []entry, path string) {
+func applyCoverage(api []entry, path string) {
 	data, err := os.ReadFile(path)
 	if os.IsNotExist(err) {
 		return
@@ -209,7 +209,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	applyCoreCoverage(api, filepath.Join(*output, "core-coverage.json"))
+	applyCoverage(api, filepath.Join(*output, "core-coverage.json"))
+	applyCoverage(api, filepath.Join(*output, "crypto-coverage.json"))
 	for _, item := range []struct {
 		name string
 		data []entry

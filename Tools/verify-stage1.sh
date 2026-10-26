@@ -3,11 +3,12 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 bash Tools/verify-stage0.sh
-mkdir -p .tools/stage1-inventory
-cp docs/core-coverage.json .tools/stage1-inventory/core-coverage.json
-Tools/go-env.sh run Tools/GoInventory/main.go -output .tools/stage1-inventory
-cmp docs/go-api.json .tools/stage1-inventory/go-api.json
-cmp docs/go-tests.json .tools/stage1-inventory/go-tests.json
+audit_dir="$(mktemp -d "$root/.tools/stage1-inventory.XXXXXX")"
+trap 'rm -rf "$audit_dir"' EXIT
+cp docs/*-coverage.json "$audit_dir/"
+Tools/go-env.sh run Tools/GoInventory/main.go -output "$audit_dir"
+cmp docs/go-api.json "$audit_dir/go-api.json"
+cmp docs/go-tests.json "$audit_dir/go-tests.json"
 python3 - <<'PY'
 import json
 from pathlib import Path

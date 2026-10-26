@@ -96,3 +96,15 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 - 不复制 SDK 中未被使用的可变交易版本全局变量；Swift 暴露不可变的 `ProtocolConstants.transactionVersion`。
 
 `GoInventory` 原先默认把共享 utils/common 文件中的未分类声明放在阶段 1。已按真实功能依赖修正完成阶段，保留全部 770 个声明及未完成状态。尤其 `GetBlock` 的完整语义依赖阶段 2 的公钥验证及阶段 4 的交易脚本/RLP 解析；本阶段只完成 Core 原始结构格式，不将该 SDK 方法标为实现。阶段路由修正不会减少最终功能覆盖要求。
+
+
+## 正式密钥与签名原语（阶段 2 进行中）
+
+- 私钥 EC scalar 按 Go 实际实现使用大端固定宽度；上游 SerializePrivateKey 注释中的 little endian 与代码不符，以实际 Go 字节向量为准。Ed25519 的私钥编码保存 seed || public key，Swift 导入会额外校验二者一致，拒绝 Go 解析器可能放过的不一致尾部。
+- 公钥解析接受规范压缩/未压缩形式，重新编码为 Go 标准形式；拒绝尾随字节与离曲线点。上游未压缩点解析存在未执行的 on-curve TODO，Swift 使用成熟后端真正校验。
+- Typed Signature 严格检查已知曲线的编码长度，保留 P256/SHA256 64 字节无头格式、secp256k1 compact header 和 SM2 终止 ID。超长或非规范形状提前抛错；密码学无效且形状合法的签名返回 false。
+- SigningInput 明确区分 message 与 ethereumDigest。Ethereum message 无论长度都只做一次 Keccak；对已算摘要使用 ethereumDigest，要求 32 字节。Go Verify 对长度 32 的输入假设它已经是摘要，因此对应对照工具显式传入该摘要，避免双方误重复哈希。
+- 普通 ECDSA 的 secp256k1 compact 验签验证恢复出的完整公钥，支持 Go compressed flag；Ethereum 方式按 Go 只验证 r/s、忽略 recovery 字节。不能把这两种规则混用。
+- 保留 Go Verify 的空 message 返回 false 规则。Signer 接口改为 async throws，并按用户要求去掉强制 GetPrivateKey；显式持有 PrivateKey 的调用方仍可主动导出。
+- Go EthereumPrivateKey 继承的 Public 方法返回未包装的 ecdsa.PublicKey，直接交给 Go keypair.SerializePublicKey 会 panic。向量工具按 SDK Account 保存单独 EthereumPublicKey 的方式显式包装；Swift PrivateKey.publicKey 保持描述符一致。
+- EC 密钥算法标签与实际签名方案并非一一对应；有效的 SM2 标签 P256 密钥执行 ECDSA 已通过 Go 对照。P256 执行 SM2 签名则被 Go 以非 SM2Curve 拒绝，属于明确负向用例。

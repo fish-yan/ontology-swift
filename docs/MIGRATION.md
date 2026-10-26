@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 0 | 锁定基准、三个 Package、依赖互通、Go fixtures、清单、CI | 本机验收通过（当前 Xcode）；发布环境检查见验证记录 |
 | 1 | OntCore：地址、编码、哈希、大整数、区块与区块头 | 基础格式本机验收通过（当前 Xcode）；完整交易/密钥语义按阶段 2、4 验收，见 STAGE1.md |
-| 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | pending |
+| 2 | OntCrypto / OntCryptoExtra：全部算法、密钥、签名、WIF、多签地址、HD | in progress：正式 native 密钥/签名与异步 signer 已实现；扩展及账户功能待完成 |
 | 3 | OntWallet：Keychain、账户与身份、密码、Go 钱包导入导出 | pending |
 | 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | pending |
 | 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | pending |

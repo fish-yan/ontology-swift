@@ -5,7 +5,9 @@
     "kind": "type",
     "name": "Signer",
     "stage": 2,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "TransactionSigner",
+    "test": "signerProtocolDoesNotRequireSecretExport"
   },
   {
     "file": "account.go",

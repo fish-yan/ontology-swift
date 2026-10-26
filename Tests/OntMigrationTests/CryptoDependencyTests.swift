@@ -2,6 +2,7 @@ import BigInt
 import CryptoKit
 import CryptoSwift
 import Foundation
+import OntCrypto
 import P256K
 import Testing
 
@@ -25,54 +26,21 @@ import Testing
 @Test func verifyGoSignaturesAndProduceSwiftSignatures() throws {
     let fixture = try CompatibilityFixture.load()
     var records: [CryptoVector] = []
-    for vector in fixture.crypto where ["P-256", "P-384", "P-521", "ed25519", "secp256k1"].contains(vector.curve) {
+    let schemes = ["P-256": 1, "P-384": 2, "P-521": 3, "ed25519": 10, "secp256k1": 1]
+    let descriptors: [String: KeyDescriptor] = [
+        "P-256": .p256, "P-384": .p384, "P-521": .p521, "ed25519": .ed25519, "secp256k1": .secp256k1,
+    ]
+    for vector in fixture.crypto where schemes[vector.curve] == vector.scheme {
+        let descriptor = try #require(descriptors[vector.curve])
+        let key = try OntCrypto.PrivateKey(rawRepresentation: decodeHex(vector.privateKeyHex), descriptor: descriptor)
+        let publicKey = try OntCrypto.PublicKey(serialized: decodeHex(vector.publicKeyHex))
+        let signature = try OntCrypto.Signature(serialized: decodeHex(vector.signatureHex))
         let message = try decodeHex(vector.messageHex)
-        let scalar = try decodeHex(vector.privateKeyHex)
-        let goSignature = try decodeHex(vector.signatureHex)
-        let publicKey = try decodeHex(vector.rawPublicKeyHex)
+        #expect(key.publicKey == publicKey)
+        #expect(key.publicKey.rawRepresentation == (try decodeHex(vector.rawPublicKeyHex)))
+        #expect(try publicKey.verify(signature, for: .message(message)))
         var record = vector
-        switch (vector.curve, vector.scheme) {
-        case ("P-256", 1):
-            let key = try P256.Signing.PrivateKey(rawRepresentation: scalar)
-            #expect(key.publicKey.compressedRepresentation == publicKey)
-            #expect(
-                key.publicKey.isValidSignature(
-                    try P256.Signing.ECDSASignature(rawRepresentation: goSignature), for: message))
-            record.signatureHex = encodeHex(try key.signature(for: message).rawRepresentation)
-        case ("P-384", 2):
-            let key = try P384.Signing.PrivateKey(rawRepresentation: scalar)
-            #expect(key.publicKey.compressedRepresentation == publicKey)
-            #expect(
-                key.publicKey.isValidSignature(
-                    try P384.Signing.ECDSASignature(rawRepresentation: goSignature.dropFirst()), for: message))
-            record.signatureHex = encodeHex(Data([2]) + (try key.signature(for: message).rawRepresentation))
-        case ("P-521", 3):
-            let key = try P521.Signing.PrivateKey(rawRepresentation: scalar)
-            #expect(key.publicKey.compressedRepresentation == publicKey)
-            #expect(
-                key.publicKey.isValidSignature(
-                    try P521.Signing.ECDSASignature(rawRepresentation: goSignature.dropFirst()), for: message))
-            record.signatureHex = encodeHex(Data([3]) + (try key.signature(for: message).rawRepresentation))
-        case ("ed25519", 10):
-            let key = try Curve25519.Signing.PrivateKey(rawRepresentation: scalar)
-            #expect(key.publicKey.rawRepresentation == publicKey)
-            #expect(key.publicKey.isValidSignature(goSignature.dropFirst(), for: message))
-            record.signatureHex = encodeHex(Data([10]) + (try key.signature(for: message)))
-        case ("secp256k1", 1):
-            // Go's compact recovery wire format is scheme || (27 + recoveryID) || r || s.
-            #expect(goSignature.count == 66)
-            let recoveryID = try #require(goSignature.dropFirst().first)
-            let parsed = try P256K.Recovery.ECDSASignature(
-                compactRepresentation: goSignature.dropFirst(2), recoveryId: Int32(recoveryID) - 27)
-            let recovered = P256K.Recovery.PublicKey(message, signature: parsed)
-            #expect(recovered.dataRepresentation == publicKey)
-            let key = try P256K.Recovery.PrivateKey(dataRepresentation: scalar)
-            #expect(key.publicKey.dataRepresentation == publicKey)
-            let signed = key.signature(for: message).compactRepresentation
-            record.signatureHex = encodeHex(Data([1, UInt8(signed.recoveryId + 27)]) + signed.signature)
-        default:
-            continue  // Additional digest combinations are probed by OntCryptoExtra.
-        }
+        record.signatureHex = encodeHex(try key.sign(.message(message)).serialized)
         records.append(record)
     }
     #expect(records.count == 5)
