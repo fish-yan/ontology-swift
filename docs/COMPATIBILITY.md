@@ -229,3 +229,7 @@ OntologySDK 用显式不可变 backend 配置取代 Go 的 ClientMgr 可变 RPC 
 51 个 RPC/REST 值完整映射为 RPCMethod、RESTRoute、NodeProtocol 与发送 action；四种公开封包类型保留零值、nullable Params、可选 Result 及任意精度 JSON。encoded 返回原 JSON，含未知字段；protocolJSONValue 返回 Go 结构体 Marshal 对应已知字段投影。独立 DTO 接受 null 不代表网络成功：实际客户端仍要求 object、成功 result 和匹配 RPC ID。
 
 四项 Go 允许的重复大小写/Unicode 别名在 Swift 拒绝；其余已知字段匹配遵循 Go 的 ASCII SimpleFold，包括 long s。标准 Go JsonRpcRequest.Params 解码为 interface{} 会丢大数精度，fixture 同时记录原始 defaultGoJSON 和 UseNumber 无损投影，Swift 不复刻浮点损失。REST prefix 路由末尾斜线和段转义均逐项核对，不通过拼接用户字符串构造 URL。
+
+## ONT ID 查询增量
+
+Go 的 ONT ID 查询忽略预执行 State，并在缺少 Result 时可能 panic。Swift 拒绝 State 非 1 和缺失结果；原始 Data 查询保留非 UTF-8 返回值，字符串入口严格检查 UTF-8。全部九类查询及 243 组对照数据见 [STAGE6.md](STAGE6.md)，阶段 6 尚未验收。

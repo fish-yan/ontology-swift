@@ -1,0 +1,45 @@
+{
+  "status": "phase 6 query increment verified; full phase incomplete",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "toolchain": {
+    "xcode": "27.1 (27A9275)",
+    "swift": "6.4 (swiftlang-6.4.0.34.1)"
+  },
+  "checks": {
+    "swiftTests": 3,
+    "queryVectors": 243,
+    "goAccepted": 135,
+    "swiftAccepted": 108,
+    "goNilResultPanicsRecorded": 27,
+    "goReverseVerification": "passed",
+    "tamperedUnsignedBytesRejected": "passed",
+    "genericIOSSimulatorBuild": "passed",
+    "swiftFormat": "passed"
+  },
+  "notRun": [
+    "full stages 0-5 gate this increment",
+    "phase 6 whole acceptance",
+    "hosted iOS query tests",
+    "iOS 16 runtime",
+    "physical device",
+    "Swift 6.1",
+    "remote CI",
+    "actual blockchain node"
+  ],
+  "logs": [
+    ".tools/stage6-ontid-verified.log",
+    ".tools/stage6-ontid-negative.log",
+    ".tools/stage6-ontid-ios-build.log",
+    ".tools/stage6-format.log"
+  ],
+  "sourceSHA256": {
+    "Sources/OntContracts/ONTIDContract.swift": "dc675ae7ccc78b1eab5110509391f9595540ec07327eca166690e635d540a360",
+    "Sources/OntCore/Address.swift": "dcaadf2fbc987b2e251c75e34744abc5d2d69f6074a9cc136e694053a0c51dfc",
+    "Sources/OntContracts/NativeContracts.swift": "e30180b264a60393aa83ecfe8062c8dcada2ef4e33a14a22c285a8bc9668d9c5",
+    "Sources/OntSDK/OntologySDK.swift": "365ecc9aa747464a034bb269c9ab2f5c2e496b9527a9e86e1890e629a022973f",
+    "Tests/OntMigrationTests/ONTIDQueryTests.swift": "177ff0b8a164a051a379cd5559d26c56a5d00c0e061fc80ff380e1dc766398b5",
+    "Tests/OntMigrationTests/Fixtures/ontid-queries.json": "f1722c4c89ccd1c2a9ecdc25633678696d6bc19aded82ae7dd0753d3108bc779",
+    "Tools/GoFixtures/ontidqueries/main.go": "ff88c5780b30f022d18341f490fcc6709f56e30825d30dd8a963cc7ea8da7882",
+    "Tools/verify-ontid-queries.sh": "e27a0ccdf6f889a8b6f8cca85358f9a83d0f1b31890b764e73b3c83f0c346c1c"
+  }
+}

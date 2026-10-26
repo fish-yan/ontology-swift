@@ -5,6 +5,7 @@ public struct Address: Hashable, Sendable, CustomStringConvertible {
     public static let zero = Address(uncheckedBytes: Data(repeating: 0, count: 20))
     public static let ont = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [1]))
     public static let ong = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [2]))
+    public static let ontID = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [3]))
     public let wireBytes: Data
 
     public init(wireBytes: Data) throws {

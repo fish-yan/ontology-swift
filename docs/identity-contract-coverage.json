@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "partial phase 6: nine read-only ONT ID queries; write operations, models, groups and administrative contracts pending",
+  "implementedSDKAPIs": [
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetPublicKeysJson",
+      "swift": "ONTIDContract.query(ONTIDQuery.publicKeys) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetAttributesJson",
+      "swift": "ONTIDContract.query(ONTIDQuery.attributesJSON) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetAttributes",
+      "swift": "ONTIDContract.query(ONTIDQuery.attributes) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetAttributeByKey",
+      "swift": "ONTIDContract.query(ONTIDQuery.attribute) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetServiceJson",
+      "swift": "ONTIDContract.query(ONTIDQuery.service) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetKeyState",
+      "swift": "ONTIDContract.query(ONTIDQuery.keyState) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetControllerJson",
+      "swift": "ONTIDContract.query(ONTIDQuery.controller) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetDocumentJson",
+      "swift": "ONTIDContract.query(ONTIDQuery.document) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.GetDDO",
+      "swift": "ONTIDContract.query(ONTIDQuery.ddo) / queryJSON",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "ONT_ID_CONTRACT_ADDRESS",
+      "swift": "Address.ontID",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "ONT_ID_CONTRACT_VERSION",
+      "swift": "ONTIDContract.queryDraft uses native version 0",
+      "test": "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDQueryJSONRetainsPrecisionAndStringDecodingIsExplicit; ontIDQueriesRespectCancellationLimitsAndExecutionFailures"
+    }
+  ]
+}

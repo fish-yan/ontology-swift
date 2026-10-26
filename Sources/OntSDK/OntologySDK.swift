@@ -42,6 +42,7 @@ public struct OntologySDK: Sendable {
     public var wasmVM: WasmVMContract { WasmVMContract(node: node, parameterLimits: parameterLimits) }
     public var ont: NativeTokenContract { nativeToken(.ont) }
     public var ong: NativeTokenContract { nativeToken(.ong) }
+    public var ontID: ONTIDContract { native.ontID }
 
     public func nativeToken(_ asset: NativeAsset, format: NativeTransferFormat = .v1, contractVersion: UInt8 = 0)
         -> NativeTokenContract

@@ -12,6 +12,8 @@ public struct NativeContract: Sendable {
         self.parameterLimits = parameterLimits
     }
 
+    public var ontID: ONTIDContract { ONTIDContract(node: node, parameterLimits: parameterLimits) }
+
     public func invocation(
         contract: Address, version: UInt8 = 0, method: Data, parameters: [NeoVMParameter],
         gasPrice: UInt64, gasLimit: UInt64, nonce: UInt32? = nil
