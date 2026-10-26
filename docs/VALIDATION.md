@@ -60,4 +60,4 @@ Go fixtures 显式重新导出：`bash Tools/export-fixtures.sh`。签名具有�
 
 - 当前工作区及 Go 对照源码均保持既定基准；再次请求官方 GitHub release API 返回 HTTP 403，正式 OpenSSL 下载阻塞未解除。
 - 新增核心协议 Go 导出器及 `core.json`，覆盖地址、NeoVM 整数、VarUInt 与哈希；连续两次独立导出结果完全一致，来源基准检查、shell 语法检查及 diff 检查通过。
-- 按原阶段顺序，OntCore 仍未实现。已向用户请求确认是否允许在阶段 0 保持未验收的前提下，先推进不依赖 OpenSSL 的独立核心能力；最终覆盖与正式验收要求不变。
+- 按原阶段顺序，OntCore 仍未实现。用户已明确选择“严格等待阶段 0 全部通过”，不提前实施独立 OntCore；最终覆盖与正式验收要求不变。

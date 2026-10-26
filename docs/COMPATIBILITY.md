@@ -39,4 +39,4 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 
 其中 9 对整数值/字节直接复用 `common/bigint_test.go::TestBigInt` 的固定数据，其他条目标注为从原场景派生的固定边界。Go 导出器先断言原固定字节匹配，再生成 JSON。正式门禁重新运行 Go 导出并与受版本控制的文件逐字节比较。
 
-这些向量属于阶段 0 的测试基准准备，尚未证明 OntCore 已实现。用户对原阶段门禁顺序的调整决定尚未收到，Swift 业务实现状态保持 pending。
+这些向量属于阶段 0 的测试基准准备，尚未证明 OntCore 已实现。用户已明确选择“严格等待阶段 0 全部通过”，不调整阶段顺序；Swift 业务实现状态保持 pending。
