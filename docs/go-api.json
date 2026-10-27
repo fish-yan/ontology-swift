@@ -3237,7 +3237,9 @@
     "kind": "const",
     "name": "CREDENTIAL_STATUS_TYPE",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialStatusType.attestContract",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3245,7 +3247,9 @@
     "kind": "const",
     "name": "PROOF_PURPOSE",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProofPurpose.assertionMethod",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3253,7 +3257,9 @@
     "kind": "const",
     "name": "UUID_PREFIX",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.uuidPrefix",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3261,7 +3267,9 @@
     "kind": "type",
     "name": "CredentialStatusType",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialStatusType",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3269,7 +3277,9 @@
     "kind": "type",
     "name": "ProofPurpose",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProofPurpose",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3277,7 +3287,9 @@
     "kind": "var",
     "name": "DefaultContext",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.defaultContexts",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3285,7 +3297,9 @@
     "kind": "var",
     "name": "DefaultCredentialType",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.defaultCredentialTypes",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3293,7 +3307,9 @@
     "kind": "var",
     "name": "DefaultPresentationType",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.defaultPresentationTypes",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred.go",
@@ -3309,7 +3325,9 @@
     "kind": "type",
     "name": "Request",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialSigningRequest",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3317,7 +3335,9 @@
     "kind": "type",
     "name": "CredentialStatus",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialStatus",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3325,7 +3345,9 @@
     "kind": "type",
     "name": "Proof",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProof",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3333,7 +3355,9 @@
     "kind": "type",
     "name": "VerifiableCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiableCredential",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3341,7 +3365,9 @@
     "kind": "type",
     "name": "VerifiablePresentation",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiablePresentation",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3357,7 +3383,9 @@
     "kind": "type",
     "name": "PublicKey",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialVerificationKey",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3517,7 +3545,9 @@
     "kind": "type",
     "name": "OntIdObject",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialIdentity",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
   },
   {
     "file": "cred.go",
@@ -3525,7 +3555,9 @@
     "kind": "function",
     "name": "GenRequestMsg",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialSigningRequest.signingData",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
   },
   {
     "file": "cred.go",
@@ -3533,7 +3565,9 @@
     "kind": "function",
     "name": "GenCredentialMsg",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiableCredential.signingData",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
   },
   {
     "file": "cred.go",
@@ -3541,7 +3575,9 @@
     "kind": "function",
     "name": "GenPresentationMsg",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiablePresentation.signingData (all-proof helper) / signingData(forProofAt:) (Go creator preimage)",
+    "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
   },
   {
     "file": "cred_jwt.go",
@@ -3549,7 +3585,9 @@
     "kind": "const",
     "name": "HEADER_TYPE",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.jwtHeaderType",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred_jwt.go",
@@ -3557,7 +3595,9 @@
     "kind": "var",
     "name": "JWTSignType",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.jwtSignTypes",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred_jwt.go",
@@ -3565,7 +3605,9 @@
     "kind": "var",
     "name": "JsonSignType",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialProtocol.jsonSignTypes",
+    "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
   },
   {
     "file": "cred_jwt.go",
@@ -3573,7 +3615,9 @@
     "kind": "type",
     "name": "VerifiableCredentialJWT",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWTComponents",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
   },
   {
     "file": "cred_jwt.go",
@@ -3581,7 +3625,9 @@
     "kind": "type",
     "name": "Header",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWTHeader",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
   },
   {
     "file": "cred_jwt.go",
@@ -3589,7 +3635,9 @@
     "kind": "type",
     "name": "VC",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWTVC",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
   },
   {
     "file": "cred_jwt.go",
@@ -3597,7 +3645,9 @@
     "kind": "type",
     "name": "VP",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWTVP",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
   },
   {
     "file": "cred_jwt.go",
@@ -3605,7 +3655,9 @@
     "kind": "type",
     "name": "Payload",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWTClaims",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
   },
   {
     "file": "cred_jwt.go",
@@ -3613,7 +3665,9 @@
     "kind": "type",
     "name": "JWTCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
   },
   {
     "file": "cred_jwt.go",
@@ -3709,7 +3763,9 @@
     "kind": "function",
     "name": "JWTCredential.ToString",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.compactEncoded",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTCompactAndBase64ResourceLimitsAreChecked"
   },
   {
     "file": "cred_jwt.go",
@@ -3717,7 +3773,9 @@
     "kind": "function",
     "name": "JWTCredential.SignData",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.signingData",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTCompactAndBase64ResourceLimitsAreChecked"
   },
   {
     "file": "cred_jwt.go",
@@ -3725,7 +3783,9 @@
     "kind": "function",
     "name": "DeserializeJWT",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.init(compact:limits:)",
+    "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTCompactAndBase64ResourceLimitsAreChecked"
   },
   {
     "file": "identity.go",

@@ -1,1 +1,1 @@
-// Module boundary reserved for migration; no business API is implemented here.
+// Go-compatible credential models and signing encodings live in this module.

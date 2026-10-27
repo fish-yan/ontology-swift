@@ -12,7 +12,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 - `Packages/ont-crypto-extra`：`OntCryptoExtra`，独立 OpenSSL 依赖。
 - `Packages/ont-layer2`：`OntLayer2`，独立 Layer2 功能。
 
-统一入口为 `import OntSDK`；完整功能显式增加 `OntCryptoExtra` 和 `OntLayer2`。目前空模块仅预留依赖边界，不代表功能实现。
+统一入口为 `import OntSDK`；完整功能显式增加 `OntCryptoExtra` 和 `OntLayer2`。`OntCredentials` 已提供模型与编码增量，Layer2 尚只预留模块边界，不代表功能实现。
 
 ## 验证
 
@@ -30,6 +30,8 @@ bash Tools/verify-stage7.sh SIMULATOR_UDID
 WebSocket 完整门禁与证据见 [STAGE7-AUDIT.md](docs/STAGE7-AUDIT.md)，API 用法见 [STAGE7.md](docs/STAGE7.md)；`bash Tools/verify-websocket-requests.sh` 仅验证增量，不能代替完整验收。
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
+
+阶段 8 已新增 JSON/JWT 凭证模型及 Go 兼容编码，当前 30/63 项映射，累计 716/770。`bash Tools/verify-credential-codecs.sh` 验证无损交换、签名前像和标准 Base64 compact 格式；它不验证签名可信性。剩余范围与差异见 [STAGE8.md](docs/STAGE8.md)。
 
 
 ## 已实现的核心类型

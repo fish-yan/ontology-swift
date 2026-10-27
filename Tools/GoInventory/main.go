@@ -267,6 +267,7 @@ func main() {
 	applyCoverage(api, filepath.Join(*output, "identity-contract-coverage.json"))
 	applyCoverage(api, filepath.Join(*output, "native-admin-coverage.json"))
 	applyCoverage(api, filepath.Join(*output, "websocket-coverage.json"))
+	applyCoverage(api, filepath.Join(*output, "credential-coverage.json"))
 	for _, item := range []struct {
 		name string
 		data []entry

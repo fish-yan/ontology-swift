@@ -477,3 +477,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 第一轮因宿主生成器错误地要求至少 9 个阶段测试文件（实际必要文件为 8 个）在运行 App 前停止，未生成通过记录。修复为明确清单后完整重跑，未减少 62/140 项要求。
 - 自有 Swift 编译/并发无警告。第三方 BigInt manifest 和 Xcode AppIntents metadata 提示保留为独立边界；CI 已切换至阶段 0–7 完整门禁，远端尚未运行。
 - 允许进入阶段 8。Swift 6.1 配套环境、iOS 16 实际运行、真机、真实节点/资产/共识与最终发布检查继续待完成；凭证和 Layer2 保留全部原定范围，整体迁移尚未完成。
+
+## 阶段 8 JSON/JWT 编码增量（2026-10-27）
+
+- `bash Tools/verify-credential-codecs.sh` 退出 0；`.tools/stage8-codec-gate.log` 和 `.tools/credential-codecs.PGDWAq/` 保存本轮结果。8 项 Swift 编码测试实际通过，Go 反向验证 105 组新鲜 Swift JSON 模型/前像、67 组 JWT 模型及 21 个 compact token；Go 重新生成的固定结果与提交的 fixtures 一致。
+- 主包完整回归 `.tools/stage8-codec-full-tests.log` 退出 0：报告 216 项，其中实际通过 207、条件跳过 9（1 项 Keychain、1 项 HTTP loopback、7 项 WebSocket Foundation loopback，因本次未启用各自测试宿主/peer）。不能将这些跳过算作本轮网络或 Keychain 通过；阶段 7 的历史完整门禁仍单独保留。
+- `xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build` 退出 0；`.tools/stage8-codec-ios-build.log` 为 BUILD SUCCEEDED。新增模块在当前 Xcode 27.1 / Swift 6.4 下构建成功，自有代码无编译/并发警告；主机日志仅保留第三方 BigInt manifest 旧 watchOS 声明警告。
+- 编码器复现 Go 已知字段顺序、omitempty、HTML/Unicode 转义、带填充标准 Base64 和 JSON/JWT 签名前像。修复 nil proof panic、输入 mutation 和动态数字 float64 精度损失，保留各自 Go 结果与差异证据。原始注释样例仅作为固定编码数据，不声明其已完成验签或当前身份可信。
+- 新增 30 项阶段 8 声明映射，累计 716/770，原 46 个 Go 测试条目未变。持久证据 `validation/stage8-codecs.json`，范围、原始/派生/新增数据及接口说明见 STAGE8.md。
+- 阶段 8 未验收：签发、验签、JSON/JWT 转换、时间/身份及状态生命周期仍待实现；本轮未运行凭证模拟器宿主、Swift 6.1 配套环境、iOS 16、真机、真实节点或远端 CI。阶段 9 与最终发布要求保持完整。
