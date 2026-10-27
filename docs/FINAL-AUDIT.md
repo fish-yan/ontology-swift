@@ -1,19 +1,27 @@
-# 最终一致性审计（进行中）
+# 最终一致性审计（已验收，含明确暂缓项）
 
-目标仍是全部 Go SDK 能力迁移并核对一致性。770/770 声明映射、255/255 字段审查和提交 e857a4c 的最新阶段 0–9 技术门禁已通过，但不能单独完成最终发布验收。
+2026-10-27，按用户最新指示完成最终验收：保留最低支持 **iOS16**，以当前 **Xcode27.1 / Swift6.4** 和已有真机结果为验收依据；**实际 iOS16 运行测试本次暂缓、未执行**，不再阻塞本次验收。该决定没有将未执行的测试改记为通过。
 
-| 要求 | 当前证据 | 状态与缺口 |
+最终机器可读记录：[final-acceptance.json](validation/final-acceptance.json)。实现验证对应源码提交 `a01b230`，前一轮完整审计提交 `2e3868f`；本次仅更新验收记录，SDK 实现、依赖及三个 Package 的 Swift tools6.1 / Swift6 模式 / iOS16 声明不变。
+
+| 要求 | 证据与本次核对 | 验收结论 |
 | --- | --- | --- |
-| 三个 Package、短名称与单向扩展依赖 | manifests、锁文件、check-package-locks.py | 已核对；示例仅添加非发布 targets |
-| Swift tools 6.1 / Swift 6 / iOS 16 声明 | 三份 manifest 检查；当前 Swift 6.4 编译 | 按用户决定使用当前 Xcode 编译验收；实际 Swift 6.1 未实测，iOS 16 运行仍未验证 |
-| 全部公开声明 | 固定 Go 7be3a87 AST 清单 770 项及覆盖引用 | 全部有映射；最终功能与发布验收仍须核对完整要求，不能仅按名字推断 |
-| 公开与嵌入字段 | go-source-audit.json：255 项、两类直接外部命名类型；go-field-adapters.json：逐字段行为、差异、测试与源码哈希 | 255 项逐字段审核已闭合；另展开 Account、ProtectedKey、ScryptParam、IAVL 共 26 个外部字段；不代表整体功能或发布验收完成 |
-| 原 Go 测试数据/场景 | 46 项 AST 与 go-test-scenarios.json，对应 fixtures/真实测试名 | 已记录分类和边界；原测试包 init 打开 wallet.dat，未执行原完整套件；未冒充原链上结果或百万随机循环通过 |
-| 固定原始数据复用 | Go 原证明四个 hex、HD 固定短语/私钥、凭证静态样例、原 native 与六个 Java 脚本 | 已进入共享 fixtures，新增脚本专项反验通过；继续按场景表核对，不以同名 API 代替数据 |
-| 可编译 Swift 示例 | 三个 target、macOS 与 iOS16 simulator deployment 共六次编译 | 当前编译通过；未自动执行网络/钱包/广播 |
-| 密钥/钱包/交易/网络/凭证/证明 | final-current-source-acceptance.json：e857a4c 源码完整阶段 0–9、独立 xcresult 重读 | 当前 Xcode 技术门禁通过：770 映射、12 项 Layer2 原生测试、三包/iOS/示例构建、180 项实际宿主测试零跳过；未代替最低环境/真机验收 |
-| 分发与来源许可 | ThirdParty/MATERIALS.json、DISTRIBUTION.md、distribution-local-acceptance.json | 16 份来源材料与 OpenSSL ZIP/声明元数据已核对；519 文件确定性归档、三包解包后 macOS 构建通过；未发布，未替代应用级/设备验收 |
-| 发布环境 | 当前 Xcode；iOS27.0/27.1 simulator；已配对 iOS18.6.2 及用户新连 iOS27.0.1 真机 | 旧设备辅助访问模式拒绝测试 App；用户明确授权后，新设备完成独立 App 签名、安装、两进程 Keychain/三种原生签名/私有 LAN 查询和 Go 反验，并清理测试 App；实际 iOS16/Swift6.1 未实测，无 Git remote、远端 CI 未运行 |
+| 三个 Package、短名称与单向依赖 | ont-sdk、ont-crypto-extra、ont-layer2；manifest、锁文件及解包后构建检查 | 通过 |
+| Swift / 最低系统 | 三个 manifest 均保留 tools6.1、Swift6、iOS16；当前 Xcode 构建通过 | 按用户指定的当前工具链验收；实际 Swift6.1 编译未实测 |
+| 全部公开接口与字段 | 固定 Go `7be3a87`；770项声明、255项SDK字段、26项外部字段；人工语义审查、差异及实际测试引用，pending为空 | 对照审核闭合；不能仅由名字或数量推断等价 |
+| Go 数据、协议与功能互通 | 46项原测试场景的来源映射、共享 fixtures、Go 双向反验；地址/加密/HD/钱包/交易/合约/身份/网络/凭证/证明的完整0–9门禁 | 通过；已知有意差异见 [COMPATIBILITY.md](COMPATIBILITY.md) |
+| 当前模拟器实际测试 | 重新读取原始 xcresult：180项通过，零失败/跳过/预期失败/运行警告；465项输入哈希不变 | iOS27.1 模拟器通过；不代表 iOS16 实测 |
+| 真机 Keychain、签名及网络 | iOS27.0.1 真实设备、不同进程恢复快照；P256/secp256k1/Ed25519；私有 LAN getversion；Go 验签并解密钱包；已清理测试条目及App | 通过，见 [physical-device-native-smoke.json](validation/physical-device-native-smoke.json) |
+| 源码、示例、材料和分发 | 533文件归档两次逐字节一致，16份来源材料；三个解包后示例构建通过；本次重新核对归档校验值 | 本地交付验证通过；该归档为已记录源码快照，不含后续新增的本次验收报告 |
+| 实际 iOS16 运行测试 | 本机无兼容环境；用户明确指示先跳过，保留最低系统版本 | **暂缓、未执行；作为验证缺口记录，本次验收不阻塞** |
+
+本次重新核对了465项源码输入、16份前次审计证据哈希、23份真机证据哈希、533文件源码归档及三份manifest，并再次读取原始测试结果。没有修改SDK实现，也没有把重读结果表述为重新运行完整测试。实际 iOS16 运行验证应在兼容环境具备后补充，但用户已明确不将其作为本次最终验收的前置条件。
+
+验收边界仍保留：实际 Swift6.1 编译器未实测；可选算法保留主机 Go 互通和 iOS 构建证据，不能扩展为全部在真机执行；没有执行原 Go 包带 wallet.dat/init/链上副作用的完整套件，没有生产资产广播、真实部署/撤销或远端CI结果，也没有创建发布标签或公开发布。上述范围和接口适配/非法输入修正已有记录，不因本次验收被改写。
+
+## 历史审计过程
+
+以下按发生顺序保留原始阶段记录，包括当时的失败、待授权、active/blocked和未验收描述。它们属于历史状态；**当前验收结论以本文开头及 final-acceptance.json 为准**。其中对实际 iOS16 运行的原前置要求，已由用户本次明确决定暂缓；历史测试结果本身未更改。
 
 `Tools/verify-source-audit.sh` 是只读追溯门禁：重建原 AST、比较源哈希和 46 个身份、检查 fixture/测试引用以及六段原始脚本。它不会替代原节点测试、语义审计、发布验收或标记整体目标完成。
 

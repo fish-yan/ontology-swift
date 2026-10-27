@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "acceptedOn": "2026-10-27",
+  "status": "final-acceptance-passed-with-explicitly-deferred-iOS16-runtime-test",
+  "objective": "按计划逐步将go库迁移为swift库，并最终核对功能一致",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "testedImplementationCommit": "a01b2302456628c2889ba8a5c667238c2719cf0a",
+  "priorAuditCommit": "2e3868f",
+  "acceptanceDecision": {
+    "authority": "explicit instruction from user in this conversation",
+    "instruction": "iOS16 的实际运行测试先跳过，保留最低支持 iOS16，按当前 Xcode 和已有真机结果完成最终验收，并明确记录这个验证缺口。",
+    "currentXcodeAndExistingPhysicalResultsAccepted": true,
+    "minimumSupportedIOS": "16.0",
+    "actualIOS16RuntimeExecuted": false,
+    "actualIOS16RuntimeDeferred": true,
+    "deferredItemBlocksThisAcceptance": false,
+    "compilerAcceptance": "Current Xcode bundled Swift, per user instruction; actual Swift6.1 compiler execution is not claimed"
+  },
+  "requirements": [
+    {
+      "requirement": "Three short-named packages, products and one-way extension dependencies",
+      "status": "verified-current-toolchain",
+      "proof": "stage9 manifests/builds and relocated distribution checks"
+    },
+    {
+      "requirement": "Swift6 idiomatic APIs and complete concurrency checking",
+      "status": "verified-current-toolchain",
+      "proof": "all stages, three package builds; current Xcode selected by explicit user decision"
+    },
+    {
+      "requirement": "iOS16 minimum deployment and dependencies",
+      "status": "deployment-verified-runtime-deferred-by-user",
+      "proof": "All three manifests retain iOS16; generic iOS and arm64-ios16-simulator deployment builds passed; actual iOS16 execution expressly deferred for this acceptance"
+    },
+    {
+      "requirement": "BigInt, CryptoSwift, swift-secp256k1 and OpenSSL pinned dependencies",
+      "status": "verified",
+      "proof": "stage0 dependency/material checks; docs/DEPENDENCIES.md"
+    },
+    {
+      "requirement": "P256 CryptoKit, native and optional algorithms, HD/WIF and key formats",
+      "status": "verified-with-recorded-runtime-boundaries",
+      "proof": "stage0–2 Go bidirectional interop; optional algorithms host and iOS build evidence; physical native three curves"
+    },
+    {
+      "requirement": "Core addresses, hashes, binary codecs, VM integers and block types",
+      "status": "verified",
+      "proof": "stage1 fixtures, malformed/boundary tests and current complete gate"
+    },
+    {
+      "requirement": "Versioned Keychain wallet snapshots, password and import/export behavior",
+      "status": "verified-native-device-and-Go",
+      "proof": "physical-device-native-smoke.json plus complete stages2–3 cases"
+    },
+    {
+      "requirement": "Transactions, single/multisig, payer and frozen ExtraSigners, script and payload parsing",
+      "status": "verified",
+      "proof": "current stages4+ Go round trips; field adapter review and tests"
+    },
+    {
+      "requirement": "RPC/REST, token contracts, NeoVM/WASM and explicit broadcasting",
+      "status": "verified-controlled-transports",
+      "proof": "current stages5–6 cases and actual controlled HTTP; no production transaction claim"
+    },
+    {
+      "requirement": "ONT ID, Auth, GlobalParams and current Governance API",
+      "status": "verified-controlled-transports",
+      "proof": "current stage6 and all public declaration/field mappings"
+    },
+    {
+      "requirement": "WebSocket cancellation, request correlation, reconnect and event streams",
+      "status": "verified-controlled-transports",
+      "proof": "62 actual native tests, Go reverse verification and hosted cases"
+    },
+    {
+      "requirement": "JSON/JWT VC/VP models, codecs, signatures, operations and time boundaries",
+      "status": "verified-controlled-transports",
+      "proof": "stage8 Go bidirectional increments and 168/180 hosted cases"
+    },
+    {
+      "requirement": "Layer2 types, queries, caller-supplied root and minimal IAVL proof verifier",
+      "status": "verified-controlled-transports",
+      "proof": "current stage9 proof/model cases, 12 native tests, 3 Foundation hosted tests and 9 actual peer requests; explicit malformed-proof differences"
+    },
+    {
+      "requirement": "Reuse fixed Go tests and share fixture provenance / exporter / coverage and differences",
+      "status": "verified-with-explicit-exclusions",
+      "proof": "46 original scenarios, fixed baseline fixtures and Go tooling; original init/live/full randomized suite not represented as executed"
+    },
+    {
+      "requirement": "All exported interfaces and fields audited, beyond name counts",
+      "status": "review-and-tests-closed",
+      "proof": "770 references; 255 SDK and 26 external fields, no pending field; fresh source-audit checks against current supporting hashes"
+    },
+    {
+      "requirement": "Examples, documentation, dependency materials and source delivery",
+      "status": "verified-local-delivery",
+      "proof": "533-file byte-identical archives,16 exact materials,three relocated builds; docs/COMPATIBILITY.md; no publication/remoteCI claim"
+    },
+    {
+      "requirement": "Real iPhone Keychain, signing and network smoke",
+      "status": "verified",
+      "proof": "physical-device-native-smoke.json; physical hardware, distinct processes, exact app container, fresh run, Go verification and cleanup"
+    },
+    {
+      "requirement": "Actual iOS16 simulator execution",
+      "status": "deferred-by-explicit-user-instruction-not-executed",
+      "proof": "User elected to skip actual iOS16 runtime testing for now and accept current Xcode plus existing physical-device evidence; minimum support remains iOS16; not represented as a runtime test pass"
+    },
+    {
+      "requirement": "Swift6.1 and current compiler acceptance",
+      "status": "current-compiler-accepted-per-user-override",
+      "proof": "current Xcode27.1/Swift6.4 passed; actual Swift6.1 not tested and not implied"
+    }
+  ],
+  "verified": {
+    "fullStages0to9": true,
+    "independentXCResultRecheck": true,
+    "actualHostedTests": 180,
+    "failed": 0,
+    "skipped": 0,
+    "expectedFailures": 0,
+    "runtimeWarnings": 0,
+    "unchangedSourceInputs": 465,
+    "publicDeclarations": 770,
+    "reviewedSDKFields": 255,
+    "reviewedExternalFields": 26,
+    "pendingSDKFields": 0,
+    "physicalNativeSmoke": true,
+    "reproducibleArchiveFiles": 533,
+    "relocatedExampleBuilds": [
+      "OntExamples",
+      "OntCryptoExtraExamples",
+      "OntLayer2Examples"
+    ],
+    "archiveSHA256": "477d965759496da56333b130a098b91cfb21f7b054c8ce17144e10c488e24842"
+  },
+  "currentToolchain": {
+    "xcode": "Xcode 27.1\nBuild version 27A9275",
+    "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  },
+  "revalidated": {
+    "unchangedSourceInputs": 465,
+    "priorAcceptanceEvidenceHashes": 16,
+    "physicalEvidenceHashes": 23,
+    "actualXCResult": {
+      "passed": 180,
+      "failed": 0,
+      "skipped": 0,
+      "expectedFailures": 0,
+      "runtimeWarnings": []
+    },
+    "allThreeManifests": "Swift tools6.1 / Swift6 language mode / iOS16 unchanged",
+    "goCheckout": "clean, pinned baseline",
+    "sourceArchive": "533-file previously verified archive SHA256 matches; no implementation changes",
+    "testsRerun": false,
+    "method": "Re-read existing original results and re-hash evidence and source; acceptance/documentation change only"
+  },
+  "explicitValidationGap": {
+    "item": "Actual iOS16 simulator/device runtime execution",
+    "status": "deferred-not-executed",
+    "minimumSupportRetained": "iOS16",
+    "cannotInferFrom": [
+      "iOS16 deployment compilation",
+      "iOS27 simulator execution",
+      "iOS27.0.1 physical smoke"
+    ],
+    "followUp": "Run actual iOS16 tests when a compatible environment is available; this is not a condition for this user-approved acceptance"
+  },
+  "remainingBlockingRequirements": [],
+  "unchangedBoundaries": [
+    "actual iOS16 execution",
+    "actual Swift6.1 compiler execution",
+    "remoteCI execution or publication",
+    "production blockchain/asset/revocation/state-root consensus results",
+    "all optional algorithms executed on physical device"
+  ],
+  "compatibility": "Protocol/data compatibility with fixed Go baseline and intentional corrections/adaptations recorded in docs/COMPATIBILITY.md; no claim that malformed Go inputs or mutable Go APIs are reproduced unchanged",
+  "delivery": "Three packages and documented source/fixtures/examples are delivered locally; no Git push, release tag, public publication or remoteCI execution implied",
+  "evidenceSHA256": {
+    "docs/validation/final-device-source-acceptance.json": "53a328900fb41476ac59b1ab542e053697d925fc6b0cea75afe4b7f50f1f0bf3",
+    "docs/validation/physical-device-native-smoke.json": "3e6175f050c7465087299df30fca5ed20449872b16ced3360d8b6ce05e284ec4",
+    "docs/validation/minimum-runtime-environment.json": "2fb0b7de7742eaf50af88a0949c1eced53bfcf282dba67342e9013cae18264b0",
+    ".tools/final-acceptance-xcresult-summary.json": "18a5c09ee2963e7ff204eba7021c5803c21bd7937437a13c27c8e0c8acade3a1",
+    ".tools/final-acceptance-xcode-version.txt": "ee3fe26035862d2b9653c1a570be3eca4ee5be2815f0ce99ff2d8ffa3399e4c8",
+    ".tools/final-acceptance-swift-version.txt": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83",
+    ".tools/distribution-verified.json": "8ea3e553e77102869e2c588cfc8e99a73371eb3da5c6b79f6c0b7b249742498e"
+  },
+  "historicalRecords": "Prior blocked/pending and failed-run records remain immutable historical evidence; this acceptance decision supersedes their outstanding iOS16 prerequisite for the present acceptance."
+}
