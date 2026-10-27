@@ -27,7 +27,7 @@ def digest(path):
 
 def source_hashes():
     paths = set()
-    for folder in ['Examples','Packages/ont-crypto-extra/Examples','Packages/ont-layer2/Examples','Sources','Tests/OntMigrationTests','Tools','Packages/ont-crypto-extra/Sources',
+    for folder in ['ThirdParty','Examples','Packages/ont-crypto-extra/Examples','Packages/ont-layer2/Examples','Sources','Tests/OntMigrationTests','Tools','Packages/ont-crypto-extra/Sources',
                    'Packages/ont-crypto-extra/Tests','Packages/ont-layer2/Sources',
                    'Packages/ont-layer2/Tests','Packages/ont-layer2/ThirdParty']:
         paths.update(p for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
@@ -35,7 +35,7 @@ def source_hashes():
     paths.update(root/name for name in ['Package.swift','Package.resolved','.github/workflows/ci.yml',
         'Packages/ont-crypto-extra/Package.swift','Packages/ont-crypto-extra/Package.resolved',
         'Packages/ont-layer2/Package.swift','Packages/ont-layer2/Package.resolved',
-        'docs/go-api.json','docs/go-tests.json','docs/go-source-audit.json','docs/go-test-scenarios.json','docs/go-field-adapters.json','docs/stage9-api-responsibilities.json','NOTICE.md'])
+        'docs/go-api.json','docs/go-tests.json','docs/go-source-audit.json','docs/go-test-scenarios.json','docs/go-field-adapters.json','docs/stage9-api-responsibilities.json','NOTICE.md','LICENSE','COPYING-GPL-3.0.txt','README.md','docs/DISTRIBUTION.md'])
     return {str(p.relative_to(root)):digest(p) for p in sorted(paths)}
 
 

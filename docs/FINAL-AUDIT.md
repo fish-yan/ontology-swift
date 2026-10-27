@@ -12,7 +12,7 @@
 | 固定原始数据复用 | Go 原证明四个 hex、HD 固定短语/私钥、凭证静态样例、原 native 与六个 Java 脚本 | 已进入共享 fixtures，新增脚本专项反验通过；继续按场景表核对，不以同名 API 代替数据 |
 | 可编译 Swift 示例 | 三个 target、macOS 与 iOS16 simulator deployment 共六次编译 | 当前编译通过；未自动执行网络/钱包/广播 |
 | 密钥/钱包/交易/网络/凭证/证明 | 各阶段 Go 双向向量及 86d860e 的全量技术记录 | 保留此前通过范围；新增源码后最终全量门禁仍要重跑 |
-| 分发与来源许可 | LICENSE/NOTICE、依赖清单与局部第三方许可 | 最终可分发文件与二进制材料清单仍待审核 |
+| 分发与来源许可 | ThirdParty/MATERIALS.json、DISTRIBUTION.md、distribution-local-acceptance.json | 16 份来源材料与 OpenSSL ZIP/声明元数据已核对；519 文件确定性归档、三包解包后 macOS 构建通过；未发布，未替代应用级/设备验收 |
 | 发布环境 | 当前 Xcode；仅 iOS27.0/27.1 simulator，已发现一台可用 iOS18.6.2 真机 | 真机实际 Keychain/签名/网络冒烟尚未运行，实际 iOS16 与 Swift6.1 环境仍未验证；无 Git remote，远端 CI 未运行 |
 
 `Tools/verify-source-audit.sh` 是只读追溯门禁：重建原 AST、比较源哈希和 46 个身份、检查 fixture/测试引用以及六段原始脚本。它不会替代原节点测试、语义审计、发布验收或标记整体目标完成。
@@ -35,4 +35,8 @@
 
 执行证据见 [final-field-review.json](validation/final-field-review.json)：本批 31 次实际测试通过，包括凭证 codec 八项、签名主包/扩展共八项、Layer2 证明三项、模型六项、Foundation 回环三项及 Account 三项，无跳过。Go 反验 105 个凭证模型、67 个 JWT 模型/21 个 compact token、280 个新 Swift 创建结果与 286 个冻结 Go 签名判定；Layer2 验证 339 个证明决定、411 个模型/键/请求结果和九个实际 RPC/REST/WS 请求。Account 19 组交换、11 种生成方案与 82 个签名也重新反验。AST 合成输入包含会 panic 的 init/test，工具只解析未执行，并验证导出/嵌入字段、外部 import 别名及确定性输出。四项遗漏负向检查覆盖凭证 Domain、外部 Account 私钥/命名类型和 IAVL ValueHash。Swift 实现未修改；此记录只闭合字段来源/测试审查，仍不代替全量功能及发布验收。
 
-下一步核对分发、来源许可与发布要求，再以最终快照运行完整门禁。当前目标保持 active，字段审核闭合不会自动完成整个迁移。
+源码分发审计见 [DISTRIBUTION.md](DISTRIBUTION.md) 和 [distribution-local-acceptance.json](validation/distribution-local-acceptance.json)：519 个索引路径以工作树内容归档，两次压缩字节相同，解包前后核对 SHA256/权限，三个 Package 的示例在独立 scratch 中重新编译。16 份原始材料包含 CryptoSwift 必需 acknowledgment、依赖/vendor 全文、Go 对照来源、根 LGPL 引用的 GPLv3 全文；OpenSSL 包版本 3.6.5000 与头版本 3.6.5 分开记录，官方 ZIP 校验值及 iOS device/simulator 的声明元数据一致。六项负向控制拒绝许可遗漏、源码篡改、路径越界、符号链接、许可改写和署名删除。README 移除了 Layer2 占位的旧说明，CI 已配置分发门禁但尚未远端执行。
+
+首次归档试跑的三个构建已成功，但日志格式断言过窄使门禁失败；已修正并在最终 CI/脚本快照重新运行成功，不把失败运行算作验收。当前仅保留 BigInt 自带 manifest 的 watchOS 旧声明诊断，自有编译源码无警告。归档基于记录的源码快照，不包含随后生成的本批审计报告；未冒充 release tag、真实 iOS16、真机、隐私或下游应用许可验收。
+
+下一步以最终源码快照运行完整门禁，完成真机及最低工具链/运行时等发布要求。当前目标保持 active，字段和源码分发审核通过不会自动完成整个迁移。

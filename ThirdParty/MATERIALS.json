@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "scope": "source-distribution materials and pinned dependency provenance; remote SwiftPM dependency sources/binaries are not vendored in the source archive",
+  "materials": [
+    {
+      "component": "bigint",
+      "path": "ThirdParty/BigInt-LICENSE.md",
+      "sha256": "c3dfd0dca467f6d198bf365a954d4be6cb6b0e3d848ec724f86e5f579ca38d9e",
+      "upstream": {
+        "repository": "https://github.com/attaswift/BigInt.git",
+        "version": "6.0.1",
+        "revision": "63feef7820abb1a8fb08587d7da56bb0b7db8751",
+        "sourcePath": "LICENSE.md",
+        "url": "https://github.com/attaswift/BigInt/blob/63feef7820abb1a8fb08587d7da56bb0b7db8751/LICENSE.md"
+      },
+      "upstreamLocalPath": ".build/checkouts/BigInt/LICENSE.md",
+      "role": "locked SwiftPM dependency license",
+      "license": "MIT"
+    },
+    {
+      "component": "cryptoswift",
+      "path": "ThirdParty/CryptoSwift-LICENSE",
+      "sha256": "e4ea9188602dd4217309aec044481b0a7d2f9d539b1d1673b9a1809709c804e0",
+      "upstream": {
+        "repository": "https://github.com/krzyzanowskim/CryptoSwift.git",
+        "version": "1.10.0",
+        "revision": "f2a627b84c1ff96f21ac2fcb623ab36142dd5512",
+        "sourcePath": "LICENSE",
+        "url": "https://github.com/krzyzanowskim/CryptoSwift/blob/f2a627b84c1ff96f21ac2fcb623ab36142dd5512/LICENSE"
+      },
+      "upstreamLocalPath": ".build/checkouts/CryptoSwift/LICENSE",
+      "role": "locked SwiftPM dependency license",
+      "license": "upstream custom attribution terms"
+    },
+    {
+      "component": "swift-secp256k1",
+      "path": "ThirdParty/swift-secp256k1-LICENSE",
+      "sha256": "3f662f0afc2c5a0702de996e3b89dd43d66e5d22c6dade94010f99afbce09486",
+      "upstream": {
+        "repository": "https://github.com/21-DOT-DEV/swift-secp256k1.git",
+        "version": "0.23.2",
+        "revision": "e70a10e036a55fffea31568f0af92d69b6d449cd",
+        "sourcePath": "LICENSE",
+        "url": "https://github.com/21-DOT-DEV/swift-secp256k1/blob/e70a10e036a55fffea31568f0af92d69b6d449cd/LICENSE"
+      },
+      "upstreamLocalPath": ".build/checkouts/swift-secp256k1/LICENSE",
+      "role": "locked SwiftPM dependency license",
+      "license": "MIT"
+    },
+    {
+      "component": "openssl-package",
+      "path": "ThirdParty/OpenSSL-Package-LICENSE",
+      "sha256": "e1c7b4338a3b91b10043d3cbfa70b17e1ea2ceb8a26ce44e84c33acfbc14d643",
+      "upstream": {
+        "repository": "https://github.com/krzyzanowskim/OpenSSL-Package.git",
+        "version": "3.6.5000",
+        "revision": "4ac3f9a68731cb3cf736a591814bad9a7a2008c8",
+        "sourcePath": "LICENSE",
+        "url": "https://github.com/krzyzanowskim/OpenSSL-Package/blob/4ac3f9a68731cb3cf736a591814bad9a7a2008c8/LICENSE"
+      },
+      "upstreamLocalPath": "Packages/ont-crypto-extra/.build/checkouts/OpenSSL-Package/LICENSE",
+      "role": "locked SwiftPM dependency license",
+      "license": "Apache-2.0"
+    },
+    {
+      "component": "swift-secp256k1-vendor",
+      "path": "ThirdParty/libsecp256k1-COPYING",
+      "sha256": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f",
+      "upstream": {
+        "repository": "https://github.com/21-DOT-DEV/swift-secp256k1.git",
+        "version": "0.23.2",
+        "revision": "e70a10e036a55fffea31568f0af92d69b6d449cd",
+        "sourcePath": "Vendor/secp256k1/COPYING"
+      },
+      "upstreamLocalPath": ".build/checkouts/swift-secp256k1/Vendor/secp256k1/COPYING",
+      "role": "libsecp256k1 is linked; ZKP/SwiftCrypto texts retained as dependency-repository provenance, not a claim those products are linked",
+      "license": "upstream file"
+    },
+    {
+      "component": "swift-secp256k1-vendor",
+      "path": "ThirdParty/libsecp256k1-zkp-COPYING",
+      "sha256": "a735999c7e5649df6fcda6fb06ab97435851c392b1b93494ae8725f37441632f",
+      "upstream": {
+        "repository": "https://github.com/21-DOT-DEV/swift-secp256k1.git",
+        "version": "0.23.2",
+        "revision": "e70a10e036a55fffea31568f0af92d69b6d449cd",
+        "sourcePath": "Vendor/secp256k1-zkp/COPYING"
+      },
+      "upstreamLocalPath": ".build/checkouts/swift-secp256k1/Vendor/secp256k1-zkp/COPYING",
+      "role": "libsecp256k1 is linked; ZKP/SwiftCrypto texts retained as dependency-repository provenance, not a claim those products are linked",
+      "license": "upstream file"
+    },
+    {
+      "component": "swift-secp256k1-vendor",
+      "path": "ThirdParty/swift-crypto-LICENSE.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "upstream": {
+        "repository": "https://github.com/21-DOT-DEV/swift-secp256k1.git",
+        "version": "0.23.2",
+        "revision": "e70a10e036a55fffea31568f0af92d69b6d449cd",
+        "sourcePath": "Vendor/swift-crypto/LICENSE.txt"
+      },
+      "upstreamLocalPath": ".build/checkouts/swift-secp256k1/Vendor/swift-crypto/LICENSE.txt",
+      "role": "libsecp256k1 is linked; ZKP/SwiftCrypto texts retained as dependency-repository provenance, not a claim those products are linked",
+      "license": "upstream file"
+    },
+    {
+      "component": "swift-secp256k1-vendor",
+      "path": "ThirdParty/swift-crypto-NOTICE.txt",
+      "sha256": "b3ddc2ae068e76b3beb71be03c0400f90090f9469aa491bf7b1ac42320af37b8",
+      "upstream": {
+        "repository": "https://github.com/21-DOT-DEV/swift-secp256k1.git",
+        "version": "0.23.2",
+        "revision": "e70a10e036a55fffea31568f0af92d69b6d449cd",
+        "sourcePath": "Vendor/swift-crypto/NOTICE.txt"
+      },
+      "upstreamLocalPath": ".build/checkouts/swift-secp256k1/Vendor/swift-crypto/NOTICE.txt",
+      "role": "libsecp256k1 is linked; ZKP/SwiftCrypto texts retained as dependency-repository provenance, not a claim those products are linked",
+      "license": "upstream file"
+    },
+    {
+      "component": "openssl-upstream",
+      "path": "ThirdParty/OpenSSL-3.6.5-LICENSE.txt",
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "upstream": {
+        "repository": "https://github.com/openssl/openssl",
+        "version": "3.6.5",
+        "url": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.6.5/LICENSE.txt"
+      },
+      "upstreamLocalPath": ".tools/distribution-upstream/OpenSSL-LICENSE.txt",
+      "role": "upstream library license, version independently read from XCFramework opensslv.h",
+      "license": "Apache-2.0"
+    },
+    {
+      "component": "ontology-go-sdk",
+      "path": "ThirdParty/ontology-go-sdk-HEADER.txt",
+      "sha256": "c164cecda4d2e94f98c27fe3536735934582aa6c4268b8dc4af3abd9bbe27445",
+      "upstream": {
+        "repository": "https://github.com/ontio/ontology-go-sdk.git",
+        "revision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+        "sourcePath": "account.go"
+      },
+      "upstreamLocalPath": "../ontology-go-sdk/account.go",
+      "role": "leading source-license header; pinned SDK has no standalone LICENSE file, full LGPL text is retained at repository root",
+      "license": "LGPL-3.0-or-later source header",
+      "upstreamExtraction": "leading-block-comment"
+    },
+    {
+      "component": "ontology",
+      "path": "ThirdParty/ontology-LICENSE",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "upstream": {
+        "module": "github.com/ontio/ontology",
+        "version": "v1.18.0-go-sdk"
+      },
+      "upstreamLocalPath": ".tools/gopath/pkg/mod/github.com/ontio/ontology@v1.18.0-go-sdk/LICENSE",
+      "role": "protocol/algorithm reference and fixture provenance; no Go runtime linked",
+      "license": "LGPL-3.0-or-later source headers"
+    },
+    {
+      "component": "ontology-crypto",
+      "path": "ThirdParty/ontology-crypto-LICENSE",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "upstream": {
+        "module": "github.com/ontio/ontology-crypto",
+        "version": "v1.2.2"
+      },
+      "upstreamLocalPath": ".tools/gopath/pkg/mod/github.com/ontio/ontology-crypto@v1.2.2/LICENSE",
+      "role": "protocol/algorithm reference and fixture provenance; no Go runtime linked",
+      "license": "LGPL-3.0-or-later source headers"
+    },
+    {
+      "component": "gnu-gpl-v3",
+      "path": "COPYING-GPL-3.0.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "upstream": {
+        "module": "github.com/ethereum/go-ethereum",
+        "version": "v1.15.9",
+        "sourcePath": "COPYING"
+      },
+      "upstreamLocalPath": ".tools/gopath/pkg/mod/github.com/ethereum/go-ethereum@v1.15.9/COPYING",
+      "role": "complete GPLv3 text incorporated by root LGPLv3 license; no go-ethereum runtime linked",
+      "license": "GPL-3.0 text"
+    },
+    {
+      "component": "bitcoin-ripemd160",
+      "path": "Sources/CRIPEMD160/vendor/COPYING",
+      "sha256": "779d9beab4eef2340bb1e86e91f8f55dea9b0985a2d03fbcbb52bd713e091e1b",
+      "upstream": {
+        "repository": "https://github.com/bitcoin/bitcoin",
+        "version": "v28.0",
+        "revision": "110183746150428e6385880c79f8c5733b1361ba",
+        "license": "MIT"
+      },
+      "upstreamLocalPath": "Sources/CRIPEMD160/vendor/COPYING",
+      "role": "source/data/verifier adaptation already included with package",
+      "license": "MIT"
+    },
+    {
+      "component": "bip39-wordlist",
+      "path": "Sources/OntCrypto/Wordlist/COPYING",
+      "sha256": "2661267837e120229b88baaef827d11f7a58f6395bc7701332691d887d76b306",
+      "upstream": {
+        "repository": "https://github.com/tyler-smith/go-bip39",
+        "version": "v1.0.1-0.20181017060643-dbb3b84ba2ef",
+        "revision": "dbb3b84ba2ef",
+        "license": "MIT"
+      },
+      "upstreamLocalPath": "Sources/OntCrypto/Wordlist/COPYING",
+      "role": "source/data/verifier adaptation already included with package",
+      "license": "MIT"
+    },
+    {
+      "component": "iavl-verifier",
+      "path": "Packages/ont-layer2/ThirdParty/IAVL/LICENSE",
+      "sha256": "353d4a3bbcb36e789ec9a8bab06939eb4d0af817d48461eb1d6fabb58257d786",
+      "upstream": {
+        "repository": "https://github.com/tendermint/iavl",
+        "version": "v0.14.0",
+        "license": "Apache-2.0"
+      },
+      "upstreamLocalPath": "Packages/ont-layer2/ThirdParty/IAVL/LICENSE",
+      "role": "source/data/verifier adaptation already included with package",
+      "license": "Apache-2.0"
+    }
+  ],
+  "linkedSwiftProducts": [
+    "BigInt",
+    "CryptoSwift",
+    "libsecp256k1",
+    "OpenSSL (optional OntCryptoExtra)"
+  ],
+  "systemFrameworks": [
+    "CryptoKit",
+    "Foundation",
+    "Security"
+  ],
+  "binaryDependency": {
+    "identity": "openssl-package",
+    "version": "3.6.5000",
+    "revision": "4ac3f9a68731cb3cf736a591814bad9a7a2008c8",
+    "url": "https://github.com/krzyzanowskim/OpenSSL/releases/download/3.6.5000/OpenSSL.xcframework.zip",
+    "sha256": "f50188506490c643715489217d32e458d06cee5579399ff616f0ce2038169fea",
+    "upstreamHeaderVersion": "3.6.5",
+    "upstreamLicensePath": "ThirdParty/OpenSSL-3.6.5-LICENSE.txt"
+  },
+  "acknowledgment": "This product includes software developed by the \"Marcin Krzyzanowski\" (http://krzyzanowskim.com/)."
+}

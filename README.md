@@ -2,9 +2,9 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-阶段 0–7 已通过当前 Xcode 下的本机验收。已实现核心编解码、全部加密方案、Keychain 钱包、交易/脚本与签名；阶段 5 已提供 RPC/REST、节点查询、预执行/广播、出块等待、NeoVM/WASM、ONT/ONG V1/V2、OEP4，以及不可变 `OntologySDK` 聚合入口。
+已实现核心编解码、加密、Keychain 钱包、交易/脚本、RPC/REST/WebSocket、ONT/ONG V1/V2、OEP4、ONT ID/原生扩展、JSON/JWT 凭证和 Layer2 区块/查询/证明验证。固定 Go 提交的 770 项声明均有实现映射；255 个公开/嵌入字段及 26 个外部字段已逐项审核。
 
-阶段 6 的 136 项公开声明已闭合，完整本机验收及 78 项真实 iOS 宿主测试通过，阶段 6 验收时接口映射为 603/770。阶段 7 现已完整本机验收：83 项映射闭合、62 项主机及 140 项真实 iOS 宿主测试通过，累计 686/770。凭证及 Layer2 继续按原计划迁移。最低工具链/运行时、真机和真实节点发布验证仍待完成，当前不能视作已发布的完整 SDK。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)。
+此前阶段 0–9 当前工具链技术门禁和 180 项 iOS 宿主测试已通过，后续源码/审计材料的最终全量门禁仍需重跑；实际最低 Swift/iOS 环境、真机及发布验证仍未完成。当前不能视为最终发布验收通过。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)，当前证据与边界见 [最终审计](docs/FINAL-AUDIT.md)。
 
 ## 包
 
@@ -12,13 +12,14 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 - `Packages/ont-crypto-extra`：`OntCryptoExtra`，独立 OpenSSL 依赖。
 - `Packages/ont-layer2`：`OntLayer2`，独立 Layer2 功能。
 
-统一入口为 `import OntSDK`；完整功能显式增加 `OntCryptoExtra` 和 `OntLayer2`。`OntCredentials` 已提供模型与编码增量，Layer2 尚只预留模块边界，不代表功能实现。
+统一入口为 `import OntSDK`；扩展算法和 Layer2 分别显式增加 `OntCryptoExtra` 和 `OntLayer2`。嵌套 Package 使用本地相对依赖，克隆或解包时保留整个目录布局；接入与源码归档说明见 [DISTRIBUTION.md](docs/DISTRIBUTION.md)。
 
 ## 验证
 
 ```sh
 swift test
-bash Tools/verify-stage7.sh SIMULATOR_UDID
+bash Tools/verify-stage9.sh SIMULATOR_UDID
+bash Tools/verify-distribution.sh
 ```
 
 完整互通验证需要 Go 1.23+，以及同级的锁定 `ontology-go-sdk` 源码。工具优先使用 `.tools/go/bin/go`，否则使用 PATH 中的 Go。工具链和下载缓存不纳入版本控制。
@@ -31,7 +32,7 @@ WebSocket 完整门禁与证据见 [STAGE7-AUDIT.md](docs/STAGE7-AUDIT.md)，API
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 
-阶段 8 已提供 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 签发与签名验证，当前 63/63 项映射，累计 749/770。`bash Tools/verify-credential-signing.sh` 验证七类标准公钥的 56 种签名组合；其余 codec/time/conversion/keys 增量门禁保留。签名通过不代表白名单、日期、状态或共识通过；状态查询、提交、撤销、删除和不可变 SDK 配置已实现，`bash Tools/verify-credential-records.sh` 验证生命周期；完整阶段 0–8 本机验收及 168 项 iOS 宿主测试已通过，见 [STAGE8-AUDIT.md](docs/STAGE8-AUDIT.md)。Layer2 的证明、区块/查询/SDK 增量已验证，累计 770/770 项声明已有映射；完整阶段 0–9 当前工具链技术门禁及 180 项宿主测试已通过；三组示例的 macOS/iOS16 部署目标已编译；最终字段/功能审计与发布验证仍待完成，见 [STAGE9-AUDIT.md](docs/STAGE9-AUDIT.md)。
+阶段 8 已提供 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 签发与签名验证，当前 63/63 项映射，累计 749/770。`bash Tools/verify-credential-signing.sh` 验证七类标准公钥的 56 种签名组合；其余 codec/time/conversion/keys 增量门禁保留。签名通过不代表白名单、日期、状态或共识通过；状态查询、提交、撤销、删除和不可变 SDK 配置已实现，`bash Tools/verify-credential-records.sh` 验证生命周期；完整阶段 0–8 本机验收及 168 项 iOS 宿主测试已通过，见 [STAGE8-AUDIT.md](docs/STAGE8-AUDIT.md)。Layer2 的证明、区块/查询/SDK 增量已验证，累计 770/770 项声明已有映射；完整阶段 0–9 当前工具链技术门禁及 180 项宿主测试已通过；三组示例的 macOS/iOS16 部署目标已编译；字段审计已闭合，最终全量功能/发布验收仍待完成，见 [STAGE9-AUDIT.md](docs/STAGE9-AUDIT.md)。
 
 
 ## 已实现的核心类型
