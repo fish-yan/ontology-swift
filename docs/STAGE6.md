@@ -1,6 +1,6 @@
 # 阶段 6：ONT ID 与原生扩展
 
-状态：进行中。已完成 ONT ID 的全部 85 个合约方法及旧版 DDO 模型，并完成 GlobalParams 服务，不能据此验收整个阶段。
+状态：当前 Xcode 本机验收通过。136/136 项阶段声明闭合，累计 603/770；完整阶段 0–6 门禁和 78 项真实 iOS 宿主测试通过。发布环境仍待验证，详见 [STAGE6-AUDIT.md](STAGE6-AUDIT.md)。
 
 ## 已实现的查询增量
 
@@ -38,7 +38,7 @@ let state = try await sdk.ontID.keyState(identity: identityBytes, index: 1)
 
 首次查询增量新增九个查询和两个协议常量的映射，累计 478/770；随后基础写入增量新增 23 项，基础写入时累计 501/770；控制者/恢复组增量再增加 25 项，组增量时累计 526/770；认证/服务/权限预执行增量再增加 31 项，认证增量时累计 557/770；DDO/GlobalParams 增量再增加 19 项，当前累计 576/770，阶段 6 为 109/136。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
 
-Auth、Governance、原生聚合/协议常量及 opcode 覆盖审计、阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
+Auth、Governance、原生聚合/协议常量和 opcode 覆盖审计已在本机完整阶段门禁中闭合；阶段 7–9 与最终发布验证继续按计划实施。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
 
 ## 基础写入增量
 
@@ -155,3 +155,15 @@ Go 查询接受 22 组，Swift 接受 10 组。Go 忽略 VM fault/尾随数据�
 ### 后续兼容审计
 
 本轮已证实 Foundation 对 Base64 多余填充的宽松行为。静态检查显示 ProtectedKey 的独立 base64 helper 仍直接使用 Foundation 解码；其钱包/密钥交换路径需要单独的 Go 对照及密码学回归后收紧。该项保留待办，不以 DDO 模型测试替代受保护密钥验证，也不宣称最终兼容审计闭合。
+
+## Auth/Governance、共享 Base64 与正式本机验收
+
+新增 `AuthorizationContract`、`AuthorizationOperation`、`GovernanceContract`、`GovernanceFee`，并完整接入 NativeContract / OntologySDK。Auth 六种方法使用平铺参数，period/level/keyIndex 为 Int64；原始函数名与身份/role 使用 Data 保留 Go 字符串字节。VerifyToken 与 Go 一致是显式签名交易调用，不冒充只读/本地权限检查。Governance 只实现当前 Go 的 SetFeePercentage；低级构造使用四字段有序结构体，高级入口从 signer 公钥派生 owner 地址，不要求导出私钥。
+
+84 组实际 Go 构造数据复用 core auth/param_test.go 的 foo1/foo2、role、persons 字节和 period=86400/level=3，随机身份换为固定字节。Governance 的 peer 使用固定公开密钥，费率为明确新增测试输入。覆盖空/二进制字符串、Int64/UInt32 边界、重复/独立付款人及 Layer2 域。Go 验证新增 180 个 Swift 见证签名；6 个地址、6 个版本、9 个 legacy opcode 直接从 Go 导出并逐项比较。`legacyPayloadOpcodes` 只是兼容查询表，有限模式 payload 解析继续严格识别脚本，不因表成员关系执行任意 VM。
+
+Base64 待办已解决：`OntCore.Base64` 统一标准 padded Base64 的字符表、长度与填充位置，保留 Go CR/LF 容忍和非严格丢弃位；DDO 与 ProtectedKey 共用。19 组 Go 标准库及 12 组实际 keypair.ProtectedKey JSON 向量对照通过，后者从冻结 P256-GCM 数据变异得到，不重新加密或生成 Go 签名。ProtectedKey 的 key/salt 多余填充、内部尾随数据和制表符明确拒绝，合法 CR/LF 和非零丢弃位保持原密文字节。
+
+`verify-stage6.sh` 在原阶段 0–5 完整门禁之后复核所有阶段 6 向量、原生声明和实际宿主结果。主包完整回归实际 144 项通过（普通 SwiftPM 另 2 项按环境跳过），扩展 17 项通过；宿主 78 项真实通过且零跳过，包含新增 23 项与原 55 项。SDK/crypto/wallet/transaction 旧回归均通过，两个包 iOS generic 构建通过，自有代码无编译/并发告警。宿主依旧使用独立临时 Keychain service，仅允许 ATS 本地网络；模拟器已恢复原 Shutdown 状态。
+
+阶段 6 全部 136 项映射闭合，总计 603/770。完整审计及最低工具链、iOS 16、真机、真实节点和远端 CI 未验证边界见 STAGE6-AUDIT.md。此前各增量段落记录的是当时验证范围，不替代此最终本机验收记录；整个迁移目标仍包含完整阶段 7–9 和发布要求。

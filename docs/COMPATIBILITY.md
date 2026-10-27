@@ -252,4 +252,8 @@ Go 的三个 NewSetAuthKey...Transaction 构造器调用 addNewAuthKey...，与�
 
 GlobalParams 使用明确有序的原始字节条目，重复键最后值覆盖且保留首位置，避免依赖 Go map 的随机顺序及 Swift String 规范等价。查询响应重复键取首值；拒绝 Go 忽略的 fault、尾随数据及部分截断/极大计数的伪成功。真实 map 输出排列及全部 Go 容错差异见 [STAGE6.md](STAGE6.md)。
 
-待最终兼容审计：ProtectedKey 的独立 Foundation Base64 helper 尚需专门 Go 对照和回归后收紧；本轮未修改其实现。
+该 Base64 待办已在阶段 6 正式验收关闭：DDO 与 ProtectedKey 共用 OntCore.Base64，Go 标准库/ProtectedKey JSON 变异和完整密码学/钱包回归通过。
+
+## 原生导出值及 Auth/Governance
+
+原生六类地址、版本和 Go legacy opcode 表使用不可变值表达，避免 Go 的共享全局可变状态；通用 native 构造器及 token 显式版本配置仍可用于自定义构造。Auth VerifyToken 保持显式广播语义；Governance 仅覆盖当前 Go SetFeePercentage，不新增其他治理或完整节点功能。全部 Go 声明/算法范围和 46 个原测试记录保留。

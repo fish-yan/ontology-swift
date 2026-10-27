@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "partial native administration: GlobalParams complete; Auth, Governance, aggregate/opcode/constants audit pending",
+  "status": "all phase 6 native administration/constants/opcode/aggregate mappings closed; complete current-toolchain local acceptance passed, final release environments pending",
   "implementedSDKAPIs": [
     {
       "file": "native_contract.go",
@@ -87,6 +87,168 @@
       "name": "GlobalParam.CreateSnapshot",
       "swift": "GlobalParametersContract.invoke(GlobalParameterOperation.createSnapshot, signers:, payer:)",
       "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.NewAssignFuncsToRoleTransaction",
+      "swift": "AuthorizationContract.transactionDraft(for: AuthorizationOperation.assignFunctions)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.AssignFuncsToRole",
+      "swift": "AuthorizationContract.invoke(AuthorizationOperation.assignFunctions, signers:, payer:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.NewDelegateTransaction",
+      "swift": "AuthorizationContract.transactionDraft(for: AuthorizationOperation.delegate)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.Delegate",
+      "swift": "AuthorizationContract.invoke(AuthorizationOperation.delegate, signers:, payer:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.NewWithdrawTransaction",
+      "swift": "AuthorizationContract.transactionDraft(for: AuthorizationOperation.withdraw)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.Withdraw",
+      "swift": "AuthorizationContract.invoke(AuthorizationOperation.withdraw, signers:, payer:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.NewAssignOntIDsToRoleTransaction",
+      "swift": "AuthorizationContract.transactionDraft(for: AuthorizationOperation.assignIdentities)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.AssignOntIDsToRole",
+      "swift": "AuthorizationContract.invoke(AuthorizationOperation.assignIdentities, signers:, payer:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.NewTransferTransaction",
+      "swift": "AuthorizationContract.transactionDraft(for: AuthorizationOperation.transferAdministrator)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.Transfer",
+      "swift": "AuthorizationContract.invoke(AuthorizationOperation.transferAdministrator, signers:, payer:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.NewVerifyTokenTransaction",
+      "swift": "AuthorizationContract.transactionDraft(for: AuthorizationOperation.verifyToken)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth.VerifyToken",
+      "swift": "AuthorizationContract.invoke(AuthorizationOperation.verifyToken, signers:, payer:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Auth",
+      "swift": "AuthorizationContract / NativeContract.authorization / OntologySDK.authorization",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Governance",
+      "swift": "GovernanceContract / NativeContract.governance / OntologySDK.governance",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "SetFeePercentageParam",
+      "swift": "GovernanceFee",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Governance.SetFeePercentageTransaction",
+      "swift": "GovernanceContract.transactionDraft(fee:gasPrice:gasLimit:nonce:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "Governance.SetFeePercentage",
+      "swift": "GovernanceContract.setFeePercentage(peerPublicKey:peerCost:stakeCost:from:gasPrice:gasLimit:payer:nonce:)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "NativeContract",
+      "swift": "NativeContract: complete six-service immutable aggregation",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "ONT_CONTRACT_ADDRESS",
+      "swift": "Address.ont",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "ONG_CONTRACT_ADDRESS",
+      "swift": "Address.ong",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "AUTH_CONTRACT_ADDRESS",
+      "swift": "Address.authorization",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GOVERNANCE_CONTRACT_ADDRESS",
+      "swift": "Address.governance",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "ONT_CONTRACT_VERSION",
+      "swift": "NativeContractProtocol.defaultVersion / NativeTokenContract.contractVersion",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "ONG_CONTRACT_VERSION",
+      "swift": "NativeContractProtocol.defaultVersion / NativeTokenContract.contractVersion",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "AUTH_CONTRACT_VERSION",
+      "swift": "NativeContractProtocol.defaultVersion",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GOVERNANCE_CONTRACT_VERSION",
+      "swift": "NativeContractProtocol.defaultVersion",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OPCODE_IN_PAYLOAD",
+      "swift": "NativeContractProtocol.legacyPayloadOpcodes (reference table; strict finite payload parser remains separate)",
+      "test": "nativeAuthorizationAndGovernanceMatchGoConstructorsAndFreshSignatures; nativeContractConstantsAndCompleteAggregationMatchGo; nativeAdministrationRejectsLimitsCancellationAndPreservesBroadcastHash"
     }
   ]
 }

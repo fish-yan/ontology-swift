@@ -134,22 +134,7 @@ struct ONTIDJSONFields {
     func bytes(_ name: String) throws -> Data? {
         guard let value = try value(name), value != .null else { return nil }
         if let text = value.stringValue {
-            let normalized = text.replacingOccurrences(of: "\r", with: "").replacingOccurrences(of: "\n", with: "")
-            let characters = Array(normalized.utf8)
-            guard characters.count.isMultiple(of: 4) else { throw JSONValueError.unexpectedType }
-            guard
-                characters.allSatisfy({
-                    (65...90).contains($0) || (97...122).contains($0) || (48...57).contains($0)
-                        || $0 == 43 || $0 == 47 || $0 == 61
-                })
-            else { throw JSONValueError.unexpectedType }
-            if let padding = characters.firstIndex(of: 61) {
-                guard characters.count - padding <= 2, characters[padding...].allSatisfy({ $0 == 61 }) else {
-                    throw JSONValueError.unexpectedType
-                }
-            }
-            guard let bytes = Data(base64Encoded: normalized) else { throw JSONValueError.unexpectedType }
-            return bytes
+            do { return try Base64.decode(text) } catch { throw JSONValueError.unexpectedType }
         }
         guard let array = value.arrayValue else { throw JSONValueError.unexpectedType }
         return try Data(array.map { $0 == .null ? 0 : try $0.integer(UInt8.self) })

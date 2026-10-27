@@ -204,7 +204,7 @@ public struct ProtectedKey: Sendable, Equatable {
     public func encoded() throws -> Data { try jsonValue.encoded() }
 
     private static func base64(_ string: String) -> Data? {
-        Data(base64Encoded: string.replacingOccurrences(of: "\r", with: "").replacingOccurrences(of: "\n", with: ""))
+        try? Base64.decode(string, maximumCharacters: 4096)
     }
     private static func fold(_ name: String) -> String {
         name.replacingOccurrences(of: "ſ", with: "s").replacingOccurrences(of: "K", with: "k").lowercased()

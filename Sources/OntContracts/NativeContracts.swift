@@ -17,6 +17,21 @@ public struct NativeContract: Sendable {
         GlobalParametersContract(node: node, parameterLimits: parameterLimits)
     }
 
+    public var authorization: AuthorizationContract {
+        AuthorizationContract(node: node, parameterLimits: parameterLimits)
+    }
+    public var governance: GovernanceContract { GovernanceContract(node: node, parameterLimits: parameterLimits) }
+    public var ont: NativeTokenContract { token(.ont) }
+    public var ong: NativeTokenContract { token(.ong) }
+    public func token(
+        _ asset: NativeAsset, format: NativeTransferFormat = .v1,
+        contractVersion: UInt8 = NativeContractProtocol.defaultVersion
+    ) -> NativeTokenContract {
+        NativeTokenContract(
+            asset: asset, format: format, node: node, contractVersion: contractVersion, parameterLimits: parameterLimits
+        )
+    }
+
     public func invocation(
         contract: Address, version: UInt8 = 0, method: Data, parameters: [NeoVMParameter],
         gasPrice: UInt64, gasLimit: UInt64, nonce: UInt32? = nil

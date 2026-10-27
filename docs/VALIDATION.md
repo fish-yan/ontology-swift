@@ -428,3 +428,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - CI 更新为阶段 0–5 统一命令并归档宿主/回环/验收产物，避免重复 KDF；远端 CI 未运行。独立原 Go 场景索引引用 20 个混合文件入口，明确区分受控协议等价与原 private wallet/testnet 执行，后者未自动运行，也未将 46 个原测试批量伪标为完成。
 - 历史本机验收快照 `validation/stage5-local-acceptance.json` 保存 Xcode 27.1/Swift 6.4、实际 xcresult、55 项结果、source SHA256 和未验证项；完整要求/证据/边界见 STAGE5-AUDIT.md。阶段 5 的 188/188 声明映射闭合，累计仍为 467/770；本机阶段 5 接受，允许进入阶段 6。
 - 本轮不是真机、iOS 16 实际运行、Swift 6.1 配套环境、真实节点/资产/共识或最终发布验收。未来 ONT ID/管理、WebSocket、凭证和 Layer2 全部仍在原目标范围内，不以本阶段接受代替其实现。
+
+
+## 阶段 6 当前工具链正式本机验收（2026-10-27）
+
+- `bash Tools/verify-stage6.sh 04E8D21D-58EC-46F3-BA72-8E21F9369927` 完整门禁退出 0，日志 `.tools/stage6-acceptance.log`。包含所有阶段 0–5 检查、Go 全量双向验证、密码学/钱包回归及当前 iOS generic 主包/扩展包构建。
+- 主包 146 项报告：实际 144 项通过，普通 SwiftPM 的 Keychain/未配置回环 2 项按环境跳过；扩展 17 项实际通过。真正宿主在 iPhone Duo / iOS 27.1 运行 78 项，包含新增 23 项阶段 6 测试，0 失败/跳过/预期失败/运行警告。宿主 xcresult `.tools/keychain-host.TLRehu/Result.xcresult`；模拟器从 Shutdown 启动并已恢复 Shutdown。
+- 136/136 项阶段声明映射闭合，累计 603/770；全部 46 个原 Go 测试条目及原声明身份保留。尚未以原节点型 Go 测试替代可控协议对照，也没有运行真实资产操作。
+- Auth/Governance 新增 84 组公开 Go 构造器向量，Go 反验 180 个新增 Swift 签名。标准 Base64 19 组与 ProtectedKey JSON 12 组匹配，DDO 与密钥交换改用同一个格式校验器；完整密码学/钱包回归通过，之前待办关闭。
+- 原生地址/版本/opcode 用不可变值公开，六类真实服务聚合完整。Go SetAuthKey 方法名及 RemoveKeyByController 索引遗漏等修正均保留原始错误字节和正确协议前像。
+- 设备 UDID 不匹配的验收检查实际拒绝，未写出验收文件。持久源码 SHA256/实际结果见 `validation/stage6-local-acceptance.json`，审计矩阵见 STAGE6-AUDIT.md。日志中的 BigInt watchOS manifest 和 Xcode AppIntents metadata 提示不是自有 Swift 编译/并发警告。
+- CI 改为完整阶段 0–6 门禁并归档新增输出，远端未执行。Swift 6.1 配套环境、iOS 16 实际运行、真机、真实节点/共识/资产仍作为最终发布检查，阶段 7–9 保留全部原定范围。

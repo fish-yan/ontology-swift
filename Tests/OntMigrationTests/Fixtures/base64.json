@@ -1,0 +1,206 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "Go encoding/base64.StdEncoding and encoding/json into actual ontology-crypto keypair.ProtectedKey. Original P256-GCM encrypted key/salt copied from frozen protection.json; added excess/internal padding, URL alphabet, NUL/whitespace, CR/LF and nonzero discarded padding bits. No new random encryption, passwords, decryption or signatures.",
+  "records": [
+    {
+      "id": "0",
+      "input": "",
+      "accepted": true,
+      "hex": ""
+    },
+    {
+      "id": "1",
+      "input": "AA==",
+      "accepted": true,
+      "hex": "00"
+    },
+    {
+      "id": "2",
+      "input": "/x==",
+      "accepted": true,
+      "hex": "ff"
+    },
+    {
+      "id": "3",
+      "input": "AB==",
+      "accepted": true,
+      "hex": "00"
+    },
+    {
+      "id": "4",
+      "input": "AQI=",
+      "accepted": true,
+      "hex": "0102"
+    },
+    {
+      "id": "5",
+      "input": "AQID",
+      "accepted": true,
+      "hex": "010203"
+    },
+    {
+      "id": "6",
+      "input": "A\r\nQI=",
+      "accepted": true,
+      "hex": "0102"
+    },
+    {
+      "id": "7",
+      "input": "AQI",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "8",
+      "input": "AQ===",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "9",
+      "input": "A Q==",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "10",
+      "input": "AA-_",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "11",
+      "input": "\u0000AAA",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "12",
+      "input": "AAA=AAAA",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "13",
+      "input": "====",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "14",
+      "input": "A===",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "15",
+      "input": "AB=C",
+      "accepted": false,
+      "hex": ""
+    },
+    {
+      "id": "16",
+      "input": "A\nB==",
+      "accepted": true,
+      "hex": "00"
+    },
+    {
+      "id": "17",
+      "input": "MQ==\n",
+      "accepted": true,
+      "hex": "31"
+    },
+    {
+      "id": "18",
+      "input": "🎉",
+      "accepted": false,
+      "hex": ""
+    }
+  ],
+  "protectedKeys": [
+    {
+      "id": "key-original",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": true,
+      "keyHex": "a9d10747ce923d14fe05bdb6c441980a89",
+      "saltHex": "000102030405060708090a0b0c0d0e0f"
+    },
+    {
+      "id": "key-extra-padding",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok==\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": false,
+      "keyHex": "",
+      "saltHex": ""
+    },
+    {
+      "id": "key-CRLF",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEH\\r\\nR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": true,
+      "keyHex": "a9d10747ce923d14fe05bdb6c441980a89",
+      "saltHex": "000102030405060708090a0b0c0d0e0f"
+    },
+    {
+      "id": "key-trailing-data",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=AAAA\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": false,
+      "keyHex": "",
+      "saltHex": ""
+    },
+    {
+      "id": "key-tab",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"\\tqdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": false,
+      "keyHex": "",
+      "saltHex": ""
+    },
+    {
+      "id": "key-nonzero-pad-bits",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCon=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": true,
+      "keyHex": "a9d10747ce923d14fe05bdb6c441980a89",
+      "saltHex": "000102030405060708090a0b0c0d0e0f"
+    },
+    {
+      "id": "salt-original",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": true,
+      "keyHex": "a9d10747ce923d14fe05bdb6c441980a89",
+      "saltHex": "000102030405060708090a0b0c0d0e0f"
+    },
+    {
+      "id": "salt-extra-padding",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw===\"}",
+      "accepted": false,
+      "keyHex": "",
+      "saltHex": ""
+    },
+    {
+      "id": "salt-CRLF",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAEC\\r\\nAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": true,
+      "keyHex": "a9d10747ce923d14fe05bdb6c441980a89",
+      "saltHex": "000102030405060708090a0b0c0d0e0f"
+    },
+    {
+      "id": "salt-trailing-data",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0ODw==AAAA\"}",
+      "accepted": false,
+      "keyHex": "",
+      "saltHex": ""
+    },
+    {
+      "id": "salt-tab",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"\\tAAECAwQFBgcICQoLDA0ODw==\"}",
+      "accepted": false,
+      "keyHex": "",
+      "saltHex": ""
+    },
+    {
+      "id": "salt-nonzero-pad-bits",
+      "json": "{\"address\":\"AR6NuGFzZfzqbXR3YasfXNmR3VHVNKi2yo\",\"algorithm\":\"ECDSA\",\"enc-alg\":\"aes-256-gcm\",\"key\":\"qdEHR86SPRT+Bb22xEGYCok=\",\"parameters\":{\"curve\":\"P-256\"},\"salt\":\"AAECAwQFBgcICQoLDA0OD/==\"}",
+      "accepted": true,
+      "keyHex": "a9d10747ce923d14fe05bdb6c441980a89",
+      "saltHex": "000102030405060708090a0b0c0d0e0f"
+    }
+  ]
+}

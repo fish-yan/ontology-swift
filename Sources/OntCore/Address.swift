@@ -7,6 +7,8 @@ public struct Address: Hashable, Sendable, CustomStringConvertible {
     public static let ong = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [2]))
     public static let ontID = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [3]))
     public static let globalParameters = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [4]))
+    public static let authorization = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [6]))
+    public static let governance = Address(uncheckedBytes: Data([UInt8](repeating: 0, count: 19) + [7]))
     public let wireBytes: Data
 
     public init(wireBytes: Data) throws {

@@ -1,6 +1,7 @@
 /// Invalid or unsupported protocol data. Errors never substitute an empty value.
 public enum EncodingError: Error, Equatable, Sendable {
     case invalidHex
+    case invalidBase64
     case invalidLength(expected: Int, actual: Int)
     case unexpectedEnd
     case nonCanonicalEncoding

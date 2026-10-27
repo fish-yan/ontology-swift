@@ -43,14 +43,14 @@ public struct OntologySDK: Sendable {
     public var ont: NativeTokenContract { nativeToken(.ont) }
     public var ong: NativeTokenContract { nativeToken(.ong) }
     public var ontID: ONTIDContract { native.ontID }
+    public var authorization: AuthorizationContract { native.authorization }
+    public var governance: GovernanceContract { native.governance }
     public var globalParameters: GlobalParametersContract { native.globalParameters }
 
     public func nativeToken(_ asset: NativeAsset, format: NativeTransferFormat = .v1, contractVersion: UInt8 = 0)
         -> NativeTokenContract
     {
-        NativeTokenContract(
-            asset: asset, format: format, node: node, contractVersion: contractVersion, parameterLimits: parameterLimits
-        )
+        native.token(asset, format: format, contractVersion: contractVersion)
     }
     public func oep4(at address: Address) -> OEP4Contract {
         OEP4Contract(address: address, node: node, parameterLimits: parameterLimits)

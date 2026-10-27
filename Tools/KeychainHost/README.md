@@ -33,3 +33,6 @@ bash Tools/verify-stage5.sh SIMULATOR_UDID
 ```
 
 此命令完整运行阶段 0–5，并只启动/停止自己的回环服务与本次启动的模拟器；不复制或销毁用户应用。结果与已验收范围见 docs/STAGE5-AUDIT.md。
+
+
+阶段 6 完整门禁设置 `ONT_STAGE6_HOSTED=1` 并包含阶段 4/5。生成器额外复制八个独立测试源文件：ONTIDQueryTests、ONTIDOperationTests、ONTIDGroupTests、ONTIDServiceTests、ONTIDDocumentTests、GlobalParametersTests、NativeAdministrationTests、Base64Tests。继续使用原 Fixtures 目录，不复制测试期待到新实现。结果检查器强制新增 23 项及原 55 项全部实际通过，要求总计 78、零失败/跳过/预期失败/运行警告，并关联真实 UDID、签名权限和仅本地 ATS 配置。扩展 P224/SM2 由完整扩展包主机回归和 iOS generic 构建验证，不把该宿主当作扩展算法的真机运行证据。

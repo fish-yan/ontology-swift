@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "phase 6 ONT ID methods, legacy DDO JSON models and state constants mapped; native administration and whole phase acceptance pending",
+  "status": "all phase 6 ONT ID methods/models/state constants mapped; complete current-toolchain local acceptance passed, final release environments pending",
   "implementedSDKAPIs": [
     {
       "file": "native_contract.go",

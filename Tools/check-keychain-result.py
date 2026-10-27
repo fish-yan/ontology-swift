@@ -14,6 +14,7 @@ parser.add_argument("--output", required=True, type=Path)
 parser.add_argument("--udid", required=True)
 parser.add_argument("--stage4", action="store_true")
 parser.add_argument("--stage5", action="store_true")
+parser.add_argument("--stage6", action="store_true")
 arguments = parser.parse_args()
 
 
@@ -69,6 +70,15 @@ if arguments.stage5:
         host_info = plistlib.load(source)
     assert host_info["NSAppTransportSecurity"]["NSAllowsLocalNetworking"] is True
     assert not host_info["NSAppTransportSecurity"].get("NSAllowsArbitraryLoads", False)
+if arguments.stage6:
+    assert arguments.stage4 and arguments.stage5, "Phase 6 includes prior hosted phases"
+    source_root = Path(__file__).resolve().parent.parent / "Tests/OntMigrationTests"
+    names = ["ONTIDQueryTests", "ONTIDOperationTests", "ONTIDGroupTests", "ONTIDServiceTests", "ONTIDDocumentTests", "GlobalParametersTests", "NativeAdministrationTests", "Base64Tests"]
+    stage6 = set()
+    for name in names:
+        stage6.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", (source_root / (name + ".swift")).read_text(), re.S))
+    assert len(stage6) == 23, stage6
+    required.update(name + "()" for name in stage6)
 assert all(actual.get(name) == "Passed" for name in required), actual
 
 # Simulator permissions live in the executable's Mach-O section, while

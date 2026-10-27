@@ -47,6 +47,12 @@ if ENV['ONT_STAGE5_HOSTED'] == '1'
   raise 'Hosted HTTP tests require the owned loopback server' unless url.scheme == 'http' && url.host == '127.0.0.1' && url.port > 0
 end
 
+if ENV['ONT_STAGE6_HOSTED'] == '1'
+  raise 'Phase 6 includes prior hosted phases' unless ENV['ONT_STAGE5_HOSTED'] == '1'
+  names = %w[ONTIDQueryTests ONTIDOperationTests ONTIDGroupTests ONTIDServiceTests ONTIDDocumentTests GlobalParametersTests NativeAdministrationTests Base64Tests]
+  tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
+end
+
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
 package.relative_path = '../..'
 project.root_object.package_references << package
