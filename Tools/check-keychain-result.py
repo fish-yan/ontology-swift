@@ -16,6 +16,7 @@ parser.add_argument("--stage4", action="store_true")
 parser.add_argument("--stage5", action="store_true")
 parser.add_argument("--stage6", action="store_true")
 parser.add_argument("--stage7", action="store_true")
+parser.add_argument("--stage8", action="store_true")
 arguments = parser.parse_args()
 
 
@@ -89,8 +90,21 @@ if arguments.stage7:
     assert len(stage7) == 62, stage7
     assert len([name for name in stage7 if name.startswith('webSocketFoundation')]) == 7
     required.update(name + "()" for name in stage7)
-    assert len(required) == 140 and set(actual) == required
-    assert summary['passedTests'] == 140
+    assert len(required) == 140
+    if not arguments.stage8:
+        assert set(actual) == required and summary['passedTests'] == 140
+if arguments.stage8:
+    assert arguments.stage7 and arguments.stage6 and arguments.stage5 and arguments.stage4
+    source_root = Path(__file__).resolve().parent.parent / "Tests/OntMigrationTests"
+    stage8 = set()
+    names = ["CredentialModelTests", "CredentialJWTTests", "CredentialTimeTests", "CredentialConversionTests",
+             "CredentialKeyTests", "CredentialServiceTests", "CredentialRecordTests"]
+    for name in names:
+        stage8.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", (source_root / (name + ".swift")).read_text(), re.S))
+    assert len(stage8) == 28, stage8
+    required.update(name + "()" for name in stage8)
+    assert len(required) == 168 and set(actual) == required
+    assert summary['passedTests'] == 168
 assert all(actual.get(name) == "Passed" for name in required), actual
 
 # Simulator permissions live in the executable's Mach-O section, while

@@ -532,3 +532,9 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 已补齐状态查询、提交、撤销、删除和不可变 SDK 合约配置，63/63 项凭证声明有映射，累计 749/770。详细 API、Go 原行为与修正见 STAGE8.md 的“状态、提交、撤销与删除”。固定 48 组草稿、24 笔生命周期交易和 34 组状态决策由 Go 实际 API 本地服务导出；新鲜 Swift 交易经 Go 授权反验，另有 P224/SM2 各一笔代付交易。
 
 生命周期与既有签名门禁均通过，日志分别为 `.tools/stage8-records-gate.log`（新鲜目录 `.tools/credential-records.XbNqlZ`）、`.tools/stage8-signing-after-records.log`。主包回归 236 项，实际通过 227、条件跳过 9；扩展 21 项实际通过、无跳过。当前 Xcode generic iOS Simulator 构建成功。精确状态比较、固定合约、实际 key 索引和 signer 快照差异均有测试。完整阶段 0–8 门禁、凭证宿主执行、Swift 6.1 配套环境、实际 iOS 16、真机、真实节点和远程 CI 仍未证明；不以接口映射闭合代替阶段验收。
+
+## 阶段 8 完整本机验收（2026-10-27）
+
+完整 `Tools/verify-stage8.sh` 退出 0，日志 `.tools/stage8-acceptance.log`，运行目录 `.tools/stage8-gate.ghJUHt`。阶段 0–7 全量 Go 双向回归、主包/扩展及 iOS 构建、78/140 项历史宿主测试通过；随后六个凭证门禁和最终 168 项宿主测试（含 28 项凭证）通过。实际 xcresult `.tools/keychain-host.UbFlSu/Result.xcresult` 二次读取确认零失败、跳过、预期失败、运行时警告；源码/工具/映射前后哈希一致。63 项声明和 62 个公开模型字段审计闭合，累计 749/770。
+
+详细要求与证据见 STAGE8-AUDIT.md，持久记录为 `validation/stage8-local-acceptance.json`。允许进入阶段 9；Swift 6.1 配套环境、实际 iOS 16、真机、真实节点/凭证合约部署/资产/共识及远程 CI 仍待完成，不声称整体迁移已验收。

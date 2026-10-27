@@ -1,0 +1,1192 @@
+{
+  "schemaVersion": 1,
+  "stage": 8,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "source audit snapshot; runtime acceptance recorded separately",
+  "reviewedDeclarations": [
+    {
+      "file": "cred.go",
+      "name": "CREDENTIAL_STATUS_TYPE",
+      "swift": "CredentialStatusType.attestContract",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "PROOF_PURPOSE",
+      "swift": "CredentialProofPurpose.assertionMethod",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "UUID_PREFIX",
+      "swift": "CredentialProtocol.uuidPrefix",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "DefaultContext",
+      "swift": "CredentialProtocol.defaultContexts",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "DefaultCredentialType",
+      "swift": "CredentialProtocol.defaultCredentialTypes",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "DefaultPresentationType",
+      "swift": "CredentialProtocol.defaultPresentationTypes",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "HEADER_TYPE",
+      "swift": "CredentialProtocol.jwtHeaderType",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "JWTSignType",
+      "swift": "CredentialProtocol.jwtSignTypes",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "JsonSignType",
+      "swift": "CredentialProtocol.jsonSignTypes",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "CredentialStatusType",
+      "swift": "CredentialStatusType",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "ProofPurpose",
+      "swift": "CredentialProofPurpose",
+      "test": "credentialConstantsAndSignatureTypeMapsMatchPinnedGo"
+    },
+    {
+      "file": "cred.go",
+      "name": "Request",
+      "swift": "CredentialSigningRequest",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "CredentialStatus",
+      "swift": "CredentialStatus",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "Proof",
+      "swift": "CredentialProof",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "VerifiableCredential",
+      "swift": "VerifiableCredential",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "VerifiablePresentation",
+      "swift": "VerifiablePresentation",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "PublicKey",
+      "swift": "CredentialVerificationKey",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "OntIdObject",
+      "swift": "CredentialIdentity",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+    },
+    {
+      "file": "cred.go",
+      "name": "GenRequestMsg",
+      "swift": "CredentialSigningRequest.signingData",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
+    },
+    {
+      "file": "cred.go",
+      "name": "GenCredentialMsg",
+      "swift": "VerifiableCredential.signingData",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
+    },
+    {
+      "file": "cred.go",
+      "name": "GenPresentationMsg",
+      "swift": "VerifiablePresentation.signingData (all-proof helper) / signingData(forProofAt:) (Go creator preimage)",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation; credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "VerifiableCredentialJWT",
+      "swift": "CredentialJWTComponents",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Header",
+      "swift": "CredentialJWTHeader",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "VC",
+      "swift": "CredentialJWTVC",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "VP",
+      "swift": "CredentialJWTVP",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Payload",
+      "swift": "CredentialJWTClaims",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "JWTCredential",
+      "swift": "CredentialJWT",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "JWTCredential.ToString",
+      "swift": "CredentialJWT.compactEncoded",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTCompactAndBase64ResourceLimitsAreChecked"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "JWTCredential.SignData",
+      "swift": "CredentialJWT.signingData",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTCompactAndBase64ResourceLimitsAreChecked"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "DeserializeJWT",
+      "swift": "CredentialJWT.init(compact:limits:)",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers; credentialJWTCompactAndBase64ResourceLimitsAreChecked"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifyExpirationDate",
+      "swift": "VerifiableCredential.validateExpiration(at:)",
+      "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifyIssuanceDate",
+      "swift": "VerifiableCredential.validateIssuance(at:)",
+      "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.VerifyJWTExpirationDate",
+      "swift": "CredentialJWT.validateExpiration(at:) / CredentialJWTClaims.validateExpiration(at:)",
+      "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.VerifyJWTIssuanceDate",
+      "swift": "CredentialJWT.validateIssuance(at:) / CredentialJWTClaims.validateIssuance(at:)",
+      "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.JsonCred2JWT",
+      "swift": "VerifiableCredential.convertedToJWT(limits:)",
+      "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.JsonPresentation2JWT",
+      "swift": "VerifiablePresentation.convertedToJWT(using:limits:)",
+      "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.JWTCred2Json",
+      "swift": "CredentialJWT.convertedToJSONCredential(limits:)",
+      "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.JWTPresentation2Json",
+      "swift": "CredentialJWT.convertedToJSONPresentation(limits:)",
+      "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
+    },
+    {
+      "file": "cred.go",
+      "name": "PublicKeyList",
+      "swift": "[CredentialVerificationKey] via ONTIDCredentialKeyResolver.publicKeys / CredentialKeyDirectory.records",
+      "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.GetPublicKeyList",
+      "swift": "CredentialKeyDirectory.records(for:)",
+      "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps; credentialKeyDirectoryRejectsBoundsDuplicatesAndAmbiguousBindings"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.GetPublicKey",
+      "swift": "CredentialKeyDirectory.key(for:verificationMethod:) / ResolvedCredentialKey.record.publicKeyHex",
+      "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps; credentialKeysExtraMatchGoQueriesAndDecodeP224SM2AndExplicitCurves"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.GetPublicKeyId",
+      "swift": "CredentialKeyDirectory.key(for:publicKey:).index (actual key suffix)",
+      "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps; credentialKeysExtraMatchGoQueriesAndDecodeP224SM2AndExplicitCurves"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifyCredibleOntId",
+      "swift": "VerifiableCredential.validateIssuer(allowed:)",
+      "test": "credentialIssuerTrustMatchesGoWithObjectIdentityAndEmptyIdentityFixes"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.VerifyJWTCredibleOntId",
+      "swift": "CredentialJWT.validateIssuer(allowed:) / CredentialJWTClaims.validateIssuer(allowed:)",
+      "test": "credentialIssuerTrustMatchesGoWithObjectIdentityAndEmptyIdentityFixes"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential",
+      "swift": "CredentialService",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.GenSignReq",
+      "swift": "CredentialService.createSigningRequest",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifySignReq",
+      "swift": "CredentialService.verifySigningRequest",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.CreateCredential",
+      "swift": "CredentialService.createCredential",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifyIssuerSignature",
+      "swift": "CredentialService.verifyIssuerSignature",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.CreatePresentation",
+      "swift": "CredentialService.createPresentation",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifyPresentationProof",
+      "swift": "CredentialService.verifyPresentationProof(_:at:)",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.CreateJWTCredential",
+      "swift": "CredentialService.createJWTCredential",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.CreateJWTPresentation",
+      "swift": "CredentialService.createJWTPresentation",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.VerifyJWTIssuerSignature",
+      "swift": "CredentialService.verifyJWTSignature",
+      "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.CommitCredential",
+      "swift": "CredentialService.prepareRecordTransaction(.commit) / signRecordTransaction / broadcastRecordTransaction",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.RemoveCredential",
+      "swift": "CredentialService.prepareRemoval(of: VerifiableCredential, by:publicKey:...)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.VerifyStatus",
+      "swift": "CredentialService.verifyStatus(VerifiableCredential)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.RevokeCredentialByHolder",
+      "swift": "CredentialService.prepareRevocation(of: VerifiableCredential, by:publicKey:...)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred.go",
+      "name": "Credential.RevokeCredentialByIssuer",
+      "swift": "CredentialService.prepareRecordTransaction(.revoke)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.VerifyJWTStatus",
+      "swift": "CredentialService.verifyStatus(CredentialJWT)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.RevokeJWTCredentialByHolder",
+      "swift": "CredentialService.prepareRevocation(of: CredentialJWT, by:publicKey:...)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "cred_jwt.go",
+      "name": "Credential.RemoveJWTCredential",
+      "swift": "CredentialService.prepareRemoval(of: CredentialJWT, by:publicKey:...)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    },
+    {
+      "file": "ont_sdk.go",
+      "name": "OntologySdk.SetCredContractAddress",
+      "swift": "OntologySDK.credentials(at:) / Address.init(hex:)",
+      "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
+    }
+  ],
+  "publicFields": [
+    {
+      "file": "cred.go",
+      "goType": "Request",
+      "goField": "CredentialSubject",
+      "goFieldType": "interface{}",
+      "jsonTag": "credentialSubject,omitempty",
+      "swiftType": "CredentialSigningRequest",
+      "swiftProperty": "subject",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Request",
+      "goField": "OntId",
+      "goFieldType": "string",
+      "jsonTag": "ontId,omitempty",
+      "swiftType": "CredentialSigningRequest",
+      "swiftProperty": "ontID",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Request",
+      "goField": "Proof",
+      "goFieldType": "*Proof",
+      "jsonTag": "proof,omitempty",
+      "swiftType": "CredentialSigningRequest",
+      "swiftProperty": "proof",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "CredentialStatus",
+      "goField": "Id",
+      "goFieldType": "string",
+      "jsonTag": "id",
+      "swiftType": "CredentialStatus",
+      "swiftProperty": "id",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "CredentialStatus",
+      "goField": "Type",
+      "goFieldType": "CredentialStatusType",
+      "jsonTag": "type",
+      "swiftType": "CredentialStatus",
+      "swiftProperty": "type",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "Type",
+      "goFieldType": "string",
+      "jsonTag": "type,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "signatureType",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "Created",
+      "goFieldType": "string",
+      "jsonTag": "created,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "created",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "Challenge",
+      "goFieldType": "string",
+      "jsonTag": "challenge,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "challenge",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "Domain",
+      "goFieldType": "interface{}",
+      "jsonTag": "domain,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "domain",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "ProofPurpose",
+      "goFieldType": "ProofPurpose",
+      "jsonTag": "proofPurpose,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "purpose",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "VerificationMethod",
+      "goFieldType": "string",
+      "jsonTag": "verificationMethod,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "verificationMethod",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "Hex",
+      "goFieldType": "string",
+      "jsonTag": "hex,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "signatureHex",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "Proof",
+      "goField": "Jws",
+      "goFieldType": "string",
+      "jsonTag": "jws,omitempty",
+      "swiftType": "CredentialProof",
+      "swiftProperty": "jws",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "Context",
+      "goFieldType": "[]string",
+      "jsonTag": "@context,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "contexts",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "Id",
+      "goFieldType": "string",
+      "jsonTag": "id,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "id",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "Type",
+      "goFieldType": "[]string",
+      "jsonTag": "type,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "types",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "Issuer",
+      "goFieldType": "interface{}",
+      "jsonTag": "issuer,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "issuer",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "IssuanceDate",
+      "goFieldType": "string",
+      "jsonTag": "issuanceDate,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "issuanceDate",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "ExpirationDate",
+      "goFieldType": "string",
+      "jsonTag": "expirationDate,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "expirationDate",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "CredentialSubject",
+      "goFieldType": "interface{}",
+      "jsonTag": "credentialSubject,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "subject",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "CredentialStatus",
+      "goFieldType": "*CredentialStatus",
+      "jsonTag": "credentialStatus,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "status",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiableCredential",
+      "goField": "Proof",
+      "goFieldType": "*Proof",
+      "jsonTag": "proof,omitempty",
+      "swiftType": "VerifiableCredential",
+      "swiftProperty": "proof",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiablePresentation",
+      "goField": "Context",
+      "goFieldType": "[]string",
+      "jsonTag": "@context,omitempty",
+      "swiftType": "VerifiablePresentation",
+      "swiftProperty": "contexts",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiablePresentation",
+      "goField": "Id",
+      "goFieldType": "string",
+      "jsonTag": "id,omitempty",
+      "swiftType": "VerifiablePresentation",
+      "swiftProperty": "id",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiablePresentation",
+      "goField": "Type",
+      "goFieldType": "[]string",
+      "jsonTag": "type,omitempty",
+      "swiftType": "VerifiablePresentation",
+      "swiftProperty": "types",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiablePresentation",
+      "goField": "VerifiableCredential",
+      "goFieldType": "[]*VerifiableCredential",
+      "jsonTag": "verifiableCredential,omitempty",
+      "swiftType": "VerifiablePresentation",
+      "swiftProperty": "credentials",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiablePresentation",
+      "goField": "Holder",
+      "goFieldType": "interface{}",
+      "jsonTag": "holder,omitempty",
+      "swiftType": "VerifiablePresentation",
+      "swiftProperty": "holder",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "VerifiablePresentation",
+      "goField": "Proof",
+      "goFieldType": "[]*Proof",
+      "jsonTag": "proof,omitempty",
+      "swiftType": "VerifiablePresentation",
+      "swiftProperty": "proofs",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "PublicKey",
+      "goField": "Id",
+      "goFieldType": "string",
+      "jsonTag": "id",
+      "swiftType": "CredentialVerificationKey",
+      "swiftProperty": "id",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "PublicKey",
+      "goField": "Type",
+      "goFieldType": "string",
+      "jsonTag": "type",
+      "swiftType": "CredentialVerificationKey",
+      "swiftProperty": "type",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "PublicKey",
+      "goField": "PublicKeyHex",
+      "goFieldType": "string",
+      "jsonTag": "publicKeyHex",
+      "swiftType": "CredentialVerificationKey",
+      "swiftProperty": "publicKeyHex",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred.go",
+      "goType": "OntIdObject",
+      "goField": "Id",
+      "goFieldType": "string",
+      "jsonTag": "id",
+      "swiftType": "CredentialIdentity",
+      "swiftProperty": "id",
+      "source": "Sources/OntCredentials/CredentialModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VerifiableCredentialJWT",
+      "goField": "Header",
+      "goFieldType": "Header",
+      "jsonTag": null,
+      "swiftType": "CredentialJWTComponents",
+      "swiftProperty": "header",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VerifiableCredentialJWT",
+      "goField": "Payload",
+      "goFieldType": "Payload",
+      "jsonTag": null,
+      "swiftType": "CredentialJWTComponents",
+      "swiftProperty": "payload",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VerifiableCredentialJWT",
+      "goField": "Signature",
+      "goFieldType": "[]byte",
+      "jsonTag": null,
+      "swiftType": "CredentialJWTComponents",
+      "swiftProperty": "signature",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Header",
+      "goField": "Alg",
+      "goFieldType": "string",
+      "jsonTag": "alg,omitempty",
+      "swiftType": "CredentialJWTHeader",
+      "swiftProperty": "algorithm",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Header",
+      "goField": "Kid",
+      "goFieldType": "string",
+      "jsonTag": "kid,omitempty",
+      "swiftType": "CredentialJWTHeader",
+      "swiftProperty": "keyID",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Header",
+      "goField": "Typ",
+      "goFieldType": "string",
+      "jsonTag": "typ,omitempty",
+      "swiftType": "CredentialJWTHeader",
+      "swiftProperty": "type",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VC",
+      "goField": "Context",
+      "goFieldType": "[]string",
+      "jsonTag": "@context,omitempty",
+      "swiftType": "CredentialJWTVC",
+      "swiftProperty": "contexts",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VC",
+      "goField": "Type",
+      "goFieldType": "[]string",
+      "jsonTag": "type,omitempty",
+      "swiftType": "CredentialJWTVC",
+      "swiftProperty": "types",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VC",
+      "goField": "Issuer",
+      "goFieldType": "interface{}",
+      "jsonTag": "issuer,omitempty",
+      "swiftType": "CredentialJWTVC",
+      "swiftProperty": "issuer",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VC",
+      "goField": "CredentialSubject",
+      "goFieldType": "interface{}",
+      "jsonTag": "credentialSubject,omitempty",
+      "swiftType": "CredentialJWTVC",
+      "swiftProperty": "subject",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VC",
+      "goField": "CredentialStatus",
+      "goFieldType": "*CredentialStatus",
+      "jsonTag": "credentialStatus,omitempty",
+      "swiftType": "CredentialJWTVC",
+      "swiftProperty": "status",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VC",
+      "goField": "Proof",
+      "goFieldType": "*Proof",
+      "jsonTag": "proof,omitempty",
+      "swiftType": "CredentialJWTVC",
+      "swiftProperty": "proof",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VP",
+      "goField": "Context",
+      "goFieldType": "[]string",
+      "jsonTag": "@context,omitempty",
+      "swiftType": "CredentialJWTVP",
+      "swiftProperty": "contexts",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VP",
+      "goField": "Type",
+      "goFieldType": "[]string",
+      "jsonTag": "type,omitempty",
+      "swiftType": "CredentialJWTVP",
+      "swiftProperty": "types",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VP",
+      "goField": "VerifiableCredential",
+      "goFieldType": "[]string",
+      "jsonTag": "verifiableCredential,omitempty",
+      "swiftType": "CredentialJWTVP",
+      "swiftProperty": "credentials",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VP",
+      "goField": "Holder",
+      "goFieldType": "interface{}",
+      "jsonTag": "holder,omitempty",
+      "swiftType": "CredentialJWTVP",
+      "swiftProperty": "holder",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "VP",
+      "goField": "Proof",
+      "goFieldType": "*Proof",
+      "jsonTag": "proof,omitempty",
+      "swiftType": "CredentialJWTVP",
+      "swiftProperty": "proof",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Iss",
+      "goFieldType": "string",
+      "jsonTag": "iss,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "issuer",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Sub",
+      "goFieldType": "string",
+      "jsonTag": "sub,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "subject",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Aud",
+      "goFieldType": "interface{}",
+      "jsonTag": "aud,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "audience",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Exp",
+      "goFieldType": "int64",
+      "jsonTag": "exp,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "expiration",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Nbf",
+      "goFieldType": "int64",
+      "jsonTag": "nbf,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "notBefore",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Iat",
+      "goFieldType": "int64",
+      "jsonTag": "iat,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "issuedAt",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Jti",
+      "goFieldType": "string",
+      "jsonTag": "jti,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "id",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "Nonce",
+      "goFieldType": "string",
+      "jsonTag": "nonce,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "nonce",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "VC",
+      "goFieldType": "*VC",
+      "jsonTag": "vc,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "credential",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "Payload",
+      "goField": "VP",
+      "goFieldType": "*VP",
+      "jsonTag": "vp,omitempty",
+      "swiftType": "CredentialJWTClaims",
+      "swiftProperty": "presentation",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "JWTCredential",
+      "goField": "Header",
+      "goFieldType": "*Header",
+      "jsonTag": "header",
+      "swiftType": "CredentialJWT",
+      "swiftProperty": "header",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "JWTCredential",
+      "goField": "Payload",
+      "goFieldType": "*Payload",
+      "jsonTag": "payload",
+      "swiftType": "CredentialJWT",
+      "swiftProperty": "payload",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    },
+    {
+      "file": "cred_jwt.go",
+      "goType": "JWTCredential",
+      "goField": "Jws",
+      "goFieldType": "string",
+      "jsonTag": "jws",
+      "swiftType": "CredentialJWT",
+      "swiftProperty": "signatureText",
+      "source": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "behavior": "immutable Sendable value; known Go protocol projection and lossless raw JSON retained separately",
+      "test": "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+    }
+  ],
+  "aggregateAdapters": [
+    {
+      "go": "Credential.credRecordContractAddress / ontSdk (private fields)",
+      "swift": "CredentialService.recordContract / node; immutable explicit configuration, not wallet/global state"
+    },
+    {
+      "go": "OntologySdk.Credential / SetCredContractAddress",
+      "swift": "OntologySDK.credentials(at:); Address(hex:) checks before construction; SDK parameter limits propagate",
+      "test": "credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits"
+    },
+    {
+      "go": "PublicKeyList []*PublicKey",
+      "swift": "[CredentialVerificationKey]; nil directory entries rejected, actual key suffix preserved",
+      "test": "credentialKeyDirectoryRejectsBoundsDuplicatesAndAmbiguousBindings"
+    }
+  ],
+  "originalGoScenarios": [
+    {
+      "file": "cred_test.go",
+      "name": "TestCredential",
+      "reusedData": "RelationshipCredential two records, context1/context2, RelationshipCredential type; exported-derived fixed identities/UUID/time and new signatures",
+      "offlineCoverage": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes",
+        "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers",
+        "credentialIssuerTrustMatchesGoWithObjectIdentityAndEmptyIdentityFixes",
+        "credentialTimeDateParsingAndFixedClockPoliciesMatchGo"
+      ],
+      "setupAdapters": "Wallet/ONT ID/block wait are prior stages; Init() and original live-node test not run"
+    },
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestJWTCredential",
+      "reusedData": "Same RelationshipCredential; four conversion directions preserved with documented identity/VP corrections",
+      "offlineCoverage": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections",
+        "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes",
+        "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers"
+      ],
+      "setupAdapters": "Wallet/ONT ID/block wait are prior stages; Init() and original live-node test not run"
+    },
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestNeoVMContract_DeployNeoVMSmartContract",
+      "reusedData": "General NeoVM deployment encoding and explicit submission covered in phase 5; original CredentialCode contract is not deployed here",
+      "offlineCoverage": [
+        "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts"
+      ],
+      "remaining": "Actual contract deployment/execution requires explicitly enabled non-production integration; no production assets used"
+    }
+  ],
+  "policyBoundaries": [
+    "Signature verification authenticates only the Go known-field projection; receipt exposes authenticatedJSON",
+    "Issuer whitelist, time, signature and status are separate checks",
+    "Status binds configured contract and requires successful VM exact BigInt 1; no consensus claim",
+    "Nested credentials/tokens do not inherit outer signature verification",
+    "No new wallet storage; opaque TransactionSigner can be used without private-key export",
+    "Extra provider required explicitly for unsupported native algorithms; main package never depends on extension"
+  ]
+}

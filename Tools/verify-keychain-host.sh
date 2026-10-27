@@ -4,6 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 udid="${1:?Usage: bash Tools/verify-keychain-host.sh SIMULATOR_UDID}"
+if [[ "${ONT_STAGE8_HOSTED:-0}" == 1 ]]; then export ONT_STAGE7_HOSTED=1; fi
 if [[ "${ONT_STAGE7_HOSTED:-0}" == 1 ]]; then export ONT_STAGE6_HOSTED=1; fi
 if [[ "${ONT_STAGE6_HOSTED:-0}" == 1 ]]; then export ONT_STAGE5_HOSTED=1; fi
 mkdir -p .tools
@@ -75,6 +76,7 @@ if [[ "${ONT_STAGE4_HOSTED:-0}" == 1 ]]; then set -- --stage4; fi
 if [[ "${ONT_STAGE5_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5; fi
 if [[ "${ONT_STAGE6_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6; fi
 if [[ "${ONT_STAGE7_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6 --stage7; fi
+if [[ "${ONT_STAGE8_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6 --stage7 --stage8; fi
 python3 Tools/check-keychain-result.py "$@" --result "$run_dir/Result.xcresult" \
     --host .tools/KeychainHostDerivedData/Build/Products/Debug-iphonesimulator/KeychainHost.app \
     --output "$run_dir/verified.json" --udid "$udid"

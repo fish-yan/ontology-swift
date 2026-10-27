@@ -64,6 +64,12 @@ if ENV['ONT_STAGE7_HOSTED'] == '1'
   raise 'Hosted WebSocket tests require the owned peer' unless url.scheme == 'ws' && url.host == '127.0.0.1' && url.port > 0
 end
 
+if ENV['ONT_STAGE8_HOSTED'] == '1'
+  raise 'Phase 8 includes prior hosted phases' unless ENV['ONT_STAGE7_HOSTED'] == '1'
+  names = %w[CredentialModelTests CredentialJWTTests CredentialTimeTests CredentialConversionTests CredentialKeyTests CredentialServiceTests CredentialRecordTests CredentialSigningVectors]
+  tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
+end
+
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
 package.relative_path = '../..'
 project.root_object.package_references << package

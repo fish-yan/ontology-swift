@@ -31,7 +31,7 @@ WebSocket 完整门禁与证据见 [STAGE7-AUDIT.md](docs/STAGE7-AUDIT.md)，API
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 
-阶段 8 已提供 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 签发与签名验证，当前 63/63 项映射，累计 749/770。`bash Tools/verify-credential-signing.sh` 验证七类标准公钥的 56 种签名组合；其余 codec/time/conversion/keys 增量门禁保留。签名通过不代表白名单、日期、状态或共识通过；状态查询、提交、撤销、删除和不可变 SDK 配置已实现，`bash Tools/verify-credential-records.sh` 验证生命周期；完整阶段验收仍待完成，见 [STAGE8.md](docs/STAGE8.md)。
+阶段 8 已提供 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 签发与签名验证，当前 63/63 项映射，累计 749/770。`bash Tools/verify-credential-signing.sh` 验证七类标准公钥的 56 种签名组合；其余 codec/time/conversion/keys 增量门禁保留。签名通过不代表白名单、日期、状态或共识通过；状态查询、提交、撤销、删除和不可变 SDK 配置已实现，`bash Tools/verify-credential-records.sh` 验证生命周期；完整阶段 0–8 本机验收及 168 项 iOS 宿主测试已通过，见 [STAGE8-AUDIT.md](docs/STAGE8-AUDIT.md)。Layer2 和最终发布验证仍待完成。
 
 
 ## 已实现的核心类型
@@ -81,4 +81,4 @@ func signInvocation(code: Data, signer: any TransactionSigner) async throws -> S
 上述操作不广播。标准 witness 支持主链及显式 Layer2 签名域；任意 VM 脚本执行和 EIP155 签名语义不属于此入口。阶段 4 已提供 NeoVM/原生/WASM 类型化参数及有限模式原生转账 Payload / 事件解析；已补齐交易/块 RPC helper 和 legacy EIP155 读取；当前工具链完整阶段验收已通过，详见 [STAGE4.md](docs/STAGE4.md)。
 
 
-HTTP 增量使用 `RPCClient(endpoint:transport:limits:)` / `RESTClient`，通过 `NodeQueryClient.query` 发起读取。返回无损 JSONValue，storeProof 仅为查询，不验证证明。低层提交必须显式调用且选择 preExecute；高层广播与等待尚待完成。完整操作、兼容差异及回环测试见 [STAGE5.md](docs/STAGE5.md)。
+HTTP 增量使用 `RPCClient(endpoint:transport:limits:)` / `RESTClient`，通过 `NodeQueryClient.query` 发起读取。返回无损 JSONValue，storeProof 仅为查询，不验证证明。低层提交必须显式调用且选择 preExecute；高层显式广播与出块等待由 NodeClient 提供。完整操作、兼容差异及回环测试见 [STAGE5.md](docs/STAGE5.md)。
