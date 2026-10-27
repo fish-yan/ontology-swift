@@ -37,6 +37,7 @@ public struct OntologySDK: Sendable {
 
     public var rpcClient: RPCClient? { node.backend as? RPCClient }
     public var restClient: RESTClient? { node.backend as? RESTClient }
+    public var webSocketClient: WebSocketSession? { node.backend as? WebSocketSession }
     public var native: NativeContract { NativeContract(node: node, parameterLimits: parameterLimits) }
     public var neoVM: NeoVMContract { NeoVMContract(node: node, parameterLimits: parameterLimits) }
     public var wasmVM: WasmVMContract { WasmVMContract(node: node, parameterLimits: parameterLimits) }

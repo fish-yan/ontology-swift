@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "request and transport increment verified; phase 7 remains incomplete and unaccepted",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "tests": {
+    "rootReported": 163,
+    "rootPassed": 161,
+    "rootSkipped": 2,
+    "webSocketActuallyPassed": [
+      "webSocketCloseAndCallerCancellationInterruptHandshake",
+      "webSocketCloseCompletesAllPendingAndNeverResendsTransaction",
+      "webSocketConcurrentResponsesAreCorrelatedWithoutConcurrentWrites",
+      "webSocketDeadlineInterruptsWedgedWriteEvenAfterResponse",
+      "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+      "webSocketFoundationTransportRejectsOversizeMalformedAndRemoteClose",
+      "webSocketFoundationTransportUsesRealGoPeer",
+      "webSocketIdleSessionDoesNotRetainItselfThroughReader",
+      "webSocketLimitsAndEndpointRejectInvalidConfiguration",
+      "webSocketMalformedFrameFailsAllRequestsAndMismatchIsRequestLocal",
+      "webSocketMissingResultIsDistinctFromExplicitNull",
+      "webSocketNodeQueryWireParametersMatchGo",
+      "webSocketQueueByteLimitAndResponseLimitAreEnforced",
+      "webSocketQueuedCancellationAndCapacityAreBounded",
+      "webSocketSDKCompositionSharesActorAndKeepsBroadcastExplicit",
+      "webSocketSentCancellationAndTimeoutRemovePendingRequests",
+      "webSocketWriteDeadlineFailsQueuedRequestsWithoutSendingThem"
+    ]
+  },
+  "mapping": {
+    "all": 770,
+    "implemented": 653,
+    "phase7Implemented": 50,
+    "phase7Total": 83,
+    "originalGoTests": 46
+  },
+  "logs": {
+    "fullRoot": ".tools/stage7-request-full-root.log",
+    "run": ".tools/websocket-requests.0ziyjr",
+    "iOSSimulatorBuild": ".tools/stage7-ios-build.log"
+  },
+  "sourceSHA256": {
+    "Sources/OntClient/WebSocketNodeQueries.swift": "08f1ad8e6525ef0c88e6bf6dd32465be4f69deaa27e55be735850ba58da8d5f3",
+    "Sources/OntClient/WebSocketProtocol.swift": "c4536f9f15c81aadbf6dada21fd72f313fcb0d3ac7b0a23d36b44ca0cabb6a6e",
+    "Sources/OntClient/WebSocketSession.swift": "e1eadb55f141ee144cff60e37e409cbe485603f076ec0a93e46e8d144f269c84",
+    "Sources/OntClient/WebSocketTransport.swift": "b30bfd829ef421cf2481d8760695a36fb2cdbaf590081e64c9dcda2464e53e7b",
+    "Sources/OntSDK/OntologySDK.swift": "7f3f72b87565dfeac5d48ba5ff04597165262c8dbfef995f80058c9e0b50747e",
+    "Tests/OntMigrationTests/Fixtures/websocket.json": "9b817fb98d384022ebd4d9ebebb147dd5f17ae6cd4f18d2797e42fb362df0636",
+    "Tests/OntMigrationTests/WebSocketLoopbackTests.swift": "efe2d34df7f79599b47d13d5d373a562d33adea6085c7f98b6bfb06562dcf57f",
+    "Tests/OntMigrationTests/WebSocketProtocolTests.swift": "64d552d94ead90d3a1a8cba7a59e28410e225eb65048c8b309083695c9212744",
+    "Tests/OntMigrationTests/WebSocketSessionTests.swift": "20c5eef20f20fdb1a92280096c8941748a744c64e8a691f737916c97ed3b6ca0",
+    "Tests/OntMigrationTests/WebSocketTestSupport.swift": "34b9d50121cb0e02922096a116a4689c3305c61ba269b2da65d40f03fd765433",
+    "Tools/GoFixtures/websocket/main.go": "29baa6420c0321c10dae5165e09a61d75a150f38be683327491afc9eca99f69a",
+    "Tools/GoInventory/main.go": "ab6a2280dd99db40de83cd30f0a086b737c4f617bd66a31d911a31de84a4aebc",
+    "Tools/verify-websocket-requests.sh": "31fd3335ad67aa86f3179007185994772e3ae21614059e50c949b1afa1b8828c",
+    "docs/go-api.json": "5248acf7e2ed0cd63fbf480672783dcba1120175c5374eda38d3b21b1b986d11",
+    "docs/websocket-coverage.json": "0f1bff5d577223848c3fcadbc0b2796b6f830f52f725d30125b259b2c70fd265"
+  },
+  "unverified": [
+    "heartbeat and automatic reconnect",
+    "live subscription updates, recovery, event streams and lifecycle notifications",
+    "phase 0-6 complete gate after this increment",
+    "phase 7 iOS hosted tests",
+    "Swift 6.1 paired environment",
+    "actual iOS 16 runtime",
+    "physical device",
+    "actual blockchain node, consensus and assets",
+    "credentials phase 8",
+    "Layer2 phase 9"
+  ]
+}

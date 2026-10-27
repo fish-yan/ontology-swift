@@ -439,3 +439,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 原生地址/版本/opcode 用不可变值公开，六类真实服务聚合完整。Go SetAuthKey 方法名及 RemoveKeyByController 索引遗漏等修正均保留原始错误字节和正确协议前像。
 - 设备 UDID 不匹配的验收检查实际拒绝，未写出验收文件。持久源码 SHA256/实际结果见 `validation/stage6-local-acceptance.json`，审计矩阵见 STAGE6-AUDIT.md。日志中的 BigInt watchOS manifest 和 Xcode AppIntents metadata 提示不是自有 Swift 编译/并发警告。
 - CI 改为完整阶段 0–6 门禁并归档新增输出，远端未执行。Swift 6.1 配套环境、iOS 16 实际运行、真机、真实节点/共识/资产仍作为最终发布检查，阶段 7–9 保留全部原定范围。
+
+
+## 阶段 7 请求与传输增量（2026-10-27，未验收）
+
+- `ONT_WEBSOCKET_TEST_FILTER='.' bash Tools/verify-websocket-requests.sh` 退出 0；日志 `.tools/stage7-request-full-root.log`、`.tools/websocket-requests.0ziyjr/`。主包报告 163 项，161 项实际通过，普通 SwiftPM Keychain 与未配置 HTTP 回环的 2 项按环境跳过；新增 17 项 WebSocket 全部实际通过，包含 2 项真实 Foundation/Go 回环测试。
+- Go 重新采集并检查 42 个协议/事件常量、19 组响应、10 个过滤状态、27 类请求；当前 Swift 增量检查其中 38 个协议值。Swift 新生成的 19 组响应分类、10 个过滤状态及 27 类请求记录再由 Go 反验。其余 4 个事件标签与完整事件分发等待后续实现。
+- `xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build` 成功，日志 `.tools/stage7-ios-build.log`；自有 Swift 编译/并发无警告，严格 Swift format lint 通过。此构建不代表模拟器 App 运行；未在本增量重跑扩展包或阶段 0–6 完整门禁。
+- 清单由原 Go AST 重建，770 项身份及 46 个测试条目保留；累计 653 项映射，其中阶段 7 为 50/83。记录在 `validation/stage7-request-increment.json`，不作为完整阶段验收。
+- 心跳、自动重连、在线订阅、过滤器事务更新、恢复与有界异步事件流仍待实现；阶段 8/9 尚未开始。真实节点、真机、iOS 16 实际运行、Swift 6.1 配套环境和最终发布检查仍未完成。

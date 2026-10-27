@@ -1,6 +1,6 @@
 # SDK 当前能力示例
 
-以下使用已实现的网络和常用合约。ONT ID/管理、WebSocket、凭证与 Layer2 仍按后续阶段实现。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
+以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输增量见 STAGE7.md，其余订阅生命周期、凭证与 Layer2 仍按原计划实现。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
 
 ## 选择节点并构造预执行
 

@@ -4,7 +4,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 
 阶段 0–6 已通过当前 Xcode 下的本机验收。已实现核心编解码、全部加密方案、Keychain 钱包、交易/脚本与签名；阶段 5 已提供 RPC/REST、节点查询、预执行/广播、出块等待、NeoVM/WASM、ONT/ONG V1/V2、OEP4，以及不可变 `OntologySDK` 聚合入口。
 
-阶段 6 的 136 项公开声明已闭合，完整本机验收及 78 项真实 iOS 宿主测试通过，接口映射累计 603/770。WebSocket、凭证及 Layer2 继续按原计划迁移。最低工具链/运行时、真机和真实节点发布验证仍待完成，当前不能视作已发布的完整 SDK。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)。
+阶段 6 的 136 项公开声明已闭合，完整本机验收及 78 项真实 iOS 宿主测试通过，阶段 6 验收时接口映射为 603/770。目前阶段 7 请求/传输增量新增 50 项，累计 653/770；心跳、自动重连和订阅生命周期仍在实现，阶段 7 尚未验收。凭证及 Layer2 继续按原计划迁移。最低工具链/运行时、真机和真实节点发布验证仍待完成，当前不能视作已发布的完整 SDK。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)。
 
 ## 包
 
@@ -26,6 +26,8 @@ bash Tools/verify-stage6.sh SIMULATOR_UDID
 `verify-stage0.sh` 不连接节点、不广播交易、不读取用户 Keychain，不重新生成随机签名 fixtures。阶段 3 门禁使用随机独立测试 service 和公开测试数据访问模拟器 Keychain，需要 xcodeproj 1.25.1；实际运行/零跳过检查见 [测试宿主说明](Tools/KeychainHost/README.md)。
 
 阶段 6 完整门禁和验证边界见 [STAGE6-AUDIT.md](docs/STAGE6-AUDIT.md)；快速增量可运行 `bash Tools/verify-stage6-increments.sh`，不能以它替代完整阶段验收。
+
+WebSocket 请求/传输增量使用 `bash Tools/verify-websocket-requests.sh` 验证；范围与待办见 [STAGE7.md](docs/STAGE7.md)，该命令不代表完整阶段 7 验收。
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 

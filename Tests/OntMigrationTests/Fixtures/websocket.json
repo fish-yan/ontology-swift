@@ -1,0 +1,465 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "actual SDK ClientMgr/WSClient requests against local httptest + Gorilla WebSocket, error sentinel prevents typed payload parsing. getCurrentBlockHash uses two actual frames. Transaction copied from frozen transaction-signing.json; no new signatures. WSResponse uses actual encoding/json and RawMessage; subscription value methods use actual WSSubscribeStatus, including byte-distinct Unicode strings. Added malformed/alias envelopes; no blockchain node. WSRequest channel is not JSON serializable: flat wire data is the Params map, not Go's internal struct.",
+  "constants": {
+    "DEFAULT_REQ_TIMEOUT": "10",
+    "DEFAULT_WS_HEARTBEAT_INTERVAL": "60",
+    "DEFAULT_WS_HEARTBEAT_TIMEOUT": "300",
+    "WS_ACTION_GET_BLOCK_BY_HASH": "getblockbyhash",
+    "WS_ACTION_GET_BLOCK_BY_HEIGHT": "getblockbyheight",
+    "WS_ACTION_GET_BLOCK_HASH": "getblockhash",
+    "WS_ACTION_GET_BLOCK_HEIGHT": "getblockheight",
+    "WS_ACTION_GET_BLOCK_HEIGHT_BY_TX_HASH": "getblockheightbytxhash",
+    "WS_ACTION_GET_BLOCK_TX_HASH_BY_HEIGHT": "getblocktxsbyheight",
+    "WS_ACTION_GET_CONTRACT": "getcontract",
+    "WS_ACTION_GET_GAS_PRICE": "getgasprice",
+    "WS_ACTION_GET_GENERATE_BLOCK_TIME": "getgenerateblocktime",
+    "WS_ACTION_GET_MEM_POOL_TX_COUNT": "getmempooltxcount",
+    "WS_ACTION_GET_MEM_POOL_TX_STATE": "getmempooltxstate",
+    "WS_ACTION_GET_MERKLE_PROOF": "getmerkleproof",
+    "WS_ACTION_GET_NETWORK_ID": "getnetworkid",
+    "WS_ACTION_GET_SMARTCONTRACT_BY_HASH": "getsmartcodeeventbyhash",
+    "WS_ACTION_GET_SMARTCONTRACT_BY_HEIGHT": "getsmartcodeeventbyheight",
+    "WS_ACTION_GET_STORAGE": "getstorage",
+    "WS_ACTION_GET_STORE_PROOF": "getstoreproof",
+    "WS_ACTION_GET_TRANSACTION": "gettransaction",
+    "WS_ACTION_GET_VERSION": "getversion",
+    "WS_ACTION_HEARBEAT": "heartbeat",
+    "WS_ACTION_SEND_TRANSACTION": "sendrawtransaction",
+    "WS_ACTION_SUBSCRIBE": "subscribe",
+    "WS_ERROR_SUCCESS": "0",
+    "WS_RECV_CHAN_SIZE": "1024",
+    "WS_SUBSCRIBE_ACTION_BLOCK": "Block",
+    "WS_SUBSCRIBE_ACTION_BLOCK_TX_HASH": "BlockTxHash",
+    "WS_SUBSCRIBE_ACTION_EVENT_LOG": "Log",
+    "WS_SUBSCRIBE_ACTION_EVENT_NOTIFY": "Notify",
+    "WS_SUB_ACTION_BLOCK_TX_HASH": "sendblocktxhashs",
+    "WS_SUB_ACTION_JSON_BLOCK": "sendjsonblock",
+    "WS_SUB_ACTION_LOG": "Log",
+    "WS_SUB_ACTION_NOTIFY": "Notify",
+    "WS_SUB_ACTION_RAW_BLOCK": "sendrawblock",
+    "WS_SUB_BLOCK_TX_HASH": "SubscribeBlockTxHashs",
+    "WS_SUB_CONTRACT_FILTER": "ContractsFilter",
+    "WS_SUB_EVENT": "SubscribeEvent",
+    "WS_SUB_JSON_BLOCK": "SubscribeJsonBlock",
+    "WS_SUB_RAW_BLOCK": "SubscribeRawBlock",
+    "WS_VERSION": "1.0.0"
+  },
+  "responses": [
+    {
+      "id": "0",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"\",\"Action\":\"\",\"Result\":null,\"Error\":0,\"Desc\":\"\",\"Version\":\"\"}"
+    },
+    {
+      "id": "1",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"\",\"Action\":\"\",\"Result\":null,\"Error\":0,\"Desc\":\"\",\"Version\":\"\"}"
+    },
+    {
+      "id": "2",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "3",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "4",
+      "inputJSON": "\"x\"",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "5",
+      "inputJSON": "{\"Id\":\"7\",\"Action\":\"getversion\",\"Result\":9007199254740993,\"Error\":0,\"Desc\":\"SUCCESS\",\"Version\":\"1.0.0\",\"Future\":[1,true]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"7\",\"Action\":\"getversion\",\"Result\":9007199254740993,\"Error\":0,\"Desc\":\"SUCCESS\",\"Version\":\"1.0.0\"}"
+    },
+    {
+      "id": "6",
+      "inputJSON": "{\"Id\":null,\"Action\":null,\"Result\":null,\"Error\":null,\"Desc\":null,\"Version\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"\",\"Action\":\"\",\"Result\":null,\"Error\":0,\"Desc\":\"\",\"Version\":\"\"}"
+    },
+    {
+      "id": "7",
+      "inputJSON": "{\"id\":\"lower\",\"action\":\"a\",\"result\":[null,{\"n\":1e100}],\"error\":-9223372036854775808,\"desc\":\"你好\\u0000\",\"version\":\"future\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"lower\",\"Action\":\"a\",\"Result\":[null,{\"n\":1e100}],\"Error\":-9223372036854775808,\"Desc\":\"你好\\u0000\",\"Version\":\"future\"}"
+    },
+    {
+      "id": "8",
+      "inputJSON": "{\"Error\":9223372036854775808}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "9",
+      "inputJSON": "{\"Error\":1.0}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "10",
+      "inputJSON": "{\"Id\":1}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "11",
+      "inputJSON": "{\"Action\":[]}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "12",
+      "inputJSON": "{\"Desc\":false}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "13",
+      "inputJSON": "{\"Version\":{}}",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "14",
+      "inputJSON": "{\"Result\":{\"n\":123456789012345678901234567890,\"s\":\"\u003c\u003e\u0026\"}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"\",\"Action\":\"\",\"Result\":{\"n\":123456789012345678901234567890,\"s\":\"\\u003c\\u003e\\u0026\"},\"Error\":0,\"Desc\":\"\",\"Version\":\"\"}"
+    },
+    {
+      "id": "15",
+      "inputJSON": "{\"Action\":\"Notify\",\"Result\":{\"State\":1,\"Notify\":[null]}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"\",\"Action\":\"Notify\",\"Result\":{\"State\":1,\"Notify\":[null]},\"Error\":0,\"Desc\":\"\",\"Version\":\"\"}"
+    },
+    {
+      "id": "16",
+      "inputJSON": "{\"Id\":\"7\",\"Error\":9,\"Desc\":\"failure\",\"Result\":{\"reason\":\"raw\"}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Id\":\"7\",\"Action\":\"\",\"Result\":{\"reason\":\"raw\"},\"Error\":9,\"Desc\":\"failure\",\"Version\":\"\"}"
+    },
+    {
+      "id": "17",
+      "inputJSON": "{\"Id\":\"a\",\"id\":\"b\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"Id\":\"b\",\"Action\":\"\",\"Result\":null,\"Error\":0,\"Desc\":\"\",\"Version\":\"\"}"
+    },
+    {
+      "id": "18",
+      "inputJSON": "{\"Version\":\"a\",\"Verſion\":\"b\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"Id\":\"\",\"Action\":\"\",\"Result\":null,\"Error\":0,\"Desc\":\"\",\"Version\":\"b\"}"
+    }
+  ],
+  "wires": [
+    {
+      "id": "version",
+      "operation": "version",
+      "requests": [
+        "{\"Action\":\"getversion\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "networkID",
+      "operation": "networkID",
+      "requests": [
+        "{\"Action\":\"getnetworkid\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "height",
+      "operation": "height",
+      "requests": [
+        "{\"Action\":\"getblockheight\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "currentHash",
+      "operation": "currentHash",
+      "requests": [
+        "{\"Action\":\"getblockheight\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}",
+        "{\"Action\":\"getblockhash\",\"Height\":7,\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "blockHeight",
+      "operation": "blockHeight",
+      "requests": [
+        "{\"Action\":\"getblockbyheight\",\"Height\":7,\"Id\":\"fixture-id\",\"Raw\":\"1\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "blockHash",
+      "operation": "blockHash",
+      "requests": [
+        "{\"Action\":\"getblockbyhash\",\"Hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Raw\":\"1\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "blockInfo",
+      "operation": "blockInfo",
+      "requests": [
+        "{\"Action\":\"getblockbyheight\",\"Height\":7,\"Id\":\"fixture-id\",\"Raw\":\"0\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "hash",
+      "operation": "hash",
+      "requests": [
+        "{\"Action\":\"getblockhash\",\"Height\":7,\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "transaction",
+      "operation": "transaction",
+      "requests": [
+        "{\"Action\":\"gettransaction\",\"Hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Raw\":\"1\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "transactionHeight",
+      "operation": "transactionHeight",
+      "requests": [
+        "{\"Action\":\"getblockheightbytxhash\",\"Hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "blockTransactions",
+      "operation": "blockTransactions",
+      "requests": [
+        "{\"Action\":\"getblocktxsbyheight\",\"Height\":7,\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "storage",
+      "operation": "storage",
+      "requests": [
+        "{\"Action\":\"getstorage\",\"Hash\":\"0000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Key\":\"00ff\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "contract",
+      "operation": "contract",
+      "requests": [
+        "{\"Action\":\"getcontract\",\"Hash\":\"0000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Raw\":\"1\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "events",
+      "operation": "events",
+      "requests": [
+        "{\"Action\":\"getsmartcodeeventbyhash\",\"Hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "eventsInBlock",
+      "operation": "eventsInBlock",
+      "requests": [
+        "{\"Action\":\"getsmartcodeeventbyheight\",\"Height\":7,\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "proof",
+      "operation": "proof",
+      "requests": [
+        "{\"Action\":\"getmerkleproof\",\"Hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "mempoolState",
+      "operation": "mempoolState",
+      "requests": [
+        "{\"Action\":\"getmempooltxstate\",\"Hash\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "mempoolCount",
+      "operation": "mempoolCount",
+      "requests": [
+        "{\"Action\":\"getmempooltxcount\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "storeProof",
+      "operation": "storeProof",
+      "requests": [
+        "{\"Action\":\"getstoreproof\",\"Id\":\"fixture-id\",\"Key\":\"00ff\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "crossStates",
+      "operation": "crossStates",
+      "requests": []
+    },
+    {
+      "id": "crossLeaves",
+      "operation": "crossLeaves",
+      "requests": []
+    },
+    {
+      "id": "crossMessage",
+      "operation": "crossMessage",
+      "requests": []
+    },
+    {
+      "id": "broadcast",
+      "operation": "broadcast",
+      "requests": [
+        "{\"Action\":\"sendrawtransaction\",\"Data\":\"00d101000000f401000000000000204e000000000000070684f825877c15b3197729fae01c05dcd6d188015100013a3900b438added180136916277f22f422f49997ee7f317b661342e8811a46d49efd230b6840af8b0ceabd404f47ee908901ed88a7a06da508a5b6211f120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21ac\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "preExecute",
+      "operation": "preExecute",
+      "requests": [
+        "{\"Action\":\"sendrawtransaction\",\"Data\":\"00d101000000f401000000000000204e000000000000070684f825877c15b3197729fae01c05dcd6d188015100013a3900b438added180136916277f22f422f49997ee7f317b661342e8811a46d49efd230b6840af8b0ceabd404f47ee908901ed88a7a06da508a5b6211f120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21ac\",\"Id\":\"fixture-id\",\"PreExec\":\"1\",\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "subscribeBlock",
+      "operation": "subscribeBlock",
+      "requests": [
+        "{\"Action\":\"subscribe\",\"ContractsFilter\":[],\"Id\":\"fixture-id\",\"SubscribeBlockTxHashs\":false,\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":true,\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "subscribeEvent",
+      "operation": "subscribeEvent",
+      "requests": [
+        "{\"Action\":\"subscribe\",\"ContractsFilter\":[],\"Id\":\"fixture-id\",\"SubscribeBlockTxHashs\":false,\"SubscribeEvent\":true,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"Version\":\"1.0.0\"}"
+      ]
+    },
+    {
+      "id": "subscribeHashes",
+      "operation": "subscribeHashes",
+      "requests": [
+        "{\"Action\":\"subscribe\",\"ContractsFilter\":[],\"Id\":\"fixture-id\",\"SubscribeBlockTxHashs\":true,\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"Version\":\"1.0.0\"}"
+      ]
+    }
+  ],
+  "statuses": [
+    {
+      "id": "0",
+      "operation": "none",
+      "address": "",
+      "protocolJSON": "{\"ContractsFilter\":null,\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [],
+      "has": false
+    },
+    {
+      "id": "1",
+      "operation": "add",
+      "address": "A",
+      "protocolJSON": "{\"ContractsFilter\":[\"A\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "A"
+      ],
+      "has": true
+    },
+    {
+      "id": "2",
+      "operation": "add",
+      "address": "A",
+      "protocolJSON": "{\"ContractsFilter\":[\"A\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "A"
+      ],
+      "has": true
+    },
+    {
+      "id": "3",
+      "operation": "add",
+      "address": "é",
+      "protocolJSON": "{\"ContractsFilter\":[\"A\",\"é\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "A",
+        "é"
+      ],
+      "has": true
+    },
+    {
+      "id": "4",
+      "operation": "add",
+      "address": "é",
+      "protocolJSON": "{\"ContractsFilter\":[\"A\",\"é\",\"é\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "A",
+        "é",
+        "é"
+      ],
+      "has": true
+    },
+    {
+      "id": "5",
+      "operation": "remove",
+      "address": "A",
+      "protocolJSON": "{\"ContractsFilter\":[\"é\",\"é\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "é",
+        "é"
+      ],
+      "has": false
+    },
+    {
+      "id": "6",
+      "operation": "remove",
+      "address": "missing",
+      "protocolJSON": "{\"ContractsFilter\":[\"é\",\"é\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "é",
+        "é"
+      ],
+      "has": false
+    },
+    {
+      "id": "7",
+      "operation": "remove",
+      "address": "é",
+      "protocolJSON": "{\"ContractsFilter\":[\"é\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        "é"
+      ],
+      "has": false
+    },
+    {
+      "id": "8",
+      "operation": "remove",
+      "address": "é",
+      "protocolJSON": "{\"ContractsFilter\":[],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [],
+      "has": false
+    },
+    {
+      "id": "9",
+      "operation": "add",
+      "address": "",
+      "protocolJSON": "{\"ContractsFilter\":[\"\"],\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"SubscribeBlockTxHashes\":false}",
+      "filters": [
+        ""
+      ],
+      "has": true
+    }
+  ],
+  "transactionHex": "00d101000000f401000000000000204e000000000000070684f825877c15b3197729fae01c05dcd6d188015100013a3900b438added180136916277f22f422f49997ee7f317b661342e8811a46d49efd230b6840af8b0ceabd404f47ee908901ed88a7a06da508a5b6211f120102b70e0cbd6bb4bf7f321390b94a03c1d356c21122343280d6115c1d21ac",
+  "requestJSONError": "json: unsupported type: chan *client.WSResponse"
+}

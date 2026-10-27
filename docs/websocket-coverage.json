@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "stage": 7,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "request/envelope/transport increment only; heartbeat, automatic reconnect, subscription dispatch and restoration are pending; phase 7 not accepted",
+  "implementedSDKAPIs": [
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.GetWebSocketClient",
+      "swift": "OntologySDK.webSocketClient",
+      "test": "webSocketSDKCompositionSharesActorAndKeepsBroadcastExplicit"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WSRequest",
+      "swift": "WebSocketRequest (Go Params flat wire; no channel in JSON)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WSResponse",
+      "swift": "WebSocketResponse",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSSubscribeStatus",
+      "swift": "WebSocketSubscriptions value; session subscription lifecycle pending",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSSubscribeStatus.GetContractFilter",
+      "swift": "WebSocketSubscriptions.contracts",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSSubscribeStatus.HasContractFilter",
+      "swift": "WebSocketSubscriptions.containsContract(_:)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSSubscribeStatus.AddContractFilter",
+      "swift": "WebSocketSubscriptions.addContract(_:)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSSubscribeStatus.DelContractFilter",
+      "swift": "WebSocketSubscriptions.removeContract(_:)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.Connect",
+      "swift": "WebSocketSession.connect()",
+      "test": "webSocketCloseAndCallerCancellationInterruptHandshake; webSocketFoundationTransportUsesRealGoPeer"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.GetDefaultReqTimeout",
+      "swift": "WebSocketSession.requestTimeout / setRequestTimeout(_:)",
+      "test": "webSocketWriteDeadlineFailsQueuedRequestsWithoutSendingThem; webSocketSentCancellationAndTimeoutRemovePendingRequests"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.SetDefaultReqTimeout",
+      "swift": "WebSocketSession.requestTimeout / setRequestTimeout(_:)",
+      "test": "webSocketWriteDeadlineFailsQueuedRequestsWithoutSendingThem; webSocketSentCancellationAndTimeoutRemovePendingRequests"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.Close",
+      "swift": "WebSocketSession.close()",
+      "test": "webSocketCloseCompletesAllPendingAndNeverResendsTransaction; webSocketConcurrentResponsesAreCorrelatedWithoutConcurrentWrites"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_VERSION",
+      "swift": "WebSocketProtocol (heartbeat constants only; scheduler pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ERROR_SUCCESS",
+      "swift": "WebSocketProtocol (heartbeat constants only; scheduler pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_HEARBEAT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_SUBSCRIBE",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_TX_HASH_BY_HEIGHT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_BY_HEIGHT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_BY_HASH",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_HEIGHT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_HASH",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_TRANSACTION",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_SEND_TRANSACTION",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_STORAGE",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_CONTRACT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_SMARTCONTRACT_BY_HEIGHT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_SMARTCONTRACT_BY_HASH",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_BLOCK_HEIGHT_BY_TX_HASH",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_MERKLE_PROOF",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_GENERATE_BLOCK_TIME",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_GAS_PRICE",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_MEM_POOL_TX_STATE",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_MEM_POOL_TX_COUNT",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_VERSION",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_NETWORK_ID",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_ACTION_GET_STORE_PROOF",
+      "swift": "WebSocketMethod",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_RAW_BLOCK",
+      "swift": "WebSocketPushAction (dispatch remains pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_JSON_BLOCK",
+      "swift": "WebSocketPushAction (dispatch remains pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_BLOCK_TX_HASH",
+      "swift": "WebSocketPushAction (dispatch remains pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_NOTIFY",
+      "swift": "WebSocketPushAction (dispatch remains pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_ACTION_LOG",
+      "swift": "WebSocketPushAction (dispatch remains pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_CONTRACT_FILTER",
+      "swift": "WebSocketSubscriptionKey / WebSocketSubscriptions.requestParameters",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_EVENT",
+      "swift": "WebSocketSubscriptionKey / WebSocketSubscriptions.requestParameters",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_JSON_BLOCK",
+      "swift": "WebSocketSubscriptionKey / WebSocketSubscriptions.requestParameters",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_RAW_BLOCK",
+      "swift": "WebSocketSubscriptionKey / WebSocketSubscriptions.requestParameters",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_SUB_BLOCK_TX_HASH",
+      "swift": "WebSocketSubscriptionKey / WebSocketSubscriptions.requestParameters",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "WS_RECV_CHAN_SIZE",
+      "swift": "WebSocketProtocol default values (heartbeat scheduler pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "DEFAULT_REQ_TIMEOUT",
+      "swift": "WebSocketProtocol default values (heartbeat scheduler pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "DEFAULT_WS_HEARTBEAT_INTERVAL",
+      "swift": "WebSocketProtocol default values (heartbeat scheduler pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    },
+    {
+      "file": "client/define.go",
+      "name": "DEFAULT_WS_HEARTBEAT_TIMEOUT",
+      "swift": "WebSocketProtocol default values (heartbeat scheduler pending)",
+      "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
+    }
+  ]
+}
