@@ -31,7 +31,7 @@ WebSocket 完整门禁与证据见 [STAGE7-AUDIT.md](docs/STAGE7-AUDIT.md)，API
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 
-阶段 8 已提供 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 签发与签名验证，当前 54/63 项映射，累计 740/770。`bash Tools/verify-credential-signing.sh` 验证七类标准公钥的 56 种签名组合；其余 codec/time/conversion/keys 增量门禁保留。签名通过不代表白名单、日期、状态或共识通过；状态生命周期及完整验收仍待完成，见 [STAGE8.md](docs/STAGE8.md)。
+阶段 8 已提供 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 签发与签名验证，当前 63/63 项映射，累计 749/770。`bash Tools/verify-credential-signing.sh` 验证七类标准公钥的 56 种签名组合；其余 codec/time/conversion/keys 增量门禁保留。签名通过不代表白名单、日期、状态或共识通过；状态查询、提交、撤销、删除和不可变 SDK 配置已实现，`bash Tools/verify-credential-records.sh` 验证生命周期；完整阶段验收仍待完成，见 [STAGE8.md](docs/STAGE8.md)。
 
 
 ## 已实现的核心类型

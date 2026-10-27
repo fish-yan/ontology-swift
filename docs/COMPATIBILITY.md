@@ -285,3 +285,9 @@ Go helper 遇到缺失 proof/nil 成员会 panic，Swift 抛错；构造前像�
 凭证密钥目录依据 ONT ID 的 type 解释 raw 公钥，也接受匹配的 legacy 完整头，修复 Go 直接匹配/反序列化 raw 数据的错误。实际 key index 来自规范 #keys-N，避免撤销过滤后的数组位置偏移；重复 ID、跨身份和歧义公钥明确拒绝。SM2 raw 丢失非默认曲线信息时不猜测，完整头仍支持该信息。nil 列表表示空集合，nil 条目报错；原始响应可通过 ONTIDContract.queryJSON 查看。白名单支持对象 issuer id，拒绝空 ID，保持 Go 字节级相等而不使用 Unicode 规范等价。53 组查询、9 组白名单及各自原 Go 结果见 credential-keys.json；本增量不是凭证签名验证或共识证明。
 
 消息签发/验签现已独立实现：56 种标准 key/scheme 组合重放五个 Go 创建器，280 份新鲜 Swift 签名经 Go 验证。多 proof VP 按创建器 singleton 前像验证，修复原全 proof helper 的不一致；请求绑定准确 verificationMethod，JSON proof/JWT alg 绑定实际 key type，JWT 要求 typ=JWT。alg 沿用 Ontology key-type 标签，真实摘要来自 wire signature 的 scheme，不能当通用 JWA 编码。JWT VP 默认类型及 subject ID 处理已修复；JSON/JWT 创建均拒绝过期日期，纯验签不自动判定日期。认证结果只返回已知字段前像，未知扩展不因保留而被认证；签名、日期、白名单、子凭证与链上状态分别验证。详细固定 Go 接受/拒绝差异与原始/新鲜签名来源见 STAGE8.md。
+
+## 阶段 8 生命周期增量（2026-10-27）
+
+已补齐状态查询、提交、撤销、删除和不可变 SDK 合约配置，63/63 项凭证声明有映射，累计 749/770。详细 API、Go 原行为与修正见 STAGE8.md 的“状态、提交、撤销与删除”。固定 48 组草稿、24 笔生命周期交易和 34 组状态决策由 Go 实际 API 本地服务导出；新鲜 Swift 交易经 Go 授权反验，另有 P224/SM2 各一笔代付交易。
+
+生命周期与既有签名门禁均通过，日志分别为 `.tools/stage8-records-gate.log`（新鲜目录 `.tools/credential-records.XbNqlZ`）、`.tools/stage8-signing-after-records.log`。主包回归 236 项，实际通过 227、条件跳过 9；扩展 21 项实际通过、无跳过。当前 Xcode generic iOS Simulator 构建成功。精确状态比较、固定合约、实际 key 索引和 signer 快照差异均有测试。完整阶段 0–8 门禁、凭证宿主执行、Swift 6.1 配套环境、实际 iOS 16、真机、真实节点和远程 CI 仍未证明；不以接口映射闭合代替阶段验收。

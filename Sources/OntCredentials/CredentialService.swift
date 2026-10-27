@@ -79,6 +79,7 @@ public struct CredentialService: Sendable {
     public let node: NodeClient
     public let recordContract: Address
     public let keys: CredentialKeyDirectory
+    public let parameterLimits: ContractParameterLimits?
     let limits: JSONLimits
     private let clock: any CredentialClock
     private let identifiers: any CredentialIdentifierGenerator
@@ -88,16 +89,18 @@ public struct CredentialService: Sendable {
         node: NodeClient, recordContract: Address, keys: CredentialKeyDirectory? = nil,
         context: CryptoContext = CryptoContext(), clock: any CredentialClock = SystemCredentialClock(),
         identifiers: any CredentialIdentifierGenerator = UUIDCredentialIdentifierGenerator(),
-        limits: JSONLimits? = nil, maximumProofs: Int = 1024
+        limits: JSONLimits? = nil, maximumProofs: Int = 1024, parameterLimits: ContractParameterLimits? = nil
     ) throws {
         guard maximumProofs >= 0 else { throw CredentialKeyError.limitExceeded }
         self.node = node
         self.recordContract = recordContract
+        self.parameterLimits = parameterLimits
         self.limits = try limits ?? JSONLimits()
         self.keys =
             try keys
             ?? CredentialKeyDirectory(
-                resolver: ONTIDCredentialKeyResolver(contract: ONTIDContract(node: node), limits: limits),
+                resolver: ONTIDCredentialKeyResolver(
+                    contract: ONTIDContract(node: node, parameterLimits: parameterLimits), limits: limits),
                 context: context, limits: limits)
         self.clock = clock
         self.identifiers = identifiers

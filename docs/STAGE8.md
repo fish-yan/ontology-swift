@@ -1,6 +1,6 @@
 # 阶段 8：凭证迁移（进行中）
 
-当前完成 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 消息签发与签名验证，尚未验收阶段 8。凭证状态查询、提交、撤销、删除、SDK 配置与完整阶段门禁仍待完成。签名、白名单、时间和状态是分别执行的检查。
+当前完成 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 消息签发与签名验证，尚未验收阶段 8。凭证状态查询、提交、撤销、删除和 SDK 配置也已实现，完整阶段门禁仍待完成。签名、白名单、时间和状态是分别执行的检查。
 
 ## 已实现 API
 
@@ -60,7 +60,7 @@ bash Tools/verify-credential-codecs.sh
 
 门禁重新调用固定 Go 模型/前像生成器比对已提交 fixtures，运行 8 项 Swift 编码测试到独立临时目录，再让 Go 实际解析并核对新鲜 Swift 输出；格式检查及 AST 清单再生成必须通过。该命令是阶段 8 增量，不替代阶段 0–7 完整回归或最终阶段 8 验收。
 
-54/63 项阶段 8 声明已有实现与测试映射；CredentialService、五项创建器与四项验签入口已加入。状态生命周期及 SDK 合约配置仍 pending。全库累计 740/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
+63/63 项阶段 8 声明已有实现与测试映射；CredentialService、五项创建器、四项验签入口、状态生命周期和 SDK 合约配置已加入，完整阶段验收仍 pending。全库累计 749/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
 
 ## 时间校验
 
@@ -81,7 +81,7 @@ try jwt.validateIssuance(at: nowUnixSeconds)
 
 ## 待实现的 Go 差异审计
 
-转换、密钥/实际索引、白名单、默认 VP 类型及验签标签绑定差异已分别落实为后续各节的固定测试。剩余状态合约信任范围随状态生命周期实现和验收补齐，不将签名验证冒充合约状态通过。
+转换、密钥/实际索引、白名单、默认 VP 类型及验签标签绑定差异已分别落实为后续各节的固定测试。状态合约信任范围已落实为下述固定向量，整体覆盖仍须阶段验收，不将签名验证冒充合约状态通过。
 
 当前工具链的主机测试、iOS 目标构建与最终发布验证分别记录于 `VALIDATION.md`。本增量尚无凭证 iOS 宿主测试、Swift 6.1 配套环境、iOS 16 实际运行、真机或真实节点证明。
 
@@ -197,3 +197,19 @@ bash Tools/verify-credential-signing.sh
 ```
 
 主包 6 项、扩展 2 项专项测试覆盖双向签名、篡改、未认证扩展、错误 signer、公钥 provider、过期创建、取消、资源、结构化身份、嵌套 token，以及默认目录仅做 ONT ID 预执行。主包/扩展 fixture 和共享测试向量代码必须相同。Go HTTP peer 只在本机模拟查询，Swift 使用可注入 resolver/NodeQueryClient，不访问真实链或用户钱包。完整阶段 8 门禁、凭证 iOS 宿主运行、状态生命周期及最终发布环境检查仍 pending。
+
+## 状态、提交、撤销与删除
+
+`OntologySDK.credentials(at:)` 返回绑定节点和状态合约的不可变 `CredentialService`，传递 SDK 的参数资源限制。地址由 `Address(hex:)` 校验，多个服务可各自绑定合约；不复制 Go 的共享可变地址设置器。
+
+`recordDraft(for:gasPrice:gasLimit:nonce:)` 同步构造 Commit/Revoke/Remove，不进行 I/O。`prepareRecordTransaction` 查询身份目录，使用实际 `#keys-N` 后缀构造参数；`prepareRevocation` / `prepareRemoval` 分别支持 JSON VC 和 JWT，先校验凭证声明的状态类型和合约。发行者撤销使用 `.revoke(id:identity:)`。这些准备操作不签名、不广播。
+
+`signRecordTransaction(_:using:payer:)` 返回 SignedTransaction；`broadcastRecordTransaction(_:using:payer:)` 才会显式提交一次。可选 payer 使用单独签名服务，付款人和 ExtraSigners 在第一笔签名前固定。授权公钥与方案只读取一次，签名必须符合解析目录所得的公钥；旋转 signer 返回其他密钥签名会失败。错误与超时保留 NodeClient 的本地交易哈希，不自动重试。
+
+`status(for:nonce:)` 只接受成功预执行并返回精确 BigInt。`verifyStatus` 先要求 `AttestContract` 和配置合约一致，再要求结果严格等于 1。它不自动验证签名、有效期、白名单或共识；调用方应按策略分别执行这些检查。外部凭证不能让 SDK 查询任意嵌入地址。
+
+`credential-records.json` 包含 48 组原始 ABI 草稿、24 组实际 Go 生命周期调用和 34 组状态决策。该 Go 导出器通过本地 httptest 调用原 Commit/Revoke/Remove API；其随机 witness 和 nonce 不冻结，丢弃 witness 后将 nonce 规范化为 77。新鲜 Swift 签名交易再交由 Go 验证授权、付款人、ExtraSigners、签名顺序与哈希。P224、SM2 另有两笔独立 payer 交易，经正式 OpenSSL provider 签名后由 Go 反验。该工具会在本地调用真实 Go 签名方法，与只读取冻结 Go 凭证签名的 signing 门禁不同。
+
+差异包含：Go 用数组位置代替实际 key 后缀，#keys-5 被错误编码为 1；Go `Uint64` 将 -1 和 2^64+1 当作状态 1；Go 忽略失败 VM 状态，并跟随未验证的凭证合约地址。Swift 分别按实际索引、精确整数、成功 VM 状态和固定合约处理，原 Go 结果与修正结果都保存在 fixture。
+
+`bash Tools/verify-credential-records.sh` 运行 4 项主包、1 项扩展专项测试和 Go 双向验证。完整主包回归报告 236 项（227 项实际通过、9 项条件跳过），扩展 21 项实际通过；当前 Xcode generic iOS Simulator 构建通过。本增量不替代后续完整阶段 8 宿主验收和发布环境验证。

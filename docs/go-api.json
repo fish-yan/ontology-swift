@@ -3457,7 +3457,9 @@
     "kind": "function",
     "name": "Credential.CommitCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.prepareRecordTransaction(.commit) / signRecordTransaction / broadcastRecordTransaction",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred.go",
@@ -3465,7 +3467,9 @@
     "kind": "function",
     "name": "Credential.RemoveCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.prepareRemoval(of: VerifiableCredential, by:publicKey:...)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred.go",
@@ -3513,7 +3517,9 @@
     "kind": "function",
     "name": "Credential.VerifyStatus",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.verifyStatus(VerifiableCredential)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred.go",
@@ -3561,7 +3567,9 @@
     "kind": "function",
     "name": "Credential.RevokeCredentialByHolder",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.prepareRevocation(of: VerifiableCredential, by:publicKey:...)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred.go",
@@ -3569,7 +3577,9 @@
     "kind": "function",
     "name": "Credential.RevokeCredentialByIssuer",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.prepareRecordTransaction(.revoke)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred.go",
@@ -3757,7 +3767,9 @@
     "kind": "function",
     "name": "Credential.VerifyJWTStatus",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.verifyStatus(CredentialJWT)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred_jwt.go",
@@ -3765,7 +3777,9 @@
     "kind": "function",
     "name": "Credential.RevokeJWTCredentialByHolder",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.prepareRevocation(of: CredentialJWT, by:publicKey:...)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred_jwt.go",
@@ -3773,7 +3787,9 @@
     "kind": "function",
     "name": "Credential.RemoveJWTCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.prepareRemoval(of: CredentialJWT, by:publicKey:...)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "cred_jwt.go",
@@ -6487,7 +6503,9 @@
     "kind": "function",
     "name": "OntologySdk.SetCredContractAddress",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.credentials(at:) / Address.init(hex:)",
+    "test": "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers; credentialRecordsSDKFactoryIsImmutableAndPropagatesNodeAndLimits; credentialRecordsRejectForeignContractWrongSignerAndPreserveFailureHash; credentialRecordsSignerSnapshotCannotRotateContractAuthorization; credentialRecordsExtraProvidersSignSponsoredTransactionsWithoutPrivateKeyExport"
   },
   {
     "file": "ont_sdk.go",

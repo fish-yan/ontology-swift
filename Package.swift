@@ -47,7 +47,11 @@ let package = Package(
         .target(
             name: "OntContracts",
             dependencies: ["OntCore", "OntCrypto", "OntClient", .product(name: "BigInt", package: "BigInt")]),
-        .target(name: "OntCredentials", dependencies: ["OntCore", "OntCrypto", "OntClient", "OntContracts"]),
+        .target(
+            name: "OntCredentials",
+            dependencies: [
+                "OntCore", "OntCrypto", "OntClient", "OntContracts", .product(name: "BigInt", package: "BigInt"),
+            ]),
         .target(
             name: "OntSDK",
             dependencies: ["OntCore", "OntCrypto", "OntWallet", "OntClient", "OntContracts", "OntCredentials"]),

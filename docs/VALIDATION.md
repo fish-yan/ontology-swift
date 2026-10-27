@@ -526,3 +526,9 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 修改目录 provider 传递后，53 组密钥/白名单增量及全部 159 次查询 bytes 再次通过 Go 反验。主包完整回归报告 232 项：实际通过 223、条件跳过 9（Keychain/HTTP/WebSocket 宿主或 peer 本轮未开启）；OpenSSL 扩展 20 项实际通过、零跳过。当前 Xcode OntSDK generic iOS Simulator 构建成功，自有代码无编译/并发警告，只有既有第三方 BigInt manifest 提示。
 - 日志 `.tools/stage8-signing-gate.log`、`.tools/stage8-keys-after-signing.log`、`.tools/stage8-signing-full-root.log`、`.tools/stage8-signing-full-extra.log`、`.tools/stage8-signing-ios-build.log`；持久证据 `validation/stage8-signing.json`。Go 使用本地 HTTP peer，Swift 使用受控 resolver/NodeQueryClient；本轮没有真实链、Swift Foundation 节点端到端或凭证 iOS 宿主运行证明。
 - 新增十项声明映射，阶段 8 为 54/63，累计 740/770，46 个原 Go 测试条目保留。CI 增加签名门禁及证据上传，YAML 语法检查通过，远端尚未运行。状态生命周期、SDK 配置、完整阶段门禁、最低工具链/系统、真机、真实节点和阶段 9/发布验证均待完成。
+
+## 阶段 8 生命周期增量（2026-10-27）
+
+已补齐状态查询、提交、撤销、删除和不可变 SDK 合约配置，63/63 项凭证声明有映射，累计 749/770。详细 API、Go 原行为与修正见 STAGE8.md 的“状态、提交、撤销与删除”。固定 48 组草稿、24 笔生命周期交易和 34 组状态决策由 Go 实际 API 本地服务导出；新鲜 Swift 交易经 Go 授权反验，另有 P224/SM2 各一笔代付交易。
+
+生命周期与既有签名门禁均通过，日志分别为 `.tools/stage8-records-gate.log`（新鲜目录 `.tools/credential-records.XbNqlZ`）、`.tools/stage8-signing-after-records.log`。主包回归 236 项，实际通过 227、条件跳过 9；扩展 21 项实际通过、无跳过。当前 Xcode generic iOS Simulator 构建成功。精确状态比较、固定合约、实际 key 索引和 signer 快照差异均有测试。完整阶段 0–8 门禁、凭证宿主执行、Swift 6.1 配套环境、实际 iOS 16、真机、真实节点和远程 CI 仍未证明；不以接口映射闭合代替阶段验收。

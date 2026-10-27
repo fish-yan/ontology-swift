@@ -14,7 +14,7 @@
 | 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | 已于 ca52854 本机验收通过（当前 Xcode）：188 项映射闭合、Go 全量反验及 27 项新增阶段 5 iOS 宿主测试；见 STAGE5-AUDIT.md。阶段 6 增量验证不替代该历史验收记录 |
 | 6 | ONT ID、Auth、GlobalParams、当前 Governance 接口 | 当前 Xcode 本机验收通过：136/136 项映射、完整 Go 反验及 78 项 iOS 宿主测试（新增 23 项）；累计 603/770，见 STAGE6-AUDIT.md；最终发布环境仍待验证 |
 | 7 | WebSocket、心跳、重连、订阅、异步事件 | 当前 Xcode 本机验收通过：83/83 项映射、完整阶段 0–6 回归、62 项主机与 140 项 iOS 宿主测试，累计 686/770；见 STAGE7-AUDIT.md |
-| 8 | OntCredentials：JSON/JWT VC/VP 全流程 | 进行中：54/63 项声明已映射，含消息签发/验签与 56 种标准密钥签名组合；状态生命周期、SDK 配置及完整阶段验收仍待完成，见 STAGE8.md |
+| 8 | OntCredentials：JSON/JWT VC/VP 全流程 | 进行中：63/63 项声明已映射，含消息签发/验签、56 种标准密钥签名组合、状态生命周期和 SDK 配置；完整阶段验收仍待完成，见 STAGE8.md |
 | 9 | OntLayer2：固定 IAVL v0.14.0 证明及最终发布验证 | pending |
 
 2026-10-26：官方 OpenSSL 归档重新下载并校验成功，完整离线门禁及主包/扩展包 iOS 模拟器目标构建通过。按用户指定使用当前 Xcode；Swift 6.1、iOS 16 实际运行与真机验证仍未完成，详见 [VALIDATION.md](VALIDATION.md)。
