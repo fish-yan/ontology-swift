@@ -9,7 +9,7 @@ private let socketLoopbackURL = ProcessInfo.processInfo.environment["ONT_WEBSOCK
 func webSocketFoundationTransportUsesRealGoPeer() async throws {
     let url = try #require(socketLoopbackURL)
     let endpoint = try #require(URL(string: url))
-    let session = try WebSocketSession(endpoint: endpoint)
+    let session = try WebSocketSession(endpoint: endpoint, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let value = try await session.call(.version)
     #expect(value.objectValue?["integer"] == .number(try JSONNumber("9007199254740993")))
@@ -22,7 +22,8 @@ func webSocketFoundationTransportUsesRealGoPeer() async throws {
     #expect(await session.state == .closed)
     for route in ["reject", "redirect"] {
         let rejected = try WebSocketSession(
-            endpoint: endpoint.deletingLastPathComponent().appendingPathComponent(route))
+            endpoint: endpoint.deletingLastPathComponent().appendingPathComponent(route), heartbeatEnabled: false,
+            reconnectPolicy: nil)
         await #expect(throws: (any Error).self) { try await rejected.connect() }
         #expect(await rejected.state == .disconnected)
         await rejected.close()
@@ -35,7 +36,8 @@ func webSocketFoundationTransportRejectsOversizeMalformedAndRemoteClose() async 
     let endpoint = try #require(URL(string: url))
     for action in ["testLarge", "testMalformed", "testClose"] {
         let limits = try WebSocketLimits(maximumResponseBytes: 1024)
-        let session = try WebSocketSession(endpoint: endpoint, limits: limits)
+        let session = try WebSocketSession(
+            endpoint: endpoint, limits: limits, heartbeatEnabled: false, reconnectPolicy: nil)
         try await session.connect()
         await #expect(throws: (any Error).self) { try await session.request(action: action) }
         try await socketEventually { await session.state == .disconnected }
@@ -49,7 +51,7 @@ func webSocketFoundationDispatchesAllPushKindsAndRestoresSingleSnapshot() async 
     let url = try #require(socketLoopbackURL)
     let endpoint = try #require(URL(string: url))
     let fixture = try SocketPushVectors.load()
-    let session = try WebSocketSession(endpoint: endpoint)
+    let session = try WebSocketSession(endpoint: endpoint, heartbeatEnabled: false, reconnectPolicy: nil)
     let events = try await session.events()
     var iterator = events.makeAsyncIterator()
     try await session.connect()
@@ -81,4 +83,58 @@ func webSocketFoundationDispatchesAllPushKindsAndRestoresSingleSnapshot() async 
     }
     await session.close()
     #expect(try await iterator.next() == nil)
+}
+
+@Test(.enabled(if: socketLoopbackURL != nil), .timeLimit(.minutes(1)))
+func webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport() async throws {
+    let url = try #require(socketLoopbackURL)
+    let endpoint = try #require(URL(string: url))
+    let clock = SocketTestClock()
+    let session = try WebSocketSession(
+        endpoint: endpoint, clock: clock, heartbeatInterval: .seconds(2), heartbeatTimeout: .seconds(6))
+    let lifecycle = try await session.lifecycleEvents()
+    try await session.connect()
+    try await session.setSubscribed(.events, enabled: true)
+    await clock.waiting(at: .seconds(2))
+    await clock.advance(to: .seconds(2))
+    try await socketEventually { await session.pendingRequestCount == 0 }
+    // The probe and query use one writer, so the server sees the probe first.
+    await clock.waiting(at: .seconds(4))
+    let firstState = try #require(await session.request(action: "testMaintenanceState").result)
+    #expect(try #require(firstState.objectValue?["heartbeats"]).integer(Int.self) == 1)
+    await #expect(throws: (any Error).self) { try await session.request(action: "testClose") }
+    await clock.waiting(at: .seconds(3))
+    await clock.advance(to: .seconds(3))
+    var iterator = lifecycle.makeAsyncIterator()
+    while let event = try await iterator.next() {
+        if case .subscriptionsRestored = event { break }
+    }
+    let restored = try #require(await session.request(action: "testMaintenanceState").result)
+    #expect(try #require(restored.objectValue?["subscriptionCount"]).integer(Int.self) == 1)
+    #expect(try #require(restored.objectValue?["heartbeats"]).integer(Int.self) == 0)
+    #expect(restored.objectValue?["snapshot"]?.objectValue?["SubscribeEvent"] == .boolean(true))
+    await session.close()
+    try await socketEventually { await clock.pending == 0 }
+}
+
+@Test(.enabled(if: socketLoopbackURL != nil), .timeLimit(.minutes(1)))
+func webSocketFoundationIdleTimeoutDisconnectsSilentServer() async throws {
+    let url = try #require(socketLoopbackURL)
+    let endpoint = try #require(URL(string: url))
+    let clock = SocketTestClock()
+    let session = try WebSocketSession(
+        endpoint: endpoint, clock: clock, heartbeatInterval: .seconds(2), heartbeatTimeout: .seconds(5),
+        reconnectPolicy: nil)
+    try await session.connect()
+    _ = try await session.request(action: "testSilence")
+    await clock.waiting(at: .seconds(2))
+    await clock.advance(to: .seconds(2))
+    try await socketEventually { await session.pendingRequestCount == 1 }
+    try await socketEventually { await session.bufferedRequestBytes == 0 }
+    await clock.waiting(at: .seconds(5))
+    await clock.advance(to: .seconds(5))
+    try await socketEventually { await session.state == .disconnected }
+    #expect(await session.pendingRequestCount == 0)
+    await session.close()
+    try await socketEventually { await clock.pending == 0 }
 }

@@ -125,7 +125,8 @@ private struct SocketVectors: Decodable {
             }
             return socketReply(request, code: 9)
         }
-        let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+        let session = try WebSocketSession(
+            endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
         try await session.connect()
         do {
             let query: NodeQuery
@@ -152,6 +153,9 @@ private struct SocketVectors: Decodable {
             case "crossStates": query = .crossStatesProof(height: 7, key: key)
             case "crossLeaves": query = .crossStatesLeafHashes(height: JSONNumber(integer: 7))
             case "crossMessage": query = .crossChainMessage(height: 7)
+            case "heartbeat":
+                _ = try await session.request(.heartbeat)
+                throw WebSocketError.invalidEnvelope
             case "broadcast", "preExecute":
                 _ = try await session.submit(
                     serializedTransaction: Hex.decode(fixture.transactionHex),

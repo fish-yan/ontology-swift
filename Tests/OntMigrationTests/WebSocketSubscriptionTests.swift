@@ -18,7 +18,8 @@ actor SocketSequenceConnector: WebSocketConnector {
 @Test(.timeLimit(.minutes(1))) func webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges() async throws
 {
     let peer = SocketTestPeer { socketReply($0) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     try await withThrowingTaskGroup(of: Void.self) { group in
         group.addTask { try await session.setSubscribed(.events, enabled: true) }
@@ -54,7 +55,8 @@ actor SocketSequenceConnector: WebSocketConnector {
         let contracts = request.objectValue?["ContractsFilter"]?.arrayValue ?? []
         return socketReply(request, code: contracts == [.string("B")] ? 9 : 0)
     }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     try await session.replaceSubscriptions(WebSocketSubscriptions(contracts: ["A", "B"], events: true))
     await #expect(throws: WebSocketError.remote(code: 9, description: "capture", result: .null)) {
@@ -69,7 +71,8 @@ actor SocketSequenceConnector: WebSocketConnector {
 
 @Test(.timeLimit(.minutes(1))) func webSocketQueuedSubscriptionCancellationDoesNotMutateOrSend() async throws {
     let peer = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let first = Task { try await session.setSubscribed(.events, enabled: true) }
     await peer.waitingForMessages(1)
@@ -92,7 +95,8 @@ actor SocketSequenceConnector: WebSocketConnector {
 {
     let peer = SocketTestPeer()
     let clock = SocketTestClock()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, clock: clock)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, clock: clock, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let first = Task { try await session.setSubscribed(.events, enabled: true) }
     await peer.waitingForMessages(1)
@@ -114,7 +118,8 @@ actor SocketSequenceConnector: WebSocketConnector {
     let firstPeer = SocketTestPeer { socketReply($0) }
     let secondPeer = SocketTestPeer()
     let connector = SocketSequenceConnector([firstPeer, secondPeer])
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: connector)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: connector, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let snapshot = WebSocketSubscriptions(contracts: ["A"], events: true, rawBlocks: true)
     try await session.replaceSubscriptions(snapshot)
@@ -147,7 +152,8 @@ actor SocketSequenceConnector: WebSocketConnector {
     let firstPeer = SocketTestPeer { socketReply($0) }
     let nextPeer = SocketTestPeer()
     let session = try WebSocketSession(
-        endpoint: socketEndpoint(), connector: SocketSequenceConnector([firstPeer, nextPeer]))
+        endpoint: socketEndpoint(), connector: SocketSequenceConnector([firstPeer, nextPeer]), heartbeatEnabled: false,
+        reconnectPolicy: nil)
     try await session.connect()
     try await session.setSubscribed(.events, enabled: true)
     await firstPeer.close()
@@ -176,7 +182,8 @@ actor SocketSequenceConnector: WebSocketConnector {
     async throws
 {
     let peer = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let active = Task { try await session.addContractFilter("uncertain") }
     await peer.waitingForMessages(1)
@@ -197,7 +204,8 @@ actor SocketSequenceConnector: WebSocketConnector {
 {
     let peer = SocketTestPeer()
     let session = try WebSocketSession(
-        endpoint: socketEndpoint(), connector: peer, limits: WebSocketLimits(maximumPendingRequests: 1))
+        endpoint: socketEndpoint(), connector: peer, limits: WebSocketLimits(maximumPendingRequests: 1),
+        heartbeatEnabled: false, reconnectPolicy: nil)
     await #expect(throws: WebSocketError.notConnected) { try await session.addContractFilter("offline") }
     #expect(await session.pendingSubscriptionUpdateCount == 0)
     #expect(await session.subscriptions.contracts.isEmpty)

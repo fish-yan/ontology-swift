@@ -457,3 +457,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 并发订阅更新、失败回滚/顺序、排队及提交中取消、容量上限、模糊超时后断线、单快照恢复及恢复中关闭通过；真实服务确认重连后仅收到一次完整订阅快照，并支持五种推送。多观察者过滤、取消、单流溢出、生命周期和对象释放通过。
 - iOS Simulator generic 构建成功，日志 `.tools/stage7-events-ios-build.log`；严格 Swift format lint 通过，自有 Swift 编译/并发无警告。本增量没有运行模拟器 App、真机、扩展包或阶段 0–6 全量 Go 互通门禁。
 - 阶段 7 映射为 64/83，累计 667/770，46 个 Go 原测试条目保留；证据与 SHA256 见 `validation/stage7-subscription-increment.json`。心跳、自动重连调度、剩余公共类型/回调映射与完整阶段 7 验收仍待完成。阶段 8/9 和最终发布环境要求保持不变。
+
+
+## 阶段 7 心跳与自动重连增量（2026-10-27，未验收）
+
+- `ONT_WEBSOCKET_TEST_FILTER='.' bash Tools/verify-websocket-requests.sh` 退出 0；最终日志 `.tools/stage7-maintenance-full-root.log`、`.tools/websocket-requests.vxRxYV/`。主包报告 204 项，实际 202 项通过，普通 SwiftPM Keychain 和未配置 HTTP 回环 2 项按环境跳过。58 项 WebSocket 全部实际通过，其中 5 项 Foundation 真连接测试。
+- 默认维护、心跳收发/流量重置、接收空闲超时、探针超时后重试、动态 setter、指数退避与上限、次数耗尽、自动恢复、恢复失败退避、策略停止/恢复、取消连接意图、关闭中断握手及对象释放均通过。无效时钟和 Duration 上界拒绝，避免维护忙循环；自动重连不重发中断交易。
+- 新增 Go 实际 `SetHeartbeatInterval(1)` 定时器触发的心跳采样，冻结请求为 28 类；没有重新生成签名。Go 反验 Swift 的 19 组响应、10 组过滤状态、28 类请求和 25 组推送分类/字段结果继续通过；42 个 Go 协议与事件常量保持一致。
+- iOS Simulator generic 构建成功，日志 `.tools/stage7-maintenance-ios-build.log`；严格 Swift format lint 通过，自有 Swift 编译/并发无警告。该构建不是 App 运行，尚未重跑阶段 0–6 完整 Go 门禁、iOS 宿主或扩展包验证。
+- 新增 4 项心跳 getter/setter 映射，阶段 7 为 68/83，累计 671/770，46 个原 Go 测试条目保留。持久证据见 `validation/stage7-maintenance-increment.json`；剩余公共类型/回调映射、完整阶段 7 验收、阶段 8/9 和最终发布环境要求均保留。

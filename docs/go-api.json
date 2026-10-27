@@ -2120,7 +2120,7 @@
     "name": "WS_VERSION",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketProtocol (heartbeat constants only; scheduler pending)",
+    "swiftAPI": "WebSocketProtocol",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2130,7 +2130,7 @@
     "name": "WS_ERROR_SUCCESS",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketProtocol (heartbeat constants only; scheduler pending)",
+    "swiftAPI": "WebSocketProtocol",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2140,7 +2140,7 @@
     "name": "WS_RECV_CHAN_SIZE",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketProtocol default values (heartbeat scheduler pending)",
+    "swiftAPI": "WebSocketProtocol default values",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2150,7 +2150,7 @@
     "name": "DEFAULT_REQ_TIMEOUT",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketProtocol default values (heartbeat scheduler pending)",
+    "swiftAPI": "WebSocketProtocol default values",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2160,7 +2160,7 @@
     "name": "DEFAULT_WS_HEARTBEAT_INTERVAL",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketProtocol default values (heartbeat scheduler pending)",
+    "swiftAPI": "WebSocketProtocol default values",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2170,7 +2170,7 @@
     "name": "DEFAULT_WS_HEARTBEAT_TIMEOUT",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketProtocol default values (heartbeat scheduler pending)",
+    "swiftAPI": "WebSocketProtocol default values",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2705,7 +2705,9 @@
     "kind": "function",
     "name": "WSClient.GetHeartbeatInterval",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.heartbeatInterval",
+    "test": "webSocketHeartbeatSettersRescheduleActiveTimerAndRejectInvalidValues; webSocketHeartbeatUsesNormalSerializedWireAndResetsOnReplies; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
   },
   {
     "file": "client/ws.go",
@@ -2713,7 +2715,9 @@
     "kind": "function",
     "name": "WSClient.SetHeartbeatInterval",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setHeartbeatInterval(_:)",
+    "test": "webSocketHeartbeatSettersRescheduleActiveTimerAndRejectInvalidValues; webSocketHeartbeatUsesNormalSerializedWireAndResetsOnReplies; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
   },
   {
     "file": "client/ws.go",
@@ -2721,7 +2725,9 @@
     "kind": "function",
     "name": "WSClient.GetHeartbeatTimeout",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.heartbeatTimeout",
+    "test": "webSocketHeartbeatSettersRescheduleActiveTimerAndRejectInvalidValues; webSocketHeartbeatUsesNormalSerializedWireAndResetsOnReplies; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
   },
   {
     "file": "client/ws.go",
@@ -2729,7 +2735,9 @@
     "kind": "function",
     "name": "WSClient.SetHeartbeatTimeout",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setHeartbeatTimeout(_:)",
+    "test": "webSocketHeartbeatSettersRescheduleActiveTimerAndRejectInvalidValues; webSocketHeartbeatUsesNormalSerializedWireAndResetsOnReplies; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
   },
   {
     "file": "client/ws.go",

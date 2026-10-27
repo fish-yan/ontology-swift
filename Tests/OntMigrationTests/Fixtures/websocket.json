@@ -355,6 +355,13 @@
       "requests": [
         "{\"Action\":\"subscribe\",\"ContractsFilter\":[],\"Id\":\"fixture-id\",\"SubscribeBlockTxHashs\":true,\"SubscribeEvent\":false,\"SubscribeJsonBlock\":false,\"SubscribeRawBlock\":false,\"Version\":\"1.0.0\"}"
       ]
+    },
+    {
+      "id": "heartbeat",
+      "operation": "heartbeat",
+      "requests": [
+        "{\"Action\":\"heartbeat\",\"Id\":\"fixture-id\",\"Version\":\"1.0.0\"}"
+      ]
     }
   ],
   "statuses": [

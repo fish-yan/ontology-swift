@@ -69,6 +69,8 @@ public enum WebSocketLifecycleEvent: Sendable {
     case stateChanged(WebSocketConnectionState)
     case failure(any Error)
     case subscriptionsRestored
+    case reconnectScheduled(attempt: Int, delay: Duration)
+    case reconnectExhausted(attempts: Int)
 }
 
 /// Each stream has its own bounded buffer. Overflow terminates that observer

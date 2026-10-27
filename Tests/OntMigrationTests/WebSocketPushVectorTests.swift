@@ -93,7 +93,8 @@ func socketEventSummary(_ event: WebSocketEvent) -> JSONValue {
 @Test(.timeLimit(.minutes(1))) func webSocketReaderDispatchesAllValidGoPushesInOrder() async throws {
     let fixture = try SocketPushVectors.load()
     let peer = SocketTestPeer { socketReply($0) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     let events = try await session.events(bufferCapacity: fixture.records.count)
     try await session.connect()
     for record in fixture.records where record.swiftAccepted {

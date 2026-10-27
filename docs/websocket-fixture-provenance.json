@@ -12,7 +12,9 @@
         "encoding/json on client.WSResponse",
         "client.WSSubscribeStatus filter methods"
       ],
-      "normalization": "Only request Id is normalized to fixture-id; frozen transaction input is transaction-signing.json#/records/0/transactionHex"
+      "normalization": "Only request Id is normalized to fixture-id; frozen transaction input is transaction-signing.json#/records/0/transactionHex",
+      "wireOperations": 28,
+      "heartbeatSource": "Actual WSClient.SetHeartbeatInterval(1) triggers Go sendHeartbeat; capture first frame then close peer. No new signatures."
     },
     "websocket-push.json": {
       "classification": "reused exported-derived data plus explicit new boundaries",

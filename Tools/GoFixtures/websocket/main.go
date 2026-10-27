@@ -110,8 +110,9 @@ func build() fixture {
 	check(e)
 	tx, e := types.TransactionFromRawBytes(data)
 	check(e)
-	for _, op := range []string{"version", "networkID", "height", "currentHash", "blockHeight", "blockHash", "blockInfo", "hash", "transaction", "transactionHeight", "blockTransactions", "storage", "contract", "events", "eventsInBlock", "proof", "mempoolState", "mempoolCount", "storeProof", "crossStates", "crossLeaves", "crossMessage", "broadcast", "preExecute", "subscribeBlock", "subscribeEvent", "subscribeHashes"} {
+	for _, op := range []string{"version", "networkID", "height", "currentHash", "blockHeight", "blockHash", "blockInfo", "hash", "transaction", "transactionHeight", "blockTransactions", "storage", "contract", "events", "eventsInBlock", "proof", "mempoolState", "mempoolCount", "storeProof", "crossStates", "crossLeaves", "crossMessage", "broadcast", "preExecute", "subscribeBlock", "subscribeEvent", "subscribeHashes", "heartbeat"} {
 		requests := make(chan json.RawMessage, 8)
+		observed := make(chan struct{}, 1)
 		upgrader := websocket.Upgrader{}
 		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			conn, e := upgrader.Upgrade(w, r, nil)
@@ -125,6 +126,10 @@ func build() fixture {
 					return
 				}
 				requests <- append(json.RawMessage{}, data...)
+				select {
+				case observed <- struct{}{}:
+				default:
+				}
 				var req struct {
 					ID     string `json:"Id"`
 					Action string
@@ -138,6 +143,9 @@ func build() fixture {
 				}
 				time.Sleep(time.Millisecond)
 				_ = conn.WriteJSON(map[string]interface{}{"Id": req.ID, "Action": req.Action, "Result": result, "Error": code, "Desc": "capture", "Version": client.WS_VERSION})
+				if op == "heartbeat" {
+					return
+				}
 			}
 		}))
 		c := &client.ClientMgr{}
@@ -145,6 +153,13 @@ func build() fixture {
 		check(ws.Connect("ws" + strings.TrimPrefix(server.URL, "http")))
 		c.SetDefaultClient(ws)
 		switch op {
+		case "heartbeat":
+			ws.SetHeartbeatInterval(1)
+			select {
+			case <-observed:
+			case <-time.After(5 * time.Second):
+				panic("Go heartbeat was not sent")
+			}
 		case "version":
 			c.GetVersion()
 		case "networkID":
@@ -314,6 +329,8 @@ func serve(ready string) {
 		defer conn.Close()
 		conn.SetReadLimit(4 * 1024 * 1024)
 		subscriptionCount := 0
+		heartbeatCount := 0
+		silent := false
 		var subscription map[string]json.RawMessage
 		for {
 			_, data, e := conn.ReadMessage()
@@ -328,6 +345,9 @@ func serve(ready string) {
 			if json.Unmarshal(req["Action"], &action) != nil {
 				return
 			}
+			if silent {
+				continue
+			}
 			switch action {
 			case "testMalformed":
 				e = conn.WriteMessage(websocket.TextMessage, []byte("[]"))
@@ -336,6 +356,13 @@ func serve(ready string) {
 				return
 			default:
 				result := json.RawMessage(`{"integer":9007199254740993}`)
+				if action == client.WS_ACTION_HEARBEAT {
+					heartbeatCount++
+					result = json.RawMessage(`null`)
+				}
+				if action == "testMaintenanceState" {
+					result = js(map[string]interface{}{"heartbeats": heartbeatCount, "subscriptionCount": subscriptionCount, "snapshot": subscription})
+				}
 				if action == client.WS_ACTION_SUBSCRIBE {
 					subscriptionCount++
 					subscription = make(map[string]json.RawMessage)
@@ -351,6 +378,9 @@ func serve(ready string) {
 					result = js(strings.Repeat("x", 8192))
 				}
 				e = conn.WriteJSON(map[string]interface{}{"Id": req["Id"], "Action": action, "Error": 0, "Result": result, "Version": client.WS_VERSION})
+				if action == "testSilence" {
+					silent = true
+				}
 				if e == nil && action == "testEmit" {
 					e = conn.WriteMessage(websocket.TextMessage, req["Push"])
 				}

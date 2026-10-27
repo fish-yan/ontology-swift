@@ -64,6 +64,7 @@ public enum WebSocketError: Error, Sendable, Equatable {
     case overloaded
     case requestIDExhausted
     case timedOut
+    case heartbeatTimedOut
     case writeInterrupted
     case missingResult
     case mismatchedAction(expected: String, actual: String)

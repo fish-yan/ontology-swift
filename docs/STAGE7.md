@@ -1,13 +1,13 @@
 # 阶段 7：WebSocket
 
-状态：请求、底层传输、在线订阅、手动重连的快照恢复、类型化事件及生命周期流已实现。心跳、自动重连调度和完整阶段门禁仍待完成，阶段 7 尚未验收。
+状态：请求、底层传输、在线订阅、手动重连的快照恢复、类型化事件及生命周期流已实现。心跳、空闲监测及自动重连调度已实现；剩余公共类型/回调映射审计和完整阶段门禁仍待完成，阶段 7 尚未验收。
 
 ## 当前实现
 
 - `WebSocketSession` actor 统一保存连接代次、唯一请求 ID、待处理 continuation、串行写队列与超时任务。一个连接只有一个 reader 和一个 writer，响应可乱序返回。
 - 请求截止时间从排队前开始计算，包含排队和写入时间。取消已发送请求清理等待者；中断正在写入的请求时关闭连接，完成其他等待者；不自动重发请求或交易。
 - 写入尚未返回时，即使响应提前到达，仍保留写入截止任务，避免永久阻塞后续请求。
-- 限制待处理请求数量、排队字节、请求字节与响应字节。关闭幂等、终止所有等待者；显式关闭后不能重连。当前远端断线后仅支持调用方手动 `connect()`，自动重连尚未实现。`connect()` 在有已确认订阅快照时等待一次恢复确认才返回。
+- 限制待处理请求数量、排队字节、请求字节与响应字节。关闭幂等、终止所有等待者；显式关闭后不能重连。远端断线后默认按受控退避自动重连，也支持调用方手动 `connect()`。`connect()` 在有已确认订阅快照时等待一次恢复确认才返回。
 - `URLSessionWebSocketConnector` 使用临时 URLSession、系统 TLS 验证、握手超时和消息大小限制；禁用缓存、凭据和 cookie，不跟随 HTTP 跳转。只接受 ws/wss、无内嵌凭据与 fragment 的 URL。
 - `WebSocketSession: NodeQueryClient` 适配查询、预执行、显式广播；三个 Go 本就不支持的跨链查询在 I/O 前报错。`NodeClient` 继续提供类型化解码及广播失败保留本地哈希的行为。
 - `OntologySDK(node: NodeClient(backend: session))` 共享同一 actor；`webSocketClient` 取得该实例。构造不建立连接、不广播。
@@ -28,7 +28,7 @@ await session.close()
 - 42 个 Go 常量/默认值，38 个协议值和另外 4 个上层事件标签均由 Swift 验证。
 - 19 组响应：空值、缺失字段、错误类型、整数范围、大整数、未知扩展字段、远端错误和歧义大小写别名。歧义别名按已记录的 SDK JSON 规则拒绝，避免依赖字典遍历顺序。
 - 10 组过滤器状态：去重、删除、不存在项、空字符串和不同 UTF-8 编码。状态采样复制 Go slice，避免后续修改污染之前的期望。
-- 27 类实际调用的网络帧：查询、二次请求的当前区块哈希、三种不支持查询、预执行、广播、三种订阅快照。此基础数据检查补以在线串行更新、失败回滚及重连恢复测试。
+- 28 类实际调用的网络帧：查询、二次请求的当前区块哈希、三种不支持查询、预执行、广播、三种订阅快照以及 Go 实际定时器触发的 heartbeat（仅采样时将 interval 设为 1 秒）。此基础数据检查补以在线串行更新、失败回滚及重连恢复测试。
 - Go 内部 `WSRequest` 含 channel，不能整体 json.Marshal。兼容对象为实际发送的扁平 Params map。随机关联 ID 在采集后统一改成 `fixture-id`；其余值和 JSON 类型保留。
 - 正常验证先用 Go 重新采集对照冻结数据，再用 Go 解码和检查 Swift 新产生的响应/过滤器状态/请求记录。大整数使用 `json.Number` 比对，不经浮点数。
 
@@ -38,13 +38,13 @@ await session.close()
 bash Tools/verify-websocket-requests.sh
 ```
 
-脚本仅监听 `127.0.0.1` 的临时端口，使用 Go Gorilla 服务测试 Foundation 的真实握手、收发、拒绝跳转、拒绝握手、超长数据、非法消息和远端关闭；保存每次独立日志并退出时关闭自己启动的服务。测试包含 64 个并发请求的反序响应、串行写、超时、取消、关闭、容量限制、握手中断及无请求时对象释放。无环境变量时三项真实传输测试禁用；该脚本显式开启，要求实际运行。
+脚本仅监听 `127.0.0.1` 的临时端口，使用 Go Gorilla 服务测试 Foundation 的真实握手、收发、拒绝跳转、拒绝握手、超长数据、非法消息和远端关闭；保存每次独立日志并退出时关闭自己启动的服务。测试包含 64 个并发请求的反序响应、串行写、超时、取消、关闭、容量限制、握手中断及无请求时对象释放。无环境变量时五项真实传输测试禁用；该脚本显式开启，要求实际运行。
 
 数据分类、来源索引及不存在直接上游 WebSocket 测试的说明见 `websocket-fixture-provenance.json`；不将派生数据标为原始 Go 测试固定数据。
 
 新增 `websocket-push.json` 复用冻结 `core.json` 数据，由 Go 实际执行 WSClient 使用的四类 utils 解析器，提供 25 组有效/非法推送向量。Swift 的类型化字段摘要和无损原始 JSON 再由 Go 反验；JSON 区块是修复 Go 缺失分发的显式新增场景。
 
-当前共 35 项 WebSocket 测试，全部在回环开启时实际执行，包含 3 项 Foundation 真连接测试。这不是完整阶段 7 门禁，也不代替阶段 0–6 完整门禁、模拟器 App 运行或发布环境检查。
+当前共 58 项 WebSocket 测试，全部在回环开启时实际执行，包含 5 项 Foundation 真连接测试。这不是完整阶段 7 门禁，也不代替阶段 0–6 完整门禁、模拟器 App 运行或发布环境检查。
 
 ## 已确认的 Go 差异
 
@@ -84,11 +84,31 @@ func observeContractEvents(endpoint: URL) async throws {
 }
 ```
 
+## 心跳与自动重连
+
+- 默认启用 JSON `heartbeat`，不是 RFC6455 ping。interval 为 60 秒、接收空闲 timeout 为 300 秒，保留 Go 默认值；`setHeartbeatInterval` / `setHeartbeatTimeout` 可在连接中调整。所有正常收到的消息都会推迟下一次心跳，与 Go 的活跃消息行为一致。
+- 心跳走相同的有界、串行写队列和请求关联，使用普通请求 timeout。没有回复时只保留一个待处理探针；探针超时后可继续下一次探测，真正达到接收空闲 timeout 才关闭静默连接。写入被阻塞时仍有既有写入截止保护。
+- 默认自动重连策略为初始 1 秒、指数退避、最大 30 秒、无限次；可传入 `WebSocketReconnectPolicy` 设置正数次数上限，或传 nil 禁用。与 Go 每秒 tick/300 秒空闲重连不同，Swift 立即处理 reader/write 故障并受控退避；到达次数上限发送 `reconnectExhausted`，不忙循环。
+- 构造不连接。显式 `connect()` 的初次网络失败仍抛错，默认策略同时安排后台重试。成功建立连接且所需订阅恢复确认后，退避计数归零。恢复被节点拒绝时继续退避，不将一次握手成功误当成恢复完成。
+- 自动重连仅重建传输和恢复一次已确认的完整订阅快照，不重发任何等待中的查询、预执行或交易；调用方保留失败结果，广播继续由 NodeClient 保留本地交易哈希。
+- `setReconnectPolicy(nil)` 取消排队重试、自动握手或自动恢复；已健康连接保持使用。再启用策略可以继续已有连接意图。取消调用方的 `connect()`（包括恢复中取消）会清除该连接意图；之后需重新显式 connect。关闭是终态，等待活动连接尝试取消及资源清理完成。
+- 生命周期流另有 `reconnectScheduled(attempt:delay:)` 和 `reconnectExhausted(attempts:)`。自定义时钟须单调并响应取消；检测到时钟/Duration 边界错误后停止该维护循环，避免立即失败导致重连忙循环。
+- 后台定时器和连接尝试不跨 sleep、握手或订阅回复持有 session。内部心跳/恢复回复由 actor 待处理项管理，不依赖持有 actor 的长生命周期 Task；已测对象释放时取消待处理心跳、重试、自动握手和自动恢复。
+- 如需完全手动连接测试，可传 `heartbeatEnabled: false, reconnectPolicy: nil`。业务默认使用正常维护策略；原请求/订阅测试显式隔离自动维护行为，另有默认策略专项及真实 Foundation 维护测试。
+
+```swift
+let policy = try WebSocketReconnectPolicy(
+    initialDelay: .seconds(1), maximumDelay: .seconds(30), maximumAttempts: 10)
+let session = try WebSocketSession(endpoint: endpoint, reconnectPolicy: policy)
+try await session.connect()
+// Application owns the session lifetime.
+await session.close()
+```
+
 ## 进入验收前仍需完成
 
-1. 可注入时间的心跳与接收空闲超时、受控自动重连及失败退避；取消或关闭后不再建立连接；广播始终不重发。
-2. 生命周期回调的完整替代映射审计，补齐底层 WebSocket 公共类型/构造器与心跳相关声明；剩余 19 项阶段 7 映射不提前标记完成。
-3. 整合完整阶段 0–6 前置回归、iOS 宿主运行及自动重连/心跳覆盖，形成正式阶段 7 门禁与验收记录。
-4. 完整阶段 7 验收后进入凭证阶段 8 和 Layer2 阶段 9，保留最低环境、真机及最终发布要求。
+1. 对底层 WebSocket 公共类型/构造器和生命周期回调替代接口进行完整映射审计；剩余 15 项声明不提前标记完成。
+2. 整合完整阶段 0–6 前置回归、iOS 宿主运行与维护测试，形成正式阶段 7 门禁和验收记录。
+3. 完整阶段 7 验收后进入凭证阶段 8 和 Layer2 阶段 9，保留最低环境、真机及最终发布要求。
 
-请求增量历史提交为 `0b14fbd`。本次订阅/事件增量记录见 `validation/stage7-subscription-increment.json`；覆盖为 64/83，累计 667/770，不能据此视为阶段已验收。
+历史增量提交为 `0b14fbd`（请求）和 `d7908a8`（订阅/事件）。本次心跳与自动重连证据见 `validation/stage7-maintenance-increment.json`；覆盖为 68/83，累计 671/770，尚未完成完整阶段验收。

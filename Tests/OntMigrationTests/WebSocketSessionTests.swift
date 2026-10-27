@@ -6,7 +6,8 @@ import Testing
 
 @Test(.timeLimit(.minutes(1))) func webSocketConcurrentResponsesAreCorrelatedWithoutConcurrentWrites() async throws {
     let peer = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     try await withThrowingTaskGroup(of: Int.self) { group in
         for index in 0..<64 {
@@ -39,7 +40,8 @@ import Testing
 @Test(.timeLimit(.minutes(1))) func webSocketSentCancellationAndTimeoutRemovePendingRequests() async throws {
     let clock = SocketTestClock()
     let peer = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, clock: clock)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, clock: clock, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let cancelled = Task { try await session.call(.version) }
     await peer.waitingForMessages(1)
@@ -65,7 +67,8 @@ import Testing
 @Test(.timeLimit(.minutes(1))) func webSocketQueuedCancellationAndCapacityAreBounded() async throws {
     let peer = SocketTestPeer(blockWrites: true)
     let limits = try WebSocketLimits(maximumPendingRequests: 2)
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, limits: limits)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, limits: limits, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let first = Task { try await session.call(.version) }
     await peer.waitingForMessages(1)
@@ -90,7 +93,8 @@ import Testing
 @Test(.timeLimit(.minutes(1))) func webSocketDeadlineInterruptsWedgedWriteEvenAfterResponse() async throws {
     let clock = SocketTestClock()
     let peer = SocketTestPeer(blockWrites: true) { request in socketReply(request, result: .string("early")) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, clock: clock)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, clock: clock, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     #expect(try await session.call(.version) == .string("early"))
     #expect(await session.pendingRequestCount == 0)
@@ -105,7 +109,8 @@ import Testing
 
 @Test(.timeLimit(.minutes(1))) func webSocketCloseCompletesAllPendingAndNeverResendsTransaction() async throws {
     let peer = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let transaction = Task { try await session.submit(serializedTransaction: Data([1, 2]), preExecute: false) }
     let query = Task { try await session.call(.version) }
@@ -121,7 +126,8 @@ import Testing
 
 @Test(.timeLimit(.minutes(1))) func webSocketMalformedFrameFailsAllRequestsAndMismatchIsRequestLocal() async throws {
     let peer = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     let mismatch = Task { try await session.call(.version) }
     await peer.waitingForMessages(1)
@@ -173,7 +179,8 @@ private actor SocketOpeningGate: WebSocketConnector {
 
 @Test(.timeLimit(.minutes(1))) func webSocketCloseAndCallerCancellationInterruptHandshake() async throws {
     let gate = SocketOpeningGate()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: gate)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: gate, heartbeatEnabled: false, reconnectPolicy: nil)
     let opening = Task { try await session.connect() }
     await gate.waiting()
     await #expect(throws: WebSocketError.alreadyConnected) { try await session.connect() }
@@ -181,7 +188,8 @@ private actor SocketOpeningGate: WebSocketConnector {
     await #expect(throws: CancellationError.self) { try await opening.value }
     #expect(await session.state == .closed)
     let otherGate = SocketOpeningGate()
-    let other = try WebSocketSession(endpoint: socketEndpoint(), connector: otherGate)
+    let other = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: otherGate, heartbeatEnabled: false, reconnectPolicy: nil)
     let cancelled = Task { try await other.connect() }
     await otherGate.waiting()
     cancelled.cancel()
@@ -192,7 +200,9 @@ private actor SocketOpeningGate: WebSocketConnector {
 
 @Test func webSocketLimitsAndEndpointRejectInvalidConfiguration() throws {
     for value in ["http://localhost/", "ws://user:password@localhost/", "wss://localhost/#fragment"] {
-        #expect(throws: WebSocketError.invalidEndpoint) { try WebSocketSession(endpoint: #require(URL(string: value))) }
+        #expect(throws: WebSocketError.invalidEndpoint) {
+            try WebSocketSession(endpoint: #require(URL(string: value)), heartbeatEnabled: false, reconnectPolicy: nil)
+        }
     }
     #expect(throws: WebSocketError.invalidConfiguration) { try WebSocketLimits(requestTimeout: .zero) }
     #expect(throws: WebSocketError.invalidConfiguration) { try WebSocketLimits(maximumPendingRequests: 0) }
@@ -204,7 +214,8 @@ private actor SocketOpeningGate: WebSocketConnector {
 
 @Test(.timeLimit(.minutes(1))) func webSocketSDKCompositionSharesActorAndKeepsBroadcastExplicit() async throws {
     let peer = SocketTestPeer { request in socketReply(request, result: .string("go-peer")) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     let sdk = try OntologySDK(node: NodeClient(backend: session))
     #expect(sdk.webSocketClient === session)
     #expect(sdk.rpcClient == nil && sdk.restClient == nil)
@@ -220,7 +231,8 @@ private actor SocketOpeningGate: WebSocketConnector {
 @Test(.timeLimit(.minutes(1))) func webSocketWriteDeadlineFailsQueuedRequestsWithoutSendingThem() async throws {
     let peer = SocketTestPeer(blockWrites: true)
     let clock = SocketTestClock()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, clock: clock)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, clock: clock, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     try await session.setRequestTimeout(.seconds(2))
     #expect(await session.requestTimeout == .seconds(2))
@@ -244,14 +256,16 @@ private actor SocketOpeningGate: WebSocketConnector {
 @Test(.timeLimit(.minutes(1))) func webSocketQueueByteLimitAndResponseLimitAreEnforced() async throws {
     let peer = SocketTestPeer()
     let limits = try WebSocketLimits(maximumResponseBytes: 64, maximumQueuedBytes: 1)
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, limits: limits)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, limits: limits, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     await #expect(throws: WebSocketError.overloaded) { try await session.call(.version) }
     #expect(await peer.messages.isEmpty)
     await session.close()
     let otherPeer = SocketTestPeer()
     let other = try WebSocketSession(
-        endpoint: socketEndpoint(), connector: otherPeer, limits: WebSocketLimits(maximumResponseBytes: 64))
+        endpoint: socketEndpoint(), connector: otherPeer, limits: WebSocketLimits(maximumResponseBytes: 64),
+        heartbeatEnabled: false, reconnectPolicy: nil)
     try await other.connect()
     let pending = Task { try await other.call(.version) }
     await otherPeer.waitingForMessages(1)
@@ -267,7 +281,8 @@ private actor SocketOpeningGate: WebSocketConnector {
         if request.objectValue?["Action"] == .string("getversion") { fields.removeValue(forKey: "Result") }
         return .object(fields)
     }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     try await session.connect()
     #expect(try await session.request(.version).result == nil)
     await #expect(throws: WebSocketError.missingResult) { try await session.call(.version) }
@@ -280,7 +295,8 @@ private actor SocketOpeningGate: WebSocketConnector {
     let peer = SocketTestPeer()
     weak var released: WebSocketSession?
     do {
-        let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+        let session = try WebSocketSession(
+            endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
         released = session
         try await session.connect()
     }

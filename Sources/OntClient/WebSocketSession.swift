@@ -55,10 +55,15 @@ public actor WebSocketSession {
         let bytes: Data
         let deadline: Duration
     }
+    private enum ReplyRecipient: Sendable {
+        case caller(CheckedContinuation<WebSocketResponse, any Error>)
+        case heartbeat
+        case restoration(UUID)
+    }
     private struct Pending: Sendable {
         let action: String
         let token: UUID
-        let continuation: CheckedContinuation<WebSocketResponse, any Error>
+        let recipient: ReplyRecipient
         let timer: Task<Void, Never>
     }
     private struct Writing: Sendable {
@@ -69,6 +74,22 @@ public actor WebSocketSession {
     private var queue: [Packet] = []
     private var writing: Writing?
     private var queuedBytes = 0
+    public let heartbeatEnabled: Bool
+    public private(set) var heartbeatInterval: Duration
+    public private(set) var heartbeatTimeout: Duration
+    public private(set) var reconnectPolicy: WebSocketReconnectPolicy?
+    public private(set) var reconnectAttempts = 0
+    private var connectionRequested = false
+    private var connectionIntent = UUID()
+    private var lastReceived: Duration = .zero
+    private var lastHeartbeat: Duration = .zero
+    private var heartbeatTimer: Task<Void, Never>?
+    private var heartbeatTimerToken: UUID?
+    private var heartbeatID: String?
+    private var reconnectTask: Task<Void, Never>?
+    private var reconnectToken: UUID?
+    private var restoring = false
+    private var automaticRestoring = false
     public private(set) var subscriptions = WebSocketSubscriptions()
     public var eventObserverCount: Int { eventStreams.count }
     public var lifecycleObserverCount: Int { lifecycleStreams.count }
@@ -88,9 +109,15 @@ public actor WebSocketSession {
     public init(
         endpoint: URL, connector: (any WebSocketConnector)? = nil, limits: WebSocketLimits? = nil,
         clock: any NodeClock = ContinuousNodeClock(), context: CryptoContext = CryptoContext(),
-        eventDecodingLimits: DecodingLimits? = nil
+        eventDecodingLimits: DecodingLimits? = nil, heartbeatEnabled: Bool = true,
+        heartbeatInterval: Duration = WebSocketProtocol.heartbeatInterval,
+        heartbeatTimeout: Duration = WebSocketProtocol.heartbeatTimeout,
+        reconnectPolicy: WebSocketReconnectPolicy? = .standard
     ) throws {
         try validateWebSocketEndpoint(endpoint)
+        guard heartbeatInterval > .zero, heartbeatInterval <= .seconds(Int64.max), heartbeatTimeout > .zero,
+            heartbeatTimeout <= .seconds(Int64.max)
+        else { throw WebSocketError.invalidConfiguration }
         let limits = try limits ?? WebSocketLimits()
         self.endpoint = endpoint
         self.connector = try connector ?? URLSessionWebSocketConnector()
@@ -99,8 +126,14 @@ public actor WebSocketSession {
         self.clock = clock
         self.context = context
         self.eventDecodingLimits = try eventDecodingLimits ?? DecodingLimits()
+        self.heartbeatEnabled = heartbeatEnabled
+        self.heartbeatInterval = heartbeatInterval
+        self.heartbeatTimeout = heartbeatTimeout
+        self.reconnectPolicy = reconnectPolicy
     }
     deinit {
+        heartbeatTimer?.cancel()
+        reconnectTask?.cancel()
         eventStreams.finish()
         lifecycleStreams.finish()
         for waiter in subscriptionWaiters { waiter.continuation.resume(throwing: WebSocketError.closed) }
@@ -110,7 +143,9 @@ public actor WebSocketSession {
         writing?.timer.cancel()
         for request in pending.values {
             request.timer.cancel()
-            request.continuation.resume(throwing: WebSocketError.closed)
+            if case .caller(let continuation) = request.recipient {
+                continuation.resume(throwing: WebSocketError.closed)
+            }
         }
         if let connection { Task { await connection.close() } }
     }
@@ -122,6 +157,13 @@ public actor WebSocketSession {
         try Task.checkCancellation()
         guard state != .closed else { throw WebSocketError.closed }
         guard state == .disconnected else { throw WebSocketError.alreadyConnected }
+        reconnectTask?.cancel()
+        reconnectTask = nil
+        reconnectToken = nil
+        reconnectAttempts = 0
+        connectionRequested = true
+        let intent = UUID()
+        connectionIntent = intent
         state = .connecting
         lifecycleStreams.yield(.stateChanged(.connecting))
         let epoch = UUID()
@@ -150,29 +192,36 @@ public actor WebSocketSession {
                 await opened.close()
                 throw WebSocketError.closed
             }
-            if Task.isCancelled {
+            let now = await clock.now()
+            guard generation == epoch, state == .connecting, !Task.isCancelled else {
                 await opened.close()
+                if Task.isCancelled { throw CancellationError() }
+                throw WebSocketError.closed
+            }
+            do { try install(opened, now: now, epoch: epoch, restore: hasSubscriptionSnapshot) } catch {
+                await opened.close()
+                throw error
+            }
+            if hasSubscriptionSnapshot {
+                try await restoreSubscriptions(epoch: epoch)
+                restoring = false
+            }
+            reconnectAttempts = 0
+            try Task.checkCancellation()
+            try scheduleHeartbeat(epoch: epoch)
+        } catch {
+            let cancelled = Task.isCancelled || error is CancellationError
+            if cancelled, connectionIntent == intent {
+                // A reader failure can change the transport generation before
+                // this caller observes cancellation. Stop retries for its intent.
+                connectionRequested = false
+                await disconnect(CancellationError(), terminal: false, retry: false)
                 throw CancellationError()
             }
-            connecting = nil
-            connection = opened
-            state = .connected
-            lifecycleStreams.yield(.stateChanged(.connected))
-            reader = Task { [weak self, opened] in
-                do {
-                    while !Task.isCancelled {
-                        let data = try await opened.receive()
-                        guard let self else {
-                            await opened.close()
-                            return
-                        }
-                        if !(await self.received(data, epoch: epoch)) { return }
-                    }
-                } catch { await self?.connectionFailed(error, epoch: epoch) }
+            if generation == epoch {
+                await disconnect(
+                    error, terminal: false, retry: !cancelled && (error as? WebSocketError) != .invalidConfiguration)
             }
-            if hasSubscriptionSnapshot { try await restoreSubscriptions(epoch: epoch) }
-        } catch {
-            if generation == epoch { await disconnect(error, terminal: false) }
             throw error
         }
     }
@@ -191,36 +240,16 @@ public actor WebSocketSession {
         let now = await clock.now()
         try Task.checkCancellation()
         guard generation == epoch, state == .connected else { throw WebSocketError.notConnected }
-        guard now >= .zero, now <= .seconds(Int64.max) - timeout else { throw WebSocketError.invalidConfiguration }
-        guard pending.count < limits.maximumPendingRequests else { throw WebSocketError.overloaded }
-        let next = identifier.addingReportingOverflow(1)
-        guard !next.overflow else { throw WebSocketError.requestIDExhausted }
-        identifier = next.partialValue
-        let id = identifierPrefix + "-" + String(identifier)
-        let bytes = try WebSocketRequest(id: id, action: action, parameters: parameters).encoded(
-            maximumBytes: limits.maximumRequestBytes)
-        guard bytes.count <= limits.maximumQueuedBytes - queuedBytes else { throw WebSocketError.overloaded }
-        let token = UUID()
-        let deadline = now + timeout
-        let clock = clock
+        let packet = try makePacket(action: action, parameters: parameters, now: now, timeout: timeout)
+        let id = packet.id
+        let token = packet.token
         let result: WebSocketResponse = try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
                 guard !Task.isCancelled else {
                     continuation.resume(throwing: CancellationError())
                     return
                 }
-                let timer = Task { [weak self, clock] in
-                    do {
-                        try await clock.sleep(until: deadline)
-                        await self?.expired(id, token: token, epoch: epoch)
-                    } catch is CancellationError {} catch {
-                        await self?.deadlineFailed(id, token: token, epoch: epoch, error: error)
-                    }
-                }
-                pending[id] = Pending(action: action, token: token, continuation: continuation, timer: timer)
-                queue.append(Packet(id: id, token: token, bytes: bytes, deadline: deadline))
-                queuedBytes += bytes.count
-                startWriter(epoch: epoch)
+                register(packet, action: action, recipient: .caller(continuation), epoch: epoch)
             }
         } onCancel: {
             Task { await self.cancelled(id, token: token, epoch: epoch) }
@@ -276,18 +305,45 @@ public actor WebSocketSession {
         if pending[packet.id] == nil { writing?.timer.cancel() }
         writing = nil
     }
-    private func finish(_ id: String, token: UUID, result: Result<WebSocketResponse, any Error>) {
+    private func finish(_ id: String, token: UUID, result: Result<WebSocketResponse, any Error>) async {
         guard let request = pending[id], request.token == token else { return }
         pending.removeValue(forKey: id)
         if writing?.packet.token != token { request.timer.cancel() }
         if let index = queue.firstIndex(where: { $0.token == token }) {
             queuedBytes -= queue.remove(at: index).bytes.count
         }
-        request.continuation.resume(with: result)
+        switch request.recipient {
+        case .caller(let continuation): continuation.resume(with: result)
+        case .heartbeat:
+            heartbeatID = nil
+            if case .failure(let error) = result { lifecycleStreams.yield(.failure(error)) }
+            do { try scheduleHeartbeat(epoch: generation) } catch {
+                await disconnect(error, terminal: false, retry: false)
+            }
+        case .restoration(let owner):
+            releaseSubscription(owner)
+            switch result {
+            case .success:
+                restoring = false
+                automaticRestoring = false
+                reconnectAttempts = 0
+                lifecycleStreams.yield(.subscriptionsRestored)
+                do { try scheduleHeartbeat(epoch: generation) } catch {
+                    await disconnect(error, terminal: false, retry: false)
+                }
+            case .failure(let error): await disconnect(error, terminal: false)
+            }
+        }
     }
     private func received(_ data: Data, epoch: UUID) async -> Bool {
         guard generation == epoch, state == .connected else { return false }
         do {
+            let now = await clock.now()
+            guard generation == epoch, state == .connected else { return false }
+            guard now >= lastReceived else { throw WebSocketError.invalidConfiguration }
+            lastReceived = now
+            lastHeartbeat = now
+            try scheduleHeartbeat(epoch: epoch)
             guard data.count <= limits.maximumResponseBytes else { throw WebSocketError.responseTooLarge }
             let json = try JSONValue(
                 json: data,
@@ -313,7 +369,7 @@ public actor WebSocketSession {
             } else {
                 result = .success(response)
             }
-            finish(response.id, token: request.token, result: result)
+            await finish(response.id, token: request.token, result: result)
             return true
         } catch {
             await connectionFailed(error, epoch: epoch)
@@ -322,26 +378,38 @@ public actor WebSocketSession {
     }
     private func expired(_ id: String, token: UUID, epoch: UUID) async {
         guard generation == epoch else { return }
-        finish(id, token: token, result: .failure(WebSocketError.timedOut))
+        await finish(id, token: token, result: .failure(WebSocketError.timedOut))
         if writing?.packet.token == token { await disconnect(WebSocketError.writeInterrupted, terminal: false) }
     }
     private func deadlineFailed(_ id: String, token: UUID, epoch: UUID, error: any Error) async {
         guard generation == epoch else { return }
-        finish(id, token: token, result: .failure(error))
+        await finish(id, token: token, result: .failure(error))
         if writing?.packet.token == token { await disconnect(error, terminal: false) }
     }
     private func cancelled(_ id: String, token: UUID, epoch: UUID) async {
         guard generation == epoch, pending[id]?.token == token else { return }
-        finish(id, token: token, result: .failure(CancellationError()))
+        await finish(id, token: token, result: .failure(CancellationError()))
         if writing?.packet.token == token { await disconnect(WebSocketError.writeInterrupted, terminal: false) }
     }
     private func connectionFailed(_ error: any Error, epoch: UUID) async {
         guard generation == epoch else { return }
         await disconnect(error, terminal: false)
     }
-    private func disconnect(_ error: any Error, terminal: Bool) async {
+    private func disconnect(_ error: any Error, terminal: Bool, retry: Bool = true) async {
         if state == .closed { return }
         generation = UUID()
+        let closedEpoch = generation
+        heartbeatTimer?.cancel()
+        heartbeatTimer = nil
+        heartbeatTimerToken = nil
+        heartbeatID = nil
+        restoring = false
+        automaticRestoring = false
+        let retrying = reconnectTask
+        reconnectTask = nil
+        reconnectToken = nil
+        retrying?.cancel()
+        if terminal { connectionRequested = false }
         state = terminal ? .closed : .disconnected
         if !terminal { lifecycleStreams.yield(.failure(error)) }
         lifecycleStreams.yield(.stateChanged(state))
@@ -370,10 +438,12 @@ public actor WebSocketSession {
         pending.removeAll()
         for request in requests {
             request.timer.cancel()
-            request.continuation.resume(throwing: error)
+            if case .caller(let continuation) = request.recipient { continuation.resume(throwing: error) }
         }
         if let old { await old.close() }
         if let opening, case .success(let opened) = await opening.result { await opened.close() }
+        if let retrying { await retrying.value }
+        if !terminal, retry, generation == closedEpoch, state == .disconnected { scheduleReconnect() }
     }
 }
 
@@ -511,5 +581,254 @@ extension WebSocketSession {
         try Task.checkCancellation()
         guard generation == epoch, state == .connected else { throw WebSocketError.notConnected }
         lifecycleStreams.yield(.subscriptionsRestored)
+    }
+}
+
+// MARK: - Shared transport and pending-reply ownership
+
+extension WebSocketSession {
+    private func install(_ opened: any WebSocketConnection, now: Duration, epoch: UUID, restore: Bool) throws {
+        guard now >= .zero, now <= .seconds(Int64.max) - max(heartbeatInterval, heartbeatTimeout) else {
+            throw WebSocketError.invalidConfiguration
+        }
+        connecting = nil
+        connection = opened
+        lastReceived = now
+        lastHeartbeat = now
+        restoring = restore
+        state = .connected
+        lifecycleStreams.yield(.stateChanged(.connected))
+        reader = Task { [weak self, opened] in
+            do {
+                while !Task.isCancelled {
+                    let data = try await opened.receive()
+                    guard let self else {
+                        await opened.close()
+                        return
+                    }
+                    if !(await self.received(data, epoch: epoch)) { return }
+                }
+            } catch { await self?.connectionFailed(error, epoch: epoch) }
+        }
+    }
+    private func makePacket(action: String, parameters: [String: JSONValue], now: Duration, timeout: Duration) throws
+        -> Packet
+    {
+        guard now >= .zero, now <= .seconds(Int64.max) - timeout else { throw WebSocketError.invalidConfiguration }
+        guard pending.count < limits.maximumPendingRequests else { throw WebSocketError.overloaded }
+        let next = identifier.addingReportingOverflow(1)
+        guard !next.overflow else { throw WebSocketError.requestIDExhausted }
+        identifier = next.partialValue
+        let id = identifierPrefix + "-" + String(identifier)
+        let bytes = try WebSocketRequest(id: id, action: action, parameters: parameters).encoded(
+            maximumBytes: limits.maximumRequestBytes)
+        guard bytes.count <= limits.maximumQueuedBytes - queuedBytes else { throw WebSocketError.overloaded }
+        return Packet(id: id, token: UUID(), bytes: bytes, deadline: now + timeout)
+    }
+    private func register(_ packet: Packet, action: String, recipient: ReplyRecipient, epoch: UUID) {
+        let clock = clock
+        let timer = Task { [weak self, clock] in
+            do {
+                try await clock.sleep(until: packet.deadline)
+                await self?.expired(packet.id, token: packet.token, epoch: epoch)
+            } catch is CancellationError {} catch {
+                await self?.deadlineFailed(packet.id, token: packet.token, epoch: epoch, error: error)
+            }
+        }
+        pending[packet.id] = Pending(action: action, token: packet.token, recipient: recipient, timer: timer)
+        queue.append(packet)
+        queuedBytes += packet.bytes.count
+        startWriter(epoch: epoch)
+    }
+}
+
+// MARK: - Heartbeats
+
+extension WebSocketSession {
+    public func setHeartbeatInterval(_ interval: Duration) throws {
+        guard interval > .zero, interval <= .seconds(Int64.max),
+            max(lastReceived, lastHeartbeat) <= .seconds(Int64.max) - interval
+        else { throw WebSocketError.invalidConfiguration }
+        heartbeatInterval = interval
+        try scheduleHeartbeat(epoch: generation)
+    }
+    public func setHeartbeatTimeout(_ timeout: Duration) throws {
+        guard timeout > .zero, timeout <= .seconds(Int64.max), lastReceived <= .seconds(Int64.max) - timeout else {
+            throw WebSocketError.invalidConfiguration
+        }
+        heartbeatTimeout = timeout
+        try scheduleHeartbeat(epoch: generation)
+    }
+    private func scheduleHeartbeat(epoch: UUID) throws {
+        guard generation == epoch, state == .connected, heartbeatEnabled, !restoring else { return }
+        guard lastReceived <= .seconds(Int64.max) - heartbeatTimeout else { throw WebSocketError.invalidConfiguration }
+        let idleDeadline = lastReceived + heartbeatTimeout
+        var deadline = idleDeadline
+        if heartbeatID == nil {
+            let last = max(lastReceived, lastHeartbeat)
+            guard last <= .seconds(Int64.max) - heartbeatInterval else { throw WebSocketError.invalidConfiguration }
+            deadline = min(deadline, last + heartbeatInterval)
+        }
+        heartbeatTimer?.cancel()
+        let token = UUID()
+        heartbeatTimerToken = token
+        let clock = clock
+        heartbeatTimer = Task { [weak self, clock] in
+            do {
+                try await clock.sleep(until: deadline)
+                let now = await clock.now()
+                try Task.checkCancellation()
+                await self?.heartbeatTick(now: now, token: token, epoch: epoch)
+            } catch is CancellationError {} catch {
+                await self?.heartbeatClockFailed(error, token: token, epoch: epoch)
+            }
+        }
+    }
+    private func heartbeatTick(now: Duration, token: UUID, epoch: UUID) async {
+        guard generation == epoch, heartbeatTimerToken == token, state == .connected else { return }
+        heartbeatTimer = nil
+        heartbeatTimerToken = nil
+        guard now >= lastReceived, now >= lastHeartbeat else {
+            await disconnect(WebSocketError.invalidConfiguration, terminal: false, retry: false)
+            return
+        }
+        if now - lastReceived >= heartbeatTimeout {
+            await disconnect(WebSocketError.heartbeatTimedOut, terminal: false)
+            return
+        }
+        if heartbeatID == nil, now - max(lastReceived, lastHeartbeat) >= heartbeatInterval {
+            lastHeartbeat = now
+            do {
+                let packet = try makePacket(
+                    action: WebSocketMethod.heartbeat.rawValue, parameters: [:], now: now, timeout: requestTimeout)
+                heartbeatID = packet.id
+                register(packet, action: WebSocketMethod.heartbeat.rawValue, recipient: .heartbeat, epoch: epoch)
+            } catch { lifecycleStreams.yield(.failure(error)) }
+        }
+        do { try scheduleHeartbeat(epoch: epoch) } catch { await disconnect(error, terminal: false, retry: false) }
+    }
+    private func heartbeatClockFailed(_ error: any Error, token: UUID, epoch: UUID) async {
+        guard generation == epoch, heartbeatTimerToken == token else { return }
+        await disconnect(error, terminal: false, retry: false)
+    }
+}
+
+// MARK: - Automatic connection attempts
+
+extension WebSocketSession {
+    public func setReconnectPolicy(_ policy: WebSocketReconnectPolicy?) async {
+        let active = reconnectToken != nil || automaticRestoring
+        let task = reconnectTask
+        reconnectTask = nil
+        reconnectToken = nil
+        reconnectPolicy = policy
+        reconnectAttempts = 0
+        task?.cancel()
+        if active { await disconnect(CancellationError(), terminal: false, retry: false) }
+        if let task { await task.value }
+        if state == .disconnected { scheduleReconnect() }
+    }
+    private func scheduleReconnect() {
+        guard state == .disconnected, connectionRequested, reconnectTask == nil, let policy = reconnectPolicy else {
+            return
+        }
+        if let maximum = policy.maximumAttempts, reconnectAttempts >= maximum {
+            lifecycleStreams.yield(.reconnectExhausted(attempts: reconnectAttempts))
+            return
+        }
+        if reconnectAttempts < Int.max { reconnectAttempts += 1 }
+        let delay = policy.delay(attempt: reconnectAttempts)
+        let token = UUID()
+        reconnectToken = token
+        lifecycleStreams.yield(.reconnectScheduled(attempt: reconnectAttempts, delay: delay))
+        let clock = clock
+        let connector = connector
+        let endpoint = endpoint
+        let maximum = limits.maximumResponseBytes
+        // The task owns only transport work. It never retains the session across
+        // a sleep, handshake or subscription reply; those states are actor-owned.
+        reconnectTask = Task { [weak self, clock, connector] in
+            do {
+                let now = await clock.now()
+                guard now >= .zero, now <= .seconds(Int64.max) - delay else {
+                    throw WebSocketError.invalidConfiguration
+                }
+                try await clock.sleep(until: now + delay)
+                try Task.checkCancellation()
+                guard let epoch = await self?.beginAutomaticAttempt(token) else { return }
+                let opened = try await connector.connect(to: endpoint, maximumMessageBytes: maximum)
+                do {
+                    let connectedAt = await clock.now()
+                    try Task.checkCancellation()
+                    let adopted =
+                        try await self?.adoptAutomaticConnection(opened, now: connectedAt, token: token, epoch: epoch)
+                        ?? false
+                    if !adopted { await opened.close() }
+                } catch {
+                    await opened.close()
+                    throw error
+                }
+            } catch is CancellationError {
+                if Task.isCancelled {
+                    await self?.automaticAttemptCancelled(token)
+                } else {
+                    await self?.automaticAttemptFailed(CancellationError(), token: token)
+                }
+            } catch { await self?.automaticAttemptFailed(error, token: token) }
+        }
+    }
+    private func beginAutomaticAttempt(_ token: UUID) -> UUID? {
+        guard reconnectToken == token, state == .disconnected, connectionRequested, reconnectPolicy != nil else {
+            return nil
+        }
+        let epoch = UUID()
+        generation = epoch
+        state = .connecting
+        lifecycleStreams.yield(.stateChanged(.connecting))
+        return epoch
+    }
+    private func adoptAutomaticConnection(_ opened: any WebSocketConnection, now: Duration, token: UUID, epoch: UUID)
+        throws -> Bool
+    {
+        guard reconnectToken == token, generation == epoch, state == .connecting, connectionRequested else {
+            return false
+        }
+        let restorePacket =
+            try hasSubscriptionSnapshot
+            ? makePacket(
+                action: WebSocketMethod.subscribe.rawValue, parameters: subscriptions.requestParameters, now: now,
+                timeout: requestTimeout) : nil
+        try install(opened, now: now, epoch: epoch, restore: hasSubscriptionSnapshot)
+        reconnectTask = nil
+        reconnectToken = nil
+        if let packet = restorePacket {
+            automaticRestoring = true
+            let owner = UUID()
+            subscriptionOwner = owner
+            register(packet, action: WebSocketMethod.subscribe.rawValue, recipient: .restoration(owner), epoch: epoch)
+        } else {
+            reconnectAttempts = 0
+            try scheduleHeartbeat(epoch: epoch)
+        }
+        return true
+    }
+    private func automaticAttemptCancelled(_ token: UUID) {
+        guard reconnectToken == token else { return }
+        reconnectToken = nil
+        reconnectTask = nil
+        generation = UUID()
+        state = .disconnected
+        lifecycleStreams.yield(.stateChanged(.disconnected))
+    }
+    private func automaticAttemptFailed(_ error: any Error, token: UUID) {
+        guard reconnectToken == token else { return }
+        let wasConnecting = state == .connecting
+        reconnectToken = nil
+        reconnectTask = nil
+        generation = UUID()
+        state = .disconnected
+        lifecycleStreams.yield(.failure(error))
+        lifecycleStreams.yield(.stateChanged(.disconnected))
+        if wasConnecting, (error as? WebSocketError) != .invalidConfiguration { scheduleReconnect() }
     }
 }

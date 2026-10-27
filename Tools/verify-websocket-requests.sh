@@ -1,5 +1,5 @@
 #!/bin/bash
-# Phase 7 requests, transport, subscriptions and events; not full phase acceptance.
+# Phase 7 request/transport/subscription/event/maintenance increments; not phase acceptance.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
@@ -50,8 +50,8 @@ log = Path(sys.argv[1]).read_text()
 expected = set()
 for source in Path('Tests/OntMigrationTests').glob('WebSocket*Tests.swift'):
     expected.update(re.findall(r'func (webSocket\w+)\(', source.read_text()))
-assert len(expected) >= 35, 'Missing WebSocket test cases'
-assert len([name for name in expected if name.startswith('webSocketFoundation')]) >= 3, 'Missing real transport tests'
+assert len(expected) >= 58, 'Missing WebSocket test cases'
+assert len([name for name in expected if name.startswith('webSocketFoundation')]) >= 5, 'Missing real transport tests'
 passed = set(re.findall(r'Test (webSocket\w+)\(\) passed after', log))
 assert expected <= passed, f'WebSocket tests absent/disabled/failed: {expected - passed}'
 print(f'All {len(expected)} WebSocket tests actually executed and passed, including Foundation loopback tests')

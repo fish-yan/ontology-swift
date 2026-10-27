@@ -9,7 +9,8 @@ func socketPush(_ action: WebSocketPushAction, result: JSONValue) -> JSONValue {
 
 @Test(.timeLimit(.minutes(1))) func webSocketEventObserversMulticastFilterAndCancelIndependently() async throws {
     let peer = SocketTestPeer { socketReply($0, result: .string("healthy")) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     let all = try await session.events(bufferCapacity: 4)
     let logs = try await session.events(actions: [.log], bufferCapacity: 2)
     try await session.connect()
@@ -44,7 +45,8 @@ func socketPush(_ action: WebSocketPushAction, result: JSONValue) -> JSONValue {
 
 @Test(.timeLimit(.minutes(1))) func webSocketSlowObserverFailsOnOverflowWithoutBlockingOtherConsumers() async throws {
     let peer = SocketTestPeer { socketReply($0, result: .string("healthy")) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     let slow = try await session.events(bufferCapacity: 1)
     let fast = try await session.events(bufferCapacity: 4)
     try await session.connect()
@@ -66,7 +68,8 @@ func socketPush(_ action: WebSocketPushAction, result: JSONValue) -> JSONValue {
 
 @Test(.timeLimit(.minutes(1))) func webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents() async throws {
     let peer = SocketTestPeer { socketReply($0) }
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer)
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
     let events = try await session.events()
     let lifecycle = try await session.lifecycleEvents()
     var states = lifecycle.makeAsyncIterator()
@@ -96,7 +99,9 @@ func socketPush(_ action: WebSocketPushAction, result: JSONValue) -> JSONValue {
 @Test(.timeLimit(.minutes(1))) func webSocketObserversRemainOpenAcrossManualReconnect() async throws {
     let first = SocketTestPeer()
     let second = SocketTestPeer()
-    let session = try WebSocketSession(endpoint: socketEndpoint(), connector: SocketSequenceConnector([first, second]))
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: SocketSequenceConnector([first, second]), heartbeatEnabled: false,
+        reconnectPolicy: nil)
     let events = try await session.events()
     try await session.connect()
     await first.close()
@@ -122,7 +127,8 @@ func socketPush(_ action: WebSocketPushAction, result: JSONValue) -> JSONValue {
     let events: AsyncThrowingStream<WebSocketEvent, any Error>
     let states: AsyncThrowingStream<WebSocketLifecycleEvent, any Error>
     do {
-        let session = try WebSocketSession(endpoint: socketEndpoint(), connector: peer, limits: limits)
+        let session = try WebSocketSession(
+            endpoint: socketEndpoint(), connector: peer, limits: limits, heartbeatEnabled: false, reconnectPolicy: nil)
         released = session
         await #expect(throws: WebSocketError.invalidConfiguration) { try await session.events(bufferCapacity: 0) }
         await #expect(throws: WebSocketError.invalidConfiguration) { try await session.events(bufferCapacity: 5) }
