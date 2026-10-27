@@ -45,8 +45,8 @@ original_fields={field_identity(r):r for r in source['publicFields']}
 reviewed={field_identity(r['go']):r for r in fields['reviewedFields']}
 pending={field_identity(r):r for r in fields['pendingFields']}
 assert fields['goSDKRevision']==source['goSDKRevision']
-assert len(reviewed)==len(fields['reviewedFields'])==39
-assert len(pending)==len(fields['pendingFields'])==216
+assert len(reviewed)==len(fields['reviewedFields'])==85
+assert len(pending)==len(fields['pendingFields'])==170
 assert not reviewed.keys() & pending.keys()
 assert reviewed.keys() | pending.keys()==original_fields.keys()
 for key,row in reviewed.items():
@@ -58,6 +58,17 @@ for key,row in reviewed.items():
 assert all(row==original_fields[key] for key,row in pending.items())
 for path,expected in fields['supportingSHA256'].items():
     assert hashlib.sha256((root/path).read_bytes()).hexdigest()==expected, f'Field audit source changed: {path}'
+external=fields['externalFields']
+assert len(external)==11
+assert {(r['owner'],r['name']) for r in external}=={
+    ('ProtectedKey',n) for n in ['Address','EncAlg','Key','Alg','Salt','Hash','Param']
+} | {('ScryptParam',n) for n in ['P','N','R','DKLen']}
+for row in external:
+    assert row['module']=='github.com/ontio/ontology-crypto' and row['version']=='v1.2.2'
+    assert row['file']=='keypair/encrypt.go' and row['swiftSource'] in fields['supportingSHA256']
+    assert row['behavior'] and row['swiftMember']
+    assert all(name in names for name in row['swiftTests'])
+    assert all((root/path).is_file() for path in row['fixtures'])
 # No false assertion that all 255 fields are semantically reviewed yet.
 assert 'review all 255 public/embedded field adapters' in scenarios['remaining']
-print('Traceability checked: 46 original scenarios, 255 field inventory entries (39 reviewed, 216 pending), 770 API test references, 6 exact original scripts; final equivalence audit still open')
+print('Traceability checked: 46 original scenarios, 255 field inventory entries (85 reviewed, 170 pending), 11 external key/KDF fields, 770 API test references, 6 exact original scripts; final equivalence audit still open')

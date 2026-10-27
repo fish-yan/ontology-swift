@@ -1,7 +1,7 @@
 {
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
   "status": "partial semantic field review; not final equivalence or release approval",
-  "reviewScope": "39 network fields reviewed by reading pinned Go sources, Swift sources, fixture generation and actual test assertions. Go channel/callback fields use explicit Swift concurrency adapters. Other fields remain pending, including existing stage-specific audits until reconciled here.",
+  "reviewScope": "85 fields reviewed: 39 network and 46 wallet/account/identity/legacy-DDO fields. Human review covers pinned Go/Swift implementations and assertions; supporting fixtures and fresh Go interop are separate execution evidence. Remaining 170 fields are explicitly pending.",
   "reviewedFields": [
     {
       "go": {
@@ -963,62 +963,1209 @@
       "behavior": "Low-level connection receive returns raw Data without requiring SDK push schema; session events exposes validated typed multicast pushes.",
       "adaptation": "Mutable callback field replaced by async/stream consumption; handler tasks are owned by application. Session stream buffer overflow fails explicitly. API concurrency ownership differs intentionally from Go goroutine callbacks.",
       "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "account.go",
+        "owner": "AccountData",
+        "name": "keypair.ProtectedKey",
+        "line": 128,
+        "type": "keypair.ProtectedKey",
+        "embedded": true
+      },
+      "swiftType": "AccountData",
+      "swiftMember": "protectedKey",
+      "swiftSource": "Sources/OntCrypto/AccountData.swift",
+      "swiftSourceSHA256": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "behavior": "All metadata survives encrypted Go/Swift exchange. Public key, scheme, curve and address must agree at parsing; decryption separately authenticates the recovered public key. Edits preserve unknown JSON fields. Lock is wallet metadata, not an authorization substitute.",
+      "adaptation": "Go embedded fields remain flattened in jsonValue; Swift uses composition. External ProtectedKey fields are reviewed separately below.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "account.go",
+        "owner": "AccountData",
+        "name": "Label",
+        "line": 130,
+        "type": "string",
+        "jsonTag": "`json:\"label\"`",
+        "embedded": false
+      },
+      "swiftType": "AccountData",
+      "swiftMember": "label",
+      "swiftSource": "Sources/OntCrypto/AccountData.swift",
+      "swiftSourceSHA256": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "behavior": "All metadata survives encrypted Go/Swift exchange. Public key, scheme, curve and address must agree at parsing; decryption separately authenticates the recovered public key. Edits preserve unknown JSON fields. Lock is wallet metadata, not an authorization substitute.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "account.go",
+        "owner": "AccountData",
+        "name": "PubKey",
+        "line": 131,
+        "type": "string",
+        "jsonTag": "`json:\"publicKey\"`",
+        "embedded": false
+      },
+      "swiftType": "AccountData",
+      "swiftMember": "publicKey",
+      "swiftSource": "Sources/OntCrypto/AccountData.swift",
+      "swiftSourceSHA256": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "behavior": "All metadata survives encrypted Go/Swift exchange. Public key, scheme, curve and address must agree at parsing; decryption separately authenticates the recovered public key. Edits preserve unknown JSON fields. Lock is wallet metadata, not an authorization substitute.",
+      "adaptation": "Serialized hex string becomes validated PublicKey; original exchange string remains in jsonValue. Invalid or mismatched metadata is rejected before use.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "account.go",
+        "owner": "AccountData",
+        "name": "SigSch",
+        "line": 132,
+        "type": "string",
+        "jsonTag": "`json:\"signatureScheme\"`",
+        "embedded": false
+      },
+      "swiftType": "AccountData",
+      "swiftMember": "scheme",
+      "swiftSource": "Sources/OntCrypto/AccountData.swift",
+      "swiftSourceSHA256": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "behavior": "All metadata survives encrypted Go/Swift exchange. Public key, scheme, curve and address must agree at parsing; decryption separately authenticates the recovered public key. Edits preserve unknown JSON fields. Lock is wallet metadata, not an authorization substitute.",
+      "adaptation": "Go scheme name becomes SignatureScheme; updating checks curve/scheme compatibility.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "account.go",
+        "owner": "AccountData",
+        "name": "IsDefault",
+        "line": 133,
+        "type": "bool",
+        "jsonTag": "`json:\"isDefault\"`",
+        "embedded": false
+      },
+      "swiftType": "AccountData",
+      "swiftMember": "isDefault",
+      "swiftSource": "Sources/OntCrypto/AccountData.swift",
+      "swiftSourceSHA256": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "behavior": "All metadata survives encrypted Go/Swift exchange. Public key, scheme, curve and address must agree at parsing; decryption separately authenticates the recovered public key. Edits preserve unknown JSON fields. Lock is wallet metadata, not an authorization substitute.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "account.go",
+        "owner": "AccountData",
+        "name": "Lock",
+        "line": 134,
+        "type": "bool",
+        "jsonTag": "`json:\"lock\"`",
+        "embedded": false
+      },
+      "swiftType": "AccountData",
+      "swiftMember": "isLocked",
+      "swiftSource": "Sources/OntCrypto/AccountData.swift",
+      "swiftSourceSHA256": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "behavior": "All metadata survives encrypted Go/Swift exchange. Public key, scheme, curve and address must agree at parsing; decryption separately authenticates the recovered public key. Edits preserve unknown JSON fields. Lock is wallet metadata, not an authorization substitute.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Controller",
+        "name": "ID",
+        "line": 42,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "Controller",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntWallet/Controller.swift",
+      "swiftSourceSHA256": "05f9ca2b864987d45379806918ae9f82ccebc3ecb3a0e2cc53211616e0a4fadc",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "A deliberately owned software Controller holds an Account, exposes explicit key export and supports sync signature / async TransactionSigner. ID must be nonempty and public key/scheme derive from the same account.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Controller",
+        "name": "PrivateKey",
+        "line": 43,
+        "type": "keypair.PrivateKey",
+        "embedded": false
+      },
+      "swiftType": "Controller",
+      "swiftMember": "exportPrivateKey()",
+      "swiftSource": "Sources/OntWallet/Controller.swift",
+      "swiftSourceSHA256": "05f9ca2b864987d45379806918ae9f82ccebc3ecb3a0e2cc53211616e0a4fadc",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "A deliberately owned software Controller holds an Account, exposes explicit key export and supports sync signature / async TransactionSigner. ID must be nonempty and public key/scheme derive from the same account.",
+      "adaptation": "Private storage replaces the public mutable key field; exportPrivateKey() preserves explicit software-key access. TransactionSigner implementations need not export private keys.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Controller",
+        "name": "PublicKey",
+        "line": 44,
+        "type": "keypair.PublicKey",
+        "embedded": false
+      },
+      "swiftType": "Controller",
+      "swiftMember": "publicKey",
+      "swiftSource": "Sources/OntWallet/Controller.swift",
+      "swiftSourceSHA256": "05f9ca2b864987d45379806918ae9f82ccebc3ecb3a0e2cc53211616e0a4fadc",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "A deliberately owned software Controller holds an Account, exposes explicit key export and supports sync signature / async TransactionSigner. ID must be nonempty and public key/scheme derive from the same account.",
+      "adaptation": "Derived immutable public key prevents independent mutation into an inconsistent controller.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Controller",
+        "name": "SigScheme",
+        "line": 45,
+        "type": "s.SignatureScheme",
+        "embedded": false
+      },
+      "swiftType": "Controller",
+      "swiftMember": "scheme",
+      "swiftSource": "Sources/OntWallet/Controller.swift",
+      "swiftSourceSHA256": "05f9ca2b864987d45379806918ae9f82ccebc3ecb3a0e2cc53211616e0a4fadc",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "A deliberately owned software Controller holds an Account, exposes explicit key export and supports sync signature / async TransactionSigner. ID must be nonempty and public key/scheme derive from the same account.",
+      "adaptation": "Immutable validated scheme; construct another Controller to choose a new compatible scheme.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "ControllerData",
+        "name": "ID",
+        "line": 73,
+        "type": "string",
+        "jsonTag": "`json:\"id\"`",
+        "embedded": false
+      },
+      "swiftType": "ControllerData",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntWallet/ControllerData.swift",
+      "swiftSourceSHA256": "fd2bd716d098fa0e5276bf4b2de21859e83abf6e6226cf4d7ddd1edd0c6e198c",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Encrypted controller metadata preserves fields and unknown extensions. Parsing binds curve/address/public key/scheme, decrypting verifies the actual key, and reencryption produces a new value. ID cannot be empty.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "ControllerData",
+        "name": "Public",
+        "line": 74,
+        "type": "string",
+        "jsonTag": "`json:\"publicKey,omitemtpy\"`",
+        "embedded": false
+      },
+      "swiftType": "ControllerData",
+      "swiftMember": "publicKey",
+      "swiftSource": "Sources/OntWallet/ControllerData.swift",
+      "swiftSourceSHA256": "fd2bd716d098fa0e5276bf4b2de21859e83abf6e6226cf4d7ddd1edd0c6e198c",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Encrypted controller metadata preserves fields and unknown extensions. Parsing binds curve/address/public key/scheme, decrypting verifies the actual key, and reencryption produces a new value. ID cannot be empty.",
+      "adaptation": "Validated PublicKey replaces string; raw publicKey field remains in jsonValue. Upstream misspelled omitemtpy option has no bearing on valid nonempty keys.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "ControllerData",
+        "name": "SigSch",
+        "line": 75,
+        "type": "string",
+        "jsonTag": "`json:\"signatureScheme\"`",
+        "embedded": false
+      },
+      "swiftType": "ControllerData",
+      "swiftMember": "scheme",
+      "swiftSource": "Sources/OntWallet/ControllerData.swift",
+      "swiftSourceSHA256": "fd2bd716d098fa0e5276bf4b2de21859e83abf6e6226cf4d7ddd1edd0c6e198c",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Encrypted controller metadata preserves fields and unknown extensions. Parsing binds curve/address/public key/scheme, decrypting verifies the actual key, and reencryption produces a new value. ID cannot be empty.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "ControllerData",
+        "name": "keypair.ProtectedKey",
+        "line": 76,
+        "type": "keypair.ProtectedKey",
+        "embedded": true
+      },
+      "swiftType": "ControllerData",
+      "swiftMember": "protectedKey",
+      "swiftSource": "Sources/OntWallet/ControllerData.swift",
+      "swiftSourceSHA256": "fd2bd716d098fa0e5276bf4b2de21859e83abf6e6226cf4d7ddd1edd0c6e198c",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "controllerMetadataBindsDecryptedKeyAndPreservesUnknownFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Encrypted controller metadata preserves fields and unknown extensions. Parsing binds curve/address/public key/scheme, decrypting verifies the actual key, and reencryption produces a new value. ID cannot be empty.",
+      "adaptation": "Go flattened embedding maps to protectedKey composition and flattened exchange JSON; external fields reviewed separately.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Identity",
+        "name": "ID",
+        "line": 186,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "String becomes IdentityID with verified did:ont version/checksum; malformed IDs that Go struct JSON could carry are intentionally rejected.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Identity",
+        "name": "Label",
+        "line": 187,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "label",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Identity",
+        "name": "Lock",
+        "line": 188,
+        "type": "bool",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "isLocked",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Identity",
+        "name": "IsDefault",
+        "line": 189,
+        "type": "bool",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "isDefault",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "Identity",
+        "name": "Extra",
+        "line": 193,
+        "type": "interface{}",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "extra",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; absent and explicit null retained, including integer precision beyond default Go float64. Mutable Go assignment becomes updating(extra:) or validated JSON reconstruction.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "IdentityData",
+        "name": "ID",
+        "line": 366,
+        "type": "string",
+        "jsonTag": "`json:\"ontid\"`",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "String becomes IdentityID with verified did:ont version/checksum; malformed IDs that Go struct JSON could carry are intentionally rejected.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "IdentityData",
+        "name": "Label",
+        "line": 367,
+        "type": "string",
+        "jsonTag": "`json:\"label,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "label",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "IdentityData",
+        "name": "Lock",
+        "line": 368,
+        "type": "bool",
+        "jsonTag": "`json:\"lock\"`",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "isLocked",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "IdentityData",
+        "name": "IsDefault",
+        "line": 369,
+        "type": "bool",
+        "jsonTag": "`json:\"isDefault\"`",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "isDefault",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "IdentityData",
+        "name": "Control",
+        "line": 370,
+        "type": "[]*ControllerData",
+        "jsonTag": "`json:\"controls,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "controllers",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Array of ControllerData replaces Go pointer slice; missing/null list presents empty array, original JSON preserves null/absence. Null elements are rejected rather than exposing a later nil dereference.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "IdentityData",
+        "name": "Extra",
+        "line": 371,
+        "type": "interface{}",
+        "jsonTag": "`json:\"extra,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "Identity",
+      "swiftMember": "extra",
+      "swiftSource": "Sources/OntWallet/Identity.swift",
+      "swiftSourceSHA256": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+      "swiftTests": [
+        "nativeControllersAndIdentitiesMatchGo",
+        "extraControllersAndIdentitiesMatchGo",
+        "identityEditsKeepExtensionsAndRejectDuplicates",
+        "identityControllerFactoryInheritsScryptParameters"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "behavior": "Go runtime Identity and exchange IdentityData share one immutable encrypted Swift Identity. ID is validated; controller order, labels, default/lock flags and extra JSON survive. Duplicate controller IDs/keys fail; explicit zero-based and Go 1-based lookup adapters coexist.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; absent and explicit null retained, including integer precision beyond default Go float64. Mutable Go assignment becomes updating(extra:) or validated JSON reconstruction.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "Wallet",
+        "name": "Name",
+        "line": 42,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "name",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Value-copy updating(name:) and actor update(name:) replace direct mutable assignment.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "Wallet",
+        "name": "Version",
+        "line": 43,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "version",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Imported version string is retained without normalization. Set a custom version during construction/JSON reconstruction; active actor has no arbitrary version setter.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "Wallet",
+        "name": "Scrypt",
+        "line": 44,
+        "type": "*keypair.ScryptParam",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "scryptParameters",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Validated value ScryptParameters replaces a nullable shared pointer and is propagated into encrypted accounts/controllers. Changing KDF requires explicit re-encryption and WalletDocument reconstruction; there is no mutable Scrypt pointer or in-place wallet-wide KDF API. Malformed/nil parameters are rejected.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "Wallet",
+        "name": "Extra",
+        "line": 45,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "extra",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Go string extra maps to String, distinct from identity Extra dynamic JSON. Unknown top-level extensions remain separately in jsonValue.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "WalletData",
+        "name": "Name",
+        "line": 642,
+        "type": "string",
+        "jsonTag": "`json:\"name\"`",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "name",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Value-copy updating(name:) and actor update(name:) replace direct mutable assignment.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "WalletData",
+        "name": "Version",
+        "line": 643,
+        "type": "string",
+        "jsonTag": "`json:\"version\"`",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "version",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Imported version string is retained without normalization. Set a custom version during construction/JSON reconstruction; active actor has no arbitrary version setter.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "WalletData",
+        "name": "Scrypt",
+        "line": 644,
+        "type": "*keypair.ScryptParam",
+        "jsonTag": "`json:\"scrypt\"`",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "scryptParameters",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Validated value ScryptParameters replaces a nullable shared pointer and is propagated into encrypted accounts/controllers. Changing KDF requires explicit re-encryption and WalletDocument reconstruction; there is no mutable Scrypt pointer or in-place wallet-wide KDF API. Malformed/nil parameters are rejected.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "WalletData",
+        "name": "Identities",
+        "line": 645,
+        "type": "[]*IdentityData",
+        "jsonTag": "`json:\"identities,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "identities",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Go IdentityData pointer array maps to ordered [Identity]. Empty/null/absent collection semantics retained in raw JSON; null entries rejected. First entry supplies fallback default without changing imported flags.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "WalletData",
+        "name": "Accounts",
+        "line": 646,
+        "type": "[]*AccountData",
+        "jsonTag": "`json:\"accounts,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "accounts",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Ordered [AccountData] value array; duplicate addresses/labels and multiple defaults rejected. First entry supplies fallback default without changing imported flags.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "wallet.go",
+        "owner": "WalletData",
+        "name": "Extra",
+        "line": 647,
+        "type": "string",
+        "jsonTag": "`json:\"extra,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "WalletDocument / Wallet",
+      "swiftMember": "extra",
+      "swiftSource": "Sources/OntWallet/WalletDocument.swift",
+      "swiftSourceSHA256": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "extraWalletRoundTripsMatchGo",
+        "walletDocumentDefaultsLabelsAndMetadataStayConsistent",
+        "walletIdentityDefaultsAndLabelsAreValidated",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json"
+      ],
+      "behavior": "WalletDocument is the complete encrypted exchange value; Wallet actor snapshot exposes it. Defaults MyWallet/1.1, ordered accounts/identities and string extra survive Go/Swift/Go. Snapshot edits validate uniqueness/default flags; memory changes only after storage commit.",
+      "adaptation": "Go string extra maps to String, distinct from identity Extra dynamic JSON. Unknown top-level extensions remain separately in jsonValue.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOOwner",
+        "name": "PubKeyId",
+        "line": 445,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "ONTIDOwner",
+      "swiftMember": "publicKeyID",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO JSON fields remain strings with Go missing/null zero defaults; protocolJSONValue projects each field. Unknown fields stay raw. Private Go pubKeyIndex is not populated by JSON: Swift index remains zero, never inferred from a key suffix.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOOwner",
+        "name": "Type",
+        "line": 446,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "ONTIDOwner",
+      "swiftMember": "type",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO JSON fields remain strings with Go missing/null zero defaults; protocolJSONValue projects each field. Unknown fields stay raw. Private Go pubKeyIndex is not populated by JSON: Swift index remains zero, never inferred from a key suffix.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOOwner",
+        "name": "Curve",
+        "line": 447,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "ONTIDOwner",
+      "swiftMember": "curve",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO JSON fields remain strings with Go missing/null zero defaults; protocolJSONValue projects each field. Unknown fields stay raw. Private Go pubKeyIndex is not populated by JSON: Swift index remains zero, never inferred from a key suffix.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOOwner",
+        "name": "Value",
+        "line": 448,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "ONTIDOwner",
+      "swiftMember": "value",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO JSON fields remain strings with Go missing/null zero defaults; protocolJSONValue projects each field. Unknown fields stay raw. Private Go pubKeyIndex is not populated by JSON: Swift index remains zero, never inferred from a key suffix.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOAttribute",
+        "name": "Key",
+        "line": 456,
+        "type": "[]byte",
+        "embedded": false
+      },
+      "swiftType": "ONTIDAttribute",
+      "swiftMember": "key",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Data properties decode Go []byte base64 or uint8 arrays, preserving null versus empty in protocolJSONValue and full raw JSON. Absent/null bytes are empty Data for use as VM arguments. Ambiguous aliases or invalid bytes/base64 are rejected.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOAttribute",
+        "name": "ValueType",
+        "line": 457,
+        "type": "[]byte",
+        "embedded": false
+      },
+      "swiftType": "ONTIDAttribute",
+      "swiftMember": "valueType",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Data properties decode Go []byte base64 or uint8 arrays, preserving null versus empty in protocolJSONValue and full raw JSON. Absent/null bytes are empty Data for use as VM arguments. Ambiguous aliases or invalid bytes/base64 are rejected.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDOAttribute",
+        "name": "Value",
+        "line": 458,
+        "type": "[]byte",
+        "embedded": false
+      },
+      "swiftType": "ONTIDAttribute",
+      "swiftMember": "value",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Data properties decode Go []byte base64 or uint8 arrays, preserving null versus empty in protocolJSONValue and full raw JSON. Absent/null bytes are empty Data for use as VM arguments. Ambiguous aliases or invalid bytes/base64 are rejected.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDO",
+        "name": "OntId",
+        "line": 462,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "ONTIDLegacyDocument",
+      "swiftMember": "identity",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO model preserves optional owner/attribute arrays, nil entries, strings and unknown fields. It does not mislabel legacy JSON as W3C getDocumentJson or binary getDDO. protocolJSONValue covers every field against Go.",
+      "adaptation": "Legacy response identity remains an unvalidated String, unlike a local wallet IdentityID; server structure decoding does not prove identity authenticity.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDO",
+        "name": "Owners",
+        "line": 463,
+        "type": "[]*DDOOwner",
+        "embedded": false
+      },
+      "swiftType": "ONTIDLegacyDocument",
+      "swiftMember": "owners",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO model preserves optional owner/attribute arrays, nil entries, strings and unknown fields. It does not mislabel legacy JSON as W3C getDocumentJson or binary getDDO. protocolJSONValue covers every field against Go.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDO",
+        "name": "Attributes",
+        "line": 464,
+        "type": "[]*DDOAttribute",
+        "embedded": false
+      },
+      "swiftType": "ONTIDLegacyDocument",
+      "swiftMember": "attributes",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO model preserves optional owner/attribute arrays, nil entries, strings and unknown fields. It does not mislabel legacy JSON as W3C getDocumentJson or binary getDDO. protocolJSONValue covers every field against Go.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "identity.go",
+        "owner": "DDO",
+        "name": "Recovery",
+        "line": 465,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "ONTIDLegacyDocument",
+      "swiftMember": "recovery",
+      "swiftSource": "Sources/OntContracts/ONTIDDocument.swift",
+      "swiftSourceSHA256": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+      "swiftTests": [
+        "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields",
+        "ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-models.json"
+      ],
+      "behavior": "Legacy DDO model preserves optional owner/attribute arrays, nil entries, strings and unknown fields. It does not mislabel legacy JSON as W3C getDocumentJson or binary getDDO. protocolJSONValue covers every field against Go.",
+      "adaptation": "Immutable Swift value property with explicit value-copy edits; encrypted exchange JSON retains Go field spelling.",
+      "review": "source-and-test-reviewed"
     }
   ],
   "pendingFields": [
-    {
-      "file": "account.go",
-      "owner": "AccountData",
-      "name": "keypair.ProtectedKey",
-      "line": 128,
-      "type": "keypair.ProtectedKey",
-      "embedded": true
-    },
-    {
-      "file": "account.go",
-      "owner": "AccountData",
-      "name": "Label",
-      "line": 130,
-      "type": "string",
-      "jsonTag": "`json:\"label\"`",
-      "embedded": false
-    },
-    {
-      "file": "account.go",
-      "owner": "AccountData",
-      "name": "PubKey",
-      "line": 131,
-      "type": "string",
-      "jsonTag": "`json:\"publicKey\"`",
-      "embedded": false
-    },
-    {
-      "file": "account.go",
-      "owner": "AccountData",
-      "name": "SigSch",
-      "line": 132,
-      "type": "string",
-      "jsonTag": "`json:\"signatureScheme\"`",
-      "embedded": false
-    },
-    {
-      "file": "account.go",
-      "owner": "AccountData",
-      "name": "IsDefault",
-      "line": 133,
-      "type": "bool",
-      "jsonTag": "`json:\"isDefault\"`",
-      "embedded": false
-    },
-    {
-      "file": "account.go",
-      "owner": "AccountData",
-      "name": "Lock",
-      "line": 134,
-      "type": "bool",
-      "jsonTag": "`json:\"lock\"`",
-      "embedded": false
-    },
     {
       "file": "common/define.go",
       "owner": "StateInfo",
@@ -2055,255 +3202,6 @@
       "embedded": false
     },
     {
-      "file": "identity.go",
-      "owner": "Controller",
-      "name": "ID",
-      "line": 42,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Controller",
-      "name": "PrivateKey",
-      "line": 43,
-      "type": "keypair.PrivateKey",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Controller",
-      "name": "PublicKey",
-      "line": 44,
-      "type": "keypair.PublicKey",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Controller",
-      "name": "SigScheme",
-      "line": 45,
-      "type": "s.SignatureScheme",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "ControllerData",
-      "name": "ID",
-      "line": 73,
-      "type": "string",
-      "jsonTag": "`json:\"id\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "ControllerData",
-      "name": "Public",
-      "line": 74,
-      "type": "string",
-      "jsonTag": "`json:\"publicKey,omitemtpy\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "ControllerData",
-      "name": "SigSch",
-      "line": 75,
-      "type": "string",
-      "jsonTag": "`json:\"signatureScheme\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "ControllerData",
-      "name": "keypair.ProtectedKey",
-      "line": 76,
-      "type": "keypair.ProtectedKey",
-      "embedded": true
-    },
-    {
-      "file": "identity.go",
-      "owner": "Identity",
-      "name": "ID",
-      "line": 186,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Identity",
-      "name": "Label",
-      "line": 187,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Identity",
-      "name": "Lock",
-      "line": 188,
-      "type": "bool",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Identity",
-      "name": "IsDefault",
-      "line": 189,
-      "type": "bool",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "Identity",
-      "name": "Extra",
-      "line": 193,
-      "type": "interface{}",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "IdentityData",
-      "name": "ID",
-      "line": 366,
-      "type": "string",
-      "jsonTag": "`json:\"ontid\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "IdentityData",
-      "name": "Label",
-      "line": 367,
-      "type": "string",
-      "jsonTag": "`json:\"label,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "IdentityData",
-      "name": "Lock",
-      "line": 368,
-      "type": "bool",
-      "jsonTag": "`json:\"lock\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "IdentityData",
-      "name": "IsDefault",
-      "line": 369,
-      "type": "bool",
-      "jsonTag": "`json:\"isDefault\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "IdentityData",
-      "name": "Control",
-      "line": 370,
-      "type": "[]*ControllerData",
-      "jsonTag": "`json:\"controls,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "IdentityData",
-      "name": "Extra",
-      "line": 371,
-      "type": "interface{}",
-      "jsonTag": "`json:\"extra,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOOwner",
-      "name": "PubKeyId",
-      "line": 445,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOOwner",
-      "name": "Type",
-      "line": 446,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOOwner",
-      "name": "Curve",
-      "line": 447,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOOwner",
-      "name": "Value",
-      "line": 448,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOAttribute",
-      "name": "Key",
-      "line": 456,
-      "type": "[]byte",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOAttribute",
-      "name": "ValueType",
-      "line": 457,
-      "type": "[]byte",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDOAttribute",
-      "name": "Value",
-      "line": 458,
-      "type": "[]byte",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDO",
-      "name": "OntId",
-      "line": 462,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDO",
-      "name": "Owners",
-      "line": 463,
-      "type": "[]*DDOOwner",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDO",
-      "name": "Attributes",
-      "line": 464,
-      "type": "[]*DDOAttribute",
-      "embedded": false
-    },
-    {
-      "file": "identity.go",
-      "owner": "DDO",
-      "name": "Recovery",
-      "line": 465,
-      "type": "string",
-      "embedded": false
-    },
-    {
       "file": "native_contract.go",
       "owner": "NativeContract",
       "name": "Ont",
@@ -2686,121 +3584,303 @@
       "line": 42,
       "type": "[][]byte",
       "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "Wallet",
-      "name": "Name",
-      "line": 42,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "Wallet",
-      "name": "Version",
-      "line": 43,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "Wallet",
-      "name": "Scrypt",
-      "line": 44,
-      "type": "*keypair.ScryptParam",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "Wallet",
-      "name": "Extra",
-      "line": 45,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "WalletData",
-      "name": "Name",
-      "line": 642,
-      "type": "string",
-      "jsonTag": "`json:\"name\"`",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "WalletData",
-      "name": "Version",
-      "line": 643,
-      "type": "string",
-      "jsonTag": "`json:\"version\"`",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "WalletData",
-      "name": "Scrypt",
-      "line": 644,
-      "type": "*keypair.ScryptParam",
-      "jsonTag": "`json:\"scrypt\"`",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "WalletData",
-      "name": "Identities",
-      "line": 645,
-      "type": "[]*IdentityData",
-      "jsonTag": "`json:\"identities,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "WalletData",
-      "name": "Accounts",
-      "line": 646,
-      "type": "[]*AccountData",
-      "jsonTag": "`json:\"accounts,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "wallet.go",
-      "owner": "WalletData",
-      "name": "Extra",
-      "line": 647,
-      "type": "string",
-      "jsonTag": "`json:\"extra,omitempty\"`",
-      "embedded": false
     }
   ],
   "remaining": [
-    "Reconcile the other 216 fields, including wallet/core/contracts/credentials/Layer2 and external embedded/aliased types.",
+    "Review the other 170 fields, including core/contracts/credentials/Layer2 and remaining external aliased types.",
     "Current-source full gate, distribution and release environment checks remain required."
   ],
   "supportingSHA256": {
+    "../ontology-go-sdk/account.go": "049379b48dabf9337e6326268357b770493e11a2556a6ed25437be1cffc9eb5d",
+    "../ontology-go-sdk/identity.go": "8f004401d1ea02dc994cd144a00c6245b38ba388cdd80cdb449ae754a5f2c144",
+    "../ontology-go-sdk/wallet.go": "e73997cf809b4ce3d992bb0f0fe23612f30babe626c7ea932634b3bd67c63520",
+    ".tools/gopath/pkg/mod/github.com/ontio/ontology-crypto@v1.2.2/keypair/encrypt.go": "711616071f82036f491c8125beac4f6156c242c0c17627b1151c521dd9197c5b",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/AccountTests.swift": "9f0b7b37f3a095efadbdcfcd2ba0fce3e88c2ea7fe7c7b238ce124b7577af464",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/AccountVectors.swift": "f3a2d758902042701be3528787f0faa9ebebfd37a295a872d8c15ec91eec6ba6",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/IdentityTests.swift": "eeb15f475feceaaa9df9c33a9c863a2ab38cd4d1f9af034d46f29184c535a383",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/IdentityVectors.swift": "f30ece1323a3457acdc7f32e2cc015595bd7177dce3a7855022bb3d3c3c2e034",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/ProtectionTests.swift": "c77951b55d4b2f34ce54e06f2acd52ef78fa20f131254d2c7784aee086d5888d",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/ProtectionVectors.swift": "36b0b99d57d815113140da7da1a822ca324baf0492005e9496493b4c7a6172cd",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/WalletTestStorage.swift": "849540869a3a2ee66ab5aa76a7fd29daba71a7808102fdc03925a73db3fe0451",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/WalletTests.swift": "0064dd47087cffbb1ac12efe06b8f5ba995f7e4fd7ccc84e42e8957dd9ead1fe",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/WalletVectors.swift": "424f17568e3d33c5c131607f906b583767db6572ea16a132cab2334a3477b1e7",
     "Sources/OntClient/HTTPEnvelopes.swift": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
     "Sources/OntClient/NodeClient.swift": "6d0f853843b16509f868f2d69c2388d79ec23bd28f0c26cc9f4b00538b761520",
     "Sources/OntClient/WebSocketEvents.swift": "f564cba3021b3609c71996725e54b440aaaff15dc174d4e6684c5f168bdae4ac",
     "Sources/OntClient/WebSocketProtocol.swift": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
     "Sources/OntClient/WebSocketSession.swift": "ee803f9bec3fe420f0a188e24587c2e01d6f62733a1aefd55ab62b34d03ec657",
     "Sources/OntClient/WebSocketTransport.swift": "77be3fceb231fb9c3971709e3881fddb73536985af8c19949bb9e608375108a6",
+    "Sources/OntContracts/ONTIDDocument.swift": "ef6ee6aa331f76b80d107e10c040051b61d4f900c42b04d5baf53bcc66cacda8",
+    "Sources/OntContracts/ONTIDOperation.swift": "f59072c7b34c1d348c328c065ecd730ac2a4d6dec7c504b33332839ff869e712",
+    "Sources/OntCrypto/AccountData.swift": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
+    "Sources/OntCrypto/ProtectedKey.swift": "aaf2c71b693b904ff5a6a1d4e6b0cae0d5f09e1665067811ac8b415a87e68c05",
+    "Sources/OntCrypto/ScryptParameters.swift": "5752cb583d7ba5d0e8ad8f831f45cd48dbe6777dacf0e994c14510863dc6401c",
+    "Sources/OntWallet/Controller.swift": "05f9ca2b864987d45379806918ae9f82ccebc3ecb3a0e2cc53211616e0a4fadc",
+    "Sources/OntWallet/ControllerData.swift": "fd2bd716d098fa0e5276bf4b2de21859e83abf6e6226cf4d7ddd1edd0c6e198c",
+    "Sources/OntWallet/Identity.swift": "6134bc8fad4565c1f790148e8a3a9daf1ac14bab28d0f1cb2251571884cdf219",
+    "Sources/OntWallet/Wallet.swift": "637ba78da6b5b5c413c81add22d9bfc7bd8009cb88a54ccd4e6a011021d750f5",
+    "Sources/OntWallet/WalletDocument.swift": "38000636c5abbbd8372e8447bd161d67d13c86775bd602a656cbb7f124f34958",
+    "Sources/OntWallet/WalletRepository.swift": "ec6b7a6212e66f0796281192093e2842e60a8e5f0d384ee2db5af96cfa8630ba",
+    "Tests/OntMigrationTests/AccountTests.swift": "5afdc26e965f54e947b83da33c6bf7d0f9d52a10c00fd94b3c4196fd9e7a778b",
+    "Tests/OntMigrationTests/AccountVectors.swift": "f3a2d758902042701be3528787f0faa9ebebfd37a295a872d8c15ec91eec6ba6",
+    "Tests/OntMigrationTests/Fixtures/accounts.json": "c35b6b027b5498b1a1a2060e0532aea59a28a97f9ceb080da05d849fbf381745",
     "Tests/OntMigrationTests/Fixtures/http-protocol.json": "11ec8f2ca0b25f1f789a42f8b5208a1fe963c7c12862a54529736c0659316910",
+    "Tests/OntMigrationTests/Fixtures/identity.json": "03708d1dff71fb2c7627a1fc0c60d23b4da35a3f0397ff3b13f40323d95ba599",
     "Tests/OntMigrationTests/Fixtures/node-client.json": "7428c0eabbaa69bcea317a84ec6277f6299dc196918e1fbeea3653dd0dc92382",
+    "Tests/OntMigrationTests/Fixtures/ontid-models.json": "eeb98008ca1ac7067936a64374be8ccc1a0698e2b76fc66e4091aa803bd0e4e1",
+    "Tests/OntMigrationTests/Fixtures/protection.json": "0b36bd37cd8d4538a06e1e65156cb4bdeb5ee2ad827f9173e46a24b5b05eebaf",
+    "Tests/OntMigrationTests/Fixtures/wallet.json": "038bc4c5b863ff647dd99f0a00ecbb5c66c02ac069a6f0554648aaf8082d30a7",
     "Tests/OntMigrationTests/Fixtures/websocket-push.json": "807dad077780410962d9be98424b7982317ea9dc5088a32285f989ef29fa6b04",
     "Tests/OntMigrationTests/Fixtures/websocket.json": "98e5c6a6e299520d2740ca5eb256308a81fe0f60980eb929daa3a63bab8d0a51",
     "Tests/OntMigrationTests/HTTPProtocolTests.swift": "140e84046f994548a7a4e19fa95ecaf1f6fba2102fb8b9b43079126027cf2e91",
+    "Tests/OntMigrationTests/IdentityIDTests.swift": "0b52aa2613fa28cc8e4da28bd4f35b16605e16f05c575bd9eacc59ccbb6f2f04",
+    "Tests/OntMigrationTests/IdentityTests.swift": "5d80ced1460c78369452a9ee739c8d3f4e05b03ecd99e17953930cacbd71270c",
+    "Tests/OntMigrationTests/IdentityVectors.swift": "f30ece1323a3457acdc7f32e2cc015595bd7177dce3a7855022bb3d3c3c2e034",
     "Tests/OntMigrationTests/NodeClientTests.swift": "955321daae5306cc0af4ad58e823ef7c3f3770fe0ea8414eaa8e9209a83f84bf",
     "Tests/OntMigrationTests/NodeClientVectors.swift": "8cd79569c84dc4375bbabc50a309823e1e5bb70f6bd82d0b9f0a4acb2539de32",
+    "Tests/OntMigrationTests/ONTIDDocumentTests.swift": "850c5e4df9dd5db27a1b0b25521f42176c5ddc11bf9a9ac6d1413c04c269fb99",
+    "Tests/OntMigrationTests/ProtectionTests.swift": "27b06d2b762d73728928de8ff9863566a5054b7dab69af24e9441856e5d37bc8",
+    "Tests/OntMigrationTests/ProtectionVectors.swift": "36b0b99d57d815113140da7da1a822ca324baf0492005e9496493b4c7a6172cd",
+    "Tests/OntMigrationTests/WalletStorageTests.swift": "f68d2961c1c27cc880feb94562aa588882250b1bb96190c5e34a00feff9deb0e",
+    "Tests/OntMigrationTests/WalletTestStorage.swift": "849540869a3a2ee66ab5aa76a7fd29daba71a7808102fdc03925a73db3fe0451",
+    "Tests/OntMigrationTests/WalletTests.swift": "699256d80cfb93bb78acc943a7916035c36eddf393b53da9c13b5c322b911eb0",
+    "Tests/OntMigrationTests/WalletVectors.swift": "424f17568e3d33c5c131607f906b583767db6572ea16a132cab2334a3477b1e7",
     "Tests/OntMigrationTests/WebSocketEventTests.swift": "46276c723689e93ed9f6fecb6107bec3ead9c16c9b1432640cbd6f29a41e9ad2",
     "Tests/OntMigrationTests/WebSocketLoopbackTests.swift": "fcda04341b9c0f36d27a30598ad7a1a1589c186d831bb73910526e79a7781cf3",
     "Tests/OntMigrationTests/WebSocketProtocolTests.swift": "00f9468c58c2e5608943fb8a40263318da94f8e94447090407c15230a9d85e6b",
     "Tests/OntMigrationTests/WebSocketPushVectorTests.swift": "f5e089a72232421157ad5b9ba778552e7e9748d46681794658f99f019099a46a",
     "Tests/OntMigrationTests/WebSocketSessionTests.swift": "c3c0749defefbd02d8f1fd2758245b9e3842ab8f01f5cc3fe8ab681c37e5c980",
     "Tests/OntMigrationTests/WebSocketSubscriptionTests.swift": "b543b3b0c18ca6349fade237f3e6e0e7ac7cdb8beea66496b59a637a2af1be64",
+    "Tools/GoFixtures/accounts/main.go": "795e55eeb8ad9720d51d6b2f23fbbc9625453b76f1c5850ca6891406b57f914d",
     "Tools/GoFixtures/httpprotocol/main.go": "eba5e4b26eb1d6da259fe08431effccdb8df538ef776fbd9e820c475757e0c0a",
+    "Tools/GoFixtures/identity/main.go": "10794762c507969f3d2c479f736130646a557358e3d4ae568e073d2d7179d259",
     "Tools/GoFixtures/nodeclient/main.go": "6b36c4238fe960f1d08c843fff349bec4487e2979c5d4dca3eec46019a648b22",
+    "Tools/GoFixtures/ontidmodels/main.go": "8e1692929ba1a524cc13179158e3c2f6cbd8a92eee1878a3b01f2df1a8196f42",
+    "Tools/GoFixtures/protection/main.go": "62362b02faf6c9b8edc773db6853ee620f8a9d6ccd7a8186b992ece3bf3cd561",
+    "Tools/GoFixtures/wallet/main.go": "558382cb31871f6799303b7a6135592b15b78d55ca249ee1fdc1c7db5399ccfe",
     "Tools/GoFixtures/websocket/main.go": "42458930390a515447ab86beb443e0fbbe3560cf61ce5cdc8f8de6700883af44",
     "Tools/GoFixtures/websocketpush/main.go": "7239b85f6e01f26724750ea888a3d81a9cd2bd7a2a80bd7c60af2e613d62d1fc"
-  }
+  },
+  "externalFields": [
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "Address",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "address",
+      "behavior": "Exchange address retained; account/controller wrappers additionally bind to derived address.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "EncAlg",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "encryptionAlgorithm",
+      "behavior": "Supports Go aes-256-gcm and legacy aes-256-ctr decryption; new encryption uses GCM.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "Key",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "ciphertext",
+      "behavior": "Go base64 []byte decoded to Data; ciphertext plus GCM tag preserved.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "Alg",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "descriptor.algorithm",
+      "behavior": "Go algorithm text maps to validated descriptor; original field retained in jsonValue.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "Salt",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "salt / jsonValue[\"salt\"]",
+      "behavior": "GCM salt is decoded wire salt. CTR effective salt is doubleSHA256(address).prefix(4), as Go decryption requires; original optional wire salt is separately retained in jsonValue, not replaced during export.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "Hash",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "jsonValue[\"hash\"]",
+      "behavior": "Optional passive string metadata, preserved through exchange and reencryption; not used to change the signing digest.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ProtectedKey",
+      "name": "Param",
+      "swiftSource": "Sources/OntCrypto/ProtectedKey.swift",
+      "swiftMember": "descriptor / jsonValue[\"parameters\"]",
+      "behavior": "Known curve selects descriptor; complete map including unknown string/null fields is retained and merged during reencryption. No assumption that raw parameter map equals descriptor metadata.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ScryptParam",
+      "name": "P",
+      "swiftSource": "Sources/OntCrypto/ScryptParameters.swift",
+      "swiftMember": "p",
+      "behavior": "Positive parallelization factor, bounded before KDF work.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ScryptParam",
+      "name": "N",
+      "swiftSource": "Sources/OntCrypto/ScryptParameters.swift",
+      "swiftMember": "n",
+      "behavior": "Power-of-two cost >1, with overflow and memory/work limits.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ScryptParam",
+      "name": "R",
+      "swiftSource": "Sources/OntCrypto/ScryptParameters.swift",
+      "swiftMember": "r",
+      "behavior": "Positive block size, overflow/resource checked.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology-crypto",
+      "version": "v1.2.2",
+      "file": "keypair/encrypt.go",
+      "owner": "ScryptParam",
+      "name": "DKLen",
+      "swiftSource": "Sources/OntCrypto/ScryptParameters.swift",
+      "swiftMember": "derivedKeyLength",
+      "behavior": "Go dkLen JSON name retained; minimum 32 and configurable upper bound; nil/malformed KDF params rejected.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/protection.json"
+      ],
+      "swiftTests": [
+        "protectedNativeKeysMatchGoIncludingOriginalDefaultScrypt",
+        "protectedKeyFailuresAndReencryptionPreserveSource",
+        "scryptRejectsOverflowAndResourceExhaustionBeforeBackend",
+        "protectedKeysMatchGoForAllSupportedAlgorithms"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    }
+  ]
 }
