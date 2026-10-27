@@ -544,3 +544,9 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 335 组固定 Go/IAVL v0.14.0 向量与新鲜 Swift 输出完成双向核对；3 项专项测试实际通过、无跳过。Go 有效 142，Swift 有效 140，差异仅为明确拒绝尾随字节和 Go 忽略的冗余 sibling。编码累计分配、截断、超长 count、非规范 VarBytes、错误根/值、单次信任状态及极值 Amino 编码均有测试。正式门禁 `.tools/stage9-proof-gate.log`，目录 `.tools/layer2-proof.Ddar0T`；当前 Xcode `ont-layer2` generic iOS Simulator 构建成功。四项证明接口映射闭合，累计 753/770。
 
 详细实现和边界见 STAGE9.md；尚未完成本阶段区块/查询/SDK、完整 0–9 审计与最终发布环境验证。阶段 8 检查器允许累计映射增长，但历史验收记录保持原样，不声称修改后已重跑整个阶段 0–8。
+
+## 阶段 9 区块、存储与 SDK 增量（2026-10-27）
+
+Layer2 新增 17 项接口映射，21/21 本阶段声明和 18 个区块头/块/响应字段均有审计，累计 770/770。6 项数据/网络/SDK 测试和 3 项原 IAVL 测试通过；Go 核对 186 头、183 块、21 key、12 响应及 9 类 RPC/REST/WS 请求的共 411 组新鲜输出，335 组证明门禁另回归通过。支持有效 EIP155、显式 chain ID 检查、超过 1 MiB 的 hex 区块、取消、固定 Layer2 签名域、独立钱包所有者及仅一次显式广播。根信任仍由调用方提供。
+
+主包完整回归报告 236 项，实际 227/跳过 9；OpenSSL 扩展 21 项实际通过无跳过。当前 Xcode Layer2 iOS Simulator 目标构建成功，自有 Swift 无编译/并发警告。Swift 请求重放使用注入 peer，Go 使用本地实际 HTTP/WS；新增 Swift 真回环和宿主执行仍待完成。完整阶段 0–9、最终 API/原 Go 测试场景及发布环境验收继续保留。实现与来源/差异见 STAGE9.md。

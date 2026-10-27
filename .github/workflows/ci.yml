@@ -71,6 +71,11 @@ jobs:
         run: |
           set -euo pipefail
           bash Tools/verify-layer2-proof.sh 2>&1 | tee .tools/stage9-proof-ci.log
+      - name: Layer2 model increment
+        working-directory: ont-sdk
+        run: |
+          set -euo pipefail
+          bash Tools/verify-layer2-models.sh 2>&1 | tee .tools/stage9-model-ci.log
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -78,6 +83,9 @@ jobs:
           name: compatibility-${{ matrix.runner }}
           include-hidden-files: true
           path: |
+            ont-sdk/.tools/stage9-model-ci.log
+            ont-sdk/.tools/layer2-models.*/*.json
+            ont-sdk/.tools/layer2-models.*/*.log
             ont-sdk/.tools/stage9-proof-ci.log
             ont-sdk/.tools/layer2-proof.*/*.json
             ont-sdk/.tools/layer2-proof.*/*.log

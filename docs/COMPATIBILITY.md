@@ -291,3 +291,7 @@ Go helper 遇到缺失 proof/nil 成员会 panic，Swift 抛错；构造前像�
 已补齐状态查询、提交、撤销、删除和不可变 SDK 合约配置，63/63 项凭证声明有映射，累计 749/770。详细 API、Go 原行为与修正见 STAGE8.md 的“状态、提交、撤销与删除”。固定 48 组草稿、24 笔生命周期交易和 34 组状态决策由 Go 实际 API 本地服务导出；新鲜 Swift 交易经 Go 授权反验，另有 P224/SM2 各一笔代付交易。
 
 生命周期与既有签名门禁均通过，日志分别为 `.tools/stage8-records-gate.log`（新鲜目录 `.tools/credential-records.XbNqlZ`）、`.tools/stage8-signing-after-records.log`。主包回归 236 项，实际通过 227、条件跳过 9；扩展 21 项实际通过、无跳过。当前 Xcode generic iOS Simulator 构建成功。精确状态比较、固定合约、实际 key 索引和 signer 快照差异均有测试。完整阶段 0–8 门禁、凭证宿主执行、Swift 6.1 配套环境、实际 iOS 16、真机、真实节点和远程 CI 仍未证明；不以接口映射闭合代替阶段验收。
+
+## Layer2 模型与查询
+
+头包含额外 StateRoot，块仍检查交易重复及根；此结构校验不认证共识。Swift 拒绝头/块尾随字节、非法地址 hex/长度和响应歧义字段别名；原 Go 接受或静默处理这些输入，差异保存在 layer2-models.json。GetLayer2StoreKey 的合法输入按地址 wire 顺序逐字节一致。Layer2SDK 用组合保留普通 SDK 服务并固定签名域 1；普通主链 block parser 与 Layer2 parser 入口保持明确。查询不签名/广播，响应 Type/Height/StateRoot 不自动成为信任来源。

@@ -20,7 +20,7 @@ print('Pinned IAVL verifier source and full Apache license checked')
 PY
 run="$(mktemp -d "$root/.tools/layer2-proof.XXXXXX")"
 export ONT_LAYER2_PROOF_RECORDS="$run/swift-proofs.json"
-"${ONT_SWIFT:-swift}" test --package-path Packages/ont-layer2 --filter layer2Proof 2>&1 | tee "$run/swift-tests.log"
+"${ONT_SWIFT:-swift}" test --package-path Packages/ont-layer2 --filter 'layer2ProofWireAnd|layer2ProofRejectsTruncation|layer2ProofRequiresExplicitRoot' 2>&1 | tee "$run/swift-tests.log"
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./layer2proof -verify ../../Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json -swift "$ONT_LAYER2_PROOF_RECORDS"
 "${ONT_SWIFT:-swift}" format lint --strict --recursive Packages/ont-layer2/Sources Packages/ont-layer2/Tests
 python3 - "$run" <<'PY'

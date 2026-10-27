@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "status": "all 21 Layer2 declarations mapped and native increments verified; full phase/release acceptance pending",
+  "priorProofCommit": "2a516f94ff737087595423539685e166580bf9d4",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "compiler": "Xcode 27.1 / Swift 6.4; Swift tools 6.1, Swift 6 language mode, iOS 16 minimum unchanged",
+  "coverage": {
+    "phase9": 21,
+    "phase9PublicHeaderBlockResponseFields": 18,
+    "total": 770,
+    "all": 770,
+    "originalGoTestIndex": 46
+  },
+  "tests": {
+    "nativeModelActuallyPassed": 6,
+    "nativeProofActuallyPassed": 3,
+    "nativeSkipped": 0,
+    "headers": 186,
+    "blocks": 183,
+    "storageKeys": 21,
+    "responseModels": 12,
+    "requests": 9,
+    "proofRecords": 335,
+    "rootReported": 236,
+    "rootActuallyPassed": 227,
+    "rootSkipped": 9,
+    "extraActuallyPassed": 21,
+    "extraSkipped": 0
+  },
+  "rootSkippedTests": [
+    "\udbc1\ude5f  Test webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe() skipped.",
+    "\udbc1\ude5f  Test webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic() skipped.",
+    "\udbc1\ude5f  Test webSocketFoundationTransportRejectsOversizeMalformedAndRemoteClose() skipped.",
+    "\udbc1\ude5f  Test webSocketFoundationIdleTimeoutDisconnectsSilentServer() skipped.",
+    "\udbc1\ude5f  Test keychainWalletRoundTripAndAttributes() skipped.",
+    "\udbc1\ude5f  Test urlSessionTransportExercisesActualLoopbackHTTP() skipped.",
+    "\udbc1\ude5f  Test webSocketFoundationDispatchesAllPushKindsAndRestoresSingleSnapshot() skipped.",
+    "\udbc1\ude5f  Test webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport() skipped.",
+    "\udbc1\ude5f  Test webSocketFoundationTransportUsesRealGoPeer() skipped."
+  ],
+  "freshModelRun": "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/layer2-models.mTx3Md",
+  "freshProofRun": "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/layer2-proof.fhqYj6",
+  "evidence": {
+    "models": {
+      "path": ".tools/stage9-model-gate.log",
+      "sha256": "b0dd6e77aa986160ec24d0a8e5887782c7f0d7968641925d474952499027c750"
+    },
+    "proofRegression": {
+      "path": ".tools/stage9-proof-after-models.log",
+      "sha256": "78b009deab7fdd9569e444298e972f9970d2bda4b75eee8dcb7357bc9bea65d7"
+    },
+    "rootRegression": {
+      "path": ".tools/stage9-model-root-regression.log",
+      "sha256": "0b657177fd197e73f9e81872a4222b25924aef17c4aa472fee8cd5a7dbdd75aa"
+    },
+    "extraRegression": {
+      "path": ".tools/stage9-model-extra-regression.log",
+      "sha256": "b681aac80ae21397e91c968d95820329ce66f5e9637613c4d978c16505ba3e69"
+    },
+    "iOSBuild": {
+      "path": ".tools/stage9-model-ios-build.log",
+      "sha256": "8b5c10e4b5b50d6ee058d4ef0250942746e2736f2a4aaf8b8147a2d5835152fe"
+    }
+  },
+  "sourceSHA256": {
+    ".github/workflows/ci.yml": "ef79f31fb953cc7e4372205ca832b83432b10ed7bc43fd3305804113e96eff3d",
+    "Package.resolved": "7cf3abda7d028c1abc4a5b48610a7071722698bfcf0dd53696296ffd19cc2261",
+    "Package.swift": "2bac4a34356ecf4f59964f73d716bca50da65a6223028fc8bef2eb3d6b68dd1f",
+    "Packages/ont-layer2/Package.resolved": "87c555f5317a4c3650936a5f3e8340b3e5f1bd5987896fc7364fb54c6ebcba58",
+    "Packages/ont-layer2/Package.swift": "aae20f2486ea3d658cf161f826bbcbaf9c01337c033f42f4240cd293bd561857",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Block.swift": "93eeee03695edffc6cad64af1718e070a0694837079b58c7749be431fbbf64d5",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Client.swift": "b3a9b81742f682ad9736359e7d996a825ab1bc1829dbce1dd6b0d3785e397742",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Storage.swift": "c1490a82a110c98d351f2d9190ab1f73bbf1ab773373d8ec50cde9df677afb0a",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift": "1d1f2fdea64f10a3620635bc1eddf98889abb3f033c5eb8627cb76853868f0f3",
+    "Packages/ont-layer2/Sources/OntLayer2/OntLayer2.swift": "ae8f0feb8e448d3c43ae16898890718e5f625cee7192750634ef974836cc1a33",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json": "b963937e443efa0eb9f820f03319f072e81651393b70e577d15c4d5372889a1a",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json": "4506db0733f7f4c97ab1c4624d9a9f36b0abbb3ba3a12327cf690902b5eba20d",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Layer2ModelSupport.swift": "983d7c1c8233d7b009c59245299f41e122744bf6a28961de1d080fd69c10907c",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Layer2ModelTests.swift": "eb6b6c3fd93cac632d2a232be59de9193b0872780b2f459c37749c20a918445f",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/StoreProofTests.swift": "d677f40ad1c0e6182bf5960290dd519d5254b0cc966b63f05036834889a05e26",
+    "Packages/ont-layer2/ThirdParty/IAVL/LICENSE": "353d4a3bbcb36e789ec9a8bab06939eb4d0af817d48461eb1d6fabb58257d786",
+    "Packages/ont-layer2/ThirdParty/IAVL/UPSTREAM.json": "0ccaf676efb3f470c2e5fb52c7b974891af923a3a62e24e5062548cb67c0f69f",
+    "Tools/GoFixtures/layer2models/main.go": "ee0d622dc8b5522e1f5074aeb1db5b05ccf13cbac6c4c851dee9904b85e77f85",
+    "Tools/GoFixtures/layer2proof/main.go": "4919a5a0464e6f12843f70df8fadacb9201d178647da34bd7b3fbf5340f8fa04",
+    "Tools/verify-layer2-models.sh": "57d8fa0408e916ddd59c3ab237d6baa3a27ce3cefefc85b784262086dbe46d6d",
+    "Tools/verify-layer2-proof.sh": "8fd9fa3855f35043c7bf9e983d9213d25e86f49db9bc01d769af8f68676d2712",
+    "docs/go-api.json": "8a329aeb010768f6faabba08a83186812ee2ee91f12614560855d67ad8a703df",
+    "docs/go-tests.json": "4088241cdfb608f0398a3a38448b78c6329760baa2909000486fa9665a864a76",
+    "docs/layer2-coverage.json": "a2677a582b16c0806bce8fa89731ba2430bcd649743f71ba6c4848c7ed8fdcf2",
+    "docs/stage9-api-responsibilities.json": "b46f49c4bbba7f96c2b02e84a5d148a21b0c481f9960877d4773d20e30c3ed1b"
+  },
+  "transportEvidence": "Actual Go local RPC/REST/Gorilla WS calls; Swift injected HTTPTransport/WebSocketConnection replay; previous real transport gates do not replace new Layer2 live-loopback evidence",
+  "notVerified": [
+    "complete phase 0-9 gate after this increment",
+    "Layer2 hosted iOS execution",
+    "new Swift live-loopback Layer2 payload tests",
+    "Swift 6.1 paired environment",
+    "actual iOS 16 runtime",
+    "physical device",
+    "real blockchain node/assets/state-root trust/consensus",
+    "remote CI",
+    "final all-public-field/API/original-Go-test scenario and release audit"
+  ]
+}

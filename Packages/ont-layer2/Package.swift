@@ -11,6 +11,7 @@ let package = Package(
             name: "OntLayer2",
             dependencies: [
                 .product(name: "OntCore", package: "ont-sdk"), .product(name: "OntClient", package: "ont-sdk"),
+                .product(name: "OntCrypto", package: "ont-sdk"), .product(name: "OntSDK", package: "ont-sdk"),
             ]),
         .testTarget(name: "OntLayer2Tests", dependencies: ["OntLayer2"], resources: [.copy("Fixtures")]),
     ],

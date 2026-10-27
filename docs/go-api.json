@@ -1185,7 +1185,9 @@
     "kind": "type",
     "name": "Layer2ClientMgr",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Client.init(node:context:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "client/client.go",
@@ -1193,7 +1195,9 @@
     "kind": "function",
     "name": "NewLayer2ClientMgr",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Client.init(node:context:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "client/client.go",
@@ -1301,7 +1305,9 @@
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2BlockByHeight",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Client.block(.height)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "client/client.go",
@@ -1329,7 +1335,9 @@
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2BlockByHash",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Client.block(.hash)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "client/client.go",
@@ -1537,7 +1545,9 @@
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2StoreKey",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2StorageKey.encode(contractHex:key:maximumBytes:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "client/client.go",
@@ -1545,7 +1555,9 @@
     "kind": "function",
     "name": "Layer2ClientMgr.GetLayer2StoreProof",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Client.storeProof(key:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "client/client.go",
@@ -2923,7 +2935,9 @@
     "kind": "var",
     "name": "LAYER2_SYSTEM_ID",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2SDK.systemID",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "common/define.go",
@@ -3191,7 +3205,9 @@
     "kind": "type",
     "name": "Layer2StoreProof",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2ProofResponse",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "common/define.go",
@@ -6469,7 +6485,9 @@
     "kind": "type",
     "name": "Layer2Sdk",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2SDK.sdk / layer2 / node",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "ont_sdk.go",
@@ -6477,7 +6495,9 @@
     "kind": "function",
     "name": "NewLayer2Sdk",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2SDK.init(backend:wallets:parameterLimits:context:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "ont_sdk.go",
@@ -6745,7 +6765,9 @@
     "kind": "function",
     "name": "GetLayer2Block",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Block.decodeRPCResult(_:context:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/api.go",
@@ -6913,7 +6935,9 @@
     "kind": "function",
     "name": "GetLayer2StoreProof",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2ProofResponse.init(json:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/layer2block.go",
@@ -6921,7 +6945,9 @@
     "kind": "type",
     "name": "Layer2Block",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Block",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/layer2block.go",
@@ -6929,7 +6955,9 @@
     "kind": "function",
     "name": "Layer2BlockFromRawBytes",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Block.init(serialized:context:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/layer2block.go",
@@ -6937,7 +6965,9 @@
     "kind": "function",
     "name": "Layer2Block.Deserialization",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Block.init(serialized:context:limits:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/layer2header.go",
@@ -6945,7 +6975,9 @@
     "kind": "type",
     "name": "Layer2Header",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Header",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/layer2header.go",
@@ -6953,7 +6985,9 @@
     "kind": "function",
     "name": "Layer2Header.Deserialization",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2Header.init(reader:context:)",
+    "test": "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports; layer2HeaderParsingIsAtomicAndConstructionHonorsLimitsAndKeyValidation; layer2StorageKeysAndResponseMetadataDoNotEstablishTrust; layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast; layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast; layer2ProofResponseConnectsQueryAndVerifierOnlyWithExplicitTrustedRoot"
   },
   {
     "file": "utils/store_proof.go",
