@@ -37,6 +37,27 @@ assert [r['scriptHex'] for r in records]==literals
 assert len(payload['records'])==87 and len(payload['events'])==17
 assert sum(r['swiftValid'] for r in payload['records'])==80
 assert sum(r.get('goError')=='unexpected EOF' for r in records)==2
-# No false assertion that the 255 fields are all semantically reviewed yet.
+# A reviewed row is a human source/test audit, not a name-based equivalence proof.
+# Freeze its supporting sources so a later implementation change reopens review.
+fields=json.loads((root/'docs/go-field-adapters.json').read_text())
+field_identity=lambda r:(r['file'],r['owner'],r['name'])
+original_fields={field_identity(r):r for r in source['publicFields']}
+reviewed={field_identity(r['go']):r for r in fields['reviewedFields']}
+pending={field_identity(r):r for r in fields['pendingFields']}
+assert fields['goSDKRevision']==source['goSDKRevision']
+assert len(reviewed)==len(fields['reviewedFields'])==39
+assert len(pending)==len(fields['pendingFields'])==216
+assert not reviewed.keys() & pending.keys()
+assert reviewed.keys() | pending.keys()==original_fields.keys()
+for key,row in reviewed.items():
+    assert row['go']==original_fields[key] and row['review']=='source-and-test-reviewed'
+    assert row['swiftType'] and row['swiftMember'] and row['behavior'] and row['adaptation']
+    assert hashlib.sha256((root/row['swiftSource']).read_bytes()).hexdigest()==row['swiftSourceSHA256']
+    assert row['swiftTests'] and all(name in names for name in row['swiftTests'])
+    assert row['fixtures'] and all((root/path).is_file() for path in row['fixtures'])
+assert all(row==original_fields[key] for key,row in pending.items())
+for path,expected in fields['supportingSHA256'].items():
+    assert hashlib.sha256((root/path).read_bytes()).hexdigest()==expected, f'Field audit source changed: {path}'
+# No false assertion that all 255 fields are semantically reviewed yet.
 assert 'review all 255 public/embedded field adapters' in scenarios['remaining']
-print('Traceability checked: 46 original scenarios, 255 field inventory entries, 770 API test references, 6 exact original scripts; final field/equivalence audit still open')
+print('Traceability checked: 46 original scenarios, 255 field inventory entries (39 reviewed, 216 pending), 770 API test references, 6 exact original scripts; final equivalence audit still open')

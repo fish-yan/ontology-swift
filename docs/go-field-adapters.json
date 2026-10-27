@@ -1,0 +1,2806 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "partial semantic field review; not final equivalence or release approval",
+  "reviewScope": "39 network fields reviewed by reading pinned Go sources, Swift sources, fixture generation and actual test assertions. Go channel/callback fields use explicit Swift concurrency adapters. Other fields remain pending, including existing stage-specific audits until reconciled here.",
+  "reviewedFields": [
+    {
+      "go": {
+        "file": "client/client.go",
+        "owner": "CrossStatesLeafHashes",
+        "name": "Height",
+        "line": 295,
+        "type": "uint32",
+        "embedded": false
+      },
+      "swiftType": "CrossStateLeafHashes",
+      "swiftMember": "height",
+      "swiftSource": "Sources/OntClient/NodeClient.swift",
+      "swiftSourceSHA256": "6d0f853843b16509f868f2d69c2388d79ec23bd28f0c26cc9f4b00538b761520",
+      "swiftTests": [
+        "typedNodeResultsMatchActualPinnedGoClientManager",
+        "typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/node-client.json"
+      ],
+      "behavior": "GetCrossStatesLeafHashes result retains height and string array, Go null/missing zero values and null string elements; arbitrary hash text is not silently hex-validated. Raw JSON and unknown fields remain available; UInt32 overflow fails.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/client.go",
+        "owner": "CrossStatesLeafHashes",
+        "name": "Hashes",
+        "line": 296,
+        "type": "[]string",
+        "embedded": false
+      },
+      "swiftType": "CrossStateLeafHashes",
+      "swiftMember": "hashes",
+      "swiftSource": "Sources/OntClient/NodeClient.swift",
+      "swiftSourceSHA256": "6d0f853843b16509f868f2d69c2388d79ec23bd28f0c26cc9f4b00538b761520",
+      "swiftTests": [
+        "typedNodeResultsMatchActualPinnedGoClientManager",
+        "typedNodeQueriesDecodeGoCoreModelsAndKeepNullRules"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/node-client.json"
+      ],
+      "behavior": "GetCrossStatesLeafHashes result retains height and string array, Go null/missing zero values and null string elements; arbitrary hash text is not silently hex-validated. Raw JSON and unknown fields remain available; UInt32 overflow fails.",
+      "adaptation": "Go nil slice is presented as an empty Swift array while jsonValue retains original null/absence. Ambiguous case-folded duplicate fields are rejected rather than depending on map order.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcRequest",
+        "name": "Version",
+        "line": 85,
+        "type": "string",
+        "jsonTag": "`json:\"jsonrpc\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCRequest",
+      "swiftMember": "version",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Go JSON tag jsonrpc for RPC; Version/version REST spelling preserved in protocolJSONValue.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcRequest",
+        "name": "Id",
+        "line": 86,
+        "type": "string",
+        "jsonTag": "`json:\"id\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCRequest",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcRequest",
+        "name": "Method",
+        "line": 87,
+        "type": "string",
+        "jsonTag": "`json:\"method\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCRequest",
+      "swiftMember": "method",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcRequest",
+        "name": "Params",
+        "line": 88,
+        "type": "[]interface{}",
+        "jsonTag": "`json:\"params\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCRequest",
+      "swiftMember": "parameters",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Lossless JSONValue array replaces []interface{} float64 decoding; fixture defaultGoJSON records Go precision loss separately. nil and [] remain distinct.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcResponse",
+        "name": "Id",
+        "line": 93,
+        "type": "string",
+        "jsonTag": "`json:\"id\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCResponse",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcResponse",
+        "name": "Error",
+        "line": 94,
+        "type": "int64",
+        "jsonTag": "`json:\"error\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCResponse",
+      "swiftMember": "errorCode",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcResponse",
+        "name": "Desc",
+        "line": 95,
+        "type": "string",
+        "jsonTag": "`json:\"desc\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCResponse",
+      "swiftMember": "message",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "JsonRpcResponse",
+        "name": "Result",
+        "line": 96,
+        "type": "json.RawMessage",
+        "jsonTag": "`json:\"result\"`",
+        "embedded": false
+      },
+      "swiftType": "RPCResponse",
+      "swiftMember": "result",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Optional JSONValue replaces json.RawMessage: nil means absent, .null means explicit null. Semantic JSON is retained, but original whitespace/key ordering/raw lexeme is not promised.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulReq",
+        "name": "Action",
+        "line": 133,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "RESTRequest",
+      "swiftMember": "action",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulReq",
+        "name": "Version",
+        "line": 134,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "RESTRequest",
+      "swiftMember": "version",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Go JSON tag jsonrpc for RPC; Version/version REST spelling preserved in protocolJSONValue.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulReq",
+        "name": "Type",
+        "line": 135,
+        "type": "int",
+        "embedded": false
+      },
+      "swiftType": "RESTRequest",
+      "swiftMember": "typeCode",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Go int on supported 64-bit Apple platforms maps to Int64.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulReq",
+        "name": "Data",
+        "line": 136,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "RESTRequest",
+      "swiftMember": "data",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulResp",
+        "name": "Action",
+        "line": 140,
+        "type": "string",
+        "jsonTag": "`json:\"action\"`",
+        "embedded": false
+      },
+      "swiftType": "RESTResponse",
+      "swiftMember": "action",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulResp",
+        "name": "Result",
+        "line": 141,
+        "type": "json.RawMessage",
+        "jsonTag": "`json:\"result\"`",
+        "embedded": false
+      },
+      "swiftType": "RESTResponse",
+      "swiftMember": "result",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Optional JSONValue replaces json.RawMessage: nil means absent, .null means explicit null. Semantic JSON is retained, but original whitespace/key ordering/raw lexeme is not promised.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulResp",
+        "name": "Error",
+        "line": 142,
+        "type": "int64",
+        "jsonTag": "`json:\"error\"`",
+        "embedded": false
+      },
+      "swiftType": "RESTResponse",
+      "swiftMember": "errorCode",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulResp",
+        "name": "Desc",
+        "line": 143,
+        "type": "string",
+        "jsonTag": "`json:\"desc\"`",
+        "embedded": false
+      },
+      "swiftType": "RESTResponse",
+      "swiftMember": "message",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "RestfulResp",
+        "name": "Version",
+        "line": 144,
+        "type": "string",
+        "jsonTag": "`json:\"version\"`",
+        "embedded": false
+      },
+      "swiftType": "RESTResponse",
+      "swiftMember": "version",
+      "swiftSource": "Sources/OntClient/HTTPEnvelopes.swift",
+      "swiftSourceSHA256": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+      "swiftTests": [
+        "httpProtocolConstantsAndPublicEnvelopesMatchGo",
+        "publicEnvelopeConstructionKeepsPresenceAndNetworkRejections"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/http-protocol.json"
+      ],
+      "behavior": "Standalone envelope decoding follows Go zero values and Unicode SimpleFold ASCII equivalents. protocolJSONValue exercises every listed property against actual Go struct projections; jsonValue preserves unknown fields and original presence. Transport separately requires valid envelope/id/result.",
+      "adaptation": "Go JSON tag jsonrpc for RPC; Version/version REST spelling preserved in protocolJSONValue.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSRequest",
+        "name": "Id",
+        "line": 200,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketRequest",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketNodeQueryWireParametersMatchGo",
+        "webSocketConcurrentResponsesAreCorrelatedWithoutConcurrentWrites",
+        "webSocketSentCancellationAndTimeoutRemovePendingRequests"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Go request Params are flattened onto the wire. Action/version/id are controlled by the request/session, correlated responses resolve one waiter; cancellation and timeout remove it.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSRequest",
+        "name": "Params",
+        "line": 201,
+        "type": "map[string]interface{}",
+        "embedded": false
+      },
+      "swiftType": "WebSocketRequest",
+      "swiftMember": "parameters",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketNodeQueryWireParametersMatchGo",
+        "webSocketConcurrentResponsesAreCorrelatedWithoutConcurrentWrites",
+        "webSocketSentCancellationAndTimeoutRemovePendingRequests"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Go request Params are flattened onto the wire. Action/version/id are controlled by the request/session, correlated responses resolve one waiter; cancellation and timeout remove it.",
+      "adaptation": "Typed [String: JSONValue], lossless numbers; reserved Id/Action/Version aliases rejected to prevent overwrite. Go WSRequest itself cannot JSON-marshal its channel; actual Go wire captures, not struct JSON, are the compatibility reference.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSRequest",
+        "name": "ResCh",
+        "line": 202,
+        "type": "chan *WSResponse",
+        "embedded": false
+      },
+      "swiftType": "WebSocketRequest",
+      "swiftMember": "WebSocketSession.request",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketNodeQueryWireParametersMatchGo",
+        "webSocketConcurrentResponsesAreCorrelatedWithoutConcurrentWrites",
+        "webSocketSentCancellationAndTimeoutRemovePendingRequests"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Go request Params are flattened onto the wire. Action/version/id are controlled by the request/session, correlated responses resolve one waiter; cancellation and timeout remove it.",
+      "adaptation": "An actor-owned checked continuation returned through async throws replaces the mutable Go response channel; no public continuation or arbitrary channel injection.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSResponse",
+        "name": "Id",
+        "line": 206,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketResponse",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketMissingResultIsDistinctFromExplicitNull"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "All six properties project to actual pinned Go WSResponse JSON. Null/missing scalars use Go zeros; raw unknown fields and missing/explicit-null result distinction remain. Session separately rejects bad correlation/action/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSResponse",
+        "name": "Action",
+        "line": 207,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketResponse",
+      "swiftMember": "action",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketMissingResultIsDistinctFromExplicitNull"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "All six properties project to actual pinned Go WSResponse JSON. Null/missing scalars use Go zeros; raw unknown fields and missing/explicit-null result distinction remain. Session separately rejects bad correlation/action/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSResponse",
+        "name": "Result",
+        "line": 208,
+        "type": "json.RawMessage",
+        "embedded": false
+      },
+      "swiftType": "WebSocketResponse",
+      "swiftMember": "result",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketMissingResultIsDistinctFromExplicitNull"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "All six properties project to actual pinned Go WSResponse JSON. Null/missing scalars use Go zeros; raw unknown fields and missing/explicit-null result distinction remain. Session separately rejects bad correlation/action/result.",
+      "adaptation": "Optional lossless JSONValue replaces RawMessage; semantic JSON retained, original raw formatting not promised.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSResponse",
+        "name": "Error",
+        "line": 209,
+        "type": "int",
+        "embedded": false
+      },
+      "swiftType": "WebSocketResponse",
+      "swiftMember": "errorCode",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketMissingResultIsDistinctFromExplicitNull"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "All six properties project to actual pinned Go WSResponse JSON. Null/missing scalars use Go zeros; raw unknown fields and missing/explicit-null result distinction remain. Session separately rejects bad correlation/action/result.",
+      "adaptation": "Go int on 64-bit supported Apple platforms maps to Int64. Ambiguous folded field aliases are rejected rather than last-wins.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSResponse",
+        "name": "Desc",
+        "line": 210,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketResponse",
+      "swiftMember": "description",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketMissingResultIsDistinctFromExplicitNull"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "All six properties project to actual pinned Go WSResponse JSON. Null/missing scalars use Go zeros; raw unknown fields and missing/explicit-null result distinction remain. Session separately rejects bad correlation/action/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSResponse",
+        "name": "Version",
+        "line": 211,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketResponse",
+      "swiftMember": "version",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketMissingResultIsDistinctFromExplicitNull"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "All six properties project to actual pinned Go WSResponse JSON. Null/missing scalars use Go zeros; raw unknown fields and missing/explicit-null result distinction remain. Session separately rejects bad correlation/action/result.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSAction",
+        "name": "Action",
+        "line": 215,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketEvent",
+      "swiftMember": "category",
+      "swiftSource": "Sources/OntClient/WebSocketEvents.swift",
+      "swiftSourceSHA256": "f564cba3021b3609c71996725e54b440aaaff15dc174d4e6684c5f168bdae4ac",
+      "swiftTests": [
+        "webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads",
+        "webSocketReaderDispatchesAllValidGoPushesInOrder"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json"
+      ],
+      "behavior": "Go WSAction.Action is the dispatch category (Block/BlockTxHash/Notify/Log); Swift category has that value. Swift action separately preserves original transport push action (sendrawblock/sendjsonblock/etc). Typed payload and complete response.result retain result semantics.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/define.go",
+        "owner": "WSAction",
+        "name": "Result",
+        "line": 216,
+        "type": "interface{}",
+        "embedded": false
+      },
+      "swiftType": "WebSocketEvent",
+      "swiftMember": "payload",
+      "swiftSource": "Sources/OntClient/WebSocketEvents.swift",
+      "swiftSourceSHA256": "f564cba3021b3609c71996725e54b440aaaff15dc174d4e6684c5f168bdae4ac",
+      "swiftTests": [
+        "webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads",
+        "webSocketReaderDispatchesAllValidGoPushesInOrder"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json"
+      ],
+      "behavior": "Go WSAction.Action is the dispatch category (Block/BlockTxHash/Notify/Log); Swift category has that value. Swift action separately preserves original transport push action (sendrawblock/sendjsonblock/etc). Typed payload and complete response.result retain result semantics.",
+      "adaptation": "Closed typed Payload enum replaces interface{}; nullable notify/log retained. Raw response.result remains available for unknown fields. Invalid/unknown pushes report lifecycle failure instead of exposing unchecked dynamic data.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/ws.go",
+        "owner": "WSSubscribeStatus",
+        "name": "ContractsFilter",
+        "line": 36,
+        "type": "[]string",
+        "embedded": false
+      },
+      "swiftType": "WebSocketSubscriptions",
+      "swiftMember": "contracts",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketReconnectRestoresOneSnapshotBeforeQueuedUpdates",
+        "webSocketSubscriptionTimeoutDisconnectsWithoutCommittingUncertainState"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Every bool and contract filter is represented. protocolJSONValue uses status field SubscribeBlockTxHashes; requestParameters keeps upstream typo SubscribeBlockTxHashs. Session subscriptions exposes acknowledged snapshot and restores one snapshot before queued changes.",
+      "adaptation": "Read-only contracts view with explicit add/remove; internal nil-versus-empty retained in protocolJSONValue; Go UTF8 equality used instead of Swift canonical Unicode equivalence.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/ws.go",
+        "owner": "WSSubscribeStatus",
+        "name": "SubscribeEvent",
+        "line": 37,
+        "type": "bool",
+        "embedded": false
+      },
+      "swiftType": "WebSocketSubscriptions",
+      "swiftMember": "events",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketReconnectRestoresOneSnapshotBeforeQueuedUpdates",
+        "webSocketSubscriptionTimeoutDisconnectsWithoutCommittingUncertainState"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Every bool and contract filter is represented. protocolJSONValue uses status field SubscribeBlockTxHashes; requestParameters keeps upstream typo SubscribeBlockTxHashs. Session subscriptions exposes acknowledged snapshot and restores one snapshot before queued changes.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/ws.go",
+        "owner": "WSSubscribeStatus",
+        "name": "SubscribeJsonBlock",
+        "line": 38,
+        "type": "bool",
+        "embedded": false
+      },
+      "swiftType": "WebSocketSubscriptions",
+      "swiftMember": "jsonBlocks",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketReconnectRestoresOneSnapshotBeforeQueuedUpdates",
+        "webSocketSubscriptionTimeoutDisconnectsWithoutCommittingUncertainState"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Every bool and contract filter is represented. protocolJSONValue uses status field SubscribeBlockTxHashes; requestParameters keeps upstream typo SubscribeBlockTxHashs. Session subscriptions exposes acknowledged snapshot and restores one snapshot before queued changes.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/ws.go",
+        "owner": "WSSubscribeStatus",
+        "name": "SubscribeRawBlock",
+        "line": 39,
+        "type": "bool",
+        "embedded": false
+      },
+      "swiftType": "WebSocketSubscriptions",
+      "swiftMember": "rawBlocks",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketReconnectRestoresOneSnapshotBeforeQueuedUpdates",
+        "webSocketSubscriptionTimeoutDisconnectsWithoutCommittingUncertainState"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Every bool and contract filter is represented. protocolJSONValue uses status field SubscribeBlockTxHashes; requestParameters keeps upstream typo SubscribeBlockTxHashs. Session subscriptions exposes acknowledged snapshot and restores one snapshot before queued changes.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "client/ws.go",
+        "owner": "WSSubscribeStatus",
+        "name": "SubscribeBlockTxHashes",
+        "line": 40,
+        "type": "bool",
+        "embedded": false
+      },
+      "swiftType": "WebSocketSubscriptions",
+      "swiftMember": "blockTransactions",
+      "swiftSource": "Sources/OntClient/WebSocketProtocol.swift",
+      "swiftSourceSHA256": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+      "swiftTests": [
+        "webSocketEnvelopesAndFiltersMatchFrozenGoVectors",
+        "webSocketReconnectRestoresOneSnapshotBeforeQueuedUpdates",
+        "webSocketSubscriptionTimeoutDisconnectsWithoutCommittingUncertainState"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json"
+      ],
+      "behavior": "Every bool and contract filter is represented. protocolJSONValue uses status field SubscribeBlockTxHashes; requestParameters keeps upstream typo SubscribeBlockTxHashs. Session subscriptions exposes acknowledged snapshot and restores one snapshot before queued changes.",
+      "adaptation": "Renamed Swift value property; Go wire field spelling and type semantics retained.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/websocket.go",
+        "owner": "WebSocketClient",
+        "name": "OnConnect",
+        "line": 33,
+        "type": "func(address string)",
+        "embedded": false
+      },
+      "swiftType": "WebSocketConnection / WebSocketSession",
+      "swiftMember": "connect / lifecycleEvents",
+      "swiftSource": "Sources/OntClient/WebSocketTransport.swift",
+      "swiftSourceSHA256": "77be3fceb231fb9c3971709e3881fddb73536985af8c19949bb9e608375108a6",
+      "swiftTests": [
+        "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently",
+        "webSocketFoundationTransportUsesRealGoPeer"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json",
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json"
+      ],
+      "behavior": "connect succeeds after actual WebSocket opening; lifecycle emits state changes and failure; caller already owns endpoint.",
+      "adaptation": "Mutable callback field replaced by async/stream consumption; handler tasks are owned by application. Session stream buffer overflow fails explicitly. API concurrency ownership differs intentionally from Go goroutine callbacks.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/websocket.go",
+        "owner": "WebSocketClient",
+        "name": "OnClose",
+        "line": 34,
+        "type": "func(address string)",
+        "embedded": false
+      },
+      "swiftType": "WebSocketConnection / WebSocketSession",
+      "swiftMember": "close / lifecycleEvents",
+      "swiftSource": "Sources/OntClient/WebSocketTransport.swift",
+      "swiftSourceSHA256": "77be3fceb231fb9c3971709e3881fddb73536985af8c19949bb9e608375108a6",
+      "swiftTests": [
+        "webSocketCloseCompletesAllPendingAndNeverResendsTransaction",
+        "webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json",
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json"
+      ],
+      "behavior": "Explicit close releases pending sends/receives and requests, reports closed state, finishes observers; caller owns endpoint.",
+      "adaptation": "Mutable callback field replaced by async/stream consumption; handler tasks are owned by application. Session stream buffer overflow fails explicitly. API concurrency ownership differs intentionally from Go goroutine callbacks.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/websocket.go",
+        "owner": "WebSocketClient",
+        "name": "OnError",
+        "line": 35,
+        "type": "func(address string, err error)",
+        "embedded": false
+      },
+      "swiftType": "WebSocketConnection / WebSocketSession",
+      "swiftMember": "async throws / lifecycleEvents",
+      "swiftSource": "Sources/OntClient/WebSocketTransport.swift",
+      "swiftSourceSHA256": "77be3fceb231fb9c3971709e3881fddb73536985af8c19949bb9e608375108a6",
+      "swiftTests": [
+        "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently",
+        "webSocketFoundationTransportRejectsOversizeMalformedAndRemoteClose"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json",
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json"
+      ],
+      "behavior": "Connect/send/receive errors are thrown; session errors delivered on independent lifecycle streams with bounded buffering.",
+      "adaptation": "Mutable callback field replaced by async/stream consumption; handler tasks are owned by application. Session stream buffer overflow fails explicitly. API concurrency ownership differs intentionally from Go goroutine callbacks.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/websocket.go",
+        "owner": "WebSocketClient",
+        "name": "OnMessage",
+        "line": 36,
+        "type": "func([]byte)",
+        "embedded": false
+      },
+      "swiftType": "WebSocketConnection / WebSocketSession",
+      "swiftMember": "receive / events",
+      "swiftSource": "Sources/OntClient/WebSocketTransport.swift",
+      "swiftSourceSHA256": "77be3fceb231fb9c3971709e3881fddb73536985af8c19949bb9e608375108a6",
+      "swiftTests": [
+        "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic",
+        "webSocketReaderDispatchesAllValidGoPushesInOrder"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json",
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json"
+      ],
+      "behavior": "Low-level connection receive returns raw Data without requiring SDK push schema; session events exposes validated typed multicast pushes.",
+      "adaptation": "Mutable callback field replaced by async/stream consumption; handler tasks are owned by application. Session stream buffer overflow fails explicitly. API concurrency ownership differs intentionally from Go goroutine callbacks.",
+      "review": "source-and-test-reviewed"
+    }
+  ],
+  "pendingFields": [
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "keypair.ProtectedKey",
+      "line": 128,
+      "type": "keypair.ProtectedKey",
+      "embedded": true
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "Label",
+      "line": 130,
+      "type": "string",
+      "jsonTag": "`json:\"label\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "PubKey",
+      "line": 131,
+      "type": "string",
+      "jsonTag": "`json:\"publicKey\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "SigSch",
+      "line": 132,
+      "type": "string",
+      "jsonTag": "`json:\"signatureScheme\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "IsDefault",
+      "line": 133,
+      "type": "bool",
+      "jsonTag": "`json:\"isDefault\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "Lock",
+      "line": 134,
+      "type": "bool",
+      "jsonTag": "`json:\"lock\"`",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfo",
+      "name": "From",
+      "line": 43,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfo",
+      "name": "To",
+      "line": 44,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfo",
+      "name": "Value",
+      "line": 45,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfoV2",
+      "name": "From",
+      "line": 49,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfoV2",
+      "name": "To",
+      "line": 50,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfoV2",
+      "name": "Value",
+      "line": 51,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "Sender",
+      "line": 54,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "From",
+      "line": 55,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "To",
+      "line": 56,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "Value",
+      "line": 57,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "Sender",
+      "line": 61,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "From",
+      "line": 62,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "To",
+      "line": 63,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "Value",
+      "line": 64,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "PreExecResult",
+      "name": "State",
+      "line": 68,
+      "type": "byte",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "PreExecResult",
+      "name": "Gas",
+      "line": 69,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "PreExecResult",
+      "name": "Result",
+      "line": 70,
+      "type": "*ResultItem",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "TxHash",
+      "line": 182,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "State",
+      "line": 183,
+      "type": "byte",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "GasConsumed",
+      "line": 184,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "Notify",
+      "line": 185,
+      "type": "[]*NotifyEventInfo",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "NotifyEventInfo",
+      "name": "ContractAddress",
+      "line": 189,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "NotifyEventInfo",
+      "name": "States",
+      "line": 190,
+      "type": "interface{}",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContractEventLog",
+      "name": "TxHash",
+      "line": 251,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContractEventLog",
+      "name": "ContractAddress",
+      "line": 252,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContractEventLog",
+      "name": "Message",
+      "line": 253,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "Type",
+      "line": 258,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "TransactionsRoot",
+      "line": 259,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "BlockHeight",
+      "line": 260,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "CurBlockRoot",
+      "line": 261,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "CurBlockHeight",
+      "line": 262,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "TargetHashes",
+      "line": 263,
+      "type": "[]string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashes",
+      "name": "Hash",
+      "line": 267,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashes",
+      "name": "Height",
+      "line": 268,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashes",
+      "name": "Transactions",
+      "line": 269,
+      "type": "[]common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashesStr",
+      "name": "Hash",
+      "line": 273,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashesStr",
+      "name": "Height",
+      "line": 274,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashesStr",
+      "name": "Transactions",
+      "line": 275,
+      "type": "[]string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxState",
+      "name": "State",
+      "line": 279,
+      "type": "[]*MemPoolTxStateItem",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxStateItem",
+      "name": "Height",
+      "line": 283,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxStateItem",
+      "name": "Type",
+      "line": 284,
+      "type": "int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxStateItem",
+      "name": "ErrCode",
+      "line": 285,
+      "type": "int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxCount",
+      "name": "Verified",
+      "line": 289,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxCount",
+      "name": "Verifing",
+      "line": 290,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "GlobalParam",
+      "name": "Key",
+      "line": 294,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "GlobalParam",
+      "name": "Value",
+      "line": 295,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Type",
+      "line": 299,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Value",
+      "line": 300,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Proof",
+      "line": 301,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Height",
+      "line": 302,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferState",
+      "name": "From",
+      "line": 306,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferState",
+      "name": "To",
+      "line": 307,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferState",
+      "name": "Value",
+      "line": 308,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFrom",
+      "name": "Sender",
+      "line": 312,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFrom",
+      "name": "TransferState",
+      "line": 313,
+      "type": "TransferState",
+      "embedded": true
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferStateV2",
+      "name": "From",
+      "line": 317,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferStateV2",
+      "name": "To",
+      "line": 318,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferStateV2",
+      "name": "Value",
+      "line": 319,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromStateV2",
+      "name": "Sender",
+      "line": 323,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromStateV2",
+      "name": "TransferStateV2",
+      "line": 324,
+      "type": "TransferStateV2",
+      "embedded": true
+    },
+    {
+      "file": "cred.go",
+      "owner": "Request",
+      "name": "CredentialSubject",
+      "line": 54,
+      "type": "interface{}",
+      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Request",
+      "name": "OntId",
+      "line": 55,
+      "type": "string",
+      "jsonTag": "`json:\"ontId,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Request",
+      "name": "Proof",
+      "line": 56,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "CredentialStatus",
+      "name": "Id",
+      "line": 60,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "CredentialStatus",
+      "name": "Type",
+      "line": 61,
+      "type": "CredentialStatusType",
+      "jsonTag": "`json:\"type\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Type",
+      "line": 65,
+      "type": "string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Created",
+      "line": 66,
+      "type": "string",
+      "jsonTag": "`json:\"created,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Challenge",
+      "line": 67,
+      "type": "string",
+      "jsonTag": "`json:\"challenge,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Domain",
+      "line": 68,
+      "type": "interface{}",
+      "jsonTag": "`json:\"domain,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "ProofPurpose",
+      "line": 69,
+      "type": "ProofPurpose",
+      "jsonTag": "`json:\"proofPurpose,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "VerificationMethod",
+      "line": 70,
+      "type": "string",
+      "jsonTag": "`json:\"verificationMethod,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Hex",
+      "line": 71,
+      "type": "string",
+      "jsonTag": "`json:\"hex,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Jws",
+      "line": 72,
+      "type": "string",
+      "jsonTag": "`json:\"jws,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Context",
+      "line": 76,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Id",
+      "line": 77,
+      "type": "string",
+      "jsonTag": "`json:\"id,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Type",
+      "line": 78,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Issuer",
+      "line": 79,
+      "type": "interface{}",
+      "jsonTag": "`json:\"issuer,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "IssuanceDate",
+      "line": 80,
+      "type": "string",
+      "jsonTag": "`json:\"issuanceDate,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "ExpirationDate",
+      "line": 81,
+      "type": "string",
+      "jsonTag": "`json:\"expirationDate,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "CredentialSubject",
+      "line": 82,
+      "type": "interface{}",
+      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "CredentialStatus",
+      "line": 83,
+      "type": "*CredentialStatus",
+      "jsonTag": "`json:\"credentialStatus,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Proof",
+      "line": 84,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Context",
+      "line": 88,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Id",
+      "line": 89,
+      "type": "string",
+      "jsonTag": "`json:\"id,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Type",
+      "line": 90,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "VerifiableCredential",
+      "line": 91,
+      "type": "[]*VerifiableCredential",
+      "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Holder",
+      "line": 92,
+      "type": "interface{}",
+      "jsonTag": "`json:\"holder,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Proof",
+      "line": 93,
+      "type": "[]*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "PublicKey",
+      "name": "Id",
+      "line": 99,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "PublicKey",
+      "name": "Type",
+      "line": 100,
+      "type": "string",
+      "jsonTag": "`json:\"type\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "PublicKey",
+      "name": "PublicKeyHex",
+      "line": 101,
+      "type": "string",
+      "jsonTag": "`json:\"publicKeyHex\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "OntIdObject",
+      "name": "Id",
+      "line": 593,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VerifiableCredentialJWT",
+      "name": "Header",
+      "line": 60,
+      "type": "Header",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VerifiableCredentialJWT",
+      "name": "Payload",
+      "line": 61,
+      "type": "Payload",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VerifiableCredentialJWT",
+      "name": "Signature",
+      "line": 62,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Header",
+      "name": "Alg",
+      "line": 66,
+      "type": "string",
+      "jsonTag": "`json:\"alg,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Header",
+      "name": "Kid",
+      "line": 67,
+      "type": "string",
+      "jsonTag": "`json:\"kid,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Header",
+      "name": "Typ",
+      "line": 68,
+      "type": "string",
+      "jsonTag": "`json:\"typ,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Context",
+      "line": 72,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Type",
+      "line": 73,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Issuer",
+      "line": 74,
+      "type": "interface{}",
+      "jsonTag": "`json:\"issuer,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "CredentialSubject",
+      "line": 75,
+      "type": "interface{}",
+      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "CredentialStatus",
+      "line": 76,
+      "type": "*CredentialStatus",
+      "jsonTag": "`json:\"credentialStatus,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Proof",
+      "line": 77,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Context",
+      "line": 81,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Type",
+      "line": 82,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "VerifiableCredential",
+      "line": 83,
+      "type": "[]string",
+      "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Holder",
+      "line": 84,
+      "type": "interface{}",
+      "jsonTag": "`json:\"holder,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Proof",
+      "line": 85,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Iss",
+      "line": 89,
+      "type": "string",
+      "jsonTag": "`json:\"iss,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Sub",
+      "line": 90,
+      "type": "string",
+      "jsonTag": "`json:\"sub,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Aud",
+      "line": 91,
+      "type": "interface{}",
+      "jsonTag": "`json:\"aud,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Exp",
+      "line": 92,
+      "type": "int64",
+      "jsonTag": "`json:\"exp,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Nbf",
+      "line": 93,
+      "type": "int64",
+      "jsonTag": "`json:\"nbf,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Iat",
+      "line": 94,
+      "type": "int64",
+      "jsonTag": "`json:\"iat,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Jti",
+      "line": 95,
+      "type": "string",
+      "jsonTag": "`json:\"jti,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Nonce",
+      "line": 96,
+      "type": "string",
+      "jsonTag": "`json:\"nonce,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "VC",
+      "line": 97,
+      "type": "*VC",
+      "jsonTag": "`json:\"vc,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "VP",
+      "line": 98,
+      "type": "*VP",
+      "jsonTag": "`json:\"vp,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "JWTCredential",
+      "name": "Header",
+      "line": 102,
+      "type": "*Header",
+      "jsonTag": "`json:\"header\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "JWTCredential",
+      "name": "Payload",
+      "line": 103,
+      "type": "*Payload",
+      "jsonTag": "`json:\"payload\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "JWTCredential",
+      "name": "Jws",
+      "line": 104,
+      "type": "string",
+      "jsonTag": "`json:\"jws\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "ID",
+      "line": 42,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "PrivateKey",
+      "line": 43,
+      "type": "keypair.PrivateKey",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "PublicKey",
+      "line": 44,
+      "type": "keypair.PublicKey",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "SigScheme",
+      "line": 45,
+      "type": "s.SignatureScheme",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "ID",
+      "line": 73,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "Public",
+      "line": 74,
+      "type": "string",
+      "jsonTag": "`json:\"publicKey,omitemtpy\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "SigSch",
+      "line": 75,
+      "type": "string",
+      "jsonTag": "`json:\"signatureScheme\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "keypair.ProtectedKey",
+      "line": 76,
+      "type": "keypair.ProtectedKey",
+      "embedded": true
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "ID",
+      "line": 186,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "Label",
+      "line": 187,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "Lock",
+      "line": 188,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "IsDefault",
+      "line": 189,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "Extra",
+      "line": 193,
+      "type": "interface{}",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "ID",
+      "line": 366,
+      "type": "string",
+      "jsonTag": "`json:\"ontid\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Label",
+      "line": 367,
+      "type": "string",
+      "jsonTag": "`json:\"label,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Lock",
+      "line": 368,
+      "type": "bool",
+      "jsonTag": "`json:\"lock\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "IsDefault",
+      "line": 369,
+      "type": "bool",
+      "jsonTag": "`json:\"isDefault\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Control",
+      "line": 370,
+      "type": "[]*ControllerData",
+      "jsonTag": "`json:\"controls,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Extra",
+      "line": 371,
+      "type": "interface{}",
+      "jsonTag": "`json:\"extra,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "PubKeyId",
+      "line": 445,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "Type",
+      "line": 446,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "Curve",
+      "line": 447,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "Value",
+      "line": 448,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOAttribute",
+      "name": "Key",
+      "line": 456,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOAttribute",
+      "name": "ValueType",
+      "line": 457,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOAttribute",
+      "name": "Value",
+      "line": 458,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "OntId",
+      "line": 462,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "Owners",
+      "line": 463,
+      "type": "[]*DDOOwner",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "Attributes",
+      "line": 464,
+      "type": "[]*DDOAttribute",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "Recovery",
+      "line": 465,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Ont",
+      "line": 60,
+      "type": "*Ont",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Ong",
+      "line": 61,
+      "type": "*Ong",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "OntId",
+      "line": 62,
+      "type": "*OntId",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "GlobalParams",
+      "line": 63,
+      "type": "*GlobalParam",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Auth",
+      "line": 64,
+      "type": "*Auth",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Governance",
+      "line": 65,
+      "type": "*Governance",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "PeerPubkey",
+      "line": 2842,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "Address",
+      "line": 2843,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "PeerCost",
+      "line": 2844,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "StakeCost",
+      "line": 2845,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "oep4/oep4.go",
+      "owner": "Oep4",
+      "name": "ContractAddress",
+      "line": 34,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "State",
+      "name": "From",
+      "line": 28,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "State",
+      "name": "To",
+      "line": 29,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "State",
+      "name": "Amount",
+      "line": 30,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "Name",
+      "line": 34,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "From",
+      "line": 35,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "To",
+      "line": 36,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "Amount",
+      "line": 37,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "client.ClientMgr",
+      "line": 52,
+      "type": "client.ClientMgr",
+      "embedded": true
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "Native",
+      "line": 53,
+      "type": "*NativeContract",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "NeoVM",
+      "line": 54,
+      "type": "*NeoVMContract",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "WasmVM",
+      "line": 55,
+      "type": "*WasmVMContract",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "Credential",
+      "line": 56,
+      "type": "*Credential",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "ChainId",
+      "line": 57,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "Layer2Sdk",
+      "name": "*OntologySdk",
+      "line": 75,
+      "type": "*OntologySdk",
+      "embedded": true
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "Layer2Sdk",
+      "name": "*client.Layer2ClientMgr",
+      "line": 76,
+      "type": "*client.Layer2ClientMgr",
+      "embedded": true
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "FuncName",
+      "line": 810,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "From",
+      "line": 811,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "To",
+      "line": 812,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "Amount",
+      "line": 813,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "FuncName",
+      "line": 856,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "From",
+      "line": 857,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "To",
+      "line": 858,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "Amount",
+      "line": 859,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2block.go",
+      "owner": "Layer2Block",
+      "name": "Header",
+      "line": 30,
+      "type": "*Layer2Header",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2block.go",
+      "owner": "Layer2Block",
+      "name": "Transactions",
+      "line": 31,
+      "type": "[]*types.Transaction",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Version",
+      "line": 29,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "PrevBlockHash",
+      "line": 30,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "TransactionsRoot",
+      "line": 31,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "BlockRoot",
+      "line": 32,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "StateRoot",
+      "line": 33,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Timestamp",
+      "line": 34,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Height",
+      "line": 35,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "ConsensusData",
+      "line": 36,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "ConsensusPayload",
+      "line": 37,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "NextBookkeeper",
+      "line": 38,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Bookkeepers",
+      "line": 41,
+      "type": "[]keypair.PublicKey",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "SigData",
+      "line": 42,
+      "type": "[][]byte",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Name",
+      "line": 42,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Version",
+      "line": 43,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Scrypt",
+      "line": 44,
+      "type": "*keypair.ScryptParam",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Extra",
+      "line": 45,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Name",
+      "line": 642,
+      "type": "string",
+      "jsonTag": "`json:\"name\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Version",
+      "line": 643,
+      "type": "string",
+      "jsonTag": "`json:\"version\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Scrypt",
+      "line": 644,
+      "type": "*keypair.ScryptParam",
+      "jsonTag": "`json:\"scrypt\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Identities",
+      "line": 645,
+      "type": "[]*IdentityData",
+      "jsonTag": "`json:\"identities,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Accounts",
+      "line": 646,
+      "type": "[]*AccountData",
+      "jsonTag": "`json:\"accounts,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Extra",
+      "line": 647,
+      "type": "string",
+      "jsonTag": "`json:\"extra,omitempty\"`",
+      "embedded": false
+    }
+  ],
+  "remaining": [
+    "Reconcile the other 216 fields, including wallet/core/contracts/credentials/Layer2 and external embedded/aliased types.",
+    "Current-source full gate, distribution and release environment checks remain required."
+  ],
+  "supportingSHA256": {
+    "Sources/OntClient/HTTPEnvelopes.swift": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
+    "Sources/OntClient/NodeClient.swift": "6d0f853843b16509f868f2d69c2388d79ec23bd28f0c26cc9f4b00538b761520",
+    "Sources/OntClient/WebSocketEvents.swift": "f564cba3021b3609c71996725e54b440aaaff15dc174d4e6684c5f168bdae4ac",
+    "Sources/OntClient/WebSocketProtocol.swift": "bf8dca6965f458b89769515c855eda1cee8c66e8f0eb6e84e17f050a34603b32",
+    "Sources/OntClient/WebSocketSession.swift": "ee803f9bec3fe420f0a188e24587c2e01d6f62733a1aefd55ab62b34d03ec657",
+    "Sources/OntClient/WebSocketTransport.swift": "77be3fceb231fb9c3971709e3881fddb73536985af8c19949bb9e608375108a6",
+    "Tests/OntMigrationTests/Fixtures/http-protocol.json": "11ec8f2ca0b25f1f789a42f8b5208a1fe963c7c12862a54529736c0659316910",
+    "Tests/OntMigrationTests/Fixtures/node-client.json": "7428c0eabbaa69bcea317a84ec6277f6299dc196918e1fbeea3653dd0dc92382",
+    "Tests/OntMigrationTests/Fixtures/websocket-push.json": "807dad077780410962d9be98424b7982317ea9dc5088a32285f989ef29fa6b04",
+    "Tests/OntMigrationTests/Fixtures/websocket.json": "98e5c6a6e299520d2740ca5eb256308a81fe0f60980eb929daa3a63bab8d0a51",
+    "Tests/OntMigrationTests/HTTPProtocolTests.swift": "140e84046f994548a7a4e19fa95ecaf1f6fba2102fb8b9b43079126027cf2e91",
+    "Tests/OntMigrationTests/NodeClientTests.swift": "955321daae5306cc0af4ad58e823ef7c3f3770fe0ea8414eaa8e9209a83f84bf",
+    "Tests/OntMigrationTests/NodeClientVectors.swift": "8cd79569c84dc4375bbabc50a309823e1e5bb70f6bd82d0b9f0a4acb2539de32",
+    "Tests/OntMigrationTests/WebSocketEventTests.swift": "46276c723689e93ed9f6fecb6107bec3ead9c16c9b1432640cbd6f29a41e9ad2",
+    "Tests/OntMigrationTests/WebSocketLoopbackTests.swift": "fcda04341b9c0f36d27a30598ad7a1a1589c186d831bb73910526e79a7781cf3",
+    "Tests/OntMigrationTests/WebSocketProtocolTests.swift": "00f9468c58c2e5608943fb8a40263318da94f8e94447090407c15230a9d85e6b",
+    "Tests/OntMigrationTests/WebSocketPushVectorTests.swift": "f5e089a72232421157ad5b9ba778552e7e9748d46681794658f99f019099a46a",
+    "Tests/OntMigrationTests/WebSocketSessionTests.swift": "c3c0749defefbd02d8f1fd2758245b9e3842ab8f01f5cc3fe8ab681c37e5c980",
+    "Tests/OntMigrationTests/WebSocketSubscriptionTests.swift": "b543b3b0c18ca6349fade237f3e6e0e7ac7cdb8beea66496b59a637a2af1be64",
+    "Tools/GoFixtures/httpprotocol/main.go": "eba5e4b26eb1d6da259fe08431effccdb8df538ef776fbd9e820c475757e0c0a",
+    "Tools/GoFixtures/nodeclient/main.go": "6b36c4238fe960f1d08c843fff349bec4487e2979c5d4dca3eec46019a648b22",
+    "Tools/GoFixtures/websocket/main.go": "42458930390a515447ab86beb443e0fbbe3560cf61ce5cdc8f8de6700883af44",
+    "Tools/GoFixtures/websocketpush/main.go": "7239b85f6e01f26724750ea888a3d81a9cd2bd7a2a80bd7c60af2e613d62d1fc"
+  }
+}

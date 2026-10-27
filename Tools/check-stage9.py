@@ -35,7 +35,7 @@ def source_hashes():
     paths.update(root/name for name in ['Package.swift','Package.resolved','.github/workflows/ci.yml',
         'Packages/ont-crypto-extra/Package.swift','Packages/ont-crypto-extra/Package.resolved',
         'Packages/ont-layer2/Package.swift','Packages/ont-layer2/Package.resolved',
-        'docs/go-api.json','docs/go-tests.json','docs/go-source-audit.json','docs/go-test-scenarios.json','docs/stage9-api-responsibilities.json','NOTICE.md'])
+        'docs/go-api.json','docs/go-tests.json','docs/go-source-audit.json','docs/go-test-scenarios.json','docs/go-field-adapters.json','docs/stage9-api-responsibilities.json','NOTICE.md'])
     return {str(p.relative_to(root)):digest(p) for p in sorted(paths)}
 
 
