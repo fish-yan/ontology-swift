@@ -196,7 +196,7 @@ Swift 重放原 Go 时间/UUID，使用不提供私钥导出方法的 actor sign
 bash Tools/verify-credential-signing.sh
 ```
 
-主包 6 项、扩展 2 项专项测试覆盖双向签名、篡改、未认证扩展、错误 signer、公钥 provider、过期创建、取消、资源、结构化身份、嵌套 token，以及默认目录仅做 ONT ID 预执行。主包/扩展 fixture 和共享测试向量代码必须相同。Go HTTP peer 只在本机模拟查询，Swift 使用可注入 resolver/NodeQueryClient，不访问真实链或用户钱包。完整阶段 8 门禁、凭证 iOS 宿主运行、状态生命周期及最终发布环境检查仍 pending。
+主包 6 项、扩展 2 项专项测试覆盖双向签名、篡改、未认证扩展、错误 signer、公钥 provider、过期创建、取消、资源、结构化身份、嵌套 token，以及默认目录仅做 ONT ID 预执行。主包/扩展 fixture 和共享测试向量代码必须相同。Go HTTP peer 只在本机模拟查询，Swift 使用可注入 resolver/NodeQueryClient，不访问真实链或用户钱包。以上为签名增量当时的验证范围；后续生命周期和完整阶段 8 门禁已通过，包含 28 项凭证 iOS 宿主测试。最终发布环境检查仍 pending，当前结果以 STAGE8-AUDIT.md 为准。
 
 ## 状态、提交、撤销与删除
 
