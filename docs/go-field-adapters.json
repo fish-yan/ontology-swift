@@ -1,7 +1,7 @@
 {
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "partial semantic field review; not final equivalence or release approval",
-  "reviewScope": "173 fields reviewed: network 39, wallet/account/identity/legacy DDO 46, core/transfer/contracts/SDK 88. Review reads pinned Go and Swift implementations, fixture generation and assertions. Remaining 82 fields (credentials/Layer2) stay pending; no whole-SDK equivalence or release claim.",
+  "status": "field source/test review closed; final functional/release acceptance pending",
+  "reviewScope": "All 255 SDK public/embedded fields reconciled by source/test review. Both direct external named types (Account, Layer2StoreProof) and embedded ProtectedKey/ScryptParam expanded separately into 26 external fields. Review/evidence does not replace final full-gate, distribution or release validation.",
   "reviewedFields": [
     {
       "go": {
@@ -4263,742 +4263,2010 @@
       "behavior": "Go pointer/inheritance service aggregate maps to immutable Swift composition and shared NodeClient/wallet actor. Computed contracts retain limits and signing domain. SDK constructors/reconfiguration do not query, sign or broadcast.",
       "adaptation": "TransactionSigningDomain distinguishes ontology/layer2. Go checks ChainId==1 for Layer2 and all other UInt32 values use main hashing; arbitrary numeric aliases are not a separate chain domain. Immutable reconfiguration replaces mutable assignment.",
       "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Request",
+        "name": "CredentialSubject",
+        "line": 54,
+        "type": "interface{}",
+        "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialSigningRequest",
+      "swiftMember": "subject",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Request",
+        "name": "OntId",
+        "line": 55,
+        "type": "string",
+        "jsonTag": "`json:\"ontId,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialSigningRequest",
+      "swiftMember": "ontID",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Request",
+        "name": "Proof",
+        "line": 56,
+        "type": "*Proof",
+        "jsonTag": "`json:\"proof,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialSigningRequest",
+      "swiftMember": "proof",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "CredentialStatus",
+        "name": "Id",
+        "line": 60,
+        "type": "string",
+        "jsonTag": "`json:\"id\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialStatus",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "CredentialStatus",
+        "name": "Type",
+        "line": 61,
+        "type": "CredentialStatusType",
+        "jsonTag": "`json:\"type\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialStatus",
+      "swiftMember": "type",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "Type",
+        "line": 65,
+        "type": "string",
+        "jsonTag": "`json:\"type,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "signatureType",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "Created",
+        "line": 66,
+        "type": "string",
+        "jsonTag": "`json:\"created,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "created",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "Challenge",
+        "line": 67,
+        "type": "string",
+        "jsonTag": "`json:\"challenge,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "challenge",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "Domain",
+        "line": 68,
+        "type": "interface{}",
+        "jsonTag": "`json:\"domain,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "domain",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "ProofPurpose",
+        "line": 69,
+        "type": "ProofPurpose",
+        "jsonTag": "`json:\"proofPurpose,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "purpose",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "VerificationMethod",
+        "line": 70,
+        "type": "string",
+        "jsonTag": "`json:\"verificationMethod,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "verificationMethod",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "Hex",
+        "line": 71,
+        "type": "string",
+        "jsonTag": "`json:\"hex,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "signatureHex",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialSigningRejectsMissingProofAndEncoderAppliesResourceBounds"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON. Signing data removes proof hex without mutating the original model; existing Jws is preserved as Go does.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "Proof",
+        "name": "Jws",
+        "line": 72,
+        "type": "string",
+        "jsonTag": "`json:\"jws,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialProof",
+      "swiftMember": "jws",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON. Jws remains independent from Hex; clearing hex for JSON signing does not clear jws.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "Context",
+        "line": 76,
+        "type": "[]string",
+        "jsonTag": "`json:\"@context,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "contexts",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "Id",
+        "line": 77,
+        "type": "string",
+        "jsonTag": "`json:\"id,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "Type",
+        "line": 78,
+        "type": "[]string",
+        "jsonTag": "`json:\"type,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "types",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "Issuer",
+        "line": 79,
+        "type": "interface{}",
+        "jsonTag": "`json:\"issuer,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "issuer",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "IssuanceDate",
+        "line": 80,
+        "type": "string",
+        "jsonTag": "`json:\"issuanceDate,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "issuanceDate",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "ExpirationDate",
+        "line": 81,
+        "type": "string",
+        "jsonTag": "`json:\"expirationDate,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "expirationDate",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "CredentialSubject",
+        "line": 82,
+        "type": "interface{}",
+        "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "subject",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "CredentialStatus",
+        "line": 83,
+        "type": "*CredentialStatus",
+        "jsonTag": "`json:\"credentialStatus,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "status",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiableCredential",
+        "name": "Proof",
+        "line": 84,
+        "type": "*Proof",
+        "jsonTag": "`json:\"proof,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiableCredential",
+      "swiftMember": "proof",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiablePresentation",
+        "name": "Context",
+        "line": 88,
+        "type": "[]string",
+        "jsonTag": "`json:\"@context,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiablePresentation",
+      "swiftMember": "contexts",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiablePresentation",
+        "name": "Id",
+        "line": 89,
+        "type": "string",
+        "jsonTag": "`json:\"id,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiablePresentation",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiablePresentation",
+        "name": "Type",
+        "line": 90,
+        "type": "[]string",
+        "jsonTag": "`json:\"type,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiablePresentation",
+      "swiftMember": "types",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiablePresentation",
+        "name": "VerifiableCredential",
+        "line": 91,
+        "type": "[]*VerifiableCredential",
+        "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiablePresentation",
+      "swiftMember": "credentials",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Array of optional typed values preserves Go nil entries. Empty/nil outer slices omit under omitempty; raw JSON preserves null versus empty. Signing explicitly rejects unusable nil proofs instead of Go panic.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiablePresentation",
+        "name": "Holder",
+        "line": 92,
+        "type": "interface{}",
+        "jsonTag": "`json:\"holder,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiablePresentation",
+      "swiftMember": "holder",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "VerifiablePresentation",
+        "name": "Proof",
+        "line": 93,
+        "type": "[]*Proof",
+        "jsonTag": "`json:\"proof,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "VerifiablePresentation",
+      "swiftMember": "proofs",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Array of optional typed values preserves Go nil entries. Empty/nil outer slices omit under omitempty; raw JSON preserves null versus empty. Signing explicitly rejects unusable nil proofs instead of Go panic. proofs are ordered; whole-presentation signingData clears all hex values, while signingData(forProofAt:) builds Go CreatePresentation one-proof preimage.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "PublicKey",
+        "name": "Id",
+        "line": 99,
+        "type": "string",
+        "jsonTag": "`json:\"id\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialVerificationKey",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "PublicKey",
+        "name": "Type",
+        "line": 100,
+        "type": "string",
+        "jsonTag": "`json:\"type\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialVerificationKey",
+      "swiftMember": "type",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "PublicKey",
+        "name": "PublicKeyHex",
+        "line": 101,
+        "type": "string",
+        "jsonTag": "`json:\"publicKeyHex\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialVerificationKey",
+      "swiftMember": "publicKeyHex",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred.go",
+        "owner": "OntIdObject",
+        "name": "Id",
+        "line": 593,
+        "type": "string",
+        "jsonTag": "`json:\"id\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialIdentity",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntCredentials/CredentialModels.swift",
+      "swiftSourceSHA256": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+      "swiftTests": [
+        "credentialModelEncodingsAndSigningPreimagesMatchGoWithoutMutation"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VerifiableCredentialJWT",
+        "name": "Header",
+        "line": 60,
+        "type": "Header",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTComponents",
+      "swiftMember": "header",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON. Go value field is nonoptional, including zero-value when absent/null; unlike JWTCredential pointer header/payload.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VerifiableCredentialJWT",
+        "name": "Payload",
+        "line": 61,
+        "type": "Payload",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTComponents",
+      "swiftMember": "payload",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON. Go value field is nonoptional, including zero-value when absent/null; unlike JWTCredential pointer header/payload.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VerifiableCredentialJWT",
+        "name": "Signature",
+        "line": 62,
+        "type": "[]byte",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTComponents",
+      "swiftMember": "signature",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional Data signature matches Go []byte JSON standard padded Base64: nil becomes null, non-nil empty becomes empty string; numeric byte-array input also supported. It is not JWTCredential.Jws text.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Header",
+        "name": "Alg",
+        "line": 66,
+        "type": "string",
+        "jsonTag": "`json:\"alg,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTHeader",
+      "swiftMember": "algorithm",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Header",
+        "name": "Kid",
+        "line": 67,
+        "type": "string",
+        "jsonTag": "`json:\"kid,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTHeader",
+      "swiftMember": "keyID",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Header",
+        "name": "Typ",
+        "line": 68,
+        "type": "string",
+        "jsonTag": "`json:\"typ,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTHeader",
+      "swiftMember": "type",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VC",
+        "name": "Context",
+        "line": 72,
+        "type": "[]string",
+        "jsonTag": "`json:\"@context,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVC",
+      "swiftMember": "contexts",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VC",
+        "name": "Type",
+        "line": 73,
+        "type": "[]string",
+        "jsonTag": "`json:\"type,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVC",
+      "swiftMember": "types",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VC",
+        "name": "Issuer",
+        "line": 74,
+        "type": "interface{}",
+        "jsonTag": "`json:\"issuer,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVC",
+      "swiftMember": "issuer",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VC",
+        "name": "CredentialSubject",
+        "line": 75,
+        "type": "interface{}",
+        "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVC",
+      "swiftMember": "subject",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VC",
+        "name": "CredentialStatus",
+        "line": 76,
+        "type": "*CredentialStatus",
+        "jsonTag": "`json:\"credentialStatus,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVC",
+      "swiftMember": "status",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VC",
+        "name": "Proof",
+        "line": 77,
+        "type": "*Proof",
+        "jsonTag": "`json:\"proof,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVC",
+      "swiftMember": "proof",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VP",
+        "name": "Context",
+        "line": 81,
+        "type": "[]string",
+        "jsonTag": "`json:\"@context,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVP",
+      "swiftMember": "contexts",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VP",
+        "name": "Type",
+        "line": 82,
+        "type": "[]string",
+        "jsonTag": "`json:\"type,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVP",
+      "swiftMember": "types",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VP",
+        "name": "VerifiableCredential",
+        "line": 83,
+        "type": "[]string",
+        "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVP",
+      "swiftMember": "credentials",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Ordered string array; null/absent outer slice presents [] and omits under omitempty; null members become empty strings as Go. Raw JSON retains original presence and unknown fields. JWT VP credentials are compact strings, distinct from JSON VP nested credential objects.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VP",
+        "name": "Holder",
+        "line": 84,
+        "type": "interface{}",
+        "jsonTag": "`json:\"holder,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVP",
+      "swiftMember": "holder",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "VP",
+        "name": "Proof",
+        "line": 85,
+        "type": "*Proof",
+        "jsonTag": "`json:\"proof,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTVP",
+      "swiftMember": "proof",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Iss",
+        "line": 89,
+        "type": "string",
+        "jsonTag": "`json:\"iss,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "issuer",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Sub",
+        "line": 90,
+        "type": "string",
+        "jsonTag": "`json:\"sub,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "subject",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Aud",
+        "line": 91,
+        "type": "interface{}",
+        "jsonTag": "`json:\"aud,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "audience",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialTypedConstructionRetainsInterfaceZeroValuesAndSignatureFields"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional lossless JSONValue replaces interface{}; null/absent is nil for Go projection, while raw input preserves presence. Non-nil false/zero/empty string/empty collections are retained as interface values, not omitted like concrete empty fields. Exact numeric tokens avoid Go default float64 precision loss.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Exp",
+        "line": 92,
+        "type": "int64",
+        "jsonTag": "`json:\"exp,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "expiration",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Int64 numeric claims retain signed range and zero omission without floating point; timestamp parsing/policy verification is separate from structural decoding.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Nbf",
+        "line": 93,
+        "type": "int64",
+        "jsonTag": "`json:\"nbf,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "notBefore",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Int64 numeric claims retain signed range and zero omission without floating point; timestamp parsing/policy verification is separate from structural decoding.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Iat",
+        "line": 94,
+        "type": "int64",
+        "jsonTag": "`json:\"iat,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "issuedAt",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Int64 numeric claims retain signed range and zero omission without floating point; timestamp parsing/policy verification is separate from structural decoding.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Jti",
+        "line": 95,
+        "type": "string",
+        "jsonTag": "`json:\"jti,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "id",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "Nonce",
+        "line": 96,
+        "type": "string",
+        "jsonTag": "`json:\"nonce,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "nonce",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "VC",
+        "line": 97,
+        "type": "*VC",
+        "jsonTag": "`json:\"vc,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "credential",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "Payload",
+        "name": "VP",
+        "line": 98,
+        "type": "*VP",
+        "jsonTag": "`json:\"vp,omitempty\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWTClaims",
+      "swiftMember": "presentation",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "JWTCredential",
+        "name": "Header",
+        "line": 102,
+        "type": "*Header",
+        "jsonTag": "`json:\"header\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWT",
+      "swiftMember": "header",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "JWTCredential",
+        "name": "Payload",
+        "line": 103,
+        "type": "*Payload",
+        "jsonTag": "`json:\"payload\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWT",
+      "swiftMember": "payload",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers",
+        "credentialJWTNullValueModelsRemainNonNilWhenAttachedAndParsingDoesNotVerify"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Optional typed model preserves nil pointer omission; a non-nil model decoded from root null remains a non-nil zero-value object when attached to another model. constructionJSONValue prevents collapsing it to null.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "cred_jwt.go",
+        "owner": "JWTCredential",
+        "name": "Jws",
+        "line": 104,
+        "type": "string",
+        "jsonTag": "`json:\"jws\"`",
+        "embedded": false
+      },
+      "swiftType": "CredentialJWT",
+      "swiftMember": "signatureText",
+      "swiftSource": "Sources/OntCredentials/CredentialJWTModels.swift",
+      "swiftSourceSHA256": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+      "swiftTests": [
+        "credentialJWTModelsAndLegacyCompactEncodingMatchGoWithLosslessNumbers"
+      ],
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json"
+      ],
+      "behavior": "Known Go field projection is encoded in declaration order with Go omission/HTML escaping rules; raw JSON and unknown extensions remain separately in jsonValue. Immutable Sendable properties replace mutable Go struct fields. Parsing does not establish signature/trust/status validity.",
+      "adaptation": "Swift naming/property type is explicit; protocolJSONValue/protocolEncoded preserve known Go schema while encoded() retains raw input JSON. signatureText is opaque compact-token text until signatureBytes() explicitly decodes it; legacy compact form uses padded Base64, not Base64URL.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "Version",
+        "line": 29,
+        "type": "uint32",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "version",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Typed immutable field; unsignedBytes and serialized reconstruct the Go wire format.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "PrevBlockHash",
+        "line": 30,
+        "type": "common.Uint256",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "previousBlockHash",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Hash256 preserves 32 Go Uint256 wire bytes and reversed display hex. Parsed stateRoot is untrusted metadata, not an implicit proof trust anchor.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "TransactionsRoot",
+        "line": 31,
+        "type": "common.Uint256",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "transactionsRoot",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Hash256 preserves 32 Go Uint256 wire bytes and reversed display hex. Parsed stateRoot is untrusted metadata, not an implicit proof trust anchor.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "BlockRoot",
+        "line": 32,
+        "type": "common.Uint256",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "blockRoot",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Hash256 preserves 32 Go Uint256 wire bytes and reversed display hex. Parsed stateRoot is untrusted metadata, not an implicit proof trust anchor.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "StateRoot",
+        "line": 33,
+        "type": "common.Uint256",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "stateRoot",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Hash256 preserves 32 Go Uint256 wire bytes and reversed display hex. Parsed stateRoot is untrusted metadata, not an implicit proof trust anchor.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "Timestamp",
+        "line": 34,
+        "type": "uint32",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "timestamp",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Typed immutable field; unsignedBytes and serialized reconstruct the Go wire format.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "Height",
+        "line": 35,
+        "type": "uint32",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "height",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Typed immutable field; unsignedBytes and serialized reconstruct the Go wire format.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "ConsensusData",
+        "line": 36,
+        "type": "uint64",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "consensusData",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Typed immutable field; unsignedBytes and serialized reconstruct the Go wire format.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "ConsensusPayload",
+        "line": 37,
+        "type": "[]byte",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "consensusPayload",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Typed immutable field; unsignedBytes and serialized reconstruct the Go wire format.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "NextBookkeeper",
+        "line": 38,
+        "type": "common.Address",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "nextBookkeeper",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Typed immutable field; unsignedBytes and serialized reconstruct the Go wire format.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "Bookkeepers",
+        "line": 41,
+        "type": "[]keypair.PublicKey",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "bookkeepers",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Parsed [PublicKey] plus encodedBookkeepers raw byte vectors preserve input encodings. Public key decoding uses the injected CryptoContext; reading keys does not verify consensus signatures.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2header.go",
+        "owner": "Layer2Header",
+        "name": "SigData",
+        "line": 42,
+        "type": "[][]byte",
+        "embedded": false
+      },
+      "swiftType": "Layer2Header",
+      "swiftMember": "signatures",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift",
+      "swiftSourceSHA256": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Layer2Header keeps all 12 fields in Go binary order, with StateRoot inserted after BlockRoot. Strict EOF/size/count limits and atomic reader state. Binary parsing is not consensus/bookkeeper-signature authentication.",
+      "adaptation": "Ordered [Data] preserves nested signature byte strings; only framing/limits are checked here, not signature authenticity.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2block.go",
+        "owner": "Layer2Block",
+        "name": "Header",
+        "line": 30,
+        "type": "*Layer2Header",
+        "embedded": false
+      },
+      "swiftType": "Layer2Block",
+      "swiftMember": "header",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Block.swift",
+      "swiftSourceSHA256": "93eeee03695edffc6cad64af1718e070a0694837079b58c7749be431fbbf64d5",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Go Layer2 block header and ordered transactions decode/serialize together, duplicate hashes and Merkle-root mismatch rejected. Strict tail and aggregate limits fix unconsumed-input behavior; no state-root authentication implied.",
+      "adaptation": "Go pointer fields become nonoptional validated header and [TransactionDocument], supporting ordinary Ontology/EIP155 transactions without nil entries in valid parsed blocks.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "utils/layer2block.go",
+        "owner": "Layer2Block",
+        "name": "Transactions",
+        "line": 31,
+        "type": "[]*types.Transaction",
+        "embedded": false
+      },
+      "swiftType": "Layer2Block",
+      "swiftMember": "transactions",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Block.swift",
+      "swiftSourceSHA256": "93eeee03695edffc6cad64af1718e070a0694837079b58c7749be431fbbf64d5",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Go Layer2 block header and ordered transactions decode/serialize together, duplicate hashes and Merkle-root mismatch rejected. Strict tail and aggregate limits fix unconsumed-input behavior; no state-root authentication implied.",
+      "adaptation": "Go pointer fields become nonoptional validated header and [TransactionDocument], supporting ordinary Ontology/EIP155 transactions without nil entries in valid parsed blocks.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "common/define.go",
+        "owner": "Layer2StoreProof",
+        "name": "Type",
+        "line": 299,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "Layer2ProofResponse",
+      "swiftMember": "type",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Storage.swift",
+      "swiftSourceSHA256": "c1490a82a110c98d351f2d9190ab1f73bbf1ab773373d8ec50cde9df677afb0a",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Go common.Layer2StoreProof envelope preserves Type/Value/Proof/Height and unknown JSON. Type/height do not establish trust; hex/proof parsing is deferred until explicit value()/proof()/verify() calls.",
+      "adaptation": "Explicit type, valueHex, proofHex, height naming preserves Go raw string/UInt32 semantics, including missing/null zero values; malformed hex can be retained as response metadata until decoding is requested.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "common/define.go",
+        "owner": "Layer2StoreProof",
+        "name": "Value",
+        "line": 300,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "Layer2ProofResponse",
+      "swiftMember": "valueHex",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Storage.swift",
+      "swiftSourceSHA256": "c1490a82a110c98d351f2d9190ab1f73bbf1ab773373d8ec50cde9df677afb0a",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Go common.Layer2StoreProof envelope preserves Type/Value/Proof/Height and unknown JSON. Type/height do not establish trust; hex/proof parsing is deferred until explicit value()/proof()/verify() calls.",
+      "adaptation": "Explicit type, valueHex, proofHex, height naming preserves Go raw string/UInt32 semantics, including missing/null zero values; malformed hex can be retained as response metadata until decoding is requested.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "common/define.go",
+        "owner": "Layer2StoreProof",
+        "name": "Proof",
+        "line": 301,
+        "type": "string",
+        "embedded": false
+      },
+      "swiftType": "Layer2ProofResponse",
+      "swiftMember": "proofHex",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Storage.swift",
+      "swiftSourceSHA256": "c1490a82a110c98d351f2d9190ab1f73bbf1ab773373d8ec50cde9df677afb0a",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Go common.Layer2StoreProof envelope preserves Type/Value/Proof/Height and unknown JSON. Type/height do not establish trust; hex/proof parsing is deferred until explicit value()/proof()/verify() calls.",
+      "adaptation": "Explicit type, valueHex, proofHex, height naming preserves Go raw string/UInt32 semantics, including missing/null zero values; malformed hex can be retained as response metadata until decoding is requested.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "common/define.go",
+        "owner": "Layer2StoreProof",
+        "name": "Height",
+        "line": 302,
+        "type": "uint32",
+        "embedded": false
+      },
+      "swiftType": "Layer2ProofResponse",
+      "swiftMember": "height",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Storage.swift",
+      "swiftSourceSHA256": "c1490a82a110c98d351f2d9190ab1f73bbf1ab773373d8ec50cde9df677afb0a",
+      "swiftTests": [
+        "layer2ModelsAndRequestsMatchActualGoDecodersAndAllThreeTransports"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Go common.Layer2StoreProof envelope preserves Type/Value/Proof/Height and unknown JSON. Type/height do not establish trust; hex/proof parsing is deferred until explicit value()/proof()/verify() calls.",
+      "adaptation": "Explicit type, valueHex, proofHex, height naming preserves Go raw string/UInt32 semantics, including missing/null zero values; malformed hex can be retained as response metadata until decoding is requested.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "ont_sdk.go",
+        "owner": "Layer2Sdk",
+        "name": "*OntologySdk",
+        "line": 75,
+        "type": "*OntologySdk",
+        "embedded": true
+      },
+      "swiftType": "Layer2SDK",
+      "swiftMember": "sdk",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Client.swift",
+      "swiftSourceSHA256": "b3a9b81742f682ad9736359e7d996a825ab1bc1829dbce1dd6b0d3785e397742",
+      "swiftTests": [
+        "layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast",
+        "layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Composition replaces Go embedded pointers. sdk retains ordinary contracts/wallet owner, layer2 exposes Layer2 binary model/query/proof APIs; node shares backend and explicit layer2 signing domain. No implicit query/sign/broadcast.",
+      "adaptation": "Ordinary sdk.node.block keeps its main-chain model; Layer2 callers use layer2.block. Existing SDK must have layer2 signing domain or construction fails. Copying preserves wallet repository ownership.",
+      "review": "source-and-test-reviewed"
+    },
+    {
+      "go": {
+        "file": "ont_sdk.go",
+        "owner": "Layer2Sdk",
+        "name": "*client.Layer2ClientMgr",
+        "line": 76,
+        "type": "*client.Layer2ClientMgr",
+        "embedded": true
+      },
+      "swiftType": "Layer2SDK",
+      "swiftMember": "layer2",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2Client.swift",
+      "swiftSourceSHA256": "b3a9b81742f682ad9736359e7d996a825ab1bc1829dbce1dd6b0d3785e397742",
+      "swiftTests": [
+        "layer2SDKKeepsWalletOwnerAndContractServicesWithExplicitDomainBoundBroadcast",
+        "layer2QueriesHonorCancellationLimitsChainBindingAndDoNotRetryOrBroadcast"
+      ],
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json"
+      ],
+      "behavior": "Composition replaces Go embedded pointers. sdk retains ordinary contracts/wallet owner, layer2 exposes Layer2 binary model/query/proof APIs; node shares backend and explicit layer2 signing domain. No implicit query/sign/broadcast.",
+      "adaptation": "Ordinary sdk.node.block keeps its main-chain model; Layer2 callers use layer2.block. Existing SDK must have layer2 signing domain or construction fails. Copying preserves wallet repository ownership.",
+      "review": "source-and-test-reviewed"
     }
   ],
-  "pendingFields": [
-    {
-      "file": "common/define.go",
-      "owner": "Layer2StoreProof",
-      "name": "Type",
-      "line": 299,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "common/define.go",
-      "owner": "Layer2StoreProof",
-      "name": "Value",
-      "line": 300,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "common/define.go",
-      "owner": "Layer2StoreProof",
-      "name": "Proof",
-      "line": 301,
-      "type": "string",
-      "embedded": false
-    },
-    {
-      "file": "common/define.go",
-      "owner": "Layer2StoreProof",
-      "name": "Height",
-      "line": 302,
-      "type": "uint32",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Request",
-      "name": "CredentialSubject",
-      "line": 54,
-      "type": "interface{}",
-      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Request",
-      "name": "OntId",
-      "line": 55,
-      "type": "string",
-      "jsonTag": "`json:\"ontId,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Request",
-      "name": "Proof",
-      "line": 56,
-      "type": "*Proof",
-      "jsonTag": "`json:\"proof,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "CredentialStatus",
-      "name": "Id",
-      "line": 60,
-      "type": "string",
-      "jsonTag": "`json:\"id\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "CredentialStatus",
-      "name": "Type",
-      "line": 61,
-      "type": "CredentialStatusType",
-      "jsonTag": "`json:\"type\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "Type",
-      "line": 65,
-      "type": "string",
-      "jsonTag": "`json:\"type,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "Created",
-      "line": 66,
-      "type": "string",
-      "jsonTag": "`json:\"created,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "Challenge",
-      "line": 67,
-      "type": "string",
-      "jsonTag": "`json:\"challenge,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "Domain",
-      "line": 68,
-      "type": "interface{}",
-      "jsonTag": "`json:\"domain,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "ProofPurpose",
-      "line": 69,
-      "type": "ProofPurpose",
-      "jsonTag": "`json:\"proofPurpose,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "VerificationMethod",
-      "line": 70,
-      "type": "string",
-      "jsonTag": "`json:\"verificationMethod,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "Hex",
-      "line": 71,
-      "type": "string",
-      "jsonTag": "`json:\"hex,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "Proof",
-      "name": "Jws",
-      "line": 72,
-      "type": "string",
-      "jsonTag": "`json:\"jws,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "Context",
-      "line": 76,
-      "type": "[]string",
-      "jsonTag": "`json:\"@context,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "Id",
-      "line": 77,
-      "type": "string",
-      "jsonTag": "`json:\"id,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "Type",
-      "line": 78,
-      "type": "[]string",
-      "jsonTag": "`json:\"type,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "Issuer",
-      "line": 79,
-      "type": "interface{}",
-      "jsonTag": "`json:\"issuer,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "IssuanceDate",
-      "line": 80,
-      "type": "string",
-      "jsonTag": "`json:\"issuanceDate,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "ExpirationDate",
-      "line": 81,
-      "type": "string",
-      "jsonTag": "`json:\"expirationDate,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "CredentialSubject",
-      "line": 82,
-      "type": "interface{}",
-      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "CredentialStatus",
-      "line": 83,
-      "type": "*CredentialStatus",
-      "jsonTag": "`json:\"credentialStatus,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiableCredential",
-      "name": "Proof",
-      "line": 84,
-      "type": "*Proof",
-      "jsonTag": "`json:\"proof,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiablePresentation",
-      "name": "Context",
-      "line": 88,
-      "type": "[]string",
-      "jsonTag": "`json:\"@context,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiablePresentation",
-      "name": "Id",
-      "line": 89,
-      "type": "string",
-      "jsonTag": "`json:\"id,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiablePresentation",
-      "name": "Type",
-      "line": 90,
-      "type": "[]string",
-      "jsonTag": "`json:\"type,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiablePresentation",
-      "name": "VerifiableCredential",
-      "line": 91,
-      "type": "[]*VerifiableCredential",
-      "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiablePresentation",
-      "name": "Holder",
-      "line": 92,
-      "type": "interface{}",
-      "jsonTag": "`json:\"holder,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "VerifiablePresentation",
-      "name": "Proof",
-      "line": 93,
-      "type": "[]*Proof",
-      "jsonTag": "`json:\"proof,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "PublicKey",
-      "name": "Id",
-      "line": 99,
-      "type": "string",
-      "jsonTag": "`json:\"id\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "PublicKey",
-      "name": "Type",
-      "line": 100,
-      "type": "string",
-      "jsonTag": "`json:\"type\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "PublicKey",
-      "name": "PublicKeyHex",
-      "line": 101,
-      "type": "string",
-      "jsonTag": "`json:\"publicKeyHex\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred.go",
-      "owner": "OntIdObject",
-      "name": "Id",
-      "line": 593,
-      "type": "string",
-      "jsonTag": "`json:\"id\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VerifiableCredentialJWT",
-      "name": "Header",
-      "line": 60,
-      "type": "Header",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VerifiableCredentialJWT",
-      "name": "Payload",
-      "line": 61,
-      "type": "Payload",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VerifiableCredentialJWT",
-      "name": "Signature",
-      "line": 62,
-      "type": "[]byte",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Header",
-      "name": "Alg",
-      "line": 66,
-      "type": "string",
-      "jsonTag": "`json:\"alg,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Header",
-      "name": "Kid",
-      "line": 67,
-      "type": "string",
-      "jsonTag": "`json:\"kid,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Header",
-      "name": "Typ",
-      "line": 68,
-      "type": "string",
-      "jsonTag": "`json:\"typ,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VC",
-      "name": "Context",
-      "line": 72,
-      "type": "[]string",
-      "jsonTag": "`json:\"@context,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VC",
-      "name": "Type",
-      "line": 73,
-      "type": "[]string",
-      "jsonTag": "`json:\"type,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VC",
-      "name": "Issuer",
-      "line": 74,
-      "type": "interface{}",
-      "jsonTag": "`json:\"issuer,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VC",
-      "name": "CredentialSubject",
-      "line": 75,
-      "type": "interface{}",
-      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VC",
-      "name": "CredentialStatus",
-      "line": 76,
-      "type": "*CredentialStatus",
-      "jsonTag": "`json:\"credentialStatus,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VC",
-      "name": "Proof",
-      "line": 77,
-      "type": "*Proof",
-      "jsonTag": "`json:\"proof,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VP",
-      "name": "Context",
-      "line": 81,
-      "type": "[]string",
-      "jsonTag": "`json:\"@context,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VP",
-      "name": "Type",
-      "line": 82,
-      "type": "[]string",
-      "jsonTag": "`json:\"type,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VP",
-      "name": "VerifiableCredential",
-      "line": 83,
-      "type": "[]string",
-      "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VP",
-      "name": "Holder",
-      "line": 84,
-      "type": "interface{}",
-      "jsonTag": "`json:\"holder,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "VP",
-      "name": "Proof",
-      "line": 85,
-      "type": "*Proof",
-      "jsonTag": "`json:\"proof,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Iss",
-      "line": 89,
-      "type": "string",
-      "jsonTag": "`json:\"iss,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Sub",
-      "line": 90,
-      "type": "string",
-      "jsonTag": "`json:\"sub,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Aud",
-      "line": 91,
-      "type": "interface{}",
-      "jsonTag": "`json:\"aud,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Exp",
-      "line": 92,
-      "type": "int64",
-      "jsonTag": "`json:\"exp,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Nbf",
-      "line": 93,
-      "type": "int64",
-      "jsonTag": "`json:\"nbf,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Iat",
-      "line": 94,
-      "type": "int64",
-      "jsonTag": "`json:\"iat,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Jti",
-      "line": 95,
-      "type": "string",
-      "jsonTag": "`json:\"jti,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "Nonce",
-      "line": 96,
-      "type": "string",
-      "jsonTag": "`json:\"nonce,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "VC",
-      "line": 97,
-      "type": "*VC",
-      "jsonTag": "`json:\"vc,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "Payload",
-      "name": "VP",
-      "line": 98,
-      "type": "*VP",
-      "jsonTag": "`json:\"vp,omitempty\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "JWTCredential",
-      "name": "Header",
-      "line": 102,
-      "type": "*Header",
-      "jsonTag": "`json:\"header\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "JWTCredential",
-      "name": "Payload",
-      "line": 103,
-      "type": "*Payload",
-      "jsonTag": "`json:\"payload\"`",
-      "embedded": false
-    },
-    {
-      "file": "cred_jwt.go",
-      "owner": "JWTCredential",
-      "name": "Jws",
-      "line": 104,
-      "type": "string",
-      "jsonTag": "`json:\"jws\"`",
-      "embedded": false
-    },
-    {
-      "file": "ont_sdk.go",
-      "owner": "Layer2Sdk",
-      "name": "*OntologySdk",
-      "line": 75,
-      "type": "*OntologySdk",
-      "embedded": true
-    },
-    {
-      "file": "ont_sdk.go",
-      "owner": "Layer2Sdk",
-      "name": "*client.Layer2ClientMgr",
-      "line": 76,
-      "type": "*client.Layer2ClientMgr",
-      "embedded": true
-    },
-    {
-      "file": "utils/layer2block.go",
-      "owner": "Layer2Block",
-      "name": "Header",
-      "line": 30,
-      "type": "*Layer2Header",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2block.go",
-      "owner": "Layer2Block",
-      "name": "Transactions",
-      "line": 31,
-      "type": "[]*types.Transaction",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "Version",
-      "line": 29,
-      "type": "uint32",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "PrevBlockHash",
-      "line": 30,
-      "type": "common.Uint256",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "TransactionsRoot",
-      "line": 31,
-      "type": "common.Uint256",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "BlockRoot",
-      "line": 32,
-      "type": "common.Uint256",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "StateRoot",
-      "line": 33,
-      "type": "common.Uint256",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "Timestamp",
-      "line": 34,
-      "type": "uint32",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "Height",
-      "line": 35,
-      "type": "uint32",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "ConsensusData",
-      "line": 36,
-      "type": "uint64",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "ConsensusPayload",
-      "line": 37,
-      "type": "[]byte",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "NextBookkeeper",
-      "line": 38,
-      "type": "common.Address",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "Bookkeepers",
-      "line": 41,
-      "type": "[]keypair.PublicKey",
-      "embedded": false
-    },
-    {
-      "file": "utils/layer2header.go",
-      "owner": "Layer2Header",
-      "name": "SigData",
-      "line": 42,
-      "type": "[][]byte",
-      "embedded": false
-    }
-  ],
+  "pendingFields": [],
   "remaining": [
-    "Review the remaining 82 credential/Layer2 fields and reconcile external IAVL alias fields.",
-    "Current-source full gate, distribution and release environment checks remain required."
+    "Final requirement-by-requirement functional evidence audit and current-source full stage0-9 gate.",
+    "Distribution/license and release environment checks, including physical-device smoke and actual minimum-toolchain/runtime evidence."
   ],
   "supportingSHA256": {
     "../ontology-go-sdk/account.go": "049379b48dabf9337e6326268357b770493e11a2556a6ed25437be1cffc9eb5d",
     "../ontology-go-sdk/common/define.go": "462f17767205b373a1ae703f67e67579a6eab980efa3192a6567e1b23c3f5c36",
+    "../ontology-go-sdk/cred.go": "0726eeeb85f2587ed0cd267f19d38e1b7018c8d7a3c1a71953d72e451d2bf227",
+    "../ontology-go-sdk/cred_jwt.go": "a75fa9830c5f871d1a9914f4e151e42a7f1b083deeaf720b1140c6741a68e383",
     "../ontology-go-sdk/identity.go": "8f004401d1ea02dc994cd144a00c6245b38ba388cdd80cdb449ae754a5f2c144",
     "../ontology-go-sdk/native_contract.go": "c3a8f4c536abe8c83e1a1479aaf8372723a05c41dc3b59bea6b187a4d37acc68",
     "../ontology-go-sdk/oep4/oep4.go": "b501b6cccdfa871ca6a5b0f46a387237b7418cee0f3d0fa9e004b74fa054de76",
     "../ontology-go-sdk/oep4/types.go": "77b32e4db031bfd17c65f741c367d6c0b35673c69b37356a5040e0d23f6e601f",
     "../ontology-go-sdk/ont_sdk.go": "028ed8b3c7c4c86584f4da2ff77d7f2328cad78593c9622a43e134371fc6e7fa",
     "../ontology-go-sdk/utils/api.go": "c00d764c967c1b78d922a9bb7d9a3dd0822a67efc31473df402fcc062b6535be",
+    "../ontology-go-sdk/utils/layer2block.go": "ace97156146670f1d922efd933af8d72cb18ffc278ce6087f82646af3b0c5f1b",
+    "../ontology-go-sdk/utils/layer2header.go": "8860daf3fbd490bc0f96e56c02b0279ca54d1c71219849579ac92ebc9e55e533",
+    "../ontology-go-sdk/utils/store_proof.go": "d717272517ca30843b628fdcb187270b560b2036f5c1525d9a90b3d658be1f12",
     "../ontology-go-sdk/wallet.go": "e73997cf809b4ce3d992bb0f0fe23612f30babe626c7ea932634b3bd67c63520",
     ".tools/gopath/pkg/mod/github.com/ontio/ontology-crypto@v1.2.2/keypair/encrypt.go": "711616071f82036f491c8125beac4f6156c242c0c17627b1151c521dd9197c5b",
+    ".tools/gopath/pkg/mod/github.com/ontio/ontology@v1.18.0-go-sdk/account/account.go": "6f6ec242ebc1e1acb539d9a276c764b959361ebc6fffd73150768c3307f313a1",
+    ".tools/gopath/pkg/mod/github.com/tendermint/iavl@v0.14.0/LICENSE": "353d4a3bbcb36e789ec9a8bab06939eb4d0af817d48461eb1d6fabb58257d786",
+    ".tools/gopath/pkg/mod/github.com/tendermint/iavl@v0.14.0/proof.go": "54b38cbbc12865d7b62cfbabe27ce983ea731d84d5c366223becb33313b3a97a",
+    ".tools/gopath/pkg/mod/github.com/tendermint/iavl@v0.14.0/proof_path.go": "061a06821a488ae23ac50e776b0d1c68883749d9ecf8453e520cb6db423707f7",
+    ".tools/gopath/pkg/mod/github.com/tendermint/iavl@v0.14.0/proof_range.go": "4e6a46a9f4517669a6702ab22f206beeedd3c0a23783d8928e4e33c04c45763f",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/AccountTests.swift": "9f0b7b37f3a095efadbdcfcd2ba0fce3e88c2ea7fe7c7b238ce124b7577af464",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/AccountVectors.swift": "f3a2d758902042701be3528787f0faa9ebebfd37a295a872d8c15ec91eec6ba6",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/CredentialKeyTests.swift": "fc9f7f90f960bb12b1c75857f849e65cbb341a33b13e2955551bc07aeb14f964",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/CredentialRecordTests.swift": "4f9d44d60d9d4eae744e47ee3a7276c921db4a56c54e524f444439b545233005",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/CredentialServiceTests.swift": "a56edc19b634fac8fb85dace2ad3a37d2dedfee4ded9f8f6b67d8957b7b86b89",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/CredentialSigningVectors.swift": "83e5e308f6d4587a96c1cba33976cea3cbf903536b94ffaac893e350df27ce50",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/Fixtures/credential-keys.json": "103bc84b1c23d4a3ba86f7ef251371875c686beea69cdd4df06c647759730f0c",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/Fixtures/credential-records.json": "f589d76ad7bf6f54fa27557b0a00acd5bf414ec5c88a157be43c0911397d5952",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/Fixtures/credential-signing.json": "0a1295ab3c669e03b319b712c3109d435a3239c3f8e6108abf551d4a23602de5",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/IdentityTests.swift": "eeb15f475feceaaa9df9c33a9c863a2ab38cd4d1f9af034d46f29184c535a383",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/IdentityVectors.swift": "f30ece1323a3457acdc7f32e2cc015595bd7177dce3a7855022bb3d3c3c2e034",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/ProtectionTests.swift": "c77951b55d4b2f34ce54e06f2acd52ef78fa20f131254d2c7784aee086d5888d",
@@ -5006,6 +6274,20 @@
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/WalletTestStorage.swift": "849540869a3a2ee66ab5aa76a7fd29daba71a7808102fdc03925a73db3fe0451",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/WalletTests.swift": "0064dd47087cffbb1ac12efe06b8f5ba995f7e4fd7ccc84e42e8957dd9ead1fe",
     "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/WalletVectors.swift": "424f17568e3d33c5c131607f906b583767db6572ea16a132cab2334a3477b1e7",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Block.swift": "93eeee03695edffc6cad64af1718e070a0694837079b58c7749be431fbbf64d5",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Client.swift": "b3a9b81742f682ad9736359e7d996a825ab1bc1829dbce1dd6b0d3785e397742",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Header.swift": "1e508a9cad31987e74ad63a7af5d94f87a89b6e38071757ac631ef6ac6cf01b0",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2Storage.swift": "c1490a82a110c98d351f2d9190ab1f73bbf1ab773373d8ec50cde9df677afb0a",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift": "1d1f2fdea64f10a3620635bc1eddf98889abb3f033c5eb8627cb76853868f0f3",
+    "Packages/ont-layer2/Sources/OntLayer2/OntLayer2.swift": "ae8f0feb8e448d3c43ae16898890718e5f625cee7192750634ef974836cc1a33",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json": "706cf6d4355fe8a1f25a8855ec97c2056c995182d9cb7ee6c629c9e832f8be2a",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json": "134ba15481f3588c19fe2c1ef7d000dcccca1378ce4b875e20a76f121cde5b47",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Layer2LoopbackTests.swift": "d82c926bdfc89d65a57e4b9ffa10652fe7d44cbca53841ae14b4d84f8f525cdb",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Layer2ModelSupport.swift": "983d7c1c8233d7b009c59245299f41e122744bf6a28961de1d080fd69c10907c",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Layer2ModelTests.swift": "eb6b6c3fd93cac632d2a232be59de9193b0872780b2f459c37749c20a918445f",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/StoreProofTests.swift": "0634bb897311bb2e0b7b6a8d5cf52dde30b767e0f0575c1bdfc28c7482f408bb",
+    "Packages/ont-layer2/ThirdParty/IAVL/LICENSE": "353d4a3bbcb36e789ec9a8bab06939eb4d0af817d48461eb1d6fabb58257d786",
+    "Packages/ont-layer2/ThirdParty/IAVL/UPSTREAM.json": "0ccaf676efb3f470c2e5fb52c7b974891af923a3a62e24e5062548cb67c0f69f",
     "Sources/OntClient/HTTPEnvelopes.swift": "4c45ee6fa5a417a88ea2bdeb7f13ce4908343a1c732b95313e66f7b831787b45",
     "Sources/OntClient/NodeClient.swift": "6d0f853843b16509f868f2d69c2388d79ec23bd28f0c26cc9f4b00538b761520",
     "Sources/OntClient/SignedTransaction.swift": "2687d3ab7e29dc96c2cb3c26cf1a8a04d6a673cd38d73e55e0d396ea1884aa87",
@@ -5027,6 +6309,20 @@
     "Sources/OntCore/ProofResponses.swift": "7ed0129a17e9b8a9bd76d9c426098f95bedb7cdda31523aa395508f62118f4ef",
     "Sources/OntCore/ResponseValue.swift": "e8cf71a7c0778ad94dae608cf5225d6260aeb0f9fc5e223abb9016594664ffe1",
     "Sources/OntCore/TransferRecord.swift": "ea6345940247dd5d0607039c43311681bc1c14a6cd6f714b15588b6d83e01c81",
+    "Sources/OntCredentials/CredentialConversion.swift": "abd6a2b0313bc8b1d51a16c9df776ca7dd8e8033879397deabbf084ff7c52822",
+    "Sources/OntCredentials/CredentialJSON.swift": "ce23825b5a30df8aeb0de2ae898b68022e8725285742f27c8db30176b9ae89f9",
+    "Sources/OntCredentials/CredentialJWTEncoding.swift": "edf9b5e092b75f70817b052f7dac366df92ced8de6ee55853fec93d6faec723a",
+    "Sources/OntCredentials/CredentialJWTModels.swift": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+    "Sources/OntCredentials/CredentialKeys.swift": "16d9d7799d49d041bfe66e7661779d10a99853b5bd671971a397e396eac17df3",
+    "Sources/OntCredentials/CredentialModels.swift": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+    "Sources/OntCredentials/CredentialProtocol.swift": "47bfd8eeef02afbab40b07e00abc136ee83f5696485058298a02b000b97c4f3f",
+    "Sources/OntCredentials/CredentialRecords.swift": "3b30713e1da7b5e84fbe12ac835aa41ca84bfaf4fe57bf05c20f0447fbd0962f",
+    "Sources/OntCredentials/CredentialService.swift": "14be4e8594e5c18bd5d2ff887850bf706848a6ec0ff547823e9630640c800a1c",
+    "Sources/OntCredentials/CredentialSigningData.swift": "000c4c864df5992ca396cd291bf8b5f6b19ac69c313edb4bce82705d9622504a",
+    "Sources/OntCredentials/CredentialTime.swift": "9cb5801a138fe1cebdcbd02d5e4d4b4a22b297cdd477f9438fed07455307d607",
+    "Sources/OntCredentials/CredentialTrust.swift": "ed3feab6e408f3f9a781757974647cdd111ac2c50eb9119c7289bbf7d62b147f",
+    "Sources/OntCredentials/OntCredentials.swift": "5bf024995f9171f8322c87d593636de44dc45eaf71e0aee29618ee0f43b4c21e",
+    "Sources/OntCrypto/Account.swift": "f69c031fd4f9a2e043367b6b420c268d8d509b7e5249dd16339eed70fdb5f735",
     "Sources/OntCrypto/AccountData.swift": "0ace6bd499ccd592441d144e34add0fb9195c0caa20ff38ad525640a7ee1947c",
     "Sources/OntCrypto/ProtectedKey.swift": "aaf2c71b693b904ff5a6a1d4e6b0cae0d5f09e1665067811ac8b415a87e68c05",
     "Sources/OntCrypto/ScryptParameters.swift": "5752cb583d7ba5d0e8ad8f831f45cd48dbe6777dacf0e994c14510863dc6401c",
@@ -5043,10 +6339,23 @@
     "Tests/OntMigrationTests/AccountVectors.swift": "f3a2d758902042701be3528787f0faa9ebebfd37a295a872d8c15ec91eec6ba6",
     "Tests/OntMigrationTests/ChainResultTests.swift": "083e56f771b500ece9f0fcc09096134dde6befe3eddca99e6da4e557dc13d91d",
     "Tests/OntMigrationTests/CoreTests.swift": "0ef45eccddea87fb23152be459980f6ddb4d6ac05350dd4a10e19e32c79d5ec0",
+    "Tests/OntMigrationTests/CredentialConversionTests.swift": "de45534c04b39d40d9d859d6b9b4e4dbdf6d356b682520cb7dd902aebe6bd8fd",
+    "Tests/OntMigrationTests/CredentialJWTTests.swift": "923dd594a7d46faf90435e9ab99caa1ba5f4c084c4f27f511a6b3497ee1f19e3",
+    "Tests/OntMigrationTests/CredentialKeyTests.swift": "cac98ff38a7d3e9dc57ad6e4b3f922fc66e7fdd4416e9066d50da80a03336227",
+    "Tests/OntMigrationTests/CredentialModelTests.swift": "78221330fab67481f7df0abe7dfb6f574d3fd583338e0fd0bb703b7406a4211a",
     "Tests/OntMigrationTests/CredentialRecordTests.swift": "0630ecb98dc603f74928ccad81ca9f61bc27f0f5b4ec4cddfc328524ef88e96f",
+    "Tests/OntMigrationTests/CredentialServiceTests.swift": "0daa15b987607ff6fe1bd028c95e3cd1622b34c3109e5483c39da18545935055",
+    "Tests/OntMigrationTests/CredentialSigningVectors.swift": "83e5e308f6d4587a96c1cba33976cea3cbf903536b94ffaac893e350df27ce50",
+    "Tests/OntMigrationTests/CredentialTimeTests.swift": "6deb758cbd41e5a631b14380b638f163cb55f46ec3d10368ac403d28cee17d5d",
     "Tests/OntMigrationTests/Fixtures/accounts.json": "c35b6b027b5498b1a1a2060e0532aea59a28a97f9ceb080da05d849fbf381745",
     "Tests/OntMigrationTests/Fixtures/core.json": "8f5210a356e4d2d6187ae6abe9ad31a0e304149299274285f0714252c763464c",
+    "Tests/OntMigrationTests/Fixtures/credential-conversion.json": "b76d6399ddce393d06e88e437d14ce4949bea79236849695babfceeae28ad8fe",
+    "Tests/OntMigrationTests/Fixtures/credential-jwt.json": "8321e75f4fca72dba8d221261328e15dd09576278337bcd76fb4816af4864593",
+    "Tests/OntMigrationTests/Fixtures/credential-keys.json": "103bc84b1c23d4a3ba86f7ef251371875c686beea69cdd4df06c647759730f0c",
+    "Tests/OntMigrationTests/Fixtures/credential-models.json": "3405fb584d8afd21cc2b4d30a632a6267efd820404303b2b7fad472b92a0e817",
     "Tests/OntMigrationTests/Fixtures/credential-records.json": "f589d76ad7bf6f54fa27557b0a00acd5bf414ec5c88a157be43c0911397d5952",
+    "Tests/OntMigrationTests/Fixtures/credential-signing.json": "0a1295ab3c669e03b319b712c3109d435a3239c3f8e6108abf551d4a23602de5",
+    "Tests/OntMigrationTests/Fixtures/credential-time.json": "c058648587c919b385919f34028d7e2e61fdf309d0279e18374313938fd35515",
     "Tests/OntMigrationTests/Fixtures/global-parameters.json": "ff4cf1dad077c65b801ca3dc844feeb133f2fc0509596979cbbda2315707c21a",
     "Tests/OntMigrationTests/Fixtures/http-protocol.json": "11ec8f2ca0b25f1f789a42f8b5208a1fe963c7c12862a54529736c0659316910",
     "Tests/OntMigrationTests/Fixtures/identity.json": "03708d1dff71fb2c7627a1fc0c60d23b4da35a3f0397ff3b13f40323d95ba599",
@@ -5092,9 +6401,15 @@
     "Tools/GoFixtures/core/main.go": "a5479e68f28f266fccd4e7e1a06fad1c79070c37f01cfc85984ff2f849548abb",
     "Tools/GoFixtures/core/models.go": "d76d7235e1f136db8d453cbeedb6c1faea84c504db7f7fba757a324df5b50817",
     "Tools/GoFixtures/core/values.go": "cb00a7f29eb821c16f7db8c1bb9b913cc8c6ef81c4dbffe6c10aef6bd929e690",
+    "Tools/GoFixtures/credentialjwt/main.go": "6991ff29263890fd2dc7da42a170a5d8c7908493d5e90ff2e57bb35f6a49e46d",
+    "Tools/GoFixtures/credentialmodels/main.go": "d774186916093b3385716a26349bc713d12083224adbbae96c21a9cc26bbfb02",
+    "Tools/GoFixtures/credentialsigning/main.go": "16448ceedc4d8db3f23ba08cec61a2ff6e773cc779ac27e0d22fbbc9a77656fc",
     "Tools/GoFixtures/globalparams/main.go": "f770e1772eb0e10824780fcaea94d147f0884560e7cc605ec201a5afe5230a01",
     "Tools/GoFixtures/httpprotocol/main.go": "eba5e4b26eb1d6da259fe08431effccdb8df538ef776fbd9e820c475757e0c0a",
     "Tools/GoFixtures/identity/main.go": "10794762c507969f3d2c479f736130646a557358e3d4ae568e073d2d7179d259",
+    "Tools/GoFixtures/layer2models/main.go": "fcaf5383b8838db71ba3534d70050eb3368cfa7ac26c1b600c162f7662a646ea",
+    "Tools/GoFixtures/layer2models/peer.go": "9ad7e993ff2a5082c5d8f730042bfedc3aa65c335c5c4c16a28e2b53f185b4ba",
+    "Tools/GoFixtures/layer2proof/main.go": "254fb897dcd23d0be172aa009dd64aa009b50c32839bffc4f34075f1c3ef874a",
     "Tools/GoFixtures/nativeadmin/main.go": "d604f46593dd3e48e17a21f8631fa126fc8dd195273490d8025011c99c625061",
     "Tools/GoFixtures/nativecontracts/main.go": "2c35a8f5145055207cb8d0d3a3bcc8c6ab9fa800b65668ab662a30f5c0bc3c36",
     "Tools/GoFixtures/nativepayload/main.go": "9d7f68f6c8be33dc2b1382c058f54c616b7d4c7af728c8f20268e4fa9ab97123",
@@ -5104,7 +6419,9 @@
     "Tools/GoFixtures/protection/main.go": "62362b02faf6c9b8edc773db6853ee620f8a9d6ccd7a8186b992ece3bf3cd561",
     "Tools/GoFixtures/wallet/main.go": "558382cb31871f6799303b7a6135592b15b78d55ca249ee1fdc1c7db5399ccfe",
     "Tools/GoFixtures/websocket/main.go": "42458930390a515447ab86beb443e0fbbe3560cf61ce5cdc8f8de6700883af44",
-    "Tools/GoFixtures/websocketpush/main.go": "7239b85f6e01f26724750ea888a3d81a9cd2bd7a2a80bd7c60af2e613d62d1fc"
+    "Tools/GoFixtures/websocketpush/main.go": "7239b85f6e01f26724750ea888a3d81a9cd2bd7a2a80bd7c60af2e613d62d1fc",
+    "docs/stage8-api-responsibilities.json": "77a30951a61a5e74d83cdd9151fb77556a9558c35d30aa513f82e4160222eaa4",
+    "docs/stage9-api-responsibilities.json": "0fa23bd593f79fa055821e961228321b63bd2b976d48777d373ae2c1c6800991"
   },
   "externalFields": [
     {
@@ -5326,6 +6643,298 @@
         "protectedKeysMatchGoForAllSupportedAlgorithms"
       ],
       "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof_range.go",
+      "owner": "RangeProof",
+      "name": "LeftPath",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "leftPath",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof_range.go",
+      "owner": "RangeProof",
+      "name": "InnerNodes",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "innerNodes",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof_range.go",
+      "owner": "RangeProof",
+      "name": "Leaves",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "leaves",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofInnerNode",
+      "name": "Height",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "height",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofInnerNode",
+      "name": "Size",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "size",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofInnerNode",
+      "name": "Version",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "version",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofInnerNode",
+      "name": "Left",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "left",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofInnerNode",
+      "name": "Right",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "right",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofLeafNode",
+      "name": "Key",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "key",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofLeafNode",
+      "name": "ValueHash",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "valueHash",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/tendermint/iavl",
+      "version": "v0.14.0",
+      "file": "proof.go",
+      "owner": "ProofLeafNode",
+      "name": "Version",
+      "swiftSource": "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift",
+      "swiftMember": "version",
+      "behavior": "Immutable field of Layer2StoreProof / IAVLInnerNode / IAVLLeaf preserves Go wrapper binary framing and signed widths; amino SHA256 hash input includes metadata, keys and value hashes. Validate the whole range and explicit key/value against caller-owned root. No mutable root verification cache, database or general IAVL JSON API. Strictly reject redundant two-sided sibling and trailing data that Go ignores; recorded fixture differences.",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths",
+        "layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology",
+      "version": "v1.18.0-go-sdk",
+      "file": "account/account.go",
+      "owner": "Account",
+      "name": "PrivateKey",
+      "swiftSource": "Sources/OntCrypto/Account.swift",
+      "swiftMember": "exportPrivateKey()",
+      "behavior": "Go SDK Account is defined from external account.Account. Swift software Account explicitly owns a private key; public key/address derive from it and scheme is validated. Private key export is explicit, not required by opaque TransactionSigner. Immutable reconstruction replaces arbitrary inconsistent public field assignments.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology",
+      "version": "v1.18.0-go-sdk",
+      "file": "account/account.go",
+      "owner": "Account",
+      "name": "PublicKey",
+      "swiftSource": "Sources/OntCrypto/Account.swift",
+      "swiftMember": "publicKey",
+      "behavior": "Go SDK Account is defined from external account.Account. Swift software Account explicitly owns a private key; public key/address derive from it and scheme is validated. Private key export is explicit, not required by opaque TransactionSigner. Immutable reconstruction replaces arbitrary inconsistent public field assignments.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology",
+      "version": "v1.18.0-go-sdk",
+      "file": "account/account.go",
+      "owner": "Account",
+      "name": "Address",
+      "swiftSource": "Sources/OntCrypto/Account.swift",
+      "swiftMember": "address",
+      "behavior": "Go SDK Account is defined from external account.Account. Swift software Account explicitly owns a private key; public key/address derive from it and scheme is validated. Private key export is explicit, not required by opaque TransactionSigner. Immutable reconstruction replaces arbitrary inconsistent public field assignments.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    },
+    {
+      "module": "github.com/ontio/ontology",
+      "version": "v1.18.0-go-sdk",
+      "file": "account/account.go",
+      "owner": "Account",
+      "name": "SigScheme",
+      "swiftSource": "Sources/OntCrypto/Account.swift",
+      "swiftMember": "scheme",
+      "behavior": "Go SDK Account is defined from external account.Account. Swift software Account explicitly owns a private key; public key/address derive from it and scheme is validated. Private key export is explicit, not required by opaque TransactionSigner. Immutable reconstruction replaces arbitrary inconsistent public field assignments.",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "swiftTests": [
+        "accountDataAndHelpersMatchGo",
+        "accountMetadataValidationAndValueCopies",
+        "completeAccountDataAndFactoriesMatchGo"
+      ],
+      "review": "source-and-test-reviewed; external fields not counted in 255 SDK fields"
+    }
+  ],
+  "externalNamedTypes": [
+    {
+      "file": "account.go",
+      "name": "Account",
+      "line": 39,
+      "type": "account.Account",
+      "importPath": "github.com/ontio/ontology/account",
+      "sourceSHA256": "049379b48dabf9337e6326268357b770493e11a2556a6ed25437be1cffc9eb5d"
+    },
+    {
+      "file": "utils/store_proof.go",
+      "name": "Layer2StoreProof",
+      "line": 28,
+      "type": "iavl.RangeProof",
+      "importPath": "github.com/tendermint/iavl",
+      "sourceSHA256": "d717272517ca30843b628fdcb187270b560b2036f5c1525d9a90b3d658be1f12"
     }
   ]
 }

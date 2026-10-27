@@ -3462,5 +3462,23 @@
       "jsonTag": "`json:\"extra,omitempty\"`",
       "embedded": false
     }
+  ],
+  "externalNamedTypes": [
+    {
+      "file": "account.go",
+      "name": "Account",
+      "line": 39,
+      "type": "account.Account",
+      "importPath": "github.com/ontio/ontology/account",
+      "sourceSHA256": "049379b48dabf9337e6326268357b770493e11a2556a6ed25437be1cffc9eb5d"
+    },
+    {
+      "file": "utils/store_proof.go",
+      "name": "Layer2StoreProof",
+      "line": 28,
+      "type": "iavl.RangeProof",
+      "importPath": "github.com/tendermint/iavl",
+      "sourceSHA256": "d717272517ca30843b628fdcb187270b560b2036f5c1525d9a90b3d658be1f12"
+    }
   ]
 }

@@ -1542,9 +1542,9 @@
     }
   ],
   "remaining": [
-    "review all 255 public/embedded field adapters",
     "final requirement-by-requirement evidence audit",
     "current-source full gate after newly added examples/data",
     "release environment and distribution checks"
-  ]
+  ],
+  "fieldAudit": "All 255 SDK fields, 2 direct external named types and 26 external fields reconciled in docs/go-field-adapters.json; final functional/release audit remains open."
 }

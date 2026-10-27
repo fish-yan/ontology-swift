@@ -45,8 +45,8 @@ original_fields={field_identity(r):r for r in source['publicFields']}
 reviewed={field_identity(r['go']):r for r in fields['reviewedFields']}
 pending={field_identity(r):r for r in fields['pendingFields']}
 assert fields['goSDKRevision']==source['goSDKRevision']
-assert len(reviewed)==len(fields['reviewedFields'])==173
-assert len(pending)==len(fields['pendingFields'])==82
+assert len(reviewed)==len(fields['reviewedFields'])==255
+assert len(pending)==len(fields['pendingFields'])==0
 assert not reviewed.keys() & pending.keys()
 assert reviewed.keys() | pending.keys()==original_fields.keys()
 for key,row in reviewed.items():
@@ -59,16 +59,32 @@ assert all(row==original_fields[key] for key,row in pending.items())
 for path,expected in fields['supportingSHA256'].items():
     assert hashlib.sha256((root/path).read_bytes()).hexdigest()==expected, f'Field audit source changed: {path}'
 external=fields['externalFields']
-assert len(external)==11
+assert len(external)==26
 assert {(r['owner'],r['name']) for r in external}=={
     ('ProtectedKey',n) for n in ['Address','EncAlg','Key','Alg','Salt','Hash','Param']
-} | {('ScryptParam',n) for n in ['P','N','R','DKLen']}
+} | {('ScryptParam',n) for n in ['P','N','R','DKLen']} \
+  | {('Account',n) for n in ['PrivateKey','PublicKey','Address','SigScheme']} \
+  | {('RangeProof',n) for n in ['LeftPath','InnerNodes','Leaves']} \
+  | {('ProofInnerNode',n) for n in ['Height','Size','Version','Left','Right']} \
+  | {('ProofLeafNode',n) for n in ['Key','ValueHash','Version']}
 for row in external:
-    assert row['module']=='github.com/ontio/ontology-crypto' and row['version']=='v1.2.2'
-    assert row['file']=='keypair/encrypt.go' and row['swiftSource'] in fields['supportingSHA256']
+    if row['owner'] in ['ProtectedKey','ScryptParam']:
+        assert (row['module'],row['version'],row['file'])==('github.com/ontio/ontology-crypto','v1.2.2','keypair/encrypt.go')
+    elif row['owner']=='Account':
+        assert (row['module'],row['version'],row['file'])==('github.com/ontio/ontology','v1.18.0-go-sdk','account/account.go')
+    else:
+        assert (row['module'],row['version'])==('github.com/tendermint/iavl','v0.14.0')
+        assert row['file']==('proof_range.go' if row['owner']=='RangeProof' else 'proof.go')
+    assert row['swiftSource'] in fields['supportingSHA256']
     assert row['behavior'] and row['swiftMember']
     assert all(name in names for name in row['swiftTests'])
     assert all((root/path).is_file() for path in row['fixtures'])
-# No false assertion that all 255 fields are semantically reviewed yet.
-assert 'review all 255 public/embedded field adapters' in scenarios['remaining']
-print('Traceability checked: 46 original scenarios, 255 field inventory entries (173 reviewed, 82 pending), 11 external key/KDF fields, 770 API test references, 6 exact original scripts; final equivalence audit still open')
+assert fields['externalNamedTypes']==source['externalNamedTypes']
+assert {(r['file'],r['name'],r['type'],r['importPath']) for r in source['externalNamedTypes']}=={
+    ('account.go','Account','account.Account','github.com/ontio/ontology/account'),
+    ('utils/store_proof.go','Layer2StoreProof','iavl.RangeProof','github.com/tendermint/iavl')}
+for row in source['externalNamedTypes']:
+    assert row['sourceSHA256']==hashlib.sha256((root.parent/'ontology-go-sdk'/row['file']).read_bytes()).hexdigest()
+assert 'review all 255 public/embedded field adapters' not in scenarios['remaining']
+assert 'docs/go-field-adapters.json' in scenarios['fieldAudit']
+print('Traceability checked: 46 original scenarios, all 255 SDK fields reviewed, 2 external named types / 26 external fields, 770 API test references, 6 exact original scripts; final equivalence/release audit still open')

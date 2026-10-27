@@ -14,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -37,10 +38,20 @@ type field struct {
 	Embedded bool   `json:"embedded"`
 }
 type report struct {
-	Revision     string  `json:"goSDKRevision"`
-	Note         string  `json:"note"`
-	Tests        []test  `json:"tests"`
-	PublicFields []field `json:"publicFields"`
+	Revision           string              `json:"goSDKRevision"`
+	Note               string              `json:"note"`
+	Tests              []test              `json:"tests"`
+	PublicFields       []field             `json:"publicFields"`
+	ExternalNamedTypes []externalNamedType `json:"externalNamedTypes"`
+}
+
+type externalNamedType struct {
+	File         string `json:"file"`
+	Name         string `json:"name"`
+	Line         int    `json:"line"`
+	Type         string `json:"type"`
+	ImportPath   string `json:"importPath"`
+	SourceSHA256 string `json:"sourceSHA256"`
 }
 
 func check(e error) {
@@ -71,7 +82,7 @@ func main() {
 	out := flag.String("output", "", "AST report output")
 	flag.Parse()
 	fset := token.NewFileSet()
-	r := report{Revision: "7be3a87f67896f1f18a0c404107896d244d00f4a", Note: "AST inventory only. Original Go tests and package init are NOT executed. Calls/literals/loop bounds are evidence to review, not assertions that all scenarios or public fields have equivalent Swift behavior.", Tests: []test{}, PublicFields: []field{}}
+	r := report{Revision: "7be3a87f67896f1f18a0c404107896d244d00f4a", Note: "AST inventory only. Original Go tests and package init are NOT executed. Calls/literals/loop bounds are evidence to review, not assertions that all scenarios or public fields have equivalent Swift behavior.", Tests: []test{}, PublicFields: []field{}, ExternalNamedTypes: []externalNamedType{}}
 	check(filepath.Walk(*root, func(path string, info os.FileInfo, err error) error {
 		if err != nil {
 			return err
@@ -93,6 +104,16 @@ func main() {
 		check(e)
 		isTest := strings.HasSuffix(path, "_test.go")
 		sha := sha256.Sum256(source)
+		imports := map[string]string{}
+		for _, imp := range f.Imports {
+			name, err := strconv.Unquote(imp.Path.Value)
+			check(err)
+			local := filepath.Base(name)
+			if imp.Name != nil {
+				local = imp.Name.Name
+			}
+			imports[local] = name
+		}
 		for _, decl := range f.Decls {
 			if isTest {
 				fn, ok := decl.(*ast.FuncDecl)
@@ -132,6 +153,14 @@ func main() {
 				if !ok || !typ.Name.IsExported() {
 					continue
 				}
+				if selector, ok := typ.Type.(*ast.SelectorExpr); ok {
+					if pkg, ok := selector.X.(*ast.Ident); ok {
+						r.ExternalNamedTypes = append(r.ExternalNamedTypes, externalNamedType{
+							File: relative, Name: typ.Name.Name, Line: fset.Position(typ.Pos()).Line,
+							Type: render(fset, typ.Type), ImportPath: imports[pkg.Name], SourceSHA256: hex.EncodeToString(sha[:]),
+						})
+					}
+				}
 				structure, ok := typ.Type.(*ast.StructType)
 				if !ok {
 					continue
@@ -164,6 +193,13 @@ func main() {
 	})
 	sort.Slice(r.PublicFields, func(i, j int) bool {
 		a, b := r.PublicFields[i], r.PublicFields[j]
+		if a.File == b.File {
+			return a.Line < b.Line
+		}
+		return a.File < b.File
+	})
+	sort.Slice(r.ExternalNamedTypes, func(i, j int) bool {
+		a, b := r.ExternalNamedTypes[i], r.ExternalNamedTypes[j]
 		if a.File == b.File {
 			return a.Line < b.Line
 		}
