@@ -52,3 +52,5 @@
 最低运行环境边界另见 [minimum-runtime-environment.json](validation/minimum-runtime-environment.json)。已核对 [Apple 官方支持表](https://developer.apple.com/xcode/system-requirements/) 的 Xcode27.1 行：部署目标包含 iOS16，但设备及模拟器支持从 iOS17 开始；本机实际只有 iOS27.0/27.1 runtime。保持用户指定的当前 Xcode 编译验收与 SDK iOS16 最低声明，实际 iOS16 运行仍需兼容测试环境，不能由 deployment target 或较新 runtime 通过来推断。
 
 用户确认允许测试 App 本地网络访问后，使用新的 runID 完整重跑已通过，见 [physical-device-native-smoke.json](validation/physical-device-native-smoke.json)。独立重读 CoreDevice `reality=physical`、iOS27.0.1、两次不同 PID、启动环境和确切 App data container 复制记录，与原始报告及私有 LAN peer 绑定核对；Go 验证 P256/secp256k1/Ed25519 实际 Swift 签名、解密完整钱包并核对固定密钥与地址。测试 Keychain 已删除、确切自有进程已终止、独立测试 App 已卸载。之前的网络拒绝记录保留，不作为通过证据；真机原生冒烟通过也不替代 iOS16 运行或可选算法全部在真机执行。
+
+当前源码 `a01b230` 的最终核对见 [final-device-source-acceptance.json](validation/final-device-source-acceptance.json)：完整阶段0–9及独立 xcresult 重读成功，465项源码输入不变，180项实际宿主测试零失败/跳过/预期失败/运行警告；255项SDK字段和26项外部字段审核闭合。533文件源码归档两次逐字节一致、16项依赖材料与三个迁移目录示例构建通过；真机原生整轮已通过，两台设备的本任务测试 App 均已清理。用户确认没有兼容 iOS16 模拟器的Mac/CI环境，实际 iOS16 运行验收因此仍未达到；这个条件在此前两轮及本轮连续存在。当前编译/功能技术证据与真机原生冒烟已闭合，完整发布验收及整个目标仍不能标记完成。
