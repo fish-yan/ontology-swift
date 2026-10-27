@@ -8,8 +8,12 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"go/ast"
+	"go/parser"
+	"go/token"
 	"os"
 	"reflect"
+	"strconv"
 
 	sdk "github.com/ontio/ontology-go-sdk"
 	"github.com/ontio/ontology-go-sdk/utils"
@@ -68,7 +72,7 @@ func outcome(p, key, value, root []byte) (accepted, panicked bool) {
 	return accepted && e == nil, false
 }
 func build() fixture {
-	f := fixture{Revision: revision, IAVL: "v0.14.0", Provenance: "New fixed-input protocol vectors from actual pinned IAVL in-memory tree and SDK VerifyLayer2StoreProof; no original upstream Layer2 test exists; no node/assets/wallet. Tampering and truncation are explicit boundaries."}
+	f := fixture{Revision: revision, IAVL: "v0.14.0", Provenance: "New fixed-input protocol vectors from actual pinned IAVL in-memory tree and SDK VerifyLayer2StoreProof; includes the raw original ont_sdk_test.go TestOntologySdk_VerifyLayer2StoreProof vector plus exported-derived and new boundaries; no node/assets/wallet access or package test init execution. Tampering and truncation are explicit boundaries."}
 	add := func(source string, p, key, value, root []byte, expected *bool) {
 		accepted, panicked := outcome(p, key, value, root)
 		cp := new(utils.Layer2StoreProof)
@@ -176,6 +180,21 @@ func build() fixture {
 			break
 		}
 	}
+	// Extract the four literals from the original AST without executing its
+	// package init (which opens wallet.dat) or any network-dependent test.
+	original := originalGoProof()
+	yes := true
+	add("raw original ont_sdk_test.go:TestOntologySdk_VerifyLayer2StoreProof", original["proof"], original["key"], original["value"], original["stateRoot"], &yes)
+	last := f.Records[len(f.Records)-1]
+	if !last.GoAccepted || !last.Canonical {
+		panic("original SDK proof no longer verifies")
+	}
+	wrongRoot := append([]byte{}, original["stateRoot"]...)
+	wrongRoot[0] ^= 1
+	add("derived original Go proof: wrong root", original["proof"], original["key"], original["value"], wrongRoot, nil)
+	add("derived original Go proof: wrong value", original["proof"], original["key"], append(append([]byte{}, original["value"]...), 0), original["stateRoot"], nil)
+	add("derived original Go proof: missing key", original["proof"], []byte("absent"), original["value"], original["stateRoot"], nil)
+
 	return f
 }
 
@@ -285,4 +304,46 @@ func main() {
 		}
 	}
 	fmt.Printf("IAVL v0.14.0 / Go SDK proof vectors verified: %d records, %d Go-valid, %d explicit Swift differences\n", len(f.Records), good, different)
+}
+
+func originalGoProof() map[string][]byte {
+	parsed, e := parser.ParseFile(token.NewFileSet(), "../../../ontology-go-sdk/ont_sdk_test.go", nil, 0)
+	must(e)
+	values := map[string][]byte{}
+	for _, decl := range parsed.Decls {
+		f, ok := decl.(*ast.FuncDecl)
+		if !ok || f.Name.Name != "TestOntologySdk_VerifyLayer2StoreProof" {
+			continue
+		}
+		ast.Inspect(f.Body, func(n ast.Node) bool {
+			a, ok := n.(*ast.AssignStmt)
+			if !ok || len(a.Lhs) < 1 || len(a.Rhs) != 1 {
+				return true
+			}
+			name, ok := a.Lhs[0].(*ast.Ident)
+			if !ok {
+				return true
+			}
+			call, ok := a.Rhs[0].(*ast.CallExpr)
+			if !ok || len(call.Args) != 1 {
+				return true
+			}
+			selector, ok := call.Fun.(*ast.SelectorExpr)
+			if !ok || selector.Sel.Name != "DecodeString" {
+				return true
+			}
+			literal, ok := call.Args[0].(*ast.BasicLit)
+			if !ok {
+				return true
+			}
+			text, e := strconv.Unquote(literal.Value)
+			must(e)
+			values[name.Name] = raw(text)
+			return true
+		})
+	}
+	if len(values) != 4 || len(values["stateRoot"]) != 32 {
+		panic("missing original Go proof literals")
+	}
+	return values
 }

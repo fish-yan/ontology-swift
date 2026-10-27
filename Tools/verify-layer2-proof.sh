@@ -29,9 +29,9 @@ from pathlib import Path
 folder=Path(sys.argv[1]);log=(folder/'swift-tests.log').read_text()
 assert len(re.findall(r'Test layer2Proof\w+\(\) passed after',log))==3
 assert 'with 3 tests' in log and not re.search(r'Test .* failed|Test .* skipped',log)
-records=json.loads((folder/'swift-proofs.json').read_text());assert len(records)==335
-assert sum(r['accepted'] for r in records)==140
-print('Three actual tests, 335 fresh wire/decision records, no skipped tests')
+records=json.loads((folder/'swift-proofs.json').read_text());assert len(records)==339
+assert sum(r['accepted'] for r in records)==141
+print('Three actual tests, 339 fresh wire/decision records, no skipped tests')
 PY
 cp docs/*-coverage.json "$run/"
 Tools/go-env.sh run Tools/GoInventory/main.go -source ../ontology-go-sdk -output "$run"

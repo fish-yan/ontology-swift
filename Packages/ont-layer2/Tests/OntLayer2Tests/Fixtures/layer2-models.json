@@ -1,6 +1,6 @@
 {
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "source": "Exported-derived actual Layer2Header/Block/response parsers and local Layer2ClientMgr RPC/REST calls. No upstream Layer2 tests exist. Frozen transaction-documents.json, ethereum-transactions.json and cryptography.json reused; new deterministic fields, malformed inputs and storage-key validation boundaries explicitly labeled. Header encoder is a reference adapter using Go ZeroCopySink: SDK exposes only a decoder. No wallet, new signatures or real node.",
+  "source": "Exported-derived actual Layer2Header/Block/response parsers and local Layer2ClientMgr RPC/REST calls. Block/query vectors are new; the original TestOntologySdk_VerifyLayer2StoreProof data is extracted separately by layer2proof. Frozen transaction-documents.json, ethereum-transactions.json and cryptography.json reused; new deterministic fields, malformed inputs and storage-key validation boundaries explicitly labeled. Header encoder is a reference adapter using Go ZeroCopySink: SDK exposes only a decoder. No wallet, new signatures or real node.",
   "systemID": 1,
   "headers": [
     {

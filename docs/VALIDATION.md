@@ -550,3 +550,11 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 Layer2 新增 17 项接口映射，21/21 本阶段声明和 18 个区块头/块/响应字段均有审计，累计 770/770。6 项数据/网络/SDK 测试和 3 项原 IAVL 测试通过；Go 核对 186 头、183 块、21 key、12 响应及 9 类 RPC/REST/WS 请求的共 411 组新鲜输出，335 组证明门禁另回归通过。支持有效 EIP155、显式 chain ID 检查、超过 1 MiB 的 hex 区块、取消、固定 Layer2 签名域、独立钱包所有者及仅一次显式广播。根信任仍由调用方提供。
 
 主包完整回归报告 236 项，实际 227/跳过 9；OpenSSL 扩展 21 项实际通过无跳过。当前 Xcode Layer2 iOS Simulator 目标构建成功，自有 Swift 无编译/并发警告。Swift 请求重放使用注入 peer，Go 使用本地实际 HTTP/WS；新增 Swift 真回环和宿主执行仍待完成。完整阶段 0–9、最终 API/原 Go 测试场景及发布环境验收继续保留。实现与来源/差异见 STAGE9.md。
+
+## 阶段 0–9 完整技术门禁（2026-10-27）
+
+修正遗漏的原始 `TestOntologySdk_VerifyLayer2StoreProof` 后，以新快照运行 `verify-stage9.sh` 退出 0：339 组证明（143 Go 有效/141 Swift 有效）、411 组模型/请求、12 项 Layer2 实际测试、native 与 hosted 各 9 次真实回环请求、完整阶段 0–8 回归与最终 180 项宿主测试通过。原 Go 四个 hex 由 AST 原样提取，不执行读取 wallet.dat 的原测试包初始化。首次完整轮次主动停止而未验收，记录保留于 `.tools/stage9-gate.jTkLxV/stopped-for-provenance.json`。
+
+有效轮次日志 `.tools/stage9-acceptance.log`，目录 `.tools/stage9-gate.ImuVIF`，实际 xcresult `.tools/keychain-host.oF913W/Result.xcresult`，持久记录 `validation/stage9-local-acceptance.json`。开始/结束源码摘要相同、Go 基准干净；180 项无失败、跳过、预期失败或运行时警告。当前 Xcode iOS 模拟器目标构建通过，自有 Swift 无编译/并发警告；模拟器恢复 Shutdown，peer 均退出。
+
+最终一致性/原 Go 场景审计、可编译完整示例、分发、Swift 6.1 配套环境、实际 iOS 16、真机与其他发布验证仍未完成。环境只读检查仅发现 iOS 27.0/27.1 运行时和一台已连接的 iOS 18.6.2 开发者模式真机，不当作运行通过。远端 CI 尚无 Git remote 可执行，整体目标不标记完成。

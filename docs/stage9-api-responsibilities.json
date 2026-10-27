@@ -313,7 +313,7 @@
     }
   ],
   "fixtureProvenance": {
-    "layer2-proof.json": "335 new exported-derived cases from actual IAVL v0.14.0/SDK and explicit malformed boundaries; no original Layer2 test exists",
+    "layer2-proof.json": "339 cases: 335 exported-derived/new boundaries, raw original ont_sdk_test.go TestOntologySdk_VerifyLayer2StoreProof four hex literals extracted by AST, and 3 explicitly derived original-vector negative cases; Go package test init is not executed",
     "layer2-models.json": "411 new/exported-derived header/block/storage/response/request records; reuses cryptography, transaction-documents and valid ethereum-transactions frozen fixture data; reference header encoder uses ZeroCopySink because Go SDK only decodes Layer2 header. Actual Go HTTP/WS peers vs injected Swift peer replay are distinct evidence."
   },
   "notVerified": [
@@ -326,5 +326,19 @@
     "live blockchain node/assets/state-root trust/consensus",
     "remote CI",
     "final all-API/all-Go-test scenario and release audit"
+  ],
+  "originalGoScenarios": [
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_VerifyLayer2StoreProof",
+      "fixture": "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json",
+      "rawOriginalRecordID": "335",
+      "derivedNegativeRecordIDs": [
+        "336",
+        "337",
+        "338"
+      ],
+      "execution": "Original literals extracted from function AST, original public SDK verifier executed and accepted; Swift verifies same input; original package test init opening wallet.dat is not run"
+    }
   ]
 }

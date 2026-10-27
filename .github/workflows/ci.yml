@@ -54,7 +54,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('udid='+selected+'\n')
           PYTHON
-      - name: Complete stages 0–8 compatibility gate
+      - name: Complete stages 0–9 technical compatibility gate
         working-directory: ont-sdk
         env:
           ONT_HTTP_PROTOCOL_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-protocol.json
@@ -65,17 +65,7 @@ jobs:
           ONT_NODE_CLIENT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-node-client.json
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
-        run: bash Tools/verify-stage8.sh "$ONT_TEST_SIMULATOR_UDID"
-      - name: Layer2 proof increment
-        working-directory: ont-sdk
-        run: |
-          set -euo pipefail
-          bash Tools/verify-layer2-proof.sh 2>&1 | tee .tools/stage9-proof-ci.log
-      - name: Layer2 model increment
-        working-directory: ont-sdk
-        run: |
-          set -euo pipefail
-          bash Tools/verify-layer2-models.sh 2>&1 | tee .tools/stage9-model-ci.log
+        run: bash Tools/verify-stage9.sh "$ONT_TEST_SIMULATOR_UDID"
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -83,6 +73,15 @@ jobs:
           name: compatibility-${{ matrix.runner }}
           include-hidden-files: true
           path: |
+            ont-sdk/.tools/stage9-local-verified.json
+            ont-sdk/.tools/stage9-gate.*/start.json
+            ont-sdk/.tools/stage9-gate.*/*.log
+            ont-sdk/.tools/stage9-gate.*/host-rechecked.json
+            ont-sdk/.tools/stage9-gate.*/loopback-rechecked.json
+            ont-sdk/.tools/layer2-loopback-verified.json
+            ont-sdk/.tools/layer2-loopback.*/*.json
+            ont-sdk/.tools/layer2-loopback.*/*.log
+            ont-sdk/.tools/keychain-host.*/layer2-peer.log
             ont-sdk/.tools/stage9-model-ci.log
             ont-sdk/.tools/layer2-models.*/*.json
             ont-sdk/.tools/layer2-models.*/*.log

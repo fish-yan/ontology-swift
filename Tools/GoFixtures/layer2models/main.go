@@ -114,7 +114,7 @@ func blockProjection(b *utils.Layer2Block) string {
 	return js(map[string]interface{}{"header": json.RawMessage(headerProjection(b.Header)), "transactionHashes": txs})
 }
 func build() fixture {
-	f := fixture{Revision: revision, SystemID: sc.LAYER2_SYSTEM_ID, Source: "Exported-derived actual Layer2Header/Block/response parsers and local Layer2ClientMgr RPC/REST calls. No upstream Layer2 tests exist. Frozen transaction-documents.json, ethereum-transactions.json and cryptography.json reused; new deterministic fields, malformed inputs and storage-key validation boundaries explicitly labeled. Header encoder is a reference adapter using Go ZeroCopySink: SDK exposes only a decoder. No wallet, new signatures or real node."}
+	f := fixture{Revision: revision, SystemID: sc.LAYER2_SYSTEM_ID, Source: "Exported-derived actual Layer2Header/Block/response parsers and local Layer2ClientMgr RPC/REST calls. Block/query vectors are new; the original TestOntologySdk_VerifyLayer2StoreProof data is extracted separately by layer2proof. Frozen transaction-documents.json, ethereum-transactions.json and cryptography.json reused; new deterministic fields, malformed inputs and storage-key validation boundaries explicitly labeled. Header encoder is a reference adapter using Go ZeroCopySink: SDK exposes only a decoder. No wallet, new signatures or real node."}
 	var crypto struct {
 		Keys []struct {
 			ID     string `json:"id"`
@@ -327,10 +327,17 @@ func build() fixture {
 	return f
 }
 func main() {
+	ready := flag.String("serve-ready", "", "serve owned loopback peer; write ready JSON")
+	models := flag.String("models", "", "model fixture for loopback mode")
+	proofs := flag.String("proofs", "", "proof fixture for loopback mode")
 	out := flag.String("output", "", "explicit fixture output")
 	verify := flag.String("verify", "", "compare frozen fixture")
 	swift := flag.String("swift", "", "fresh Swift output")
 	flag.Parse()
+	if *ready != "" {
+		serveLoopback(*ready, *models, *proofs)
+		return
+	}
 	f := build()
 	if *out != "" {
 		b, e := json.MarshalIndent(f, "", "  ")

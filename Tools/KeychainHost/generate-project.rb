@@ -35,7 +35,19 @@ if ENV['ONT_STAGE4_HOSTED'] == '1' || ENV['ONT_STAGE5_HOSTED'] == '1'
   names = %w[TransactionDraftTests TransactionSigningTests TransactionSigningVectors ContractParameterTests NativePayloadTests EthereumTransactionTests TransactionDocumentTests TransactionDocumentVectors]
   tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
   tests.add_file_references([sources.new_file(File.join(__dir__, 'Stage4Bundle.swift'))])
-  fixtures = sources.new_file(File.join(root, 'Tests/OntMigrationTests/Fixtures'))
+  fixture_path = File.join(root, 'Tests/OntMigrationTests/Fixtures')
+  if ENV['ONT_STAGE9_HOSTED'] == '1'
+    # Merge only into this generated project, preserving every original fixture.
+    combined = File.join(output, 'Fixtures')
+    FileUtils.rm_rf(combined)
+    FileUtils.cp_r(fixture_path, combined)
+    Dir.glob(File.join(root, 'Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/*')).each do |path|
+      raise 'Fixture basename collision' if File.exist?(File.join(combined, File.basename(path)))
+      FileUtils.cp_r(path, combined)
+    end
+    fixture_path = combined
+  end
+  fixtures = sources.new_file(fixture_path)
   fixtures.last_known_file_type = 'folder'
   tests.resources_build_phase.add_file_reference(fixtures)
 end
@@ -68,6 +80,26 @@ if ENV['ONT_STAGE8_HOSTED'] == '1'
   raise 'Phase 8 includes prior hosted phases' unless ENV['ONT_STAGE7_HOSTED'] == '1'
   names = %w[CredentialModelTests CredentialJWTTests CredentialTimeTests CredentialConversionTests CredentialKeyTests CredentialServiceTests CredentialRecordTests CredentialSigningVectors]
   tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
+end
+
+if ENV['ONT_STAGE9_HOSTED'] == '1'
+  raise 'Phase 9 includes prior hosted phases' unless ENV['ONT_STAGE8_HOSTED'] == '1'
+  names = %w[StoreProofTests Layer2ModelSupport Layer2ModelTests Layer2LoopbackTests]
+  tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Packages/ont-layer2/Tests/OntLayer2Tests/#{name}.swift")) })
+  %w[ONT_LAYER2_HTTP_LOOPBACK_URL ONT_LAYER2_WEBSOCKET_LOOPBACK_URL].each do |key|
+    url = URI.parse(ENV.fetch(key))
+    raise 'Hosted Layer2 tests require owned loopback peers' unless %w[http ws].include?(url.scheme) && url.host == '127.0.0.1' && url.port > 0
+  end
+  layer2_package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
+  layer2_package.relative_path = '../../Packages/ont-layer2'
+  project.root_object.package_references << layer2_package
+  layer2_product = project.new(Xcodeproj::Project::Object::XCSwiftPackageProductDependency)
+  layer2_product.package = layer2_package
+  layer2_product.product_name = 'OntLayer2'
+  tests.package_product_dependencies << layer2_product
+  layer2_link = project.new(Xcodeproj::Project::Object::PBXBuildFile)
+  layer2_link.product_ref = layer2_product
+  tests.frameworks_build_phase.files << layer2_link
 end
 
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
@@ -124,6 +156,11 @@ if ENV['ONT_STAGE5_HOSTED'] == '1'
 end
 if ENV['ONT_STAGE7_HOSTED'] == '1'
   test_environment << { :key => 'ONT_WEBSOCKET_LOOPBACK_URL', :value => ENV.fetch('ONT_WEBSOCKET_LOOPBACK_URL'), :enabled => true }
+end
+if ENV['ONT_STAGE9_HOSTED'] == '1'
+  %w[ONT_LAYER2_HTTP_LOOPBACK_URL ONT_LAYER2_WEBSOCKET_LOOPBACK_URL].each do |key|
+    test_environment << { :key => key, :value => ENV.fetch(key), :enabled => true }
+  end
 end
 scheme.test_action.environment_variables = Xcodeproj::XCScheme::EnvironmentVariables.new(test_environment)
 scheme.save_as(project.path, 'KeychainHost', true)

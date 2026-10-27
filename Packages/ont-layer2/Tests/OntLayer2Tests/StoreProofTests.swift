@@ -27,7 +27,7 @@ private struct ProofVectors: Decodable {
     let fixtures = try ProofVectors.load()
     #expect(fixtures.goSDKRevision == "7be3a87f67896f1f18a0c404107896d244d00f4a")
     #expect(fixtures.iavlVersion == "v0.14.0")
-    #expect(fixtures.records.count == 335)
+    #expect(fixtures.records.count == 339)
     var output: [JSONValue] = []
     for record in fixtures.records {
         let bytes = try Hex.decode(record.proof)

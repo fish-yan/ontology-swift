@@ -17,6 +17,7 @@ parser.add_argument("--stage5", action="store_true")
 parser.add_argument("--stage6", action="store_true")
 parser.add_argument("--stage7", action="store_true")
 parser.add_argument("--stage8", action="store_true")
+parser.add_argument("--stage9", action="store_true")
 arguments = parser.parse_args()
 
 
@@ -103,8 +104,18 @@ if arguments.stage8:
         stage8.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", (source_root / (name + ".swift")).read_text(), re.S))
     assert len(stage8) == 28, stage8
     required.update(name + "()" for name in stage8)
-    assert len(required) == 168 and set(actual) == required
-    assert summary['passedTests'] == 168
+    assert len(required) == 168
+    if not arguments.stage9:
+        assert set(actual) == required and summary['passedTests'] == 168
+if arguments.stage9:
+    assert arguments.stage8 and arguments.stage7 and arguments.stage6 and arguments.stage5 and arguments.stage4
+    source_root = Path(__file__).resolve().parent.parent / "Packages/ont-layer2/Tests/OntLayer2Tests"
+    stage9 = set()
+    for source in source_root.glob('*Tests.swift'):
+        stage9.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", source.read_text(), re.S))
+    assert len(stage9) == 12 and len([name for name in stage9 if name.startswith('layer2Foundation')]) == 3
+    required.update(name + "()" for name in stage9)
+    assert len(required) == 180 and set(actual) == required and summary['passedTests'] == 180
 assert all(actual.get(name) == "Passed" for name in required), actual
 
 # Simulator permissions live in the executable's Mach-O section, while

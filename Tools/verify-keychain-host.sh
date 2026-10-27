@@ -4,6 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
 udid="${1:?Usage: bash Tools/verify-keychain-host.sh SIMULATOR_UDID}"
+if [[ "${ONT_STAGE9_HOSTED:-0}" == 1 ]]; then export ONT_STAGE8_HOSTED=1; fi
 if [[ "${ONT_STAGE8_HOSTED:-0}" == 1 ]]; then export ONT_STAGE7_HOSTED=1; fi
 if [[ "${ONT_STAGE7_HOSTED:-0}" == 1 ]]; then export ONT_STAGE6_HOSTED=1; fi
 if [[ "${ONT_STAGE6_HOSTED:-0}" == 1 ]]; then export ONT_STAGE5_HOSTED=1; fi
@@ -21,9 +22,11 @@ PY
 started=false
 server_pid=""
 ws_server_pid=""
+layer2_peer_pid=""
 cleanup() {
     if [[ -n "$server_pid" ]]; then kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; fi
     if [[ -n "$ws_server_pid" ]]; then kill "$ws_server_pid" 2>/dev/null || true; wait "$ws_server_pid" 2>/dev/null || true; fi
+    if [[ -n "$layer2_peer_pid" ]]; then kill "$layer2_peer_pid" 2>/dev/null || true; wait "$layer2_peer_pid" 2>/dev/null || true; fi
     if [[ "$started" == true ]]; then xcrun simctl shutdown "$udid" || true; fi
 }
 trap cleanup EXIT
@@ -67,6 +70,27 @@ print(url)
 PY_WS
 )"
 fi
+if [[ "${ONT_STAGE9_HOSTED:-0}" == 1 ]]; then
+    Tools/go-env.sh -C Tools/GoFixtures build -mod=readonly -o "$run_dir/layer2-peer" ./layer2models
+    "$run_dir/layer2-peer" -serve-ready "$run_dir/layer2-ready.json" -models "$root/Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-models.json" -proofs "$root/Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json" > "$run_dir/layer2-peer.log" 2>&1 &
+    layer2_peer_pid=$!
+    for attempt in {1..100}; do
+        [[ -s "$run_dir/layer2-ready.json" ]] && break
+        kill -0 "$layer2_peer_pid"
+        sleep 0.1
+    done
+    layer2_url() {
+        python3 - "$run_dir/layer2-ready.json" "$1" <<'PY_L2'
+import json,sys
+from urllib.parse import urlparse
+value=json.load(open(sys.argv[1]))[sys.argv[2]]
+p=urlparse(value);assert p.hostname=='127.0.0.1' and p.scheme in ['http','ws'] and p.port>0
+print(value)
+PY_L2
+    }
+    export ONT_LAYER2_HTTP_LOOPBACK_URL="$(layer2_url httpURL)"
+    export ONT_LAYER2_WEBSOCKET_LOOPBACK_URL="$(layer2_url webSocketURL)"
+fi
 ruby Tools/KeychainHost/generate-project.rb
 xcodebuild -project .tools/KeychainHostProject/KeychainHost.xcodeproj -scheme KeychainHost \
     -destination "platform=iOS Simulator,id=$udid" -derivedDataPath .tools/KeychainHostDerivedData \
@@ -77,6 +101,7 @@ if [[ "${ONT_STAGE5_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5; fi
 if [[ "${ONT_STAGE6_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6; fi
 if [[ "${ONT_STAGE7_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6 --stage7; fi
 if [[ "${ONT_STAGE8_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6 --stage7 --stage8; fi
+if [[ "${ONT_STAGE9_HOSTED:-0}" == 1 ]]; then set -- --stage4 --stage5 --stage6 --stage7 --stage8 --stage9; fi
 python3 Tools/check-keychain-result.py "$@" --result "$run_dir/Result.xcresult" \
     --host .tools/KeychainHostDerivedData/Build/Products/Debug-iphonesimulator/KeychainHost.app \
     --output "$run_dir/verified.json" --udid "$udid"
