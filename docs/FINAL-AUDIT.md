@@ -5,7 +5,7 @@
 | 要求 | 当前证据 | 状态与缺口 |
 | --- | --- | --- |
 | 三个 Package、短名称与单向扩展依赖 | manifests、锁文件、check-package-locks.py | 已核对；示例仅添加非发布 targets |
-| Swift tools 6.1 / Swift 6 / iOS 16 声明 | 三份 manifest 检查；当前 Swift 6.4 编译 | 实际 Swift 6.1 配套环境与 iOS 16 运行仍未通过验证 |
+| Swift tools 6.1 / Swift 6 / iOS 16 声明 | 三份 manifest 检查；当前 Swift 6.4 编译 | 按用户决定使用当前 Xcode 编译验收；实际 Swift 6.1 未实测，iOS 16 运行仍未验证 |
 | 全部公开声明 | 固定 Go 7be3a87 AST 清单 770 项及覆盖引用 | 全部有映射；最终功能与发布验收仍须核对完整要求，不能仅按名字推断 |
 | 公开与嵌入字段 | go-source-audit.json：255 项、两类直接外部命名类型；go-field-adapters.json：逐字段行为、差异、测试与源码哈希 | 255 项逐字段审核已闭合；另展开 Account、ProtectedKey、ScryptParam、IAVL 共 26 个外部字段；不代表整体功能或发布验收完成 |
 | 原 Go 测试数据/场景 | 46 项 AST 与 go-test-scenarios.json，对应 fixtures/真实测试名 | 已记录分类和边界；原测试包 init 打开 wallet.dat，未执行原完整套件；未冒充原链上结果或百万随机循环通过 |
@@ -43,4 +43,6 @@
 
 真机原型只在忽略目录中构建，使用公开固定密钥和独立随机 Bundle ID/service。现有证书/profile 签名及旧设备安装成功，但系统明确拒绝在辅助访问模式启动，未运行任何 Keychain 测试。用户新连 iOS27.0.1 有线设备有现有特定 App 的开发 profile，但无可用通配项；为独立测试 Bundle ID 执行 `-allowProvisioningUpdates` 被自动审批拒绝，账户更新尚未执行。保持待授权状态，不以覆盖现有钱包或绕过 profile 绑定替代测试。
 
-下一步完成明确授权后的隔离真机测试，以及最低工具链/运行时等发布要求。当前目标保持 active，当前工具链技术验收通过不会自动完成整个迁移。
+下一步完成明确授权后的隔离真机测试及 iOS16 运行验收。编译验收遵循用户使用当前 Xcode 自带工具链的决定，不要求另装旧 Xcode；Swift6.1 未实测作为兼容性边界记录。当前目标保持 active，当前工具链技术验收通过不会自动完成整个迁移。
+
+隔离真机工具已整理至 `Tools/DeviceSmoke`，独立 Go 反验器位于 `Tools/GoFixtures/devicesmoke`。本批准备证据见 [device-smoke-tool-preparation.json](validation/device-smoke-tool-preparation.json)：最终源码无签名 iOS 设备目标构建成功，自有 Swift 编译警告为零，另有 Xcode 的 AppIntents 元数据提取跳过提示；合成报告正向及八项拒绝场景通过，本机 loopback peer 拒绝广播、接受一次 getversion。此前 457 项输入哈希保持不变，没有重跑完整门禁，也没有将合成报告或无签名构建记为真机验收。账户更新仍未执行，等待用户明确授权。

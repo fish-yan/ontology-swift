@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "status": "tool-preparation-only",
+  "priorSDKAcceptance": "b954a94; e857a4c source snapshot",
+  "priorInputFilesUnchanged": 457,
+  "sourceSHA256": {
+    "Tools/DeviceSmoke/DeviceSmoke.swift": "994bb8c1334bf7c69d82eddd219a44d09691f98b0863a2aa8c95ad11b5a700fe",
+    "Tools/DeviceSmoke/Info.plist": "ff2528af0c2c136ff0a41eea905171105923e29119c3e0addc1fb74e969d949a",
+    "Tools/DeviceSmoke/README.md": "9de697eacc3d7ee65a6c54c2f9af7e69faaa2932a4a01ecc41816f25f911165a",
+    "Tools/DeviceSmoke/generate.rb": "a47d1e01e4ab160396b6eec422655a26adbbdebc5284f7b7a0cc9c2bce833148",
+    "Tools/DeviceSmoke/peer.py": "db7b3a4e78e07a402bf094b6af98b928b951b080e4ed5f009515bbe6af550c27",
+    "Tools/GoFixtures/devicesmoke/main.go": "19448d570e96a40d5ad1e6561710831c732413463e36f65c9de8def32f78df01",
+    "Tools/GoFixtures/devicesmoke/main_test.go": "dc09ceb529deebde05afd26408f65364fc56ac599ef846c5142bd1c584f9e47e"
+  },
+  "checks": {
+    "unsignedIOSDeviceBuild": {
+      "exitCode": 0,
+      "deploymentTarget": "16.0",
+      "languageMode": "6",
+      "concurrency": "complete",
+      "evidence": ".tools/device-smoke-repro-final-build.log",
+      "sha256": "929da4aa5123a3cdcdbefbc796149f425bb9918139da3d3ff5214aa0948c36aa",
+      "packagingWarning": "AppIntents metadata extraction skipped; no AppIntents dependency",
+      "ownSwiftCompilerWarnings": 0
+    },
+    "goOracle": {
+      "exitCode": 0,
+      "positiveSyntheticCases": 1,
+      "negativeSyntheticCases": 8,
+      "evidence": ".tools/device-smoke-oracle-tests.log",
+      "sha256": "ddf6e8d729c0d93b6f8e05cca7847ad61a0254f8621d8816cefe2639d1822c32"
+    },
+    "controlledPeer": {
+      "transport": "127.0.0.1 loopback only",
+      "broadcastRequestRejected": true,
+      "oneGetversionAccepted": true,
+      "evidence": ".tools/peer-check-71idqzst/reports/request.json",
+      "sha256": "a965c8a1d5f535570363de1d8b97d58c998a57f2f3b8b908bba1106a9646a9dc"
+    }
+  },
+  "notExecuted": [
+    "physical App launch and Keychain",
+    "physical network request",
+    "physical signature export and Go verification",
+    "iOS16 runtime",
+    "Swift6.1 compiler"
+  ],
+  "accountResourcesUpdated": false,
+  "pending": "Explicit authorization to create/update independent test App development provisioning profile; automatic approval previously rejected -allowProvisioningUpdates"
+}
