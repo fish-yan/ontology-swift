@@ -495,3 +495,13 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 编码增量门禁在新增时间方法后再次退出 0，8 项测试及 Go 105/67/21 反验再次通过；当前 Xcode 的 OntSDK iOS Simulator 目标重新构建成功，自有代码无编译/并发警告。日志 `.tools/stage8-time-gate.log`、`.tools/stage8-codec-after-time.log`、`.tools/stage8-time-ios-build.log`；持久证据 `validation/stage8-time.json`。
 - 新增四项时间接口映射，阶段 8 为 34/63，累计 720/770；原 46 个 Go 测试条目保留。CI 配置追加 codec/time 两项增量及证据上传，YAML 语法检查通过；尚无远端执行结果。
 - 阶段 8 尚未验收。转换、签发/验签、可信身份/密钥解析及状态生命周期继续待实现；阶段 0–8 完整门禁、凭证模拟器执行、最低工具链/运行时、真机、真实节点及阶段 9/最终发布要求均未被本增量替代。
+
+## 阶段 8 JSON/JWT 转换增量（2026-10-27）
+
+- 时间增量独立提交为 `bcf1fd4`；上节证据保留为该版本的历史记录。当前新增四类转换，`bash Tools/verify-credential-conversion.sh` 退出 0，4 项专项测试实际通过；Go 逐字节检查 95 组新鲜 Swift 转换与 83 组 UTC 格式化，并实际解析/重新编码 Swift 输出。
+- 95 组包含 4 个上游注释静态样例，其余明确为新增边界；七类算法使用固定非真实 JWS 数据，不生成新签名、不调用节点。原 Go 输出、接受状态、7 组 panic、41 组输入修改与修正参考分别冻结；30 组有意差异和具体规则见 STAGE8.md，不宣称它们与错误的 Go 分支相同。
+- 修复对象/nil 身份处理和 sub 丢失，不修改原 proof，保留动态数字及 proof 扩展（包括原 Go float64 解码会报错的 1e+1000）；非法算法/无法表示为四位 UTC 年份的值抛错。空 JSON 到期日可转为 exp=0；JWT exp=0 的回程仍保留 Go 的 1970 年输出。转换不重新签名，也不保证旧 JWS 在转换后仍有效。
+- 编码 8 项与时间 2 项增量门禁再次退出 0，Go 105 组 JSON 前像、67 组 JWT 模型、21 token、101 日期解析及 771 固定时钟边界回归通过。主包全量报告 222 项：实际通过 213、条件跳过 9（同前宿主/loopback 环境未开启）；日志 `.tools/stage8-conversion-full-tests.log`。不能把跳过算作网络或 Keychain 通过。
+- 当前 Xcode 的 OntSDK generic iOS Simulator 目标再次 BUILD SUCCEEDED，日志 `.tools/stage8-conversion-ios-build.log`；自有 Swift 无编译/并发警告，仅主机日志有第三方 BigInt manifest 旧 watchOS 提示。新增转换 CI 步骤及证据上传，YAML 语法检查通过，未运行远端 CI。
+- 阶段 8 映射 38/63，累计 724/770，原 46 个 Go 测试条目保留；证据 `validation/stage8-conversion.json`，增量日志 `.tools/stage8-conversion-gate.log`，新鲜结果 `.tools/credential-conversion.cUqgjt/`。尚未运行阶段 0–8 完整门禁或凭证 iOS 宿主测试。
+- 阶段 8 未验收：请求签名、VC/VP 签发与验签、可信身份/ONT ID 密钥、状态查询/提交/撤销/删除及 SDK 合约配置仍待完成；最低工具链/运行时、真机、真实节点、阶段 9 和最终发布验证保持待办。

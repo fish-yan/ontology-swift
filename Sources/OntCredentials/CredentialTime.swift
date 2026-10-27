@@ -44,6 +44,36 @@ extension CredentialJWT {
 // Integer proleptic Gregorian arithmetic avoids locale, calendar-cutover and
 // floating-point Date behavior, particularly for year zero and pre-1970 dates.
 enum CredentialUTCDate {
+    static func format(_ unixSeconds: Int64) throws -> String {
+        // The JSON credential UTC layout has a four-digit year. Go formats
+        // arbitrary int64 times into strings that its own parser rejects.
+        guard (-62_167_219_200...253_402_300_799).contains(unixSeconds) else {
+            throw CredentialValidationError.invalidTimestamp(String(unixSeconds))
+        }
+        var days = unixSeconds / 86_400
+        var seconds = unixSeconds % 86_400
+        if seconds < 0 {
+            days -= 1
+            seconds += 86_400
+        }
+        let shifted = days + 719_468
+        let era = (shifted >= 0 ? shifted : shifted - 146_096) / 146_097
+        let dayOfEra = shifted - era * 146_097
+        let yearOfEra = (dayOfEra - dayOfEra / 1460 + dayOfEra / 36_524 - dayOfEra / 146_096) / 365
+        var year = yearOfEra + era * 400
+        let dayOfYear = dayOfEra - (365 * yearOfEra + yearOfEra / 4 - yearOfEra / 100)
+        let marchMonth = (5 * dayOfYear + 2) / 153
+        let day = dayOfYear - (153 * marchMonth + 2) / 5 + 1
+        let month = marchMonth + (marchMonth < 10 ? 3 : -9)
+        year += month <= 2 ? 1 : 0
+        func padded(_ value: Int64, _ width: Int = 2) -> String {
+            let text = String(value)
+            return String(repeating: "0", count: max(0, width - text.count)) + text
+        }
+        return padded(year, 4) + "-" + padded(month) + "-" + padded(day) + "T"
+            + padded(seconds / 3600) + ":" + padded(seconds / 60 % 60) + ":" + padded(seconds % 60) + "Z"
+    }
+
     static func parse(_ text: String) throws -> Int64 {
         let bytes = Array(text.utf8)
         var index = 0

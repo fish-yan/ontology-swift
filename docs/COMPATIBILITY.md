@@ -279,3 +279,5 @@ Swift 串行写入、清理超时/取消/关闭请求，并将远端订阅状态
 原始 JSON 与 Go 已知字段的签名编码分别提供；保留未知扩展字段不代表它们已被签名认证。legacy JWT 使用标准带填充 Base64，不能用 Base64URL 替换；结构解析不等同于签名验证。
 
 Go helper 遇到缺失 proof/nil 成员会 panic，Swift 抛错；构造前像不暂改输入。Go presentation 的全部 proof 清 hex helper 与创建时单 proof 前像不一致，Swift 分别提供并由 Go 向量验证。Go JWT 解码动态数字的 float64 损失不复刻，实际输出及 UseNumber 无损结果均保存在 fixture。歧义字段别名拒绝，其余零值和字段省略规则一致。详细来源、边界和待审计差异见 [STAGE8.md](STAGE8.md)。
+
+双向转换已实现；与 Go 相同的字段投影、nonce/aud 覆盖、iat/nbf 优先级及 exp=0 的 1970 年输出保留。对象 id 提取、nil、sub 丢失、输入 proof 修改和 metadata 精度损失已修正；不输出 Go 自身无法按固定四位 UTC layout 解析的年份，未知算法明确拒绝。四个转换方法保留已有 JWS 数据而不签名或验签，转换成功不代表签名继续有效。95 组原 Go/修正参考结果和差异逐项冻结，详见 STAGE8.md 与 credential-conversion.json。

@@ -174,6 +174,12 @@ struct CredentialFields {
         guard let values = value.arrayValue else { throw CredentialError.invalidModel }
         return try values.map { $0 == .null ? nil : try T(jsonValue: $0) }
     }
+    func replacing(_ fields: [String: JSONValue]) -> JSONValue {
+        let replaced = fields.keys.map(Self.fold)
+        var result = object.filter { key, _ in !replaced.contains(Self.fold(key)) }
+        result.merge(fields) { _, replacement in replacement }
+        return .object(result)
+    }
     private static func fold(_ text: String) -> [UInt32] {
         text.unicodeScalars.map {
             switch $0.value {

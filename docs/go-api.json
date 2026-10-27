@@ -3517,7 +3517,9 @@
     "kind": "function",
     "name": "Credential.JsonCred2JWT",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiableCredential.convertedToJWT(limits:)",
+    "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
   },
   {
     "file": "cred.go",
@@ -3525,7 +3527,9 @@
     "kind": "function",
     "name": "Credential.JsonPresentation2JWT",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiablePresentation.convertedToJWT(using:limits:)",
+    "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
   },
   {
     "file": "cred.go",
@@ -3755,7 +3759,9 @@
     "kind": "function",
     "name": "Credential.JWTCred2Json",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.convertedToJSONCredential(limits:)",
+    "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
   },
   {
     "file": "cred_jwt.go",
@@ -3763,7 +3769,9 @@
     "kind": "function",
     "name": "Credential.JWTPresentation2Json",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.convertedToJSONPresentation(limits:)",
+    "test": "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections; credentialConversionRetainsIdentifiersNumbersProofExtensionsAndOriginalValues; credentialConversionPresentationSelectsOneProofAndPreservesAudienceAndNonce; credentialConversionRejectsMissingProofUnknownAlgorithmsAndExcessResources"
   },
   {
     "file": "cred_jwt.go",
