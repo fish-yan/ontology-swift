@@ -46,6 +46,9 @@ private struct SocketVectors: Decodable {
     #expect(WebSocketPushAction.allCases.count == 5)
     #expect(WebSocketSubscriptionKey.allCases.count == 5)
     let constants = fixture.constants
+    #expect(
+        Set(constants.filter { $0.key.hasPrefix("WS_SUBSCRIBE_ACTION_") }.values)
+            == Set(WebSocketEventCategory.allCases.map(\.rawValue)))
     #expect(constants["WS_VERSION"] == WebSocketProtocol.version)
     #expect(constants["WS_ERROR_SUCCESS"] == String(WebSocketProtocol.successCode))
     #expect(constants["WS_RECV_CHAN_SIZE"] == String(WebSocketProtocol.bufferCapacity))

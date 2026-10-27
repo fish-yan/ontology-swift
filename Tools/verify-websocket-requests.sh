@@ -1,5 +1,5 @@
 #!/bin/bash
-# Phase 7 request/transport increment only; not full phase acceptance.
+# Phase 7 requests, transport, subscriptions and events; not full phase acceptance.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root"
@@ -15,6 +15,8 @@ cleanup() {
 trap cleanup EXIT INT TERM
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./websocket \
     -verify ../../Tests/OntMigrationTests/Fixtures/websocket.json > "$run/go-verify.log" 2>&1
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./websocketpush \
+    -verify ../../Tests/OntMigrationTests/Fixtures/websocket-push.json > "$run/go-push-verify.log" 2>&1
 Tools/go-env.sh -C Tools/GoFixtures build -mod=readonly -o "$run/peer" ./websocket
 "$run/peer" -serve-ready "$run/ready" > "$run/peer.log" 2>&1 &
 peer_pid=$!
@@ -30,12 +32,15 @@ done
 export ONT_WEBSOCKET_LOOPBACK_URL="$(cat "$run/ready")"
 export ONT_WEBSOCKET_MODELS_RECORDS="$run/swift-models.json"
 export ONT_WEBSOCKET_WIRE_RECORDS="$run/swift-wires.json"
+export ONT_WEBSOCKET_PUSH_RECORDS="$run/swift-pushes.json"
 xcrun swift test --filter "${ONT_WEBSOCKET_TEST_FILTER:-webSocket}" > "$run/swift-tests.log" 2>&1 || {
     tail -80 "$run/swift-tests.log"
     exit 1
 }
 "$run/peer" -verify Tests/OntMigrationTests/Fixtures/websocket.json \
     -swift-models "$run/swift-models.json" -swift-wires "$run/swift-wires.json"
+Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./websocketpush \
+    -verify ../../Tests/OntMigrationTests/Fixtures/websocket-push.json -swift "$run/swift-pushes.json"
 python3 - "$run/swift-tests.log" <<'PY'
 from pathlib import Path
 import re
@@ -45,11 +50,12 @@ log = Path(sys.argv[1]).read_text()
 expected = set()
 for source in Path('Tests/OntMigrationTests').glob('WebSocket*Tests.swift'):
     expected.update(re.findall(r'func (webSocket\w+)\(', source.read_text()))
-assert len(expected) >= 17, 'Missing WebSocket test cases'
+assert len(expected) >= 35, 'Missing WebSocket test cases'
+assert len([name for name in expected if name.startswith('webSocketFoundation')]) >= 3, 'Missing real transport tests'
 passed = set(re.findall(r'Test (webSocket\w+)\(\) passed after', log))
 assert expected <= passed, f'WebSocket tests absent/disabled/failed: {expected - passed}'
-print(f'All {len(expected)} WebSocket tests actually executed and passed, including both Foundation loopback tests')
+print(f'All {len(expected)} WebSocket tests actually executed and passed, including Foundation loopback tests')
 PY
 tail -1 "$run/go-verify.log"
 tail -4 "$run/swift-tests.log"
-echo "WebSocket request validation logs: $run"
+echo "WebSocket increment validation logs: $run"

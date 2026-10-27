@@ -1,5 +1,6 @@
 import Foundation
 import OntCore
+import OntCrypto
 
 public struct WebSocketLimits: Sendable {
     public let requestTimeout: Duration
@@ -7,19 +8,24 @@ public struct WebSocketLimits: Sendable {
     public let maximumRequestBytes: Int
     public let maximumResponseBytes: Int
     public let maximumQueuedBytes: Int
+    public let maximumStreams: Int
+    public let maximumStreamBufferCapacity: Int
     public init(
         requestTimeout: Duration = WebSocketProtocol.requestTimeout, maximumPendingRequests: Int = 1024,
         maximumRequestBytes: Int = 4 * 1024 * 1024, maximumResponseBytes: Int = 40 * 1024 * 1024,
-        maximumQueuedBytes: Int = 8 * 1024 * 1024
+        maximumQueuedBytes: Int = 8 * 1024 * 1024, maximumStreams: Int = 32, maximumStreamBufferCapacity: Int = 1024
     ) throws {
         guard requestTimeout > .zero, requestTimeout <= .seconds(Int64.max), maximumPendingRequests > 0,
-            maximumRequestBytes > 0, maximumResponseBytes > 0, maximumQueuedBytes > 0
+            maximumRequestBytes > 0, maximumResponseBytes > 0, maximumQueuedBytes > 0, maximumStreams > 0,
+            maximumStreamBufferCapacity > 0
         else { throw WebSocketError.invalidConfiguration }
         self.requestTimeout = requestTimeout
         self.maximumPendingRequests = maximumPendingRequests
         self.maximumRequestBytes = maximumRequestBytes
         self.maximumResponseBytes = maximumResponseBytes
         self.maximumQueuedBytes = maximumQueuedBytes
+        self.maximumStreams = maximumStreams
+        self.maximumStreamBufferCapacity = maximumStreamBufferCapacity
     }
 }
 
@@ -63,10 +69,26 @@ public actor WebSocketSession {
     private var queue: [Packet] = []
     private var writing: Writing?
     private var queuedBytes = 0
+    public private(set) var subscriptions = WebSocketSubscriptions()
+    public var eventObserverCount: Int { eventStreams.count }
+    public var lifecycleObserverCount: Int { lifecycleStreams.count }
+    public var pendingSubscriptionUpdateCount: Int { subscriptionWaiters.count + (subscriptionOwner == nil ? 0 : 1) }
+    private let context: CryptoContext
+    private let eventDecodingLimits: DecodingLimits
+    private var eventStreams = WebSocketStreams<WebSocketEvent>()
+    private var lifecycleStreams = WebSocketStreams<WebSocketLifecycleEvent>()
+    private var hasSubscriptionSnapshot = false
+    private var subscriptionOwner: UUID?
+    private struct SubscriptionWaiter: Sendable {
+        let id: UUID
+        let continuation: CheckedContinuation<Void, any Error>
+    }
+    private var subscriptionWaiters: [SubscriptionWaiter] = []
 
     public init(
         endpoint: URL, connector: (any WebSocketConnector)? = nil, limits: WebSocketLimits? = nil,
-        clock: any NodeClock = ContinuousNodeClock()
+        clock: any NodeClock = ContinuousNodeClock(), context: CryptoContext = CryptoContext(),
+        eventDecodingLimits: DecodingLimits? = nil
     ) throws {
         try validateWebSocketEndpoint(endpoint)
         let limits = try limits ?? WebSocketLimits()
@@ -75,8 +97,13 @@ public actor WebSocketSession {
         self.limits = limits
         requestTimeout = limits.requestTimeout
         self.clock = clock
+        self.context = context
+        self.eventDecodingLimits = try eventDecodingLimits ?? DecodingLimits()
     }
     deinit {
+        eventStreams.finish()
+        lifecycleStreams.finish()
+        for waiter in subscriptionWaiters { waiter.continuation.resume(throwing: WebSocketError.closed) }
         connecting?.cancel()
         reader?.cancel()
         writer?.cancel()
@@ -96,6 +123,7 @@ public actor WebSocketSession {
         guard state != .closed else { throw WebSocketError.closed }
         guard state == .disconnected else { throw WebSocketError.alreadyConnected }
         state = .connecting
+        lifecycleStreams.yield(.stateChanged(.connecting))
         let epoch = UUID()
         generation = epoch
         let endpoint = endpoint
@@ -129,6 +157,7 @@ public actor WebSocketSession {
             connecting = nil
             connection = opened
             state = .connected
+            lifecycleStreams.yield(.stateChanged(.connected))
             reader = Task { [weak self, opened] in
                 do {
                     while !Task.isCancelled {
@@ -141,11 +170,9 @@ public actor WebSocketSession {
                     }
                 } catch { await self?.connectionFailed(error, epoch: epoch) }
             }
+            if hasSubscriptionSnapshot { try await restoreSubscriptions(epoch: epoch) }
         } catch {
-            if generation == epoch {
-                connecting = nil
-                state = .disconnected
-            }
+            if generation == epoch { await disconnect(error, terminal: false) }
             throw error
         }
     }
@@ -268,8 +295,14 @@ public actor WebSocketSession {
                     maximumBytes: limits.maximumResponseBytes, maximumStringBytes: limits.maximumResponseBytes))
             guard json.objectValue != nil else { throw WebSocketError.invalidEnvelope }
             let response = try WebSocketResponse(jsonValue: json)
-            // Unsolicited pushes are routed by the subscription layer in a later increment.
-            guard !response.id.isEmpty, let request = pending[response.id] else { return true }
+            if response.id.isEmpty {
+                do {
+                    eventStreams.yield(
+                        try WebSocketEvent(response: response, context: context, limits: eventDecodingLimits))
+                } catch { lifecycleStreams.yield(.failure(error)) }
+                return true
+            }
+            guard let request = pending[response.id] else { return true }
             let result: Result<WebSocketResponse, any Error>
             if !response.action.isEmpty, response.action != request.action {
                 result = .failure(WebSocketError.mismatchedAction(expected: request.action, actual: response.action))
@@ -310,6 +343,16 @@ public actor WebSocketSession {
         if state == .closed { return }
         generation = UUID()
         state = terminal ? .closed : .disconnected
+        if !terminal { lifecycleStreams.yield(.failure(error)) }
+        lifecycleStreams.yield(.stateChanged(state))
+        if terminal {
+            eventStreams.finish()
+            lifecycleStreams.finish()
+        }
+        subscriptionOwner = nil
+        let waiting = subscriptionWaiters
+        subscriptionWaiters.removeAll()
+        for waiter in waiting { waiter.continuation.resume(throwing: error) }
         let old = connection
         connection = nil
         let opening = connecting
@@ -331,5 +374,142 @@ public actor WebSocketSession {
         }
         if let old { await old.close() }
         if let opening, case .success(let opened) = await opening.result { await opened.close() }
+    }
+}
+
+// MARK: - Bounded event and lifecycle observers
+
+extension WebSocketSession {
+    /// Observing does not change the session's explicit node subscription.
+    /// Use one consumer per returned stream; create another stream to multicast.
+    public func events(
+        actions: Set<WebSocketPushAction> = Set(WebSocketPushAction.allCases),
+        bufferCapacity: Int = WebSocketProtocol.bufferCapacity
+    ) throws -> AsyncThrowingStream<WebSocketEvent, any Error> {
+        try validateObserver(capacity: bufferCapacity)
+        guard !actions.isEmpty else { throw WebSocketError.invalidConfiguration }
+        return eventStreams.make(
+            capacity: bufferCapacity, accepts: { actions.contains($0.action) },
+            terminated: { [weak self] id in
+                Task { await self?.removeEventObserver(id) }
+            })
+    }
+    public func lifecycleEvents(bufferCapacity: Int = 64) throws -> AsyncThrowingStream<
+        WebSocketLifecycleEvent, any Error
+    > {
+        try validateObserver(capacity: bufferCapacity)
+        return lifecycleStreams.make(
+            capacity: bufferCapacity, initial: .stateChanged(state),
+            terminated: { [weak self] id in
+                Task { await self?.removeLifecycleObserver(id) }
+            })
+    }
+    private func validateObserver(capacity: Int) throws {
+        guard state != .closed else { throw WebSocketError.closed }
+        guard capacity > 0, capacity <= limits.maximumStreamBufferCapacity else {
+            throw WebSocketError.invalidConfiguration
+        }
+        guard eventStreams.count + lifecycleStreams.count < limits.maximumStreams else {
+            throw WebSocketError.overloaded
+        }
+    }
+    private func removeEventObserver(_ id: UUID) { eventStreams.remove(id) }
+    private func removeLifecycleObserver(_ id: UUID) { lifecycleStreams.remove(id) }
+}
+
+// MARK: - Transactional subscription snapshots
+
+extension WebSocketSession {
+    public func replaceSubscriptions(_ snapshot: WebSocketSubscriptions) async throws {
+        try await modifySubscriptions { $0 = snapshot }
+    }
+    public func setSubscribed(_ topic: WebSocketSubscriptionTopic, enabled: Bool) async throws {
+        try await modifySubscriptions { next in
+            switch topic {
+            case .events: next.events = enabled
+            case .rawBlocks: next.rawBlocks = enabled
+            case .jsonBlocks: next.jsonBlocks = enabled
+            case .blockTransactions: next.blockTransactions = enabled
+            }
+        }
+    }
+    public func addContractFilter(_ address: String) async throws {
+        try await modifySubscriptions { $0.addContract(address) }
+    }
+    public func removeContractFilter(_ address: String) async throws {
+        try await modifySubscriptions { $0.removeContract(address) }
+    }
+    private func modifySubscriptions(_ update: @Sendable (inout WebSocketSubscriptions) -> Void) async throws {
+        let owner = UUID()
+        try await acquireSubscription(owner)
+        defer { releaseSubscription(owner) }
+        try Task.checkCancellation()
+        guard state == .connected else { throw state == .closed ? WebSocketError.closed : WebSocketError.notConnected }
+        let epoch = generation
+        var next = subscriptions
+        update(&next)
+        guard !next.hasSameRequest(as: subscriptions) else {
+            // Go status JSON distinguishes nil and [], although both produce the
+            // same ContractsFilter wire value. Keep explicit local metadata.
+            subscriptions = next
+            return
+        }
+        do {
+            _ = try await request(.subscribe, parameters: next.requestParameters)
+            try Task.checkCancellation()
+            guard generation == epoch, state == .connected else { throw WebSocketError.notConnected }
+            subscriptions = next
+            hasSubscriptionSnapshot = true
+        } catch {
+            // A timeout/cancellation may follow server application of the snapshot.
+            // Reconnect from the last acknowledged state instead of guessing.
+            if generation == epoch {
+                if case WebSocketError.remote = error {} else { await disconnect(error, terminal: false) }
+            }
+            throw error
+        }
+    }
+    private func acquireSubscription(_ id: UUID) async throws {
+        try Task.checkCancellation()
+        guard state != .closed else { throw WebSocketError.closed }
+        if subscriptionOwner == nil {
+            subscriptionOwner = id
+            return
+        }
+        guard subscriptionWaiters.count < limits.maximumPendingRequests else { throw WebSocketError.overloaded }
+        try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+                if Task.isCancelled {
+                    continuation.resume(throwing: CancellationError())
+                } else {
+                    subscriptionWaiters.append(SubscriptionWaiter(id: id, continuation: continuation))
+                }
+            }
+        } onCancel: {
+            Task { await self.cancelSubscriptionWaiter(id) }
+        }
+    }
+    private func releaseSubscription(_ id: UUID) {
+        guard subscriptionOwner == id else { return }
+        subscriptionOwner = nil
+        guard !subscriptionWaiters.isEmpty else { return }
+        let next = subscriptionWaiters.removeFirst()
+        subscriptionOwner = next.id
+        next.continuation.resume()
+    }
+    private func cancelSubscriptionWaiter(_ id: UUID) {
+        guard let index = subscriptionWaiters.firstIndex(where: { $0.id == id }) else { return }
+        subscriptionWaiters.remove(at: index).continuation.resume(throwing: CancellationError())
+    }
+    private func restoreSubscriptions(epoch: UUID) async throws {
+        let owner = UUID()
+        try await acquireSubscription(owner)
+        defer { releaseSubscription(owner) }
+        try Task.checkCancellation()
+        guard generation == epoch, state == .connected else { throw WebSocketError.notConnected }
+        _ = try await request(.subscribe, parameters: subscriptions.requestParameters)
+        try Task.checkCancellation()
+        guard generation == epoch, state == .connected else { throw WebSocketError.notConnected }
+        lifecycleStreams.yield(.subscriptionsRestored)
     }
 }

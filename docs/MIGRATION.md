@@ -13,7 +13,7 @@
 | 4 | 交易与脚本：单签、多签、Payer、ExtraSigners、原生/NeoVM/WASM | 本机验收通过（当前 Xcode）：23 项声明映射闭合、Go 全量互通、20 项原生交易模拟器测试；详见 STAGE4-AUDIT.md |
 | 5 | OntClient / OntContracts：RPC/REST、ONT/ONG V1/V2、OEP4、NeoVM/WASM | 已于 ca52854 本机验收通过（当前 Xcode）：188 项映射闭合、Go 全量反验及 27 项新增阶段 5 iOS 宿主测试；见 STAGE5-AUDIT.md。阶段 6 增量验证不替代该历史验收记录 |
 | 6 | ONT ID、Auth、GlobalParams、当前 Governance 接口 | 当前 Xcode 本机验收通过：136/136 项映射、完整 Go 反验及 78 项 iOS 宿主测试（新增 23 项）；累计 603/770，见 STAGE6-AUDIT.md；最终发布环境仍待验证 |
-| 7 | WebSocket、心跳、重连、订阅、异步事件 | 进行中：请求/传输增量 50/83 项映射，累计 653/770；心跳、自动重连及订阅生命周期仍 pending，未验收，见 STAGE7.md |
+| 7 | WebSocket、心跳、重连、订阅、异步事件 | 进行中：请求/传输、订阅及事件增量 64/83 项映射，累计 667/770；心跳和自动重连调度仍 pending，未验收，见 STAGE7.md |
 | 8 | OntCredentials：JSON/JWT VC/VP 全流程 | pending |
 | 9 | OntLayer2：固定 IAVL v0.14.0 证明及最终发布验证 | pending |
 

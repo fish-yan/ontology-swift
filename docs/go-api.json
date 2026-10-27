@@ -2400,7 +2400,7 @@
     "name": "WS_SUB_ACTION_RAW_BLOCK",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketPushAction (dispatch remains pending)",
+    "swiftAPI": "WebSocketPushAction / WebSocketEvent",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2410,7 +2410,7 @@
     "name": "WS_SUB_ACTION_JSON_BLOCK",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketPushAction (dispatch remains pending)",
+    "swiftAPI": "WebSocketPushAction / WebSocketEvent",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2420,7 +2420,7 @@
     "name": "WS_SUB_ACTION_BLOCK_TX_HASH",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketPushAction (dispatch remains pending)",
+    "swiftAPI": "WebSocketPushAction / WebSocketEvent",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2430,7 +2430,7 @@
     "name": "WS_SUB_ACTION_NOTIFY",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketPushAction (dispatch remains pending)",
+    "swiftAPI": "WebSocketPushAction / WebSocketEvent",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2440,7 +2440,7 @@
     "name": "WS_SUB_ACTION_LOG",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketPushAction (dispatch remains pending)",
+    "swiftAPI": "WebSocketPushAction / WebSocketEvent",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2519,7 +2519,9 @@
     "kind": "type",
     "name": "WSAction",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketEvent / WebSocketEvent.Payload",
+    "test": "webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads; webSocketReaderDispatchesAllValidGoPushesInOrder"
   },
   {
     "file": "client/rest.go",
@@ -2608,7 +2610,7 @@
     "name": "WSSubscribeStatus",
     "stage": 7,
     "status": "implemented",
-    "swiftAPI": "WebSocketSubscriptions value; session subscription lifecycle pending",
+    "swiftAPI": "WebSocketSubscriptions / WebSocketSession.subscriptions",
     "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors"
   },
   {
@@ -2783,7 +2785,9 @@
     "kind": "function",
     "name": "WSClient.AddContractFilter",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.addContractFilter(_:)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges; webSocketRejectedSubscriptionPreservesSnapshotAndFilterOrder"
   },
   {
     "file": "client/ws.go",
@@ -2791,7 +2795,9 @@
     "kind": "function",
     "name": "WSClient.DelContractFilter",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.removeContractFilter(_:)",
+    "test": "webSocketRejectedSubscriptionPreservesSnapshotAndFilterOrder"
   },
   {
     "file": "client/ws.go",
@@ -2799,7 +2805,9 @@
     "kind": "function",
     "name": "WSClient.SubscribeBlock",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setSubscribed(.rawBlocks, enabled: true)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges"
   },
   {
     "file": "client/ws.go",
@@ -2807,7 +2815,9 @@
     "kind": "function",
     "name": "WSClient.UnsubscribeBlock",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setSubscribed(.rawBlocks, enabled: false)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges"
   },
   {
     "file": "client/ws.go",
@@ -2815,7 +2825,9 @@
     "kind": "function",
     "name": "WSClient.SubscribeEvent",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setSubscribed(.events, enabled: true)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges; webSocketFoundationDispatchesAllPushKindsAndRestoresSingleSnapshot"
   },
   {
     "file": "client/ws.go",
@@ -2823,7 +2835,9 @@
     "kind": "function",
     "name": "WSClient.UnsubscribeEvent",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setSubscribed(.events, enabled: false)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges"
   },
   {
     "file": "client/ws.go",
@@ -2831,7 +2845,9 @@
     "kind": "function",
     "name": "WSClient.SubscribeTxHash",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setSubscribed(.blockTransactions, enabled: true)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges"
   },
   {
     "file": "client/ws.go",
@@ -2839,7 +2855,9 @@
     "kind": "function",
     "name": "WSClient.UnsubscribeTxHash",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.setSubscribed(.blockTransactions, enabled: false)",
+    "test": "webSocketConcurrentSubscriptionUpdatesPreserveAllAcknowledgedChanges"
   },
   {
     "file": "client/ws.go",
@@ -2847,7 +2865,9 @@
     "kind": "function",
     "name": "WSClient.GetActionCh",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.events(actions:bufferCapacity:)",
+    "test": "webSocketEventObserversMulticastFilterAndCancelIndependently; webSocketSlowObserverFailsOnOverflowWithoutBlockingOtherConsumers; webSocketObserversRemainOpenAcrossManualReconnect"
   },
   {
     "file": "client/ws.go",
@@ -2883,7 +2903,9 @@
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_BLOCK",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketEventCategory",
+    "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors; webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads"
   },
   {
     "file": "common/define.go",
@@ -2891,7 +2913,9 @@
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_EVENT_NOTIFY",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketEventCategory",
+    "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors; webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads"
   },
   {
     "file": "common/define.go",
@@ -2899,7 +2923,9 @@
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_EVENT_LOG",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketEventCategory",
+    "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors; webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads"
   },
   {
     "file": "common/define.go",
@@ -2907,7 +2933,9 @@
     "kind": "const",
     "name": "WS_SUBSCRIBE_ACTION_BLOCK_TX_HASH",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketEventCategory",
+    "test": "webSocketEnvelopesAndFiltersMatchFrozenGoVectors; webSocketTypedPushesMatchGoParsersAndPreserveLosslessPayloads"
   },
   {
     "file": "common/define.go",

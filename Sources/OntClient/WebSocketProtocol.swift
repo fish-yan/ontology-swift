@@ -26,7 +26,7 @@ public enum WebSocketMethod: String, CaseIterable, Sendable {
     case storeProof = "getstoreproof"
 }
 
-public enum WebSocketPushAction: String, CaseIterable, Sendable {
+public enum WebSocketPushAction: String, CaseIterable, Hashable, Sendable {
     case rawBlock = "sendrawblock"
     case jsonBlock = "sendjsonblock"
     case blockTransactions = "sendblocktxhashs"
@@ -67,6 +67,8 @@ public enum WebSocketError: Error, Sendable, Equatable {
     case writeInterrupted
     case missingResult
     case mismatchedAction(expected: String, actual: String)
+    case streamOverflow
+    case unknownPushAction(String)
     case unsupportedOperation
     case remote(code: Int64, description: String, result: JSONValue?)
 }
@@ -155,6 +157,14 @@ public struct WebSocketSubscriptions: Sendable, Equatable {
     public mutating func removeContract(_ address: String) {
         guard let index = storedContracts?.firstIndex(where: { $0.utf8.elementsEqual(address.utf8) }) else { return }
         storedContracts?.remove(at: index)
+    }
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        (lhs.storedContracts == nil) == (rhs.storedContracts == nil) && lhs.hasSameRequest(as: rhs)
+    }
+    func hasSameRequest(as other: Self) -> Bool {
+        events == other.events && jsonBlocks == other.jsonBlocks && rawBlocks == other.rawBlocks
+            && blockTransactions == other.blockTransactions && contracts.count == other.contracts.count
+            && zip(contracts, other.contracts).allSatisfy { $0.utf8.elementsEqual($1.utf8) }
     }
     public var requestParameters: [String: JSONValue] {
         [

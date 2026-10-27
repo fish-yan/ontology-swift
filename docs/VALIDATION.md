@@ -448,3 +448,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - `xcodebuild -scheme OntSDK -destination 'generic/platform=iOS Simulator' -derivedDataPath .tools/DerivedData CODE_SIGNING_ALLOWED=NO build` 成功，日志 `.tools/stage7-ios-build.log`；自有 Swift 编译/并发无警告，严格 Swift format lint 通过。此构建不代表模拟器 App 运行；未在本增量重跑扩展包或阶段 0–6 完整门禁。
 - 清单由原 Go AST 重建，770 项身份及 46 个测试条目保留；累计 653 项映射，其中阶段 7 为 50/83。记录在 `validation/stage7-request-increment.json`，不作为完整阶段验收。
 - 心跳、自动重连、在线订阅、过滤器事务更新、恢复与有界异步事件流仍待实现；阶段 8/9 尚未开始。真实节点、真机、iOS 16 实际运行、Swift 6.1 配套环境和最终发布检查仍未完成。
+
+
+## 阶段 7 订阅与事件增量（2026-10-27，未验收）
+
+- `ONT_WEBSOCKET_TEST_FILTER='.' bash Tools/verify-websocket-requests.sh` 退出 0，日志 `.tools/stage7-subscriptions-full-root.log`、`.tools/websocket-requests.CzD4Ok/`。报告 181 项，实际 179 项通过，普通 SwiftPM Keychain 与未配置 HTTP 回环 2 项按环境跳过；35 项 WebSocket 全部实际通过，含 3 项 Foundation 真连接测试。
+- 新增 25 组冻结 Go 推送向量，复用 `core.json` 的原始 Go 测试数据，运行 WSClient 使用的四类真实 utils 解析器；Swift 解码后的字段摘要及无损 JSON 由 Go 反验。42 个协议/上层事件常量、既有 19 组响应、10 个过滤状态、27 类请求对照及反验继续通过。
+- 并发订阅更新、失败回滚/顺序、排队及提交中取消、容量上限、模糊超时后断线、单快照恢复及恢复中关闭通过；真实服务确认重连后仅收到一次完整订阅快照，并支持五种推送。多观察者过滤、取消、单流溢出、生命周期和对象释放通过。
+- iOS Simulator generic 构建成功，日志 `.tools/stage7-events-ios-build.log`；严格 Swift format lint 通过，自有 Swift 编译/并发无警告。本增量没有运行模拟器 App、真机、扩展包或阶段 0–6 全量 Go 互通门禁。
+- 阶段 7 映射为 64/83，累计 667/770，46 个 Go 原测试条目保留；证据与 SHA256 见 `validation/stage7-subscription-increment.json`。心跳、自动重连调度、剩余公共类型/回调映射与完整阶段 7 验收仍待完成。阶段 8/9 和最终发布环境要求保持不变。

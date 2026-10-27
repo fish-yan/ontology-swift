@@ -1,0 +1,199 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "note": "No upstream WebSocket test is invoked or claimed. Original Go SDK test index remains docs/go-tests.json (46 entries). Reused core data is itself exported/derived, not promoted to raw original test data; source fixtures retain earlier provenance. Payload and output values live in the referenced fixture records.",
+  "fixtures": {
+    "websocket.json": {
+      "classification": "exported data from actual Go SDK public methods plus new malformed response boundaries",
+      "originalGoTestFunction": null,
+      "sourceGoFunctions": [
+        "client.ClientMgr query/submit methods",
+        "client.WSClient subscription methods",
+        "encoding/json on client.WSResponse",
+        "client.WSSubscribeStatus filter methods"
+      ],
+      "normalization": "Only request Id is normalized to fixture-id; frozen transaction input is transaction-signing.json#/records/0/transactionHex"
+    },
+    "websocket-push.json": {
+      "classification": "reused exported-derived data plus explicit new boundaries",
+      "originalGoTestFunction": null,
+      "records": [
+        {
+          "id": "0",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/0",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "1",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/1",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "2",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/2",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "3",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/3",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "4",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/4",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "5",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/5",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "6",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/6",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "7",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/7",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "8",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/8",
+          "goFunction": "utils.GetSmartContractEvent",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "9",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/14",
+          "goFunction": "utils.GetSmartContractEventLog",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "10",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/15",
+          "goFunction": "utils.GetSmartContractEventLog",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "11",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/16",
+          "goFunction": "utils.GetSmartContractEventLog",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "12",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/17",
+          "goFunction": "utils.GetSmartContractEventLog",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "13",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/18",
+          "goFunction": "utils.GetBlockTxHashes",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "14",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/19",
+          "goFunction": "utils.GetBlockTxHashes",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "15",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/20",
+          "goFunction": "utils.GetBlockTxHashes",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "16",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/21",
+          "goFunction": "utils.GetBlockTxHashes",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "17",
+          "classification": "reused frozen exported-derived Go parser data",
+          "sourceFixture": "core.json#/chainResults/22",
+          "goFunction": "utils.GetBlockTxHashes",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "18",
+          "classification": "reused frozen exported-derived Go block data",
+          "sourceFixture": "core.json#/rawBlocks/0",
+          "goFunction": "utils.GetBlock",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "19",
+          "classification": "new malformed block boundary",
+          "sourceFixture": null,
+          "goFunction": "utils.GetBlock",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "20",
+          "classification": "new malformed block boundary",
+          "sourceFixture": null,
+          "goFunction": "utils.GetBlock",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "21",
+          "classification": "new malformed block boundary",
+          "sourceFixture": null,
+          "goFunction": "utils.GetBlock",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "22",
+          "classification": "new malformed block boundary",
+          "sourceFixture": null,
+          "goFunction": "utils.GetBlock",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "23",
+          "classification": "new malformed block boundary",
+          "sourceFixture": null,
+          "goFunction": "utils.GetBlock",
+          "originalGoTestFunction": null
+        },
+        {
+          "id": "24",
+          "classification": "new JSON block dispatch extension",
+          "sourceFixture": null,
+          "goFunction": null,
+          "originalGoTestFunction": null
+        }
+      ]
+    }
+  }
+}

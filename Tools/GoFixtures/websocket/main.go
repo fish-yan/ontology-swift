@@ -313,6 +313,8 @@ func serve(ready string) {
 		}
 		defer conn.Close()
 		conn.SetReadLimit(4 * 1024 * 1024)
+		subscriptionCount := 0
+		var subscription map[string]json.RawMessage
 		for {
 			_, data, e := conn.ReadMessage()
 			if e != nil {
@@ -334,10 +336,24 @@ func serve(ready string) {
 				return
 			default:
 				result := json.RawMessage(`{"integer":9007199254740993}`)
+				if action == client.WS_ACTION_SUBSCRIBE {
+					subscriptionCount++
+					subscription = make(map[string]json.RawMessage)
+					for _, key := range []string{client.WS_SUB_CONTRACT_FILTER, client.WS_SUB_EVENT, client.WS_SUB_JSON_BLOCK, client.WS_SUB_RAW_BLOCK, client.WS_SUB_BLOCK_TX_HASH} {
+						subscription[key] = req[key]
+					}
+					result = json.RawMessage(`null`)
+				}
+				if action == "testSubscriptionState" {
+					result = js(map[string]interface{}{"count": subscriptionCount, "snapshot": subscription})
+				}
 				if action == "testLarge" {
 					result = js(strings.Repeat("x", 8192))
 				}
 				e = conn.WriteJSON(map[string]interface{}{"Id": req["Id"], "Action": action, "Error": 0, "Result": result, "Version": client.WS_VERSION})
+				if e == nil && action == "testEmit" {
+					e = conn.WriteMessage(websocket.TextMessage, req["Push"])
+				}
 			}
 			if e != nil {
 				return

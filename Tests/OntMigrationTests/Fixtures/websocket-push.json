@@ -1,0 +1,218 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "core.json frozen Go test data reused; same actual utils.GetBlock/GetBlockTxHashes/GetSmartContractEvent/GetSmartContractEventLog parsers called by WSClient.onAction. Explicit json-block extension fixes Go missing dispatch. Typed field summaries use lossless json.Number; no node or signatures.",
+  "records": [
+    {
+      "id": "0",
+      "action": "Notify",
+      "payloadJSON": "{\"TxHash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"State\":1,\"GasConsumed\":18446744073709551615,\"Notify\":[{\"ContractAddress\":\"0x1234\",\"States\":[\"transfer\",9007199254740993,{\"fraction\":1.234567890123456789}],\"extension\":7},null],\"extension\":{\"large\":123456789012345678901234567890}}",
+      "category": "Notify",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"gas\":18446744073709551615,\"hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"notifications\":[{\"contract\":\"0x1234\",\"states\":[\"transfer\",9007199254740993,{\"fraction\":1.234567890123456789}]},null],\"state\":1}"
+    },
+    {
+      "id": "1",
+      "action": "Notify",
+      "payloadJSON": "{}",
+      "category": "Notify",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"gas\":0,\"hash\":\"\",\"notifications\":[],\"state\":0}"
+    },
+    {
+      "id": "2",
+      "action": "Notify",
+      "payloadJSON": "null",
+      "category": "Notify",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "null"
+    },
+    {
+      "id": "3",
+      "action": "Notify",
+      "payloadJSON": "{\"state\":null,\"gasconsumed\":null,\"notify\":[]}",
+      "category": "Notify",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"gas\":0,\"hash\":\"\",\"notifications\":[],\"state\":0}"
+    },
+    {
+      "id": "4",
+      "action": "Notify",
+      "payloadJSON": "{\"ſtate\":1,\"GaſConſumed\":5,\"Notify\":[{\"ContractAddreß\":\"ignored\",\"ContractAddreſſ\":\"correct\"}]}",
+      "category": "Notify",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"gas\":5,\"hash\":\"\",\"notifications\":[{\"contract\":\"correct\",\"states\":null}],\"state\":1}"
+    },
+    {
+      "id": "5",
+      "action": "Notify",
+      "payloadJSON": "{\"State\":256}",
+      "category": "Notify",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "6",
+      "action": "Notify",
+      "payloadJSON": "{\"GasConsumed\":-1}",
+      "category": "Notify",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "7",
+      "action": "Notify",
+      "payloadJSON": "{\"GasConsumed\":18446744073709551616}",
+      "category": "Notify",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "8",
+      "action": "Notify",
+      "payloadJSON": "{\"Notify\":[5]}",
+      "category": "Notify",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "9",
+      "action": "Log",
+      "payloadJSON": "{\"TxHash\":\"abc\",\"ContractAddress\":\"arbitrary\",\"Message\":\"本体\\nlog\",\"extra\":true}",
+      "category": "Log",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"contract\":\"arbitrary\",\"hash\":\"abc\",\"message\":\"本体\\nlog\"}"
+    },
+    {
+      "id": "10",
+      "action": "Log",
+      "payloadJSON": "{}",
+      "category": "Log",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"contract\":\"\",\"hash\":\"\",\"message\":\"\"}"
+    },
+    {
+      "id": "11",
+      "action": "Log",
+      "payloadJSON": "null",
+      "category": "Log",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "null"
+    },
+    {
+      "id": "12",
+      "action": "Log",
+      "payloadJSON": "{\"Message\":false}",
+      "category": "Log",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "13",
+      "action": "sendblocktxhashs",
+      "payloadJSON": "{\"Hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"Height\":4294967295,\"Transactions\":[\"abababababababababababababababababababababababababababababababab\"],\"extra\":null}",
+      "category": "BlockTxHash",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"height\":4294967295,\"transactions\":[\"abababababababababababababababababababababababababababababababab\"]}"
+    },
+    {
+      "id": "14",
+      "action": "sendblocktxhashs",
+      "payloadJSON": "{\"Hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"Transactions\":null}",
+      "category": "BlockTxHash",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"height\":0,\"transactions\":[]}"
+    },
+    {
+      "id": "15",
+      "action": "sendblocktxhashs",
+      "payloadJSON": "{}",
+      "category": "BlockTxHash",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "16",
+      "action": "sendblocktxhashs",
+      "payloadJSON": "{\"Hash\":\"bad\"}",
+      "category": "BlockTxHash",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "17",
+      "action": "sendblocktxhashs",
+      "payloadJSON": "{\"Hash\":\"0101010101010101010101010101010101010101010101010101010101010101\",\"Height\":-1}",
+      "category": "BlockTxHash",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "18",
+      "action": "sendrawblock",
+      "payloadJSON": "\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410100000000000000000000000000000000000000000000000000000000000000000000000000\"",
+      "category": "Block",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"hash\":\"2bae81c61668474b12141d3792ea0810432fdae354513269b383fb30e71357bf\",\"height\":321,\"transactionCount\":0,\"wireHex\":\"0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000410100000000000000000000000000000000000000000000000000000000000000000000000000\"}"
+    },
+    {
+      "id": "19",
+      "action": "sendrawblock",
+      "payloadJSON": "null",
+      "category": "Block",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "20",
+      "action": "sendrawblock",
+      "payloadJSON": "\"ff\"",
+      "category": "Block",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "21",
+      "action": "sendrawblock",
+      "payloadJSON": "\"00\"",
+      "category": "Block",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "22",
+      "action": "sendrawblock",
+      "payloadJSON": "{}",
+      "category": "Block",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "23",
+      "action": "sendrawblock",
+      "payloadJSON": "\"zz\"",
+      "category": "Block",
+      "goAccepted": false,
+      "swiftAccepted": false
+    },
+    {
+      "id": "24",
+      "action": "sendjsonblock",
+      "payloadJSON": "{\"Hash\":\"metadata\",\"Height\":7,\"future\":9007199254740993}",
+      "category": "Block",
+      "goAccepted": false,
+      "swiftAccepted": true,
+      "summaryJSON": "{\"Hash\":\"metadata\",\"Height\":7,\"future\":9007199254740993}"
+    }
+  ]
+}
