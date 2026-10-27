@@ -45,8 +45,8 @@ original_fields={field_identity(r):r for r in source['publicFields']}
 reviewed={field_identity(r['go']):r for r in fields['reviewedFields']}
 pending={field_identity(r):r for r in fields['pendingFields']}
 assert fields['goSDKRevision']==source['goSDKRevision']
-assert len(reviewed)==len(fields['reviewedFields'])==85
-assert len(pending)==len(fields['pendingFields'])==170
+assert len(reviewed)==len(fields['reviewedFields'])==173
+assert len(pending)==len(fields['pendingFields'])==82
 assert not reviewed.keys() & pending.keys()
 assert reviewed.keys() | pending.keys()==original_fields.keys()
 for key,row in reviewed.items():
@@ -71,4 +71,4 @@ for row in external:
     assert all((root/path).is_file() for path in row['fixtures'])
 # No false assertion that all 255 fields are semantically reviewed yet.
 assert 'review all 255 public/embedded field adapters' in scenarios['remaining']
-print('Traceability checked: 46 original scenarios, 255 field inventory entries (85 reviewed, 170 pending), 11 external key/KDF fields, 770 API test references, 6 exact original scripts; final equivalence audit still open')
+print('Traceability checked: 46 original scenarios, 255 field inventory entries (173 reviewed, 82 pending), 11 external key/KDF fields, 770 API test references, 6 exact original scripts; final equivalence audit still open')

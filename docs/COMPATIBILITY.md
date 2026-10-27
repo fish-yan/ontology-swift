@@ -86,6 +86,7 @@ Go 反向验签必须指定 `-verify-group base` 或 `-verify-group extra`，并
 - 事件及日志的交易哈希/地址按原字符串保留，以兼容不同事件生产者的格式。`BlockTransactionHashes` 按 Go `GetBlockTxHashes` 校验并转换为 `Hash256`，保持 wire 字节序。
 - 通知 States 为无损 JSON；列表中的 nullable 通知、事件和内存池项保留为 Swift Optional。`decodeOptional` / `decodeList` 表达 Go 指针响应的顶层 null。
 - 内存池数量响应采用 RPC 的 `[verified, verifying]` 格式。Swift 属性修正 Go `Verifing` 的拼写，原始编码仍保留。
+- `BlockTransactionHashes.encoded()` 保留 RPC 输入的十六进制哈希字符串，`MempoolTransactionCount.encoded()` 保留 RPC 输入数组。它们不等同于对 Go 已返回结构调用 `json.Marshal`：后者分别产生 Uint256 数字字节数组，以及包含 `Verified`/`Verifing` 的对象。Swift 类型化属性逐项与这两种 Go 返回结构的字段比较；原始响应编码和返回结构的默认 JSON 编码须区分。
 - Go 单个事件解析使用 UseNumber，但事件列表解析经过 float64；Swift 两者均保留数字精度。新增 fixture 明确展示列表通知金额的差异。
 - 已知字段遵循 Go 对 ASCII 字段名的 SimpleFold 匹配，包括 `ſ` 与 `s`、`K` 与 `k`；不采用会把 `ß` 展开为 `ss` 的完整大小写转换。多个键同时匹配同一已知字段时抛错；未知字段的不同大小写形式均保留。Go 则可能按输入顺序覆盖已知字段。
 - `MerkleProofResponse` 和 `CrossStatesProofResponse` 只表示服务端返回的证明数据；不宣称执行了证明验证、认证 state root 或节点共识。
