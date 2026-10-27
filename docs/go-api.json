@@ -1527,7 +1527,9 @@
     "kind": "function",
     "name": "Layer2ClientMgr.VerifyLayer2StoreProof",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2StoreProof.verify(key:value:trustedStateRoot:limits:)",
+    "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
   },
   {
     "file": "client/client.go",
@@ -6959,7 +6961,9 @@
     "kind": "type",
     "name": "Layer2StoreProof",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2StoreProof",
+    "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
   },
   {
     "file": "utils/store_proof.go",
@@ -6967,7 +6971,9 @@
     "kind": "function",
     "name": "Layer2StoreProof.Serialization",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2StoreProof.serialized(limits:)",
+    "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
   },
   {
     "file": "utils/store_proof.go",
@@ -6975,7 +6981,9 @@
     "kind": "function",
     "name": "Layer2StoreProof.Deserialization",
     "stage": 9,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Layer2StoreProof.init(serialized:limits:)",
+    "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
   },
   {
     "file": "utils/utils.go",

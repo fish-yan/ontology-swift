@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/tendermint/iavl",
+  "version": "v0.14.0",
+  "license": "Apache-2.0",
+  "adaptation": "Only verifier hashing and range traversal; Swift wire wrapper follows pinned Ontology SDK. No database, mutable tree, proof generation or general IAVL API is ported.",
+  "sourceFiles": {
+    "proof.go": "54b38cbbc12865d7b62cfbabe27ce983ea731d84d5c366223becb33313b3a97a",
+    "proof_path.go": "061a06821a488ae23ac50e776b0d1c68883749d9ecf8453e520cb6db423707f7",
+    "proof_range.go": "4e6a46a9f4517669a6702ab22f206beeedd3c0a23783d8928e4e33c04c45763f",
+    "LICENSE": "353d4a3bbcb36e789ec9a8bab06939eb4d0af817d48461eb1d6fabb58257d786"
+  }
+}

@@ -11,6 +11,7 @@
 | [OpenSSL-Package](https://github.com/krzyzanowskim/OpenSSL-Package) | 3.6.5000 | 可选 `OntCryptoExtra`，P224/SM2、SM3、摘要互验及 P256 公开 HD 点运算 |
 | [Bitcoin Core](https://github.com/bitcoin/bitcoin/tree/v28.0/src/crypto) | v28.0，`110183746150428e6385880c79f8c5733b1361ba` | 主包 RIPEMD160 的最小源码子集 |
 | [go-bip39 英语词表](https://github.com/tyler-smith/go-bip39/tree/dbb3b84ba2ef) | SDK 锁定的 `v1.0.1-0.20181017060643-dbb3b84ba2ef` | 仅提取英语词表数据及 MIT 许可证；不移植 Go 加密实现 |
+| [Tendermint IAVL](https://github.com/tendermint/iavl/tree/v0.14.0) | v0.14.0 | 可选 OntLayer2 的最小证明验证逻辑适配；不引入数据库或 Go 运行时，SHA256 复用主包 |
 
 ## RIPEMD160 子集
 
@@ -27,3 +28,5 @@ CryptoKit 与目前锁定的 CryptoSwift 不提供 RIPEMD160。主包的普通/�
 ## 仅开发测试使用
 
 Keychain 测试宿主项目由本机已安装的 CocoaPods `xcodeproj` 1.25.1 生成（Ruby gem，SDK 不链接该依赖）。版本在生成脚本和 CI 安装步骤中固定。生成的 Xcode 项目、ad-hoc 签名 App、xcresult 仅位于忽略目录 `.tools`。宿主 App 和 SDK 维持 iOS 16，测试 bundle 的最低版本匹配当前 Xcode 自带 XCTest/Testing（本机为 17）；这不替代 SDK 的 iOS 16 运行验收。
+
+IAVL 来源文件 SHA256 与 Apache-2.0 全文位于 `Packages/ont-layer2/ThirdParty/IAVL`。`verify-layer2-proof.sh` 以锁定 Go 模块核对来源，测试树仅存在于 Go 向量导出器中；Swift 只解析、重编码及验证证明。

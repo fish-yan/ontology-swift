@@ -61,7 +61,7 @@ assert len(entries) == 770 and len({(r['file'],r['name']) for r in entries}) == 
 for stage in range(1,9):
     assert all(r['status'] == 'implemented' and r.get('swiftAPI') and r.get('test') for r in entries if r['stage'] == stage)
 phase = [r for r in entries if r['stage'] == 8]
-assert len(phase) == 63 and sum(r['status']=='implemented' for r in entries) == 749
+assert len(phase) == 63 and sum(r['status']=='implemented' for r in entries) >= 749
 assert len(json_file(root/'docs/go-tests.json')) == 46
 review = json_file(root/'docs/stage8-api-responsibilities.json')
 assert {(r['file'],r['name']) for r in review['reviewedDeclarations']} == {(r['file'],r['name']) for r in phase}
@@ -138,7 +138,7 @@ sdk = root.parent/'ontology-go-sdk'
 assert subprocess.check_output(['git','-C',str(sdk),'rev-parse','HEAD'],text=True).strip() == revision
 assert not subprocess.check_output(['git','-C',str(sdk),'status','--porcelain'],text=True).strip()
 record = {'stage':8,'status':'current-toolchain local acceptance passed; final release environments pending',
-          'goSDKRevision':revision,'declarations':{'phase8':63,'mappedTotal':749,'all':770,'originalGoTests':46,'publicModelFields':62},
+          'goSDKRevision':revision,'declarations':{'phase8':63,'mappedTotal':sum(r['status']=='implemented' for r in entries),'all':770,'originalGoTests':46,'publicModelFields':62},
           'toolchain':{'swift':subprocess.check_output(['xcrun','swift','--version'],text=True).strip(),'xcode':subprocess.check_output(['xcodebuild','-version'],text=True).strip()},
           'gate':str(args.gate.resolve()),'priorPhase7':prior,'credentialIncrements':increments,'hosted':actual,'sourceSHA256':source_hashes(),
           'notVerified':['Swift 6.1 paired environment','actual iOS 16 runtime','physical device','actual node, assets, deployed credential contract and consensus','remote CI'],

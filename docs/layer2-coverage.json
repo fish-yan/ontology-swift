@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "stage": 9,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "IAVL proof increment only; Layer2 block/header/query/SDK APIs and complete release acceptance pending",
+  "implementedSDKAPIs": [
+    {
+      "file": "utils/store_proof.go",
+      "name": "Layer2StoreProof",
+      "swift": "Layer2StoreProof",
+      "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+    },
+    {
+      "file": "utils/store_proof.go",
+      "name": "Layer2StoreProof.Serialization",
+      "swift": "Layer2StoreProof.serialized(limits:)",
+      "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+    },
+    {
+      "file": "utils/store_proof.go",
+      "name": "Layer2StoreProof.Deserialization",
+      "swift": "Layer2StoreProof.init(serialized:limits:)",
+      "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+    },
+    {
+      "file": "client/client.go",
+      "name": "Layer2ClientMgr.VerifyLayer2StoreProof",
+      "swift": "Layer2StoreProof.verify(key:value:trustedStateRoot:limits:)",
+      "test": "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths; layer2ProofRejectsTruncationOversizedCountsAndNonCanonicalLengths; layer2ProofRequiresExplicitRootOnEveryCallAndRejectsMalformedStructure"
+    }
+  ]
+}

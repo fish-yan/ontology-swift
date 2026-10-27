@@ -538,3 +538,9 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 完整 `Tools/verify-stage8.sh` 退出 0，日志 `.tools/stage8-acceptance.log`，运行目录 `.tools/stage8-gate.ghJUHt`。阶段 0–7 全量 Go 双向回归、主包/扩展及 iOS 构建、78/140 项历史宿主测试通过；随后六个凭证门禁和最终 168 项宿主测试（含 28 项凭证）通过。实际 xcresult `.tools/keychain-host.UbFlSu/Result.xcresult` 二次读取确认零失败、跳过、预期失败、运行时警告；源码/工具/映射前后哈希一致。63 项声明和 62 个公开模型字段审计闭合，累计 749/770。
 
 详细要求与证据见 STAGE8-AUDIT.md，持久记录为 `validation/stage8-local-acceptance.json`。允许进入阶段 9；Swift 6.1 配套环境、实际 iOS 16、真机、真实节点/凭证合约部署/资产/共识及远程 CI 仍待完成，不声称整体迁移已验收。
+
+## 阶段 9 IAVL 证明增量（2026-10-27）
+
+335 组固定 Go/IAVL v0.14.0 向量与新鲜 Swift 输出完成双向核对；3 项专项测试实际通过、无跳过。Go 有效 142，Swift 有效 140，差异仅为明确拒绝尾随字节和 Go 忽略的冗余 sibling。编码累计分配、截断、超长 count、非规范 VarBytes、错误根/值、单次信任状态及极值 Amino 编码均有测试。正式门禁 `.tools/stage9-proof-gate.log`，目录 `.tools/layer2-proof.Ddar0T`；当前 Xcode `ont-layer2` generic iOS Simulator 构建成功。四项证明接口映射闭合，累计 753/770。
+
+详细实现和边界见 STAGE9.md；尚未完成本阶段区块/查询/SDK、完整 0–9 审计与最终发布环境验证。阶段 8 检查器允许累计映射增长，但历史验收记录保持原样，不声称修改后已重跑整个阶段 0–8。

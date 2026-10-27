@@ -66,6 +66,11 @@ jobs:
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: bash Tools/verify-stage8.sh "$ONT_TEST_SIMULATOR_UDID"
+      - name: Layer2 proof increment
+        working-directory: ont-sdk
+        run: |
+          set -euo pipefail
+          bash Tools/verify-layer2-proof.sh 2>&1 | tee .tools/stage9-proof-ci.log
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -73,6 +78,9 @@ jobs:
           name: compatibility-${{ matrix.runner }}
           include-hidden-files: true
           path: |
+            ont-sdk/.tools/stage9-proof-ci.log
+            ont-sdk/.tools/layer2-proof.*/*.json
+            ont-sdk/.tools/layer2-proof.*/*.log
             ont-sdk/.tools/stage8-local-verified.json
             ont-sdk/.tools/stage8-gate.*/start.json
             ont-sdk/.tools/stage8-gate.*/*.log

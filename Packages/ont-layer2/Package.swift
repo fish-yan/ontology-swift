@@ -12,7 +12,7 @@ let package = Package(
             dependencies: [
                 .product(name: "OntCore", package: "ont-sdk"), .product(name: "OntClient", package: "ont-sdk"),
             ]),
-        .testTarget(name: "OntLayer2Tests", dependencies: ["OntLayer2"]),
+        .testTarget(name: "OntLayer2Tests", dependencies: ["OntLayer2"], resources: [.copy("Fixtures")]),
     ],
     swiftLanguageModes: [.v6]
 )

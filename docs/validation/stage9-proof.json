@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "status": "phase 9 IAVL proof increment verified; full Layer2 and release acceptance pending",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "priorPhase8Commit": "34769e1337079504c1dc1f774523125dbc03f2e3",
+  "compiler": "Xcode 27.1 / Swift 6.4; tools 6.1 / Swift 6 language mode / iOS 16 baseline unchanged",
+  "mapped": {
+    "phase9": 4,
+    "phase9All": 21,
+    "total": 753,
+    "all": 770
+  },
+  "counts": {
+    "records": 335,
+    "goAccepted": 142,
+    "swiftAccepted": 140,
+    "documentedDifferences": 2,
+    "swiftActuallyPassed": 3,
+    "swiftSkipped": 0
+  },
+  "freshRun": "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/layer2-proof.Ddar0T",
+  "evidence": {
+    "gate": {
+      "path": ".tools/stage9-proof-gate.log",
+      "sha256": "845ef3a3ac2f4125264fefa84da66e798d175972be7fafc1cb4b97e37572c645"
+    },
+    "iOSBuild": {
+      "path": ".tools/stage9-proof-ios-build.log",
+      "sha256": "df8e2f430f57c93e0e0145846ea841ba82e2f7e946dcd77cfe2924407905ccaa"
+    }
+  },
+  "sourceSHA256": {
+    ".github/workflows/ci.yml": "a32864dd8ab0bf51da2d1fec929d447de468a1620c121b25c8a681c0276257db",
+    "NOTICE.md": "c426b5dd8f12c2715b096ef0302c199206ddacf5b3c21088a5ef80ebb92f5e0c",
+    "Packages/ont-layer2/Package.resolved": "87c555f5317a4c3650936a5f3e8340b3e5f1bd5987896fc7364fb54c6ebcba58",
+    "Packages/ont-layer2/Package.swift": "98f19ed2372f5cdbb7ba30c3551c25dd647d49b77595f6dc4191ee0d067c4d00",
+    "Packages/ont-layer2/Sources/OntLayer2/Layer2StoreProof.swift": "1d1f2fdea64f10a3620635bc1eddf98889abb3f033c5eb8627cb76853868f0f3",
+    "Packages/ont-layer2/Sources/OntLayer2/OntLayer2.swift": "ae8f0feb8e448d3c43ae16898890718e5f625cee7192750634ef974836cc1a33",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json": "4506db0733f7f4c97ab1c4624d9a9f36b0abbb3ba3a12327cf690902b5eba20d",
+    "Packages/ont-layer2/Tests/OntLayer2Tests/StoreProofTests.swift": "d677f40ad1c0e6182bf5960290dd519d5254b0cc966b63f05036834889a05e26",
+    "Packages/ont-layer2/ThirdParty/IAVL/LICENSE": "353d4a3bbcb36e789ec9a8bab06939eb4d0af817d48461eb1d6fabb58257d786",
+    "Packages/ont-layer2/ThirdParty/IAVL/UPSTREAM.json": "0ccaf676efb3f470c2e5fb52c7b974891af923a3a62e24e5062548cb67c0f69f",
+    "Tools/GoFixtures/layer2proof/main.go": "4919a5a0464e6f12843f70df8fadacb9201d178647da34bd7b3fbf5340f8fa04",
+    "Tools/GoInventory/main.go": "55ca414c07e2ee5bd9cb4bff02e939557fe82c861a7941f9235faffc41e2f6d5",
+    "Tools/check-stage8.py": "448ced8042318a9899c85f467abfa01e4d44fbb998fbecd8ecb0255c61aa7399",
+    "Tools/verify-layer2-proof.sh": "5e05b948109220eec6a4da932ff9f495ea57829158e81aaac0138b8de46a11ff",
+    "docs/go-api.json": "2e602f9f925e380a7cb1a5e124ca6a0e57417473498c0d9c705ae2023b42bf23",
+    "docs/go-tests.json": "4088241cdfb608f0398a3a38448b78c6329760baa2909000486fa9665a864a76",
+    "docs/layer2-coverage.json": "8ef8bba3bf89f99334180e685f6ea644a4bf3e58b827b6258506ffce4664eb28"
+  },
+  "notVerified": [
+    "remaining 17 Layer2 declarations: blocks/headers/query/storage keys/SDK",
+    "complete stages 0-9 gate after this increment",
+    "Layer2 hosted iOS execution",
+    "Swift 6.1 paired environment",
+    "actual iOS 16 runtime",
+    "physical device",
+    "actual node/assets/state-root trust and consensus",
+    "remote CI",
+    "final API/test/release audit"
+  ]
+}
