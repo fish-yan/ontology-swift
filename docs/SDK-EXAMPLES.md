@@ -1,6 +1,6 @@
 # SDK 当前能力示例
 
-以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输、订阅与事件见 STAGE7.md；WebSocket 阶段已完整本机验收，凭证与 Layer2 已有实现，下面的源码入口可实际编译；最终审计仍在进行。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
+以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输、订阅与事件见 STAGE7.md；WebSocket 阶段已完整本机验收，凭证与 Layer2 已有实现，下面的源码入口可实际编译；最终验收及实际 iOS16 运行暂缓项见 [FINAL-AUDIT.md](FINAL-AUDIT.md)。新接入请先阅读 [接入与使用指南](INTEGRATION.md)。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
 
 ## 选择节点并构造预执行
 
@@ -98,6 +98,10 @@ func webSocketHeight(endpoint: URL) async throws -> UInt32 {
 | `../Examples/OntExamples.swift` | Go 兼容加密钱包导出、整数金额 V2 草稿、opaque signer、显式广播、WebSocket 关闭、VC 签发/分项验证、提交草稿、Go HD 路径 | OntExamples |
 | `../Packages/ont-crypto-extra/Examples/OntCryptoExtraExamples.swift` | OpenSSL context 注入、P224/SM2 signer、P256 公开 HD child、凭证扩展 context | OntCryptoExtraExamples |
 | `../Packages/ont-layer2/Examples/OntLayer2Examples.swift` | Layer2 读取、独立根证明验证、签名域 1、显式广播 | OntLayer2Examples |
+| `../Examples/OntologyWalletExample.swift` | 接入指南完整业务类型：P256账户、加密Keychain钱包、精确余额、冻结草稿与签名 | OntExamples |
+| `../Examples/OntologyAppFlowExample.swift` | 创建/恢复、余额、预执行、用户确认后签名及广播、密码和导入导出 | OntExamples |
+| `../Packages/ont-crypto-extra/Examples/IntegrationExtraExample.swift` | 完整SM2创建及共享OpenSSL context的钱包/SDK配置 | OntCryptoExtraExamples |
+| `../Packages/ont-layer2/Examples/IntegrationLayer2Example.swift` | 从endpoint到存储键、证明验证和value读取的完整流程 | OntLayer2Examples |
 
 ```sh
 bash Tools/verify-examples.sh

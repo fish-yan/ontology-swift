@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "status": "guide-and-complete-examples-verified",
+  "checkedOn": "2026-10-27",
+  "guide": "docs/INTEGRATION.md",
+  "sourceSHA256": {
+    "README.md": "a21fb4e7a0619ad8394f0a3a7cee4c6621b05350b3913693f6985b387d1dad83",
+    "docs/INTEGRATION.md": "8b31ad86ae6c88569efceec8f0a6b711f518c1befd7cf7b8aa3646ce009be018",
+    "docs/SDK-EXAMPLES.md": "917107ac0e0c8531f925a7c632b6f3260d01f0072f32e1a197fac3888367ad24",
+    "Examples/OntologyWalletExample.swift": "add281f7740866881e72aaad796802ae022aeecd5f569588c78214ec265353b7",
+    "Examples/OntologyAppFlowExample.swift": "7c031d7cf1c3d9a302c082ff35aa7195fa6d01c7529f7e438abf08b542bbf3f5",
+    "Packages/ont-crypto-extra/Examples/IntegrationExtraExample.swift": "038110af362e87013b7c732660b5fca021517cabeeabca1652c2723723df4fc4",
+    "Packages/ont-layer2/Examples/IntegrationLayer2Example.swift": "5b8c091c10f80ec11c0af9336519dceb184387e6640fbf8270f3c64c8de29c2d"
+  },
+  "checks": {
+    "guideSwiftBlocksMatchCompiledSources": 4,
+    "swiftPMManifestBlocks": 1,
+    "localMarkdownLinksResolve": true,
+    "threeExampleTargetsCompiledFor": [
+      "current macOS",
+      "arm64-apple-ios16.0-simulator"
+    ],
+    "combinedConsumer": {
+      "manifest": "exact guide manifest with all3 local dependencies/products",
+      "target": "WalletApp",
+      "triple": "arm64-apple-ios16.0-simulator",
+      "fourCopiedExampleFilesCompiledTogether": true,
+      "ownSwiftWarnings": 0
+    },
+    "shippingImplementationAndManifestsUnchanged": 134
+  },
+  "evidenceSHA256": {
+    ".tools/examples-verified.json": "907352e2bc93f2a76fba94ddda4101509167aaebcb6d811f2daf458d696a572e",
+    ".tools/integration-guide-examples.log": "9c7db1eaa25ce72ecdb878f5fcb7d0c0f494852083b67ef5e7dca4e71705eebe",
+    ".tools/integration-guide-consumer-package.json": "2f2b8b9b6f9337a1346bb296628a2e41ba8ea0b61431ddbfad59589ac786728c",
+    ".tools/integration-guide-consumer-build.log": "d6b5d181d3a77060560bdb2a199a2cd03a1535e51e840550ad461f77813a862f",
+    ".tools/integration-guide-consumer-final-build.log": "de0c4dca123016daa96f6613ae5b062ad463e4a4f6f43829b3b1e6e0a0bd7376"
+  },
+  "exampleBuildEvidence": {
+    "status": "three consumer targets compiled; no example executed",
+    "run": "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/examples.j5v7l3",
+    "targets": [
+      "OntExamples",
+      "OntCryptoExtraExamples",
+      "OntLayer2Examples"
+    ],
+    "destinations": [
+      "current macOS",
+      "arm64-apple-ios16.0-simulator"
+    ],
+    "sourceSHA256": {
+      "Examples/OntExamples.swift": "a8b5b6a266cccdddb0ac456997a893ea9e0b73de59f011c2fb10e04bde4c8a1c",
+      "Examples/OntologyAppFlowExample.swift": "7c031d7cf1c3d9a302c082ff35aa7195fa6d01c7529f7e438abf08b542bbf3f5",
+      "Examples/OntologyWalletExample.swift": "add281f7740866881e72aaad796802ae022aeecd5f569588c78214ec265353b7",
+      "Packages/ont-crypto-extra/Examples/IntegrationExtraExample.swift": "038110af362e87013b7c732660b5fca021517cabeeabca1652c2723723df4fc4",
+      "Packages/ont-crypto-extra/Examples/OntCryptoExtraExamples.swift": "dc362c382b0318663e44bea805daa09b67e76d9b80ae79043652747add254d66",
+      "Packages/ont-layer2/Examples/OntLayer2Examples.swift": "92855d4fb2830344e239bc43c09081547fbad48f2520aecd72f9a8c22259f46e",
+      "Packages/ont-layer2/Examples/IntegrationLayer2Example.swift": "5b8c091c10f80ec11c0af9336519dceb184387e6640fbf8270f3c64c8de29c2d"
+    },
+    "scope": "Current Xcode macOS and iOS16 simulator deployment compilation; no actual iOS16 runtime, physical device or Swift6.1 environment claim"
+  },
+  "scope": "Compilation and documentation validation only; functions have no automatic entrypoint. No node query, transaction broadcast or Keychain write was executed by this task. Dependency resolution may access dependency hosts. Existing device/runtime evidence remains scoped to its prior source snapshot.",
+  "boundaries": [
+    "actual iOS16 runtime remains explicitly deferred",
+    "no new physical device or public-network execution",
+    "current Xcode Swift toolchain; actual Swift6.1 compiler not exercised",
+    "only upstream BigInt manifest watchOS deprecation warning; no own Swift compiler warnings"
+  ],
+  "historicalAcceptance": "Prior full SDK acceptance is preserved; README/example/document changes are follow-up work, not a rerun of the entire0–9 or physical gate."
+}
