@@ -3929,7 +3929,9 @@
     "kind": "const",
     "name": "KEY_STATUS_REVOKE",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ONTIDKeyState.revoked",
+    "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
   },
   {
     "file": "identity.go",
@@ -3937,7 +3939,9 @@
     "kind": "const",
     "name": "KEY_STSTUS_IN_USE",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ONTIDKeyState.inUse",
+    "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
   },
   {
     "file": "identity.go",
@@ -3945,7 +3949,9 @@
     "kind": "type",
     "name": "DDOOwner",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ONTIDOwner",
+    "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
   },
   {
     "file": "identity.go",
@@ -3953,7 +3959,9 @@
     "kind": "function",
     "name": "DDOOwner.GetIndex",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ONTIDOwner.index (Go private index remains zero after JSON decoding)",
+    "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
   },
   {
     "file": "identity.go",
@@ -3963,7 +3971,7 @@
     "stage": 6,
     "status": "implemented",
     "swiftAPI": "ONTIDAttribute",
-    "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+    "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits; ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
   },
   {
     "file": "identity.go",
@@ -3971,7 +3979,9 @@
     "kind": "type",
     "name": "DDO",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "ONTIDLegacyDocument",
+    "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
   },
   {
     "file": "native_contract.go",
@@ -4005,7 +4015,9 @@
     "kind": "var",
     "name": "GLOABL_PARAMS_CONTRACT_ADDRESS",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "Address.globalParameters",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -4055,7 +4067,9 @@
     "kind": "var",
     "name": "GLOBAL_PARAMS_CONTRACT_VERSION",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.contractVersion",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5595,7 +5609,9 @@
     "kind": "type",
     "name": "GlobalParam",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract / NativeContract.globalParameters / OntologySDK.globalParameters",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5603,7 +5619,9 @@
     "kind": "function",
     "name": "GlobalParam.GetGlobalParams",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.parameters(for:nonce:)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5611,7 +5629,9 @@
     "kind": "function",
     "name": "GlobalParam.NewSetGlobalParamsTransaction",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.setParameters)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5619,7 +5639,9 @@
     "kind": "function",
     "name": "GlobalParam.SetGlobalParams",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.invoke(GlobalParameterOperation.setParameters, signers:, payer:)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5627,7 +5649,9 @@
     "kind": "function",
     "name": "GlobalParam.NewTransferAdminTransaction",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.transferAdmin)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5635,7 +5659,9 @@
     "kind": "function",
     "name": "GlobalParam.TransferAdmin",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.invoke(GlobalParameterOperation.transferAdmin, signers:, payer:)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5643,7 +5669,9 @@
     "kind": "function",
     "name": "GlobalParam.NewAcceptAdminTransaction",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.acceptAdmin)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5651,7 +5679,9 @@
     "kind": "function",
     "name": "GlobalParam.AcceptAdmin",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.invoke(GlobalParameterOperation.acceptAdmin, signers:, payer:)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5659,7 +5689,9 @@
     "kind": "function",
     "name": "GlobalParam.NewSetOperatorTransaction",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.setOperator)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5667,7 +5699,9 @@
     "kind": "function",
     "name": "GlobalParam.SetOperator",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.invoke(GlobalParameterOperation.setOperator, signers:, payer:)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5675,7 +5709,9 @@
     "kind": "function",
     "name": "GlobalParam.NewCreateSnapshotTransaction",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.createSnapshot)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",
@@ -5683,7 +5719,9 @@
     "kind": "function",
     "name": "GlobalParam.CreateSnapshot",
     "stage": 6,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "GlobalParametersContract.invoke(GlobalParameterOperation.createSnapshot, signers:, payer:)",
+    "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
   },
   {
     "file": "native_contract.go",

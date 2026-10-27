@@ -1,6 +1,6 @@
 # 阶段 6：ONT ID 与原生扩展
 
-状态：进行中。已完成 ONT ID 的全部 85 个合约方法映射（查询、37 种交易布局及两类权限预执行），不能据此验收整个阶段。
+状态：进行中。已完成 ONT ID 的全部 85 个合约方法及旧版 DDO 模型，并完成 GlobalParams 服务，不能据此验收整个阶段。
 
 ## 已实现的查询增量
 
@@ -36,9 +36,9 @@ let state = try await sdk.ontID.keyState(identity: identityBytes, index: 1)
 
 ## 覆盖与待完成项
 
-首次查询增量新增九个查询和两个协议常量的映射，累计 478/770；随后基础写入增量新增 23 项，基础写入时累计 501/770；控制者/恢复组增量再增加 25 项，组增量时累计 526/770；认证/服务/权限预执行增量再增加 31 项，当前累计 557/770，阶段 6 为 90/136。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
+首次查询增量新增九个查询和两个协议常量的映射，累计 478/770；随后基础写入增量新增 23 项，基础写入时累计 501/770；控制者/恢复组增量再增加 25 项，组增量时累计 526/770；认证/服务/权限预执行增量再增加 31 项，认证增量时累计 557/770；DDO/GlobalParams 增量再增加 19 项，当前累计 576/770，阶段 6 为 109/136。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
 
-DDO 文档/Owner 模型与状态常量、Auth、GlobalParams、Governance 和阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
+Auth、Governance、原生聚合/协议常量及 opcode 覆盖审计、阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
 
 ## 基础写入增量
 
@@ -122,3 +122,36 @@ SDK 的 `NewRemoveKeyByControllerTransaction` 将 `publicKeyIndex` 定义为未�
 草稿、解析文档及已签名预执行三条路径均补充了发出后取消、丢弃迟到响应且不重试的回归。当前 Xcode 27.1 / Swift 6.4 上主包和扩展包的 generic iOS Simulator 构建通过，自有 Swift 格式检查通过；第三方 BigInt manifest 的旧 watchOS 声明告警不计作自有代码告警。全部原声明、已实现映射和 46 个原测试条目保留。OntId 类型及全部 85 个合约方法已映射，原阶段 5 延后的 NativeContract.OntId 聚合能力据此更新为 implemented；DDO 独立模型和管理合约仍未完成，因此整个阶段 6 继续 pending。
 
 本轮不声称完成链上身份权限执行、阶段 6 iOS 宿主运行、真机、iOS 16、Swift 6.1、远端 CI 或完整阶段 0–5 验收。验证日志和源文件哈希见 validation/stage6-ontid-services.json。
+
+## DDO 旧版交换模型与 GlobalParams 增量
+
+`ONTIDLegacyDocument` / `ONTIDOwner` 对应 Go DDO/DDOOwner；`ONTIDAttribute` 增加 JSONModel 编解码。它们使用 Go 原字段名 OntId、Owners、Attributes、Recovery 和 PubKeyId 等，不能当作现代 getDocumentJson 的 W3C 结构，也不能直接解析 getDDO 的二进制返回。原始 JSON 与未知字段通过 jsonValue/encoded 保留，protocolJSONValue 明确提供 Go Marshal 已知字段投影。nil/空数组、数组中的 nil 指针、属性 nil/空字节分别保留；属性 JSON 支持 Go 的 Base64 字符串及 UInt8 数组（null 数组元素为零）。
+
+Owner 的未导出 pubKeyIndex 不参与 Go JSON 解码，也没有公开赋值入口；GetIndex 对这些实例始终返回 0。Swift 的兼容 index 保留该行为，不从 PubKeyId 的 #keys-N 文本臆造链上索引。`ONTIDKeyState` 提供 revoked/inUse 常量并保留未知 rawValue，异步 keyStatus 是现有 keyState 的类型化便捷入口。
+
+66 组实际 Go encoding/json 向量覆盖默认值、nil/空、数组/类型错误、数字字节边界、CR/LF、非法/多余 Base64 填充、URL-safe 字符、NUL、内部填充、未导出索引、Unicode 字段折叠和未知扩展。Go 接受 34 组，Swift 接受 29 组；其余五组是重复或歧义字段，Swift 明确拒绝。Foundation 单独解码会接受多余的 =，本模型额外校验标准 Base64 字符表和填充位置；保持 Go 对非零丢弃填充位的允许规则。此处的收紧不扩大宣称为全库 Base64 审计完成。
+
+`GlobalParametersContract` 通过 SDK/globalParameters 与 NativeContract/globalParameters 聚合；支持查询、设置、移交管理员、接受管理员、设置 operator 和创建快照。构造同步、调用显式签名/广播；查询为只读预执行。`GlobalParameterEntry` 单独表达原始 key/value 字节，不与既有 OntCore.GlobalParameter JSON 模型同名。显式有序数组避免 Go map 随机遍历；重复键使用 core Params.SetParam 的最后值覆盖、首位置保留规则。Data 键区分 UTF-8 字节不同但 Swift String 规范等价的键。
+
+```swift
+let entries = [GlobalParameterEntry(key: "gasPrice", value: "500")]
+let draft = try sdk.globalParameters.transactionDraft(
+    for: .setParameters(entries), gasPrice: 500, gasLimit: 20000)
+let values = try await sdk.globalParameters.parameters(for: [Data("gasPrice".utf8)])
+let hash = try await sdk.globalParameters.invoke(
+    .setParameters(entries), gasPrice: 500, gasLimit: 20000, signers: [signer], payer: payer)
+```
+
+查询结果按 core Params 的二进制格式解析：条目数为 VarBytes(NeoInteger)，每个 key/value 为 VarBytes；只返回请求的键，重复响应键取首次出现值，与 GetParam 一致。独立 DecodingLimits 限制输入、字节串及条目数；拒绝尾随字节、截断、非规范长度、负数/过大计数、缺失结果和 VM fault。
+
+60 组交易和 36 组查询向量来自实际 Go 构造器及本地 httptest。gasPrice 键复用原 TestGlobalParam_GetGlobalParams；固定值 500 是导出测试输入，不冒充链上返回值。另复用 core TestParams_Serialize_Deserialize 的 key0..9/value0..9。设置原测试 TestGlobalParam_SetGlobalParams 因原代码提前 return，并未作为运行通过证据。单键/空设置直接调用 Go map 包装器；多键/重复键通过公开 native 构造器与真实 Params.SetParam 生成确定性前像。一次实际三键 map 包装器输出连同观察到的排列单独冻结；正常验证按该排列重建，Swift 逐字节匹配，不重采样 map 顺序。
+
+Go 查询接受 22 组，Swift 接受 10 组。Go 忽略 VM fault/尾随数据，且 Params.Deserialization 在部分字段截断时调用 NewDetailErr(nil, ...) 返回 nil，甚至对极大计数的缺失条目返回成功；Swift 对这些十二组输入明确报错。另两组 Go 缺失 Result 的 panic 已记录，不在 Swift 复制。
+
+新门禁 `bash Tools/verify-stage6-increments.sh` 复用 ONT ID 全部增量、DDO/GlobalParams Go 重建与反验。当前 22 项主包测试及 1 项 P224/SM2 扩展测试通过；其中旧门禁包含 19 项，GlobalParams 另 3 项。Go 本轮验证 Swift 新生成的 1,161 个见证签名（GlobalParams 新增 135 个），并核对全部既有向量。篡改 GlobalParams 签名和伪造 Owner index 均被 Go 检查拒绝。
+
+当前 Xcode 27.1 / Swift 6.4 的主包、扩展包 generic iOS Simulator 构建、自有 Swift 格式检查和独立 AST 重建通过。NativeContract.GlobalParams 延后能力据此改为 implemented，DDOAttribute 既有映射只追加模型测试引用；此前 557 项接口及所有原测试数据保留。阶段 6 仍未验收；未运行实际链节点、阶段 6 iOS 宿主、真机、iOS 16、Swift 6.1、远端 CI 或完整阶段 0–5 门禁。
+
+### 后续兼容审计
+
+本轮已证实 Foundation 对 Base64 多余填充的宽松行为。静态检查显示 ProtectedKey 的独立 base64 helper 仍直接使用 Foundation 解码；其钱包/密钥交换路径需要单独的 Go 对照及密码学回归后收紧。该项保留待办，不以 DDO 模型测试替代受保护密钥验证，也不宣称最终兼容审计闭合。

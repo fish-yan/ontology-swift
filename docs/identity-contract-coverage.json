@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "partial phase 6: all ONT ID contract methods mapped; standalone DDO models, Auth, GlobalParams and Governance pending; whole phase not yet accepted",
+  "status": "phase 6 ONT ID methods, legacy DDO JSON models and state constants mapped; native administration and whole phase acceptance pending",
   "implementedSDKAPIs": [
     {
       "file": "native_contract.go",
@@ -206,7 +206,7 @@
       "file": "identity.go",
       "name": "DDOAttribute",
       "swift": "ONTIDAttribute",
-      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits"
+      "test": "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDOperationsUseOpaqueSignersAndDoNotBroadcastFailedSigning; ontIDOperationsPreserveBroadcastUncertaintyAndApplyEncodingLimits; ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
     },
     {
       "file": "native_contract.go",
@@ -543,6 +543,36 @@
       "name": "OntId",
       "swift": "ONTIDContract / NativeContract.ontID / OntologySDK.ontID; all 85 Go methods mapped",
       "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys; ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures"
+    },
+    {
+      "file": "identity.go",
+      "name": "KEY_STATUS_REVOKE",
+      "swift": "ONTIDKeyState.revoked",
+      "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
+    },
+    {
+      "file": "identity.go",
+      "name": "KEY_STSTUS_IN_USE",
+      "swift": "ONTIDKeyState.inUse",
+      "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
+    },
+    {
+      "file": "identity.go",
+      "name": "DDOOwner",
+      "swift": "ONTIDOwner",
+      "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
+    },
+    {
+      "file": "identity.go",
+      "name": "DDOOwner.GetIndex",
+      "swift": "ONTIDOwner.index (Go private index remains zero after JSON decoding)",
+      "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
+    },
+    {
+      "file": "identity.go",
+      "name": "DDO",
+      "swift": "ONTIDLegacyDocument",
+      "test": "ontIDLegacyModelsPreserveGoJSONProjectionsAndOriginalUnknownFields; ontIDLegacyModelsDistinguishNilEmptyBytesAndPrivateOwnerIndex; ontIDKeyStatusPreservesKnownAndFutureStateValues"
     }
   ]
 }

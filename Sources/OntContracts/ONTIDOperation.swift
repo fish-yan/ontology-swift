@@ -4,15 +4,23 @@ import OntClient
 import OntCore
 import OntCrypto
 
-public struct ONTIDAttribute: Sendable, Equatable {
+public struct ONTIDAttribute: JSONModel, Equatable {
     public let key: Data
     public let valueType: Data
     public let value: Data
+    public let jsonValue: JSONValue
+    public let protocolJSONValue: JSONValue
 
     public init(key: Data, valueType: Data, value: Data) {
         self.key = key
         self.valueType = valueType
         self.value = value
+        let json: JSONValue = .object([
+            "Key": .string(key.base64EncodedString()), "ValueType": .string(valueType.base64EncodedString()),
+            "Value": .string(value.base64EncodedString()),
+        ])
+        jsonValue = json
+        protocolJSONValue = json
     }
 
     var parameter: NeoVMParameter { .structure([.bytes(key), .bytes(valueType), .bytes(value)]) }

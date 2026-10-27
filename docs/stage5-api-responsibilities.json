@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
   "status": "phase 5 current-toolchain local acceptance passed; release checks and later phases pending",
-  "scope": "All 770 declarations and 46 Go tests retained. Current SDK composes network/common contracts and phase 6 ONT ID methods; administrative contracts, standalone DDO models and credentials remain pending in their original phases.",
+  "scope": "All 770 declarations and 46 Go tests retained. Current SDK composes ONT ID methods/models and GlobalParams; Auth/Governance, final native aggregate audit and credentials remain pending in their original phases.",
   "reviewedDeclarations": [
     {
       "file": "client/client.go",
@@ -448,8 +448,8 @@
     {
       "goCapability": "NativeContract.GlobalParams",
       "stage": 6,
-      "status": "pending",
-      "reason": "Capability remains in the original migration scope; SDK surface will compose the real service in its planned phase, without dummy business APIs."
+      "status": "implemented",
+      "reason": "Real immutable GlobalParametersContract composed by NativeContract.globalParameters and OntologySDK.globalParameters; all Go GlobalParam methods mapped, with Go transaction/query interoperability. Whole phase 6 remains unaccepted."
     },
     {
       "goCapability": "NativeContract.Auth",

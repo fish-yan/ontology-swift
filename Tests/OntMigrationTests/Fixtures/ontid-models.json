@@ -1,0 +1,572 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "source": "actual public DDOOwner.GetIndex, DDOOwner/DDOAttribute/DDO encoding/json behavior. Attribute triple key=1/valueType=3/value=2 from SDK native_contract_test.go TestOntId, ID from fixed CreateID nonce instead of random original identity. Added nil/empty arrays, Base64/numeric bytes, Unicode fold, private index, unknown fields and rejected malformed/ambiguous inputs. No node or signatures.",
+  "states": [
+    "revoked",
+    "in use"
+  ],
+  "records": [
+    {
+      "id": "owner-0",
+      "kind": "owner",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-1",
+      "kind": "owner",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-2",
+      "kind": "owner",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-3",
+      "kind": "owner",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-4",
+      "kind": "owner",
+      "inputJSON": "\"text\"",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-5",
+      "kind": "owner",
+      "inputJSON": "{\"future\":{\"n\":9007199254740993}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-6",
+      "kind": "attribute",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":null,\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-7",
+      "kind": "attribute",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":null,\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-8",
+      "kind": "attribute",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-9",
+      "kind": "attribute",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-10",
+      "kind": "attribute",
+      "inputJSON": "\"text\"",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-11",
+      "kind": "attribute",
+      "inputJSON": "{\"future\":{\"n\":9007199254740993}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":null,\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "document-12",
+      "kind": "document",
+      "inputJSON": "null",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":null,\"Attributes\":null,\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-13",
+      "kind": "document",
+      "inputJSON": "{}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":null,\"Attributes\":null,\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-14",
+      "kind": "document",
+      "inputJSON": "[]",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-15",
+      "kind": "document",
+      "inputJSON": "1",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-16",
+      "kind": "document",
+      "inputJSON": "\"text\"",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-17",
+      "kind": "document",
+      "inputJSON": "{\"future\":{\"n\":9007199254740993}}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":null,\"Attributes\":null,\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-18",
+      "kind": "owner",
+      "inputJSON": "{\"PubKeyId\":\"did:ont:test#keys-7\",\"Type\":\"ECDSA\",\"Curve\":\"P-256\",\"Value\":\"00ff\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"did:ont:test#keys-7\",\"Type\":\"ECDSA\",\"Curve\":\"P-256\",\"Value\":\"00ff\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-19",
+      "kind": "owner",
+      "inputJSON": "{\"pubkeyid\":\"lower\",\"type\":\"\",\"curve\":null,\"value\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"lower\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-20",
+      "kind": "owner",
+      "inputJSON": "{\"PubKeyId\":\"kelvin\",\"pubKeyIndex\":4294967295,\"Index\":12}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"kelvin\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-21",
+      "kind": "owner",
+      "inputJSON": "{\"PubKeyId\":null,\"Type\":null,\"Curve\":null,\"Value\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-22",
+      "kind": "owner",
+      "inputJSON": "{\"PubKeyId\":\"😀\\u0000\",\"Type\":\"unknown\",\"Curve\":\"unknown\",\"Value\":\"not a key\",\"extension\":[1,true,null]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"PubKeyId\":\"😀\\u0000\",\"Type\":\"unknown\",\"Curve\":\"unknown\",\"Value\":\"not a key\"}",
+      "index": 0
+    },
+    {
+      "id": "owner-23",
+      "kind": "owner",
+      "inputJSON": "{\"Value\":123}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-24",
+      "kind": "owner",
+      "inputJSON": "{\"Curve\":false}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-25",
+      "kind": "owner",
+      "inputJSON": "{\"PubKeyId\":[]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-26",
+      "kind": "owner",
+      "inputJSON": "{\"Type\":{}}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-27",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"MQ==\",\"ValueType\":\"Mw==\",\"Value\":\"Mg==\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"MQ==\",\"ValueType\":\"Mw==\",\"Value\":\"Mg==\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-28",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":null,\"ValueType\":null,\"Value\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":null,\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-29",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"\",\"ValueType\":[],\"Value\":\"\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"\",\"ValueType\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-30",
+      "kind": "attribute",
+      "inputJSON": "{\"key\":[null,0,255],\"valuetype\":[49],\"value\":[50]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"AAD/\",\"ValueType\":\"MQ==\",\"Value\":\"Mg==\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-31",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"/w==\",\"ValueType\":\"AA==\",\"Value\":\"AQ==\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"/w==\",\"ValueType\":\"AA==\",\"Value\":\"AQ==\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-32",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"M\\r\\nQ==\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"MQ==\",\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-33",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"/x==\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"/w==\",\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-34",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AB==\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"AA==\",\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-35",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AQI=\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"Key\":\"AQI=\",\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-36",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AQI\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-37",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"A Q==\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-38",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AQ===\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-39",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":true}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-40",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":{}}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-41",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":[256]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-42",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":[-1]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-43",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":[1.0]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-44",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":[\"1\"]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-45",
+      "kind": "document",
+      "inputJSON": "{\"OntId\":\"did:ont:TRv1ULVSejArPmA4drmNifygFA1hbrqueD\",\"Owners\":[{\"PubKeyId\":\"did:ont:TRv1ULVSejArPmA4drmNifygFA1hbrqueD#keys-1\",\"Type\":\"ECDSA\",\"Curve\":\"P-256\",\"Value\":\"00\"}],\"Attributes\":[{\"Key\":\"MQ==\",\"ValueType\":\"Mw==\",\"Value\":\"Mg==\"}],\"Recovery\":\"did:ont:recovery\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"did:ont:TRv1ULVSejArPmA4drmNifygFA1hbrqueD\",\"Owners\":[{\"PubKeyId\":\"did:ont:TRv1ULVSejArPmA4drmNifygFA1hbrqueD#keys-1\",\"Type\":\"ECDSA\",\"Curve\":\"P-256\",\"Value\":\"00\"}],\"Attributes\":[{\"Key\":\"MQ==\",\"ValueType\":\"Mw==\",\"Value\":\"Mg==\"}],\"Recovery\":\"did:ont:recovery\"}",
+      "index": 0
+    },
+    {
+      "id": "document-46",
+      "kind": "document",
+      "inputJSON": "{\"OntId\":null,\"Owners\":null,\"Attributes\":null,\"Recovery\":null}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":null,\"Attributes\":null,\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-47",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":[],\"Attributes\":[]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":[],\"Attributes\":[],\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-48",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":[null,{}],\"Attributes\":[null,{}, {\"Key\":[],\"ValueType\":null,\"Value\":\"\"}]}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":[null,{\"PubKeyId\":\"\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}],\"Attributes\":[null,{\"Key\":null,\"ValueType\":null,\"Value\":null},{\"Key\":\"\",\"ValueType\":null,\"Value\":\"\"}],\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-49",
+      "kind": "document",
+      "inputJSON": "{\"ontid\":\"lower\",\"ownerſ\":[{\"pubkeyid\":\"fold\"}],\"attributes\":[{\"Key\":\"MQ==\"}],\"recovery\":\"raw\"}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"lower\",\"Owners\":[{\"PubKeyId\":\"fold\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}],\"Attributes\":[{\"Key\":\"MQ==\",\"ValueType\":null,\"Value\":null}],\"Recovery\":\"raw\"}",
+      "index": 0
+    },
+    {
+      "id": "document-50",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":[{\"private\":{\"n\":9007199254740993}}],\"Attributes\":[{\"Key\":\"/w==\",\"future\":[true]}],\"future\":9007199254740993}",
+      "goAccepted": true,
+      "swiftAccepted": true,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":[{\"PubKeyId\":\"\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}],\"Attributes\":[{\"Key\":\"/w==\",\"ValueType\":null,\"Value\":null}],\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-51",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":{}}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-52",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":[1]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-53",
+      "kind": "document",
+      "inputJSON": "{\"Attributes\":[{\"Key\":\"bad\"}]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-54",
+      "kind": "document",
+      "inputJSON": "{\"Attributes\":\"text\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-55",
+      "kind": "document",
+      "inputJSON": "{\"OntId\":1}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "document-56",
+      "kind": "document",
+      "inputJSON": "{\"Recovery\":[]}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "owner-57",
+      "kind": "owner",
+      "inputJSON": "{\"PubKeyId\":\"a\",\"pubkeyid\":\"b\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"PubKeyId\":\"b\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-58",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"MQ==\",\"Key\":\"Mg==\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"Key\":\"Mg==\",\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "document-59",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":[],\"ownerſ\":null}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":null,\"Attributes\":null,\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "document-60",
+      "kind": "document",
+      "inputJSON": "{\"Owners\":[{\"PubKeyId\":\"a\",\"pubkeyid\":\"b\"}]}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"OntId\":\"\",\"Owners\":[{\"PubKeyId\":\"b\",\"Type\":\"\",\"Curve\":\"\",\"Value\":\"\"}],\"Attributes\":null,\"Recovery\":\"\"}",
+      "index": 0
+    },
+    {
+      "id": "attribute-61",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"MQ==\",\"Key\":\"Mg==\"}",
+      "goAccepted": true,
+      "swiftAccepted": false,
+      "protocolJSON": "{\"Key\":\"Mg==\",\"ValueType\":null,\"Value\":null}",
+      "index": 0
+    },
+    {
+      "id": "attribute-62",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AA-_\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-63",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AA\\u0000A\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-64",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AAAA####\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    },
+    {
+      "id": "attribute-65",
+      "kind": "attribute",
+      "inputJSON": "{\"Key\":\"AAA=AAAA\"}",
+      "goAccepted": false,
+      "swiftAccepted": false,
+      "index": 0
+    }
+  ]
+}

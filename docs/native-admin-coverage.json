@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "stage": 6,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "partial native administration: GlobalParams complete; Auth, Governance, aggregate/opcode/constants audit pending",
+  "implementedSDKAPIs": [
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam",
+      "swift": "GlobalParametersContract / NativeContract.globalParameters / OntologySDK.globalParameters",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.GetGlobalParams",
+      "swift": "GlobalParametersContract.parameters(for:nonce:)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GLOABL_PARAMS_CONTRACT_ADDRESS",
+      "swift": "Address.globalParameters",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GLOBAL_PARAMS_CONTRACT_VERSION",
+      "swift": "GlobalParametersContract.contractVersion",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.NewSetGlobalParamsTransaction",
+      "swift": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.setParameters)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.SetGlobalParams",
+      "swift": "GlobalParametersContract.invoke(GlobalParameterOperation.setParameters, signers:, payer:)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.NewTransferAdminTransaction",
+      "swift": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.transferAdmin)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.TransferAdmin",
+      "swift": "GlobalParametersContract.invoke(GlobalParameterOperation.transferAdmin, signers:, payer:)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.NewAcceptAdminTransaction",
+      "swift": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.acceptAdmin)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.AcceptAdmin",
+      "swift": "GlobalParametersContract.invoke(GlobalParameterOperation.acceptAdmin, signers:, payer:)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.NewSetOperatorTransaction",
+      "swift": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.setOperator)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.SetOperator",
+      "swift": "GlobalParametersContract.invoke(GlobalParameterOperation.setOperator, signers:, payer:)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.NewCreateSnapshotTransaction",
+      "swift": "GlobalParametersContract.transactionDraft(for: GlobalParameterOperation.createSnapshot)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "GlobalParam.CreateSnapshot",
+      "swift": "GlobalParametersContract.invoke(GlobalParameterOperation.createSnapshot, signers:, payer:)",
+      "test": "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs; globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys; globalParametersApplyLimitsCancellationFaultChecksAndBroadcastUncertainty"
+    }
+  ]
+}

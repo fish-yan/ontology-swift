@@ -1,0 +1,70 @@
+{
+  "status": "DDO and GlobalParams increment verified; whole phase 6 incomplete",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "toolchain": {
+    "xcode": "27.1 (27A9275)",
+    "swift": "6.4 (swiftlang-6.4.0.34.1)"
+  },
+  "checks": {
+    "rootTests": 22,
+    "extraTests": 1,
+    "modelVectors": 66,
+    "goModelsAccepted": 34,
+    "swiftModelsAccepted": 29,
+    "globalTransactionVectors": 60,
+    "globalQueryVectors": 36,
+    "goQueriesAccepted": 22,
+    "swiftQueriesAccepted": 10,
+    "actualMultiKeyMapSample": 1,
+    "freshSwiftSignaturesVerifiedByGo": 1161,
+    "globalSignaturesVerifiedByGo": 135,
+    "tamperedSignatureRejected": "passed",
+    "forgedOwnerIndexRejected": "passed",
+    "genericIOSSimulatorMainBuild": "passed",
+    "genericIOSSimulatorExtraBuild": "passed",
+    "mappedDeclarations": 576,
+    "phase6Mapped": 109,
+    "phase6Total": 136,
+    "swiftFormat": "passed"
+  },
+  "notRun": [
+    "full stage 0-5 gate this increment",
+    "whole phase 6 acceptance",
+    "phase 6 hosted iOS runtime",
+    "iOS 16 runtime",
+    "physical device",
+    "Swift 6.1",
+    "remote CI",
+    "actual chain node",
+    "original disabled TestGlobalParam_SetGlobalParams"
+  ],
+  "followUp": [
+    "ProtectedKey Foundation Base64 grammar compatibility: needs dedicated Go vectors and crypto/wallet regression before tightening"
+  ],
+  "logs": [
+    ".tools/stage6-models-global-verified.log",
+    ".tools/stage6-global-negative.log",
+    ".tools/stage6-models-negative.log",
+    ".tools/stage6-models-global-ios-main.log",
+    ".tools/stage6-models-global-ios-extra.log"
+  ],
+  "sourceSHA256": {
+    "Sources/OntContracts/ONTIDDocument.swift": "8817d36e27ab42fce8652b513ad2c8b9b02746613931186ec006e3d8b71ab0bf",
+    "Sources/OntContracts/ONTIDOperation.swift": "f59072c7b34c1d348c328c065ecd730ac2a4d6dec7c504b33332839ff869e712",
+    "Sources/OntContracts/GlobalParametersContract.swift": "008a62fb4b5de12fe26e3bfc7afba19e3f8db30693694c79956ba66d7830fa2d",
+    "Sources/OntContracts/NativeContracts.swift": "cd51422587faa727ef0de8c01ee742ecfb7ede44a76966fdb75d226370b3c4dc",
+    "Sources/OntCore/Address.swift": "e095dff192a03c0c821541834e676aa52d30daa4baf8f19f143476e22e92d5bc",
+    "Sources/OntSDK/OntologySDK.swift": "accf76c5cd2001ae703559d738b93fe6c859dc63bac0ac7ae1d0456c2c4e5e2e",
+    "Tests/OntMigrationTests/ONTIDDocumentTests.swift": "850c5e4df9dd5db27a1b0b25521f42176c5ddc11bf9a9ac6d1413c04c269fb99",
+    "Tests/OntMigrationTests/GlobalParametersTests.swift": "d97df1167dd2ae8a01fb9042b048e52c9397ed34e5865f91f502c7bda299f3d7",
+    "Tests/OntMigrationTests/Fixtures/ontid-models.json": "eeb98008ca1ac7067936a64374be8ccc1a0698e2b76fc66e4091aa803bd0e4e1",
+    "Tests/OntMigrationTests/Fixtures/global-parameters.json": "ff4cf1dad077c65b801ca3dc844feeb133f2fc0509596979cbbda2315707c21a",
+    "Tools/GoFixtures/ontidmodels/main.go": "8e1692929ba1a524cc13179158e3c2f6cbd8a92eee1878a3b01f2df1a8196f42",
+    "Tools/GoFixtures/globalparams/main.go": "f770e1772eb0e10824780fcaea94d147f0884560e7cc605ec201a5afe5230a01",
+    "Tools/verify-stage6-increments.sh": "885acc57870582345be22b2fb263f151d67dc0afd4e57d016e24a742d3445eaa",
+    "Tools/GoInventory/main.go": "5856361a754c6b98939975a06fd43c5d91a327895a4c3e1c0e8350d45ab9ebef",
+    "docs/identity-contract-coverage.json": "e6782a15f27ec70923e2ea042dce97ad8cb90b243cf8ec78ec285e90565fe8d0",
+    "docs/native-admin-coverage.json": "266c16de8d93ae78eb37e6e60cd5d81d824c08085bf58b0867604a546dac82ec",
+    "docs/stage5-api-responsibilities.json": "7aa5d88a2f10a89d3c3b51266653a72e5d3f2e16d5abe3256871caa2b152cf79"
+  }
+}

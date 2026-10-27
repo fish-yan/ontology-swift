@@ -245,3 +245,11 @@ Group 序列化保留 Go 数字 Base58 身份验证行为（前导零数字及�
 Go 的三个 NewSetAuthKey...Transaction 构造器调用 addNewAuthKey...，与核心合约注册的方法不符。Swift 使用 setAuthKey...；36 组原始错误交易与修正后协议前像同时冻结，详见 [STAGE6.md](STAGE6.md)。
 
 权限验证使用 preExecute=true，不广播；只读返回值仍受所选节点影响。ToBool 保留仅标量 01 为 true 的 Go 规则，但 VM fault/缺失结果明确抛错。已验证 SignedTransaction 直接提交并检查签名域，避免用另一套 CryptoContext 重解密钥；P224/SM2 专项测试通过。
+
+## DDO 交换模型及全局参数
+
+旧版 DDO 的 nil/空数组、Base64/数字字节数组和未导出 Owner 索引行为已固定。Swift 保留原始扩展 JSON，同时提供 Go 已知字段投影；不把旧 DDO 当现代 W3C 文档。Foundation 的 Base64 填充/字符表宽松差异在该模型内明确校验，五类 JSON 歧义输入拒绝。
+
+GlobalParams 使用明确有序的原始字节条目，重复键最后值覆盖且保留首位置，避免依赖 Go map 的随机顺序及 Swift String 规范等价。查询响应重复键取首值；拒绝 Go 忽略的 fault、尾随数据及部分截断/极大计数的伪成功。真实 map 输出排列及全部 Go 容错差异见 [STAGE6.md](STAGE6.md)。
+
+待最终兼容审计：ProtectedKey 的独立 Foundation Base64 helper 尚需专门 Go 对照和回归后收紧；本轮未修改其实现。
