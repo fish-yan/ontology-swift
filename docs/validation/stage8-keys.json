@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "status": "phase 8 key resolution and issuer whitelist increment verified; phase 8 and release remain unaccepted",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "priorConversionCommit": "a58377058c10d6fff80bb88f0bb0b29710ca8d86",
+  "compiler": "Xcode 27.1 / Apple Swift 6.4; Swift tools 6.1 / Swift 6 mode / iOS 16 declarations",
+  "tests": {
+    "nativeKeyActuallyPassed": [
+      "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps",
+      "credentialKeyDirectoryRejectsBoundsDuplicatesAndAmbiguousBindings",
+      "credentialIssuerTrustMatchesGoWithObjectIdentityAndEmptyIdentityFixes",
+      "credentialKeyDirectoryHonorsCancellationBeforeAndAfterResolver"
+    ],
+    "extraKeyActuallyPassed": [
+      "credentialKeysExtraMatchGoQueriesAndDecodeP224SM2AndExplicitCurves"
+    ],
+    "goFreshNativeRecords": 46,
+    "goFreshExtraRecords": 7,
+    "goCheckedUnsignedQueries": 159,
+    "whitelistCases": 9,
+    "rootReported": 226,
+    "rootActuallyPassed": 217,
+    "rootSkipped": [
+      "webSocketFoundationDispatchesAllPushKindsAndRestoresSingleSnapshot",
+      "keychainWalletRoundTripAndAttributes",
+      "webSocketFoundationTransportUsesRealGoPeer",
+      "webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport",
+      "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic",
+      "webSocketFoundationTransportRejectsOversizeMalformedAndRemoteClose",
+      "urlSessionTransportExercisesActualLoopbackHTTP",
+      "webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe",
+      "webSocketFoundationIdleTimeoutDisconnectsSilentServer"
+    ],
+    "extraActuallyPassed": 18,
+    "extraSkipped": []
+  },
+  "evidenceScope": "actual Go credential key lookups against local httptest; type-aware keypair and actual suffix corrections recorded separately; Swift NodeQueryClient mock query bytes match Go; no actual Swift HTTP node, credential signing, signature verification or state-root proof",
+  "ontologyOwner": {
+    "module": "github.com/ontio/ontology v1.18.0-go-sdk",
+    "path": "smartcontract/service/native/ontid/owner.go",
+    "sha256": "f8dfb43118ce4bbcc0e264cbe06a42fb68292c9a8183f1b85133a8ab60b8c896",
+    "reviewedFunctions": [
+      "getAllPkJson",
+      "keyType"
+    ]
+  },
+  "mapping": {
+    "all": 770,
+    "implemented": 730,
+    "phase8Implemented": 44,
+    "phase8Total": 63,
+    "originalGoTests": 46
+  },
+  "logs": {
+    "gate": ".tools/stage8-keys-gate.log",
+    "freshRun": ".tools/credential-keys.dCTvaA",
+    "fullRoot": ".tools/stage8-keys-full-root.log",
+    "fullExtra": ".tools/stage8-keys-full-extra.log",
+    "iOSSimulatorTargetBuild": ".tools/stage8-keys-ios-build.log"
+  },
+  "sourceSHA256": {
+    ".github/workflows/ci.yml": "27d16c8cd086b6fc82a042ff03b48432a5fbc14b2d5a20a5f6d74948bd640347",
+    "Packages/ont-crypto-extra/Package.swift": "b2e8de6e6b97b06a1d37fadd669c8dad070918a15b056661d3ec1c697a4ab430",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/CredentialKeyTests.swift": "fc9f7f90f960bb12b1c75857f849e65cbb341a33b13e2955551bc07aeb14f964",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/Fixtures/credential-keys.json": "103bc84b1c23d4a3ba86f7ef251371875c686beea69cdd4df06c647759730f0c",
+    "Sources/OntCredentials/CredentialConversion.swift": "abd6a2b0313bc8b1d51a16c9df776ca7dd8e8033879397deabbf084ff7c52822",
+    "Sources/OntCredentials/CredentialJSON.swift": "ce23825b5a30df8aeb0de2ae898b68022e8725285742f27c8db30176b9ae89f9",
+    "Sources/OntCredentials/CredentialJWTEncoding.swift": "edf9b5e092b75f70817b052f7dac366df92ced8de6ee55853fec93d6faec723a",
+    "Sources/OntCredentials/CredentialJWTModels.swift": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+    "Sources/OntCredentials/CredentialKeys.swift": "7373dcc90583d18c5517f812ef36affcb214fc172504a9b397d6063a5a0f845a",
+    "Sources/OntCredentials/CredentialModels.swift": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+    "Sources/OntCredentials/CredentialProtocol.swift": "47bfd8eeef02afbab40b07e00abc136ee83f5696485058298a02b000b97c4f3f",
+    "Sources/OntCredentials/CredentialSigningData.swift": "000c4c864df5992ca396cd291bf8b5f6b19ac69c313edb4bce82705d9622504a",
+    "Sources/OntCredentials/CredentialTime.swift": "9cb5801a138fe1cebdcbd02d5e4d4b4a22b297cdd477f9438fed07455307d607",
+    "Sources/OntCredentials/CredentialTrust.swift": "ed3feab6e408f3f9a781757974647cdd111ac2c50eb9119c7289bbf7d62b147f",
+    "Sources/OntCredentials/OntCredentials.swift": "5bf024995f9171f8322c87d593636de44dc45eaf71e0aee29618ee0f43b4c21e",
+    "Tests/OntMigrationTests/CredentialConversionTests.swift": "de45534c04b39d40d9d859d6b9b4e4dbdf6d356b682520cb7dd902aebe6bd8fd",
+    "Tests/OntMigrationTests/CredentialJWTTests.swift": "923dd594a7d46faf90435e9ab99caa1ba5f4c084c4f27f511a6b3497ee1f19e3",
+    "Tests/OntMigrationTests/CredentialKeyTests.swift": "cac98ff38a7d3e9dc57ad6e4b3f922fc66e7fdd4416e9066d50da80a03336227",
+    "Tests/OntMigrationTests/CredentialModelTests.swift": "78221330fab67481f7df0abe7dfb6f574d3fd583338e0fd0bb703b7406a4211a",
+    "Tests/OntMigrationTests/CredentialTimeTests.swift": "6deb758cbd41e5a631b14380b638f163cb55f46ec3d10368ac403d28cee17d5d",
+    "Tests/OntMigrationTests/Fixtures/credential-conversion.json": "b76d6399ddce393d06e88e437d14ce4949bea79236849695babfceeae28ad8fe",
+    "Tests/OntMigrationTests/Fixtures/credential-jwt.json": "8321e75f4fca72dba8d221261328e15dd09576278337bcd76fb4816af4864593",
+    "Tests/OntMigrationTests/Fixtures/credential-keys.json": "103bc84b1c23d4a3ba86f7ef251371875c686beea69cdd4df06c647759730f0c",
+    "Tests/OntMigrationTests/Fixtures/credential-models.json": "3405fb584d8afd21cc2b4d30a632a6267efd820404303b2b7fad472b92a0e817",
+    "Tests/OntMigrationTests/Fixtures/credential-time.json": "c058648587c919b385919f34028d7e2e61fdf309d0279e18374313938fd35515",
+    "Tools/GoFixtures/credentialconversion/main.go": "77729e2b3c4a5455d36f35649659e1de39bfd056bd7dcd7397eec975ab353dbf",
+    "Tools/GoFixtures/credentialjwt/main.go": "6991ff29263890fd2dc7da42a170a5d8c7908493d5e90ff2e57bb35f6a49e46d",
+    "Tools/GoFixtures/credentialkeys/main.go": "777101bf1c87cb558efa1da2c74808a00b769cb1896229304ed0deb9eed7de89",
+    "Tools/GoFixtures/credentialmodels/main.go": "d774186916093b3385716a26349bc713d12083224adbbae96c21a9cc26bbfb02",
+    "Tools/GoFixtures/credentialtime/main.go": "c7cec47e3ab59cfd25f2c4b93107040c5be1e411358b58705564fd9a631b454f",
+    "Tools/verify-credential-codecs.sh": "3e971ff9afd39269db71c70b68c2136d672d5fe1e150b865ecff2f0e789db9ae",
+    "Tools/verify-credential-conversion.sh": "bc3a1dbdc9a7049a5930caac2f0e0de86a2eadf0da463090d796ce5051f11fe7",
+    "Tools/verify-credential-keys.sh": "62834cf40248583ae5b47a827eac973ba709cdccbeeb821ff9f5777ee0496108",
+    "Tools/verify-credential-time.sh": "1d662b5baf5b240100f02af2825f9d60df9780ceefb8f8f8a1596911cab3af3a",
+    "docs/credential-coverage.json": "7291f0b7ca5d592b993e53e44668f8ea8378c4bbcb95721b7a5cdbbe54421300",
+    "docs/go-api.json": "d59254e07830912b3452216f78829df90f3f04a599904b7d0c7b73be072d9602"
+  },
+  "unverified": [
+    "phase 8 credential creation and signature verification",
+    "credential status lifecycle and SDK configuration",
+    "phase 0-8 complete gate after this increment",
+    "credential hosted iOS execution",
+    "Swift 6.1 paired environment",
+    "actual iOS 16 runtime",
+    "physical device",
+    "actual blockchain node, consensus and assets",
+    "Layer2 phase 9",
+    "remote CI"
+  ]
+}

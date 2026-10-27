@@ -3375,7 +3375,9 @@
     "kind": "type",
     "name": "PublicKeyList",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "[CredentialVerificationKey] via ONTIDCredentialKeyResolver.publicKeys / CredentialKeyDirectory.records",
+    "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps"
   },
   {
     "file": "cred.go",
@@ -3417,7 +3419,9 @@
     "kind": "function",
     "name": "Credential.GetPublicKeyId",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialKeyDirectory.key(for:publicKey:).index (actual key suffix)",
+    "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps; credentialKeysExtraMatchGoQueriesAndDecodeP224SM2AndExplicitCurves"
   },
   {
     "file": "cred.go",
@@ -3425,7 +3429,9 @@
     "kind": "function",
     "name": "Credential.GetPublicKey",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialKeyDirectory.key(for:verificationMethod:) / ResolvedCredentialKey.record.publicKeyHex",
+    "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps; credentialKeysExtraMatchGoQueriesAndDecodeP224SM2AndExplicitCurves"
   },
   {
     "file": "cred.go",
@@ -3433,7 +3439,9 @@
     "kind": "function",
     "name": "Credential.GetPublicKeyList",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialKeyDirectory.records(for:)",
+    "test": "credentialKeysMatchGoQueriesAndCorrectRawEncodingAndIndexGaps; credentialKeyDirectoryRejectsBoundsDuplicatesAndAmbiguousBindings"
   },
   {
     "file": "cred.go",
@@ -3457,7 +3465,9 @@
     "kind": "function",
     "name": "Credential.VerifyCredibleOntId",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiableCredential.validateIssuer(allowed:)",
+    "test": "credentialIssuerTrustMatchesGoWithObjectIdentityAndEmptyIdentityFixes"
   },
   {
     "file": "cred.go",
@@ -3691,7 +3701,9 @@
     "kind": "function",
     "name": "Credential.VerifyJWTCredibleOntId",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.validateIssuer(allowed:) / CredentialJWTClaims.validateIssuer(allowed:)",
+    "test": "credentialIssuerTrustMatchesGoWithObjectIdentityAndEmptyIdentityFixes"
   },
   {
     "file": "cred_jwt.go",

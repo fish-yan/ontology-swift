@@ -1,6 +1,6 @@
 # 阶段 8：凭证迁移（进行中）
 
-当前完成 JSON/JWT 值模型、签名前像、compact 编码、时间校验及双向转换增量，尚未验收阶段 8。完整范围仍包括请求签名、VC/VP 签发与验签、可信身份校验、ONT ID 密钥解析，以及凭证状态查询、提交、撤销和删除。
+当前完成 JSON/JWT 值模型、签名前像、compact 编码、时间、双向转换、ONT ID 密钥解析及 issuer 白名单增量，尚未验收阶段 8。完整范围仍包括请求签名、VC/VP 签发与验签，以及凭证状态查询、提交、撤销和删除。白名单、密钥查询与时间检查都不等同于凭证验签。
 
 ## 已实现 API
 
@@ -60,7 +60,7 @@ bash Tools/verify-credential-codecs.sh
 
 门禁重新调用固定 Go 模型/前像生成器比对已提交 fixtures，运行 8 项 Swift 编码测试到独立临时目录，再让 Go 实际解析并核对新鲜 Swift 输出；格式检查及 AST 清单再生成必须通过。该命令是阶段 8 增量，不替代阶段 0–7 完整回归或最终阶段 8 验收。
 
-38/63 项阶段 8 声明已有实现与测试映射；`PublicKeyList` 查询、Credential 服务及 SDK 合约配置仍 pending。全库累计 724/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
+44/63 项阶段 8 声明已有实现与测试映射；密钥集合、三个查询及两个白名单方法已映射，Credential 签发/验签服务、状态生命周期及 SDK 合约配置仍 pending。全库累计 730/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
 
 ## 时间校验
 
@@ -81,7 +81,7 @@ try jwt.validateIssuance(at: nowUnixSeconds)
 
 ## 待实现的 Go 差异审计
 
-转换中的 getOntId 对象/nil、proof 别名修改及空到期时间已按下节处理。仍需在相应功能落地时补齐固定测试：密钥数组位置与 #keys 后缀的区别、JWT presentation 创建器默认类型、算法标签与实际密钥绑定、状态合约信任范围。列出这些源代码问题不等于 Swift 已完成修复或验证。
+转换中的 getOntId 对象/nil、proof 别名修改及空到期时间已按下节处理；密钥头/实际索引及白名单差异见末节。仍需在相应功能落地时补齐固定测试：JWT presentation 创建器默认类型、签名方案与 proof/JWT 标签和实际密钥的完整绑定、状态合约信任范围。密钥解码的 type 检查不等于已完成凭证验签。
 
 当前工具链的主机测试、iOS 目标构建与最终发布验证分别记录于 `VALIDATION.md`。本增量尚无凭证 iOS 宿主测试、Swift 6.1 配套环境、iOS 16 实际运行、真机或真实节点证明。
 
@@ -117,3 +117,36 @@ bash Tools/verify-credential-conversion.sh
 ```
 
 该增量实际运行 4 项转换测试，包括嵌套 VP、明确选取一个 proof、输入不变、扩展字段、大整数、可选日期、错误类型与资源限制。门禁不是阶段 8 完整验收，凭证 iOS 宿主执行、签发/验签和状态生命周期仍待完成。
+
+## ONT ID 密钥解析与 issuer 白名单
+
+```swift
+let resolver = ONTIDCredentialKeyResolver(contract: sdk.ontID)
+let directory = try CredentialKeyDirectory(resolver: resolver)
+let records = try await directory.records(for: issuerID)
+let resolved = try await directory.key(for: issuerID, verificationMethod: keyID)
+let signingKey = try await directory.key(for: issuerID, publicKey: account.publicKey)
+let keyIndex = signingKey.index
+try credential.validateIssuer(allowed: [issuerID])
+try jwt.validateIssuer(allowed: [issuerID])
+```
+
+P224/SM2 查询后解码时向 directory 显式传入 `CryptoContext(additionalProviders: [OpenSSLProvider()])`；主包不依赖扩展。仅查询其他曲线的 metadata，或在同一身份中选择 P256 key 时，不要求加载无关曲线 provider。resolver 可注入其他 Sendable 实现；目录不缓存结果，每次调用查询当前 resolver。
+
+默认 resolver 调用既有 ONT ID `getPublicKeysJson`，只做 native 预执行，不广播；VM fault 和缺失结果沿用阶段 6 的严格错误处理。结果受所选节点影响，不是 state-root 或共识证明。节点的 `getAllPkJson` 过滤已撤销 key，因此记录数组位置可能与实际 key index 不同；目录使用字面量 `${identity}#keys-N` 中的规范正 UInt32，拒绝跨身份、重复 ID、0、前导零、符号及溢出。多个 ID 绑定相同 key 时，按公钥选择明确报 ambiguousPublicKey，按准确 verificationMethod 仍可选择单条记录。
+
+当前固定 Go core `owner.go:keyType` 在 JSON 中去掉非默认算法/曲线头。Swift 按记录 type 解释七类标准 raw 公钥，兼容压缩、未压缩及 legacy 完整 serialized 编码；完整头与 type 冲突时拒绝。按受信公钥查找时，比较该 key 的规范/完整头/未压缩表示，不解码无关记录；同曲线坏点也不会挡住其他有效绑定，按 ID 选择坏点仍拒绝。Go 凭证代码直接比较 signer 完整编码或直接 DeserializePublicKey(raw)，会找不到部分 key，某些 raw 数据还会被错误地当 P256 解码。本增量冻结原 Go 接受状态、material 是否解码成错误 key、数组索引，并由 Go 成熟 keypair 原语生成修正参考，不自行实现曲线运算。
+
+SM2 raw 节点格式只给出 SM2 标签，不能表达非默认曲线的全部信息；它按标准 SM2 曲线解释，不猜测其他曲线。已有完整算法/曲线头的 legacy resolver 仍能保留非默认曲线，例如 fixture 中的 SM2-P256；这不限制 OntCrypto 已有的完整算法矩阵。
+
+`records` 返回普通 Swift 数组，Go null/nil 集合表示为空数组；nil 数组成员明确报错。需要查看原始 null 或非法记录时可使用 `ONTIDContract.queryJSON`，无需把原始响应冒充有效密钥目录。record 保留 controller、未来扩展字段和原始 hex；`protocolEncoded()` 仍投影 Go PublicKey 的三个已知字段。解码后的 key 为带原 provider context 的类型，后续无需强制导出私钥。
+
+白名单检查只接受非空 issuer：支持字符串及对象 id，修复 Go 对对象 issuer 不匹配的遗漏和空 ID 可白名单化的问题。按 UTF-8 字节比较，不用 Swift String 的 Unicode 规范等价把未列出的身份判为可信。JWT 校验 payload.iss；缺少 typed payload 抛错。白名单不校验签名、有效期或状态。
+
+```sh
+bash Tools/verify-credential-keys.sh
+```
+
+`credential-keys.json` 含 53 组查询及 9 组白名单：复用冻结 cryptography.json 的公开公钥数据，附加节点 raw 形状、间断索引、未知/冲突类型、非法列表、UTF-8、资源与取消边界；没有新签名或私钥生成。Go 三项公开密钥接口实际连接本地 httptest，捕获预执行交易并仅将随机 nonce 规范化为 77。原 Go 与修正结果分别保存。46 组 native、7 组 OpenSSL 结果由 Swift 生成后交给 Go 实际检查，包括全部 159 次查询的交易字节；2 个包的 fixture 必须逐字节一致。
+
+主包新增 4 项测试，扩展包新增 1 项；其中 9 组白名单原 Go 方法也被直接调用，Swift 检查对象/空 ID 的明确修正。全部数据均非真实链上身份或认证证明。阶段 8 完整签发/验签、状态流程和模拟器宿主执行仍 pending。

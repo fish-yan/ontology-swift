@@ -14,6 +14,7 @@ public enum CredentialValidationError: Error, Sendable, Equatable {
     case expired
     case notYetValid
     case missingPayload
+    case untrustedIssuer
 }
 
 /// Known Go fields and their signing encoding are separate from the original,

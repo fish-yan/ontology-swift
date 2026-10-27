@@ -66,13 +66,14 @@ jobs:
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
         run: bash Tools/verify-stage7.sh "$ONT_TEST_SIMULATOR_UDID"
-      - name: Phase 8 credential codec, time and conversion increments
+      - name: Phase 8 credential increments
         working-directory: ont-sdk
         run: |
           set -euo pipefail
           bash Tools/verify-credential-codecs.sh 2>&1 | tee .tools/stage8-codec-ci.log
           bash Tools/verify-credential-time.sh 2>&1 | tee .tools/stage8-time-ci.log
           bash Tools/verify-credential-conversion.sh 2>&1 | tee .tools/stage8-conversion-ci.log
+          bash Tools/verify-credential-keys.sh 2>&1 | tee .tools/stage8-keys-ci.log
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -87,6 +88,8 @@ jobs:
             ont-sdk/.tools/credential-time.*/*.log
             ont-sdk/.tools/credential-conversion.*/*.json
             ont-sdk/.tools/credential-conversion.*/*.log
+            ont-sdk/.tools/credential-keys.*/*.json
+            ont-sdk/.tools/credential-keys.*/*.log
             ont-sdk/.tools/swift-ontid-queries.json
             ont-sdk/.tools/swift-ontid-operations.json
             ont-sdk/.tools/swift-ontid-groups.json

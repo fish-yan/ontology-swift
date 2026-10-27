@@ -281,3 +281,5 @@ Swift 串行写入、清理超时/取消/关闭请求，并将远端订阅状态
 Go helper 遇到缺失 proof/nil 成员会 panic，Swift 抛错；构造前像不暂改输入。Go presentation 的全部 proof 清 hex helper 与创建时单 proof 前像不一致，Swift 分别提供并由 Go 向量验证。Go JWT 解码动态数字的 float64 损失不复刻，实际输出及 UseNumber 无损结果均保存在 fixture。歧义字段别名拒绝，其余零值和字段省略规则一致。详细来源、边界和待审计差异见 [STAGE8.md](STAGE8.md)。
 
 双向转换已实现；与 Go 相同的字段投影、nonce/aud 覆盖、iat/nbf 优先级及 exp=0 的 1970 年输出保留。对象 id 提取、nil、sub 丢失、输入 proof 修改和 metadata 精度损失已修正；不输出 Go 自身无法按固定四位 UTC layout 解析的年份，未知算法明确拒绝。四个转换方法保留已有 JWS 数据而不签名或验签，转换成功不代表签名继续有效。95 组原 Go/修正参考结果和差异逐项冻结，详见 STAGE8.md 与 credential-conversion.json。
+
+凭证密钥目录依据 ONT ID 的 type 解释 raw 公钥，也接受匹配的 legacy 完整头，修复 Go 直接匹配/反序列化 raw 数据的错误。实际 key index 来自规范 #keys-N，避免撤销过滤后的数组位置偏移；重复 ID、跨身份和歧义公钥明确拒绝。SM2 raw 丢失非默认曲线信息时不猜测，完整头仍支持该信息。nil 列表表示空集合，nil 条目报错；原始响应可通过 ONTIDContract.queryJSON 查看。白名单支持对象 issuer id，拒绝空 ID，保持 Go 字节级相等而不使用 Unicode 规范等价。53 组查询、9 组白名单及各自原 Go 结果见 credential-keys.json；本增量不是凭证签名验证或共识证明。

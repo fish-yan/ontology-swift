@@ -505,3 +505,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 当前 Xcode 的 OntSDK generic iOS Simulator 目标再次 BUILD SUCCEEDED，日志 `.tools/stage8-conversion-ios-build.log`；自有 Swift 无编译/并发警告，仅主机日志有第三方 BigInt manifest 旧 watchOS 提示。新增转换 CI 步骤及证据上传，YAML 语法检查通过，未运行远端 CI。
 - 阶段 8 映射 38/63，累计 724/770，原 46 个 Go 测试条目保留；证据 `validation/stage8-conversion.json`，增量日志 `.tools/stage8-conversion-gate.log`，新鲜结果 `.tools/credential-conversion.cUqgjt/`。尚未运行阶段 0–8 完整门禁或凭证 iOS 宿主测试。
 - 阶段 8 未验收：请求签名、VC/VP 签发与验签、可信身份/ONT ID 密钥、状态查询/提交/撤销/删除及 SDK 合约配置仍待完成；最低工具链/运行时、真机、真实节点、阶段 9 和最终发布验证保持待办。
+
+## 阶段 8 ONT ID 密钥解析与白名单增量（2026-10-27）
+
+- 转换增量独立提交为 `a583770`；当前新增可注入 Sendable resolver、不可变 CredentialKeyDirectory、类型化公钥/实际索引及 JSON/JWT issuer 白名单。默认解析器复用既有 ONT ID 预执行，不广播、不缓存结果；查询不是 state-root 认证。
+- `bash Tools/verify-credential-keys.sh` 退出 0，主包 4 项、OpenSSL 扩展 1 项专项测试实际通过。Go 三项公开密钥查询接口实际运行于本地 HTTP 测试服务；Swift 的 46 组 native、7 组 extra 结果和全部 159 次查询的 nonce=77 规范化 unsigned bytes 再交给 Go 检查。9 组白名单同时调用原 Go 方法并记录对象/空 ID 的修正。
+- 原 Go 将 signer 完整公钥与节点 raw hex 比较，并把部分 raw 公钥错误地当 P256 解码；Swift 依据 type 使用成熟后端解析七类标准公钥并验证完整头。采用 #keys-N 的实际正 UInt32，修复撤销过滤后数组位置错误。按公钥查找不解码无关坏点，按 ID 选中非法点仍拒绝；SM2 非默认曲线需要完整头，不猜测 raw 中已丢失的信息。
+- 所有公开向量复用冻结 cryptography.json，不生成私钥或新签名；Go 原始成功/错误/索引/错误曲线结果与修正参考分别保留。白名单按 UTF-8 字节比较，拒绝空身份，支持对象 id；它不代替签名、日期或状态校验。详见 STAGE8.md。
+- 最终源码主包完整回归报告 226 项：实际通过 217、条件跳过 9（1 项 Keychain、1 项 HTTP loopback、7 项 WebSocket Foundation loopback，本轮未启动相应宿主/peer）；扩展 18 项实际通过、零跳过。当前 Xcode 的 OntSDK generic iOS Simulator 目标 BUILD SUCCEEDED；自有代码无编译/并发警告，主机日志仅有第三方 BigInt manifest 旧 watchOS 提示。
+- 日志 `.tools/stage8-keys-gate.log`、`.tools/stage8-keys-full-root.log`、`.tools/stage8-keys-full-extra.log`、`.tools/stage8-keys-ios-build.log`；新鲜结果 `.tools/credential-keys.dCTvaA/`，持久证据 `validation/stage8-keys.json`。本轮 Swift 查询使用可控 NodeQueryClient；没有将 Go 的实际本地 HTTP 运行冒充 Swift Foundation 端到端测试。
+- 新增六项声明映射，阶段 8 为 44/63，累计 730/770，原 46 个 Go 测试条目保留；CI 加入密钥增量及证据上传，YAML 语法检查通过，远端未运行。扩展包只在 test target 增加 OntContracts/OntCredentials 依赖，生产依赖方向不变。
+- 阶段 8 尚未验收：请求签名、VC/VP 签发与验签、状态查询/提交/撤销/删除、SDK 合约配置和完整阶段门禁仍待完成。凭证 iOS 宿主执行、Swift 6.1 配套环境、iOS 16、真机、真实节点及阶段 9/最终发布要求均保留。

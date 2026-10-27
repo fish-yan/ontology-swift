@@ -31,7 +31,7 @@ WebSocket 完整门禁与证据见 [STAGE7-AUDIT.md](docs/STAGE7-AUDIT.md)，API
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 
-阶段 8 已新增 JSON/JWT 凭证模型、Go 兼容编码、时间校验及双向转换，当前 38/63 项映射，累计 724/770。三个增量门禁分别为 `bash Tools/verify-credential-codecs.sh`、`bash Tools/verify-credential-time.sh`、`bash Tools/verify-credential-conversion.sh`；它们不验证签名可信性。剩余范围与差异见 [STAGE8.md](docs/STAGE8.md)。
+阶段 8 已新增 JSON/JWT 凭证模型、编码、时间、转换、ONT ID 密钥解析及 issuer 白名单，当前 44/63 项映射，累计 730/770。增量门禁为 `bash Tools/verify-credential-codecs.sh`、`bash Tools/verify-credential-time.sh`、`bash Tools/verify-credential-conversion.sh`、`bash Tools/verify-credential-keys.sh`；它们不替代凭证验签。剩余范围与差异见 [STAGE8.md](docs/STAGE8.md)。
 
 
 ## 已实现的核心类型

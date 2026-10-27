@@ -26,6 +26,8 @@ let package = Package(
             dependencies: [
                 "OntCryptoExtra", "CryptoProbeSupport", .product(name: "OntWallet", package: "ont-sdk"),
                 .product(name: "OntClient", package: "ont-sdk"),
+                .product(name: "OntContracts", package: "ont-sdk"),
+                .product(name: "OntCredentials", package: "ont-sdk"),
             ],
             resources: [.copy("Fixtures")]),
     ],
