@@ -10,7 +10,7 @@ Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./credentialjwt -verify ..
 run_dir="$(mktemp -d "$root/.tools/credential-codecs.XXXXXX")"
 export ONT_CREDENTIAL_MODEL_RECORDS="$run_dir/swift-models.json"
 export ONT_CREDENTIAL_JWT_RECORDS="$run_dir/swift-jwt.json"
-"${ONT_SWIFT:-swift}" test --filter 'credential' 2>&1 | tee "$run_dir/swift-tests.log"
+"${ONT_SWIFT:-swift}" test --filter 'credentialModel|credentialSigning|credentialConstants|credentialTyped|credentialJWT' 2>&1 | tee "$run_dir/swift-tests.log"
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./credentialmodels -verify ../../Tests/OntMigrationTests/Fixtures/credential-models.json -swift "$ONT_CREDENTIAL_MODEL_RECORDS"
 Tools/go-env.sh -C Tools/GoFixtures run -mod=readonly ./credentialjwt -verify ../../Tests/OntMigrationTests/Fixtures/credential-jwt.json -swift "$ONT_CREDENTIAL_JWT_RECORDS"
 "${ONT_SWIFT:-swift}" format lint --strict --recursive Sources/OntCredentials

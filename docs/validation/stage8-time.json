@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "phase 8 time increment verified; phase 8 and release remain unaccepted",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "priorCodecCommit": "96e7adb536913d067ccaabc749fd16087d429185",
+  "compiler": "Xcode 27.1 / Apple Swift 6.4; tools 6.1 / Swift 6 mode / iOS 16 declarations",
+  "tests": {
+    "timeActuallyPassed": [
+      "credentialTimeEqualityZeroAndErrorsRemainExplicit",
+      "credentialTimeDateParsingAndFixedClockPoliciesMatchGo"
+    ],
+    "goDateParses": 101,
+    "goFixedClockPolicies": 771,
+    "actualGoSDKJSONStableCases": 5,
+    "actualGoSDKJWTStableCases": 4,
+    "codecRegressionActuallyPassed": 8
+  },
+  "evidenceScope": "date parsing uses actual Go time.Parse/Unix; fixed-clock comparison policies explicitly transcribed from pinned SDK, with separate actual SDK non-boundary checks; no signature verification",
+  "mapping": {
+    "all": 770,
+    "implemented": 720,
+    "phase8Implemented": 34,
+    "phase8Total": 63,
+    "originalGoTests": 46
+  },
+  "logs": {
+    "timeGate": ".tools/stage8-time-gate.log",
+    "freshRun": ".tools/credential-time.SaeyaS",
+    "codecRegression": ".tools/stage8-codec-after-time.log",
+    "iOSSimulatorTargetBuild": ".tools/stage8-time-ios-build.log"
+  },
+  "sourceSHA256": {
+    ".github/workflows/ci.yml": "848b901902550236b646a7add1fbda2db9c167cd8b74311f2a3e19afbf9a9242",
+    "Sources/OntCredentials/CredentialJSON.swift": "6e3f03cc0c00482ac24229180a34c49d3c5885363436e4413f968aff3d9d5efe",
+    "Sources/OntCredentials/CredentialJWTEncoding.swift": "edf9b5e092b75f70817b052f7dac366df92ced8de6ee55853fec93d6faec723a",
+    "Sources/OntCredentials/CredentialJWTModels.swift": "aefad585363463126fc8a1a0932091fc827e8edf366b688dcdc78f8474912fb8",
+    "Sources/OntCredentials/CredentialModels.swift": "78c8c3a89be6d7064813e7f6c4956109aa06527393e5e4e0b1c66d6baf167e9c",
+    "Sources/OntCredentials/CredentialProtocol.swift": "47bfd8eeef02afbab40b07e00abc136ee83f5696485058298a02b000b97c4f3f",
+    "Sources/OntCredentials/CredentialSigningData.swift": "000c4c864df5992ca396cd291bf8b5f6b19ac69c313edb4bce82705d9622504a",
+    "Sources/OntCredentials/CredentialTime.swift": "e85b36e8a5d38775b563f74c951a4f71a2a78a41893008a9f4b46b04aceba602",
+    "Sources/OntCredentials/OntCredentials.swift": "5bf024995f9171f8322c87d593636de44dc45eaf71e0aee29618ee0f43b4c21e",
+    "Tests/OntMigrationTests/CredentialJWTTests.swift": "923dd594a7d46faf90435e9ab99caa1ba5f4c084c4f27f511a6b3497ee1f19e3",
+    "Tests/OntMigrationTests/CredentialModelTests.swift": "78221330fab67481f7df0abe7dfb6f574d3fd583338e0fd0bb703b7406a4211a",
+    "Tests/OntMigrationTests/CredentialTimeTests.swift": "6deb758cbd41e5a631b14380b638f163cb55f46ec3d10368ac403d28cee17d5d",
+    "Tests/OntMigrationTests/Fixtures/credential-time.json": "c058648587c919b385919f34028d7e2e61fdf309d0279e18374313938fd35515",
+    "Tools/GoFixtures/credentialjwt/main.go": "6991ff29263890fd2dc7da42a170a5d8c7908493d5e90ff2e57bb35f6a49e46d",
+    "Tools/GoFixtures/credentialmodels/main.go": "d774186916093b3385716a26349bc713d12083224adbbae96c21a9cc26bbfb02",
+    "Tools/GoFixtures/credentialtime/main.go": "c7cec47e3ab59cfd25f2c4b93107040c5be1e411358b58705564fd9a631b454f",
+    "Tools/verify-credential-codecs.sh": "3e971ff9afd39269db71c70b68c2136d672d5fe1e150b865ecff2f0e789db9ae",
+    "Tools/verify-credential-time.sh": "1d662b5baf5b240100f02af2825f9d60df9780ceefb8f8f8a1596911cab3af3a",
+    "docs/credential-coverage.json": "acef2674975ed0a37c88a604f9bd62688a673e31c4085c428cf18a4d8683c5ce",
+    "docs/go-api.json": "9b5761e70cc2f78f515bf14c600fd2666d6d35c7b879412b0444910b59de2d8b"
+  },
+  "unverified": [
+    "phase 8 full signing, verification, conversions and status lifecycle",
+    "phase 0-8 complete gate after this increment",
+    "credential hosted iOS execution",
+    "Swift 6.1 paired environment",
+    "actual iOS 16 runtime",
+    "physical device",
+    "actual blockchain node, consensus and assets",
+    "Layer2 phase 9",
+    "remote CI"
+  ]
+}

@@ -1,6 +1,6 @@
 # 阶段 8：凭证迁移（进行中）
 
-当前只完成 JSON/JWT 值模型、签名前像和 compact 编码增量，尚未验收阶段 8。完整范围仍包括请求签名、VC/VP 签发与验证、JSON/JWT 转换、时间与可信身份校验、ONT ID 密钥解析，以及凭证状态查询、提交、撤销和删除。
+当前完成 JSON/JWT 值模型、签名前像、compact 编码及时间校验增量，尚未验收阶段 8。完整范围仍包括请求签名、VC/VP 签发与验签、JSON/JWT 转换、可信身份校验、ONT ID 密钥解析，以及凭证状态查询、提交、撤销和删除。
 
 ## 已实现 API
 
@@ -60,7 +60,24 @@ bash Tools/verify-credential-codecs.sh
 
 门禁重新调用固定 Go 模型/前像生成器比对已提交 fixtures，运行 8 项 Swift 编码测试到独立临时目录，再让 Go 实际解析并核对新鲜 Swift 输出；格式检查及 AST 清单再生成必须通过。该命令是阶段 8 增量，不替代阶段 0–7 完整回归或最终阶段 8 验收。
 
-30/63 项阶段 8 声明已有编码实现与测试映射；`PublicKeyList` 查询、Credential 服务及 SDK 合约配置仍 pending。全库累计 716/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
+34/63 项阶段 8 声明已有实现与测试映射；`PublicKeyList` 查询、Credential 服务及 SDK 合约配置仍 pending。全库累计 720/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
+
+## 时间校验
+
+JSON VC、JWT 及 JWT claims 提供 `validateExpiration(at:)` 和 `validateIssuance(at:)`，调用方显式传入 Int64 Unix 秒数，无共享时钟状态。Go 按整秒比较：到期秒仍有效；JSON 空 expirationDate 不设期限，空 issuanceDate 抛错；JWT 的零 exp/nbf/iat 各表示不检查该字段，nbf 与 iat 都非零时必须同时满足。负时间及 Int64 极值不经浮点转换。
+
+JSON 时间严格复现 Go 固定 UTC layout，不扩大为任意 ISO8601：四位年份、两位月日/分秒、字面量 T/Z；小时允许一位或两位，秒后可带点或逗号及非空小数部分。整数公历运算保持年 0、闰年、1582 年前后及 1970 年前日期行为，避免依赖系统 locale 或日历切换。和 Go Unix() 一样，比较使用小数部分所在的整秒。
+
+```swift
+try credential.validateExpiration(at: nowUnixSeconds)
+try credential.validateIssuance(at: nowUnixSeconds)
+try jwt.validateExpiration(at: nowUnixSeconds)
+try jwt.validateIssuance(at: nowUnixSeconds)
+```
+
+时间有效不代表签名或身份可信。typed JWT 缺少 payload 时抛错；compact 解析 null payload 后按 Go 得到非空零值 claims，遵循既有 codec 语义。
+
+`bash Tools/verify-credential-time.sh` 运行 2 项时间测试，并让 Go 核对新鲜 Swift 输出。`credential-time.json` 含 101 组实际 Go time.Parse/Unix 结果与 771 组固定时钟策略；后者明确移写四项 Go 方法的比较逻辑以注入时间，并非声称修改或冻结了原 SDK 的 time.Now。工具另实际调用原 Go SDK 的四项校验方法，覆盖 5 个 JSON、4 个 JWT 稳定的过去/未来/零值场景。此数据属于新增边界，不冒充原 Go 测试样例。
 
 ## 待实现的 Go 差异审计
 

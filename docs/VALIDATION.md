@@ -486,3 +486,12 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 编码器复现 Go 已知字段顺序、omitempty、HTML/Unicode 转义、带填充标准 Base64 和 JSON/JWT 签名前像。修复 nil proof panic、输入 mutation 和动态数字 float64 精度损失，保留各自 Go 结果与差异证据。原始注释样例仅作为固定编码数据，不声明其已完成验签或当前身份可信。
 - 新增 30 项阶段 8 声明映射，累计 716/770，原 46 个 Go 测试条目未变。持久证据 `validation/stage8-codecs.json`，范围、原始/派生/新增数据及接口说明见 STAGE8.md。
 - 阶段 8 未验收：签发、验签、JSON/JWT 转换、时间/身份及状态生命周期仍待实现；本轮未运行凭证模拟器宿主、Swift 6.1 配套环境、iOS 16、真机、真实节点或远端 CI。阶段 9 与最终发布要求保持完整。
+
+## 阶段 8 时间校验增量（2026-10-27）
+
+- 编码增量已独立提交为 `96e7adb`；上节和 `validation/stage8-codecs.json` 是该提交的历史证据，不将其 207 项主包测试冒充后续源码的再次全量回归。
+- `bash Tools/verify-credential-time.sh` 退出 0：2 项新增测试实际通过；101 组实际 Go 日期解析/Unix 秒结果、771 组固定时钟比较策略与新鲜 Swift 结果一致。固定时钟策略明确移写原四个方法的比较条件，未伪称冻结原 SDK 的 time.Now；另直接调用原 SDK 方法检查 5 个 JSON、4 个 JWT 稳定过去/未来/零值场景。
+- 时间边界覆盖年 0、闰年、1582 年前后、负 Unix 时间、小数秒、单小时、非法日期、零字段、到期/生效秒及 Int64 极值；不依赖 Double、locale、MainActor 或共享可变时钟。时间校验成功不表示凭证可信。
+- 编码增量门禁在新增时间方法后再次退出 0，8 项测试及 Go 105/67/21 反验再次通过；当前 Xcode 的 OntSDK iOS Simulator 目标重新构建成功，自有代码无编译/并发警告。日志 `.tools/stage8-time-gate.log`、`.tools/stage8-codec-after-time.log`、`.tools/stage8-time-ios-build.log`；持久证据 `validation/stage8-time.json`。
+- 新增四项时间接口映射，阶段 8 为 34/63，累计 720/770；原 46 个 Go 测试条目保留。CI 配置追加 codec/time 两项增量及证据上传，YAML 语法检查通过；尚无远端执行结果。
+- 阶段 8 尚未验收。转换、签发/验签、可信身份/密钥解析及状态生命周期继续待实现；阶段 0–8 完整门禁、凭证模拟器执行、最低工具链/运行时、真机、真实节点及阶段 9/最终发布要求均未被本增量替代。

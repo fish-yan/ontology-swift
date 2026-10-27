@@ -9,6 +9,13 @@ public enum CredentialError: Error, Sendable, Equatable {
     case unsupportedAlgorithm(String)
 }
 
+public enum CredentialValidationError: Error, Sendable, Equatable {
+    case invalidTimestamp(String)
+    case expired
+    case notYetValid
+    case missingPayload
+}
+
 /// Known Go fields and their signing encoding are separate from the original,
 /// lossless JSON. Unrecognized fields are retained by JSONModel.encoded().
 public protocol CredentialJSONModel: JSONModel {

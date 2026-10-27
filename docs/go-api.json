@@ -3465,7 +3465,9 @@
     "kind": "function",
     "name": "Credential.VerifyExpirationDate",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiableCredential.validateExpiration(at:)",
+    "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
   },
   {
     "file": "cred.go",
@@ -3473,7 +3475,9 @@
     "kind": "function",
     "name": "Credential.VerifyIssuanceDate",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "VerifiableCredential.validateIssuance(at:)",
+    "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
   },
   {
     "file": "cred.go",
@@ -3691,7 +3695,9 @@
     "kind": "function",
     "name": "Credential.VerifyJWTExpirationDate",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.validateExpiration(at:) / CredentialJWTClaims.validateExpiration(at:)",
+    "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
   },
   {
     "file": "cred_jwt.go",
@@ -3699,7 +3705,9 @@
     "kind": "function",
     "name": "Credential.VerifyJWTIssuanceDate",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialJWT.validateIssuance(at:) / CredentialJWTClaims.validateIssuance(at:)",
+    "test": "credentialTimeDateParsingAndFixedClockPoliciesMatchGo; credentialTimeEqualityZeroAndErrorsRemainExplicit"
   },
   {
     "file": "cred_jwt.go",
