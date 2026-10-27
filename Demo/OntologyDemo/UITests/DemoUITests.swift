@@ -1,0 +1,146 @@
+import Foundation
+import XCTest
+
+final class OntologyDemoUITests: XCTestCase {
+    @MainActor
+    func testAccountKeychainBalancesSigningAndExplicitBroadcast() async throws {
+        let endpoint = try XCTUnwrap(ProcessInfo.processInfo.environment["ONT_DEMO_TEST_RPC_URL"])
+        let base = try XCTUnwrap(URL(string: endpoint))
+        let app = XCUIApplication()
+        app.launchArguments = ["--ui-testing"]
+        app.launchEnvironment["ONT_DEMO_TEST_NAMESPACE"] =
+            ProcessInfo.processInfo.environment["ONT_DEMO_TEST_NAMESPACE"] ?? UUID().uuidString
+        app.launchEnvironment["ONT_DEMO_TEST_RPC_URL"] = endpoint
+        app.launch()
+        let generate = app.buttons["wallet.generate"]
+        XCTAssertTrue(generate.waitForExistence(timeout: 20))
+        tap(generate, app: app)
+        let address = app.staticTexts["wallet.address"]
+        XCTAssertTrue(address.waitForExistence(timeout: 30))
+        let originalAddress = address.label
+        let password = app.secureTextFields["wallet.password"]
+        tap(password, app: app)
+        password.typeText("demo-public-test-password")
+        done(app)
+        tap(app.buttons["wallet.save"], app: app)
+        let status = app.staticTexts["wallet.status"]
+        let saved = NSPredicate(format: "label == %@", "已保存至 Keychain")
+        await fulfillment(of: [XCTNSPredicateExpectation(predicate: saved, object: status)], timeout: 150)
+        attach(app, name: "wallet-saved")
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(address.waitForExistence(timeout: 30))
+        XCTAssertEqual(address.label, originalAddress)
+        XCTAssertEqual(status.label, "已保存至 Keychain")
+        tap(app.buttons["wallet.refreshBalances"], app: app)
+        let ong = app.staticTexts["balance.ong"]
+        await fulfillment(
+            of: [XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", "1.5"), object: ong)],
+            timeout: 30)
+        XCTAssertEqual(app.staticTexts["balance.ont"].label, "42")
+        attach(app, name: "balances")
+        app.buttons["节点"].firstMatch.tap()
+        tap(app.buttons["node.check"], app: app)
+        XCTAssertTrue(app.staticTexts["node.description"].waitForExistence(timeout: 30))
+        app.buttons["转账"].firstMatch.tap()
+        let recipient = app.textFields["transfer.recipient"]
+        tap(recipient, app: app)
+        recipient.typeText(originalAddress)
+        done(app)
+        let amount = app.textFields["transfer.amount"]
+        tap(amount, app: app)
+        amount.typeText("1000")
+        done(app)
+        tap(app.buttons["transfer.prepare"], app: app)
+        reveal(app.staticTexts["review.hash"], app: app)
+        XCTAssertTrue(app.staticTexts["review.hash"].waitForExistence(timeout: 20))
+        let hash = app.staticTexts["review.hash"].label
+        var values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 0)
+        tap(app.buttons["review.preExecute"], app: app)
+        let signingPassword = app.secureTextFields["review.password"]
+        tap(signingPassword, app: app)
+        signingPassword.typeText("wrong")
+        done(app)
+        tap(app.buttons["review.sign"], app: app)
+        XCTAssertTrue(app.staticTexts["error.message"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.staticTexts["review.signed"].exists)
+        tap(signingPassword, app: app)
+        signingPassword.typeText("demo-public-test-password")
+        done(app)
+        tap(app.buttons["review.sign"], app: app)
+        XCTAssertTrue(app.staticTexts["review.signed"].waitForExistence(timeout: 150))
+        values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 0)
+        attach(app, name: "signed-not-broadcast")
+        tap(app.buttons["review.broadcast"], app: app)
+        XCTAssertTrue(app.alerts["确认广播这笔交易？"].waitForExistence(timeout: 10))
+        values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 0)
+        var arm = URLRequest(url: base.appendingPathComponent("arm"))
+        arm.httpMethod = "POST"
+        let (_, response) = try await URLSession.shared.data(for: arm)
+        XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
+        app.alerts.buttons["确认广播"].tap()
+        let receipt = app.staticTexts["receipt.status"].firstMatch
+        reveal(receipt, app: app)
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(predicate: NSPredicate(format: "label CONTAINS %@", "节点已接收"), object: receipt)
+            ], timeout: 30)
+        XCTAssertFalse(app.buttons["review.broadcast"].isEnabled)
+        values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 1)
+        XCTAssertEqual(values["goVerifiedTransactions"], 1)
+        XCTAssertEqual(values["forbiddenBroadcasts"], 0)
+        tap(app.buttons["receipt.query"].firstMatch, app: app)
+        XCTAssertTrue(app.staticTexts["receipt.queryResult"].waitForExistence(timeout: 30))
+        XCTAssertEqual(app.staticTexts["receipt.hash"].firstMatch.label, hash)
+        attach(app, name: "broadcast-receipt")
+        tap(app.buttons["review.finish"], app: app)
+        app.terminate()
+        app.launch()
+        app.buttons["转账"].firstMatch.tap()
+        reveal(app.staticTexts["receipt.hash"], app: app)
+        XCTAssertTrue(app.staticTexts["receipt.hash"].waitForExistence(timeout: 20))
+        XCTAssertEqual(app.staticTexts["receipt.hash"].label, hash)
+    }
+
+    @MainActor private func reveal(_ element: XCUIElement, app: XCUIApplication) {
+        for _ in 0..<10 {
+            if element.exists && element.isHittable { return }
+            app.swipeUp()
+        }
+        XCTFail("Element not hittable: \(element.identifier)")
+    }
+
+    @MainActor private func tap(_ element: XCUIElement, app: XCUIApplication) {
+        reveal(element, app: app)
+        let enabled = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: element)
+        XCTAssertEqual(XCTWaiter.wait(for: [enabled], timeout: 15), .completed)
+        element.tap()
+    }
+
+    @MainActor private func done(_ app: XCUIApplication) {
+        let button = app.buttons["keyboard.done"].firstMatch
+        if button.exists && button.isHittable {
+            button.tap()
+        } else if app.keyboards.firstMatch.exists {
+            app.swipeDown()
+        }
+    }
+
+    @MainActor private func attach(_ app: XCUIApplication, name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+
+    @MainActor private func metrics(_ base: URL) async throws -> [String: Int] {
+        let (data, response) = try await URLSession.shared.data(from: base.appendingPathComponent("metrics"))
+        XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
+        let value = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        return value.compactMapValues { $0 as? Int }
+    }
+}
