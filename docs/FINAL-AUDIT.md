@@ -1,6 +1,6 @@
 # 最终一致性审计（进行中）
 
-目标仍是全部 Go SDK 能力迁移并核对一致性。770/770 声明映射和提交 86d860e 的阶段 0–9 技术门禁已经存在，但不能单独完成最终验收。
+目标仍是全部 Go SDK 能力迁移并核对一致性。770/770 声明映射、255/255 字段审查和提交 e857a4c 的最新阶段 0–9 技术门禁已通过，但不能单独完成最终发布验收。
 
 | 要求 | 当前证据 | 状态与缺口 |
 | --- | --- | --- |
@@ -11,9 +11,9 @@
 | 原 Go 测试数据/场景 | 46 项 AST 与 go-test-scenarios.json，对应 fixtures/真实测试名 | 已记录分类和边界；原测试包 init 打开 wallet.dat，未执行原完整套件；未冒充原链上结果或百万随机循环通过 |
 | 固定原始数据复用 | Go 原证明四个 hex、HD 固定短语/私钥、凭证静态样例、原 native 与六个 Java 脚本 | 已进入共享 fixtures，新增脚本专项反验通过；继续按场景表核对，不以同名 API 代替数据 |
 | 可编译 Swift 示例 | 三个 target、macOS 与 iOS16 simulator deployment 共六次编译 | 当前编译通过；未自动执行网络/钱包/广播 |
-| 密钥/钱包/交易/网络/凭证/证明 | 各阶段 Go 双向向量及 86d860e 的全量技术记录 | 保留此前通过范围；新增源码后最终全量门禁仍要重跑 |
+| 密钥/钱包/交易/网络/凭证/证明 | final-current-source-acceptance.json：e857a4c 源码完整阶段 0–9、独立 xcresult 重读 | 当前 Xcode 技术门禁通过：770 映射、12 项 Layer2 原生测试、三包/iOS/示例构建、180 项实际宿主测试零跳过；未代替最低环境/真机验收 |
 | 分发与来源许可 | ThirdParty/MATERIALS.json、DISTRIBUTION.md、distribution-local-acceptance.json | 16 份来源材料与 OpenSSL ZIP/声明元数据已核对；519 文件确定性归档、三包解包后 macOS 构建通过；未发布，未替代应用级/设备验收 |
-| 发布环境 | 当前 Xcode；仅 iOS27.0/27.1 simulator，已发现一台可用 iOS18.6.2 真机 | 真机实际 Keychain/签名/网络冒烟尚未运行，实际 iOS16 与 Swift6.1 环境仍未验证；无 Git remote，远端 CI 未运行 |
+| 发布环境 | 当前 Xcode；iOS27.0/27.1 simulator；已配对 iOS18.6.2 及用户新连 iOS27.0.1 真机 | 旧设备辅助访问模式拒绝测试 App；新设备无可用通配 profile，账户更新被自动审批拒绝，待明确授权。真机执行、实际 iOS16/Swift6.1 未验收；无 Git remote、远端 CI 未运行 |
 
 `Tools/verify-source-audit.sh` 是只读追溯门禁：重建原 AST、比较源哈希和 46 个身份、检查 fixture/测试引用以及六段原始脚本。它不会替代原节点测试、语义审计、发布验收或标记整体目标完成。
 
@@ -39,4 +39,8 @@
 
 首次归档试跑的三个构建已成功，但日志格式断言过窄使门禁失败；已修正并在最终 CI/脚本快照重新运行成功，不把失败运行算作验收。当前仅保留 BigInt 自带 manifest 的 watchOS 旧声明诊断，自有编译源码无警告。归档基于记录的源码快照，不包含随后生成的本批审计报告；未冒充 release tag、真实 iOS16、真机、隐私或下游应用许可验收。
 
-下一步以最终源码快照运行完整门禁，完成真机及最低工具链/运行时等发布要求。当前目标保持 active，字段和源码分发审核通过不会自动完成整个迁移。
+最新完整回归见 [final-current-source-acceptance.json](validation/final-current-source-acceptance.json)：对 e857a4c 及其 457 个已记录源码输入执行完整 0–9 门禁，重读真实 xcresult、宿主 access group/签名与 peer 请求记录再次核对，180 项 iOS27.1 宿主测试零失败、零跳过、无 runtime warnings，模拟器恢复 Shutdown。代码/协议的当前工具链验收已通过；实际 Swift6.1 配套环境、iOS16 运行和真机不是该结果可推导的结论。
+
+真机原型只在忽略目录中构建，使用公开固定密钥和独立随机 Bundle ID/service。现有证书/profile 签名及旧设备安装成功，但系统明确拒绝在辅助访问模式启动，未运行任何 Keychain 测试。用户新连 iOS27.0.1 有线设备有现有特定 App 的开发 profile，但无可用通配项；为独立测试 Bundle ID 执行 `-allowProvisioningUpdates` 被自动审批拒绝，账户更新尚未执行。保持待授权状态，不以覆盖现有钱包或绕过 profile 绑定替代测试。
+
+下一步完成明确授权后的隔离真机测试，以及最低工具链/运行时等发布要求。当前目标保持 active，当前工具链技术验收通过不会自动完成整个迁移。
