@@ -95,7 +95,8 @@ func verifyReports(create, verify report, peer peerRecord, fixture publicFixture
 	if create.WalletJSON == "" || create.WalletJSON != verify.WalletJSON {
 		return errors.New("wallet changed across process restart")
 	}
-	if verify.KeychainAttributes["accessibility"] != "akpu" || verify.KeychainAttributes["synchronizable"] != "false" {
+	// kSecAttrAccessibleWhenUnlockedThisDeviceOnly; akpu is the distinct passcode-only policy.
+	if verify.KeychainAttributes["accessibility"] != "aku" || verify.KeychainAttributes["synchronizable"] != "false" {
 		return errors.New("keychain attributes")
 	}
 	const version = "ont-sdk-physical-smoke-v1"

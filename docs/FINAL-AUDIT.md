@@ -13,7 +13,7 @@
 | 可编译 Swift 示例 | 三个 target、macOS 与 iOS16 simulator deployment 共六次编译 | 当前编译通过；未自动执行网络/钱包/广播 |
 | 密钥/钱包/交易/网络/凭证/证明 | final-current-source-acceptance.json：e857a4c 源码完整阶段 0–9、独立 xcresult 重读 | 当前 Xcode 技术门禁通过：770 映射、12 项 Layer2 原生测试、三包/iOS/示例构建、180 项实际宿主测试零跳过；未代替最低环境/真机验收 |
 | 分发与来源许可 | ThirdParty/MATERIALS.json、DISTRIBUTION.md、distribution-local-acceptance.json | 16 份来源材料与 OpenSSL ZIP/声明元数据已核对；519 文件确定性归档、三包解包后 macOS 构建通过；未发布，未替代应用级/设备验收 |
-| 发布环境 | 当前 Xcode；iOS27.0/27.1 simulator；已配对 iOS18.6.2 及用户新连 iOS27.0.1 真机 | 旧设备辅助访问模式拒绝测试 App；新设备无可用通配 profile，账户更新被自动审批拒绝，待明确授权。真机执行、实际 iOS16/Swift6.1 未验收；无 Git remote、远端 CI 未运行 |
+| 发布环境 | 当前 Xcode；iOS27.0/27.1 simulator；已配对 iOS18.6.2 及用户新连 iOS27.0.1 真机 | 旧设备辅助访问模式拒绝测试 App；用户明确授权后，新设备完成独立 App 签名、安装、两进程 Keychain/三种原生签名/私有 LAN 查询和 Go 反验，并清理测试 App；实际 iOS16/Swift6.1 未实测，无 Git remote、远端 CI 未运行 |
 
 `Tools/verify-source-audit.sh` 是只读追溯门禁：重建原 AST、比较源哈希和 46 个身份、检查 fixture/测试引用以及六段原始脚本。它不会替代原节点测试、语义审计、发布验收或标记整体目标完成。
 
@@ -43,6 +43,12 @@
 
 真机原型只在忽略目录中构建，使用公开固定密钥和独立随机 Bundle ID/service。现有证书/profile 签名及旧设备安装成功，但系统明确拒绝在辅助访问模式启动，未运行任何 Keychain 测试。用户新连 iOS27.0.1 有线设备有现有特定 App 的开发 profile，但无可用通配项；为独立测试 Bundle ID 执行 `-allowProvisioningUpdates` 被自动审批拒绝，账户更新尚未执行。保持待授权状态，不以覆盖现有钱包或绕过 profile 绑定替代测试。
 
-下一步完成明确授权后的隔离真机测试及 iOS16 运行验收。编译验收遵循用户使用当前 Xcode 自带工具链的决定，不要求另装旧 Xcode；Swift6.1 未实测作为兼容性边界记录。当前目标保持 active，当前工具链技术验收通过不会自动完成整个迁移。
+下一步完成实际 iOS16 运行验收；完整真机原生冒烟已通过。编译验收遵循用户使用当前 Xcode 自带工具链的决定，不要求另装旧 Xcode；Swift6.1 未实测作为兼容性边界记录。当前目标保持 active，当前工具链技术验收通过不会自动完成整个迁移。
 
 隔离真机工具已整理至 `Tools/DeviceSmoke`，独立 Go 反验器位于 `Tools/GoFixtures/devicesmoke`。本批准备证据见 [device-smoke-tool-preparation.json](validation/device-smoke-tool-preparation.json)：最终源码无签名 iOS 设备目标构建成功，自有 Swift 编译警告为零，另有 Xcode 的 AppIntents 元数据提取跳过提示；合成报告正向及八项拒绝场景通过，本机 loopback peer 拒绝广播、接受一次 getversion。此前 457 项输入哈希保持不变，没有重跑完整门禁，也没有将合成报告或无签名构建记为真机验收。账户更新仍未执行，等待用户明确授权。
+
+后续用户明确授权“允许仅更新测试签名资源”，已完成独立随机测试 App 的自动签名构建及安装：使用更新前已存在的开发证书，Xcode 选择包含当前已注册设备的开发通配 profile，实际签名 App ID 和 Keychain 访问组均限定该测试 App；没有使用新设备注册参数或覆盖现有钱包。详见 [device-smoke-runtime-preflight.json](validation/device-smoke-runtime-preflight.json)。模拟器两次进程运行及未修改的 Swift 原始报告通过 Go 三种签名和钱包反验，测试 App 已卸载、模拟器恢复 Shutdown。首次 Go 反验误用 `akpu` 常量而失败，已改为系统实际返回的 `aku` 并新增 passcode-only 拒绝回归；原失败记录保留，SDK 存储实现未改动。真机 create 通过，verify 因系统拒绝 Wi-Fi 网络访问而失败，等待用户调整测试 App 网络权限后以新 runID 重跑；此记录不算整轮真机通过。
+
+最低运行环境边界另见 [minimum-runtime-environment.json](validation/minimum-runtime-environment.json)。已核对 [Apple 官方支持表](https://developer.apple.com/xcode/system-requirements/) 的 Xcode27.1 行：部署目标包含 iOS16，但设备及模拟器支持从 iOS17 开始；本机实际只有 iOS27.0/27.1 runtime。保持用户指定的当前 Xcode 编译验收与 SDK iOS16 最低声明，实际 iOS16 运行仍需兼容测试环境，不能由 deployment target 或较新 runtime 通过来推断。
+
+用户确认允许测试 App 本地网络访问后，使用新的 runID 完整重跑已通过，见 [physical-device-native-smoke.json](validation/physical-device-native-smoke.json)。独立重读 CoreDevice `reality=physical`、iOS27.0.1、两次不同 PID、启动环境和确切 App data container 复制记录，与原始报告及私有 LAN peer 绑定核对；Go 验证 P256/secp256k1/Ed25519 实际 Swift 签名、解密完整钱包并核对固定密钥与地址。测试 Keychain 已删除、确切自有进程已终止、独立测试 App 已卸载。之前的网络拒绝记录保留，不作为通过证据；真机原生冒烟通过也不替代 iOS16 运行或可选算法全部在真机执行。

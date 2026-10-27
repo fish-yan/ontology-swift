@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "status": "simulator-preflight-passed-physical-network-permission-denied",
+  "scope": "Native P256/secp256k1/Ed25519; Keychain snapshot/password lifecycle; controlled getversion; no transaction broadcast",
+  "goVerifierCorrection": {
+    "previousIncorrectValue": "akpu",
+    "correctSystemValue": "aku",
+    "evidence": "Swift runtime checked Security.kSecAttrAccessibleWhenUnlockedThisDeviceOnly before exporting raw aku; previous Go verifier rejected unmodified original report",
+    "sdkStorageChanged": false,
+    "failureRetained": ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/go-verify.log"
+  },
+  "simulator": {
+    "passed": true,
+    "operatingSystem": "Version 27.1 (Build 24A94425)",
+    "snapshotIdenticalAcrossProcessRestart": true,
+    "revision": 2,
+    "keychainCleared": true,
+    "goVerifiedSchemes": [
+      "P256",
+      "secp256k1",
+      "Ed25519"
+    ],
+    "reports": {
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/create.json": "0bc2ecfe0da68b55b8592301b2507b084fa6dc45d447d00990d74dc54bc76387",
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/verify.json": "d23319dd33308695ebbede8ebdff2465b5f9bf4d5ce3776a8571667164d0d77c",
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/create-launch.log": "07d8a2568f14d09acff3125a86287637b5862ea48f207a269bba2691e0abdf25",
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/verify-launch.log": "73d6a2b3b4446b07cc96b691a94660165598428e4bb36c3d26abca0ab69d383b",
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/peer/request.json": "5816973171b112ac8671d5937958cb5659208f25af77ffaa94b8917840aba79a",
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/go-verify.log": "6dc36ed2e447819587daf8e7f751a39313cbe2f206253832d2329ec43317d37a",
+      ".tools/device-smoke-sim-14c21645114d8a11c7210520cb7e0c3d/go-verify-corrected.log": "b852ca331fbebf37a5225af66cc39f4697979f12c31a626b5d9cab1ca0630c4e"
+    },
+    "originalState": "Shutdown",
+    "restoredState": "Shutdown",
+    "appUninstalled": true
+  },
+  "physical": {
+    "passed": false,
+    "operatingSystem": "Version 27.0.1 (Build 24A446)",
+    "createPassed": true,
+    "verifyPassed": false,
+    "networkFailure": "NSURLErrorDomain -1009, path unsatisfied (Denied over Wi-Fi interface)",
+    "deviceExecutionReports": {
+      ".tools/device-smoke-physical-b0fd9cae708e3b2ac5f14a3cee28733c/create.json": "35d25c96a73520d543ca94e3a9d45be00a4e1fa42a5b262f1c8f201b2b625105",
+      ".tools/device-smoke-physical-b0fd9cae708e3b2ac5f14a3cee28733c/verify.json": "2b47f5cdce4e27df8622ba2abe1b7e9e8705e1c10c647b6e863c9d51de13a895",
+      ".tools/device-smoke-physical-b0fd9cae708e3b2ac5f14a3cee28733c/create-launch.json": "e93b92da14ebab9ea47eb78690abb64ea981fb6f26a2bd4c88b74315bdd650f0",
+      ".tools/device-smoke-physical-b0fd9cae708e3b2ac5f14a3cee28733c/verify-launch.json": "9bd2abdc89e727feffa7c72882c1466a3b142306ba0a27dea18f4f21673eb3ca",
+      ".tools/device-smoke-physical-b0fd9cae708e3b2ac5f14a3cee28733c/device-before.json": "4ce330b6c8ec62874599923804657ab6e6844a74463feeac8cc86990acc5a8dc"
+    },
+    "waitingFor": "User to allow test App network access, then fresh runID; never reuse failed run"
+  },
+  "signing": {
+    "userAuthorizedTestProvisioningUpdate": true,
+    "buildPassed": true,
+    "installPassed": true,
+    "providerSelectedWildcardDevelopmentProfile": true,
+    "currentRegisteredDeviceCovered": true,
+    "actualAppIDExactAndOwnKeychainGroup": true,
+    "existingSigningCertificateUsed": true,
+    "newDeviceRegistrationFlagUsed": false,
+    "existingWalletBundleUsed": false
+  },
+  "oracleUnitTests": {
+    "positiveSynthetic": 1,
+    "negativeSynthetic": 9,
+    "evidence": ".tools/device-smoke-oracle-final-tests.log",
+    "sha256": "5e5467168a0c559f992874bc692c77d29d3b002c52de3441a73ab5f401bfb7df"
+  },
+  "notProven": [
+    "physical complete run",
+    "iOS16 runtime",
+    "actual Swift6.1 compiler"
+  ]
+}

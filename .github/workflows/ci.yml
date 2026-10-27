@@ -39,6 +39,9 @@ jobs:
           go version
       - name: Install pinned test project generator
         run: gem install xcodeproj --version 1.25.1 --user-install --no-document
+      - name: Device smoke report verifier unit tests
+        working-directory: ont-sdk
+        run: Tools/go-env.sh -C Tools/GoFixtures test -mod=readonly ./devicesmoke
       - name: Choose available iOS Simulator
         id: simulator
         run: |

@@ -23,7 +23,7 @@ func validReports(t *testing.T) (report, report, peerRecord, publicFixture) {
 	b := a
 	b.Phase = "verify"
 	b.KeychainCleared = true
-	b.KeychainAttributes = map[string]string{"accessibility": "akpu", "synchronizable": "false"}
+	b.KeychainAttributes = map[string]string{"accessibility": "aku", "synchronizable": "false"}
 	b.NetworkVersion = "ont-sdk-physical-smoke-v1"
 	p := peerRecord{RunID: run, Method: "POST", Path: "/" + run}
 	p.Body.Version = "2.0"
@@ -84,7 +84,7 @@ func TestCompletePublicReportPair(t *testing.T) {
 }
 
 func TestRejectTamperedOrIncompleteReports(t *testing.T) {
-	for _, name := range []string{"run-replay", "wallet-changed", "signature-tampered", "duplicate-key", "wrong-keychain-policy", "not-cleaned", "broadcast-request", "missing-scheme"} {
+	for _, name := range []string{"run-replay", "wallet-changed", "signature-tampered", "duplicate-key", "wrong-keychain-policy", "wrong-passcode-policy", "not-cleaned", "broadcast-request", "missing-scheme"} {
 		t.Run(name, func(t *testing.T) {
 			a, b, p, f := validReports(t)
 			switch name {
@@ -98,6 +98,8 @@ func TestRejectTamperedOrIncompleteReports(t *testing.T) {
 				b.Signatures[1] = b.Signatures[0]
 			case "wrong-keychain-policy":
 				b.KeychainAttributes["accessibility"] = "ak"
+			case "wrong-passcode-policy":
+				b.KeychainAttributes["accessibility"] = "akpu"
 			case "not-cleaned":
 				b.KeychainCleared = false
 			case "broadcast-request":

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "status": "physical-native-smoke-passed",
+  "operatingSystem": "Version 27.0.1 (Build 24A446)",
+  "hardwareProduct": "iPhone15,4",
+  "deviceIdentitySHA256": "4f38a2c2b0dd045fa9c97ad549723ba83c6181ff2352e208521c26bbb50df244",
+  "scope": {
+    "keychain": "real Generic Password, aku, synchronizable=false; password and oversized-write failures preserve snapshot; revision2 and encrypted wallet survive different process IDs",
+    "signatures": [
+      "P256",
+      "secp256k1",
+      "Ed25519"
+    ],
+    "wallet": "Go SDK independently decrypts exported complete wallet, checks fixed fixture public/private key and address",
+    "network": "one accepted getversion over private LAN from actual iPhone, controlled peer, no broadcast",
+    "cleanup": {
+      "ownProcessMatchedBeforeTermination": true,
+      "ownTestAppUninstalled": true,
+      "testKeychainClearedByApp": true,
+      "existingWalletsTouched": false
+    }
+  },
+  "provenance": {
+    "hardwareReality": "physical",
+    "launchProcessesDistinct": true,
+    "terminateExistingInstances": true,
+    "reportsCopiedFromExactAppDataContainer": true,
+    "matchingFreshRunIDAndPhases": true,
+    "originalFailedNetworkRunPreserved": true
+  },
+  "evidenceSHA256": {
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/cleanup.json": "ff27d84cf9617a5efff72d742a6c93cc34e35986e6e800ffe795ae4ff67ee00f",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/create-copy-1.json": "dfcb49c5beb9ca065b91a312ea310ce8268f011af23738504540b5940bf785b1",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/create-launch.json": "7bdcde98360abf6621011be539de05258ce274846142764cbf64b72807cd5f07",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/create.json": "cd85f055167c358caf20555e4fc4ad0c47f69e05c7663784b9ee04b27c0c4e92",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/device-after.json": "d43999f8c2ec4587daca9ee1bbf9e2f40e3f781b895bd2e35622c374be5a33ef",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/device-before.json": "d441ce9e96d0c69ffe970973e9a97af75b2d0e384e161c660a234340e26f26a9",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/go-verify.log": "b852ca331fbebf37a5225af66cc39f4697979f12c31a626b5d9cab1ca0630c4e",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/peer/endpoint.json": "a6ecc726a5312972bddd8bdce788b682f3480ff62955fb3c34c5fb33748287fb",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/peer/request.json": "c9fa941123173127d2624d6f83a6f90a52f2d22cd9926b891e9772e7cfd5dc1b",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/result.json": "42f9fcaf5570b88876b72d6880dd9d1d9d58fc539da66f36889bc4e63309fad5",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/terminate.json": "f54c12c49d91689fc97393931b0543994d00ab48dc5192d48627d7b478bcf01e",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/uninstall.json": "049f5fa4c354e7812e4c04423f1853458e7c71a5d9a48d2aad2171a91d8d502b",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/verify-copy-1.json": "bce1671464de618f9718f0d1f4cae671b792be11fa7810f23b06133a423622b6",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/verify-copy-2.json": "a55958b8a84ab048b191cdfba50da8edabe22494d09056ec0f6e7db0d7437157",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/verify-launch.json": "c9eadda0d4dcfb310c05e47fa70b63ba65f4e9776cf1ee47c4306633847f5b49",
+    ".tools/device-smoke-physical-4b0c128cd25f9008eda661e894510a1e/verify.json": "bab029f749ac325fa4d39936f5434c39f844f161aa8db202cd5918ca6db9f747",
+    ".tools/device-smoke-wired-build.log": "d51a768377469df55fe159f88de1081bac809f8fa54ff94a47772571976c47db",
+    ".tools/device-smoke-wired-install.json": "ed4123a778010a95f7bacc9e08a507d4633798c2ad6105095fe8dedd57cb650b",
+    ".tools/device-smoke-wired-actual-entitlements.plist": "0493e5e0352195be5550f240343ab5bc1fde96f5342e5dced82eedc9c94e9bf3",
+    ".tools/device-smoke-wired-profile-decoded.plist": "e3facbcbf8853186fda5a31cf90ed8192a612367135bb5620373d50a9b0c9f22",
+    ".tools/device-smoke-signing-cert-0": "7f82a5f73b546de81dbe84201704bcca595a42a1f1d6d44e557b966d0f9dac0c",
+    ".tools/device-signing-identities.log": "5a94c2b991ea0b9b4cbddcc498b65b716067eb6154f40810fd6ce577a6433dd0",
+    ".tools/run-device-smoke-approved.py": "7385965f96d51e8b0c450061f161442dd2e96cd76689b3008d96471b3a7b5ca0"
+  },
+  "sourceSHA256": {
+    "Tools/DeviceSmoke/DeviceSmoke.swift": "994bb8c1334bf7c69d82eddd219a44d09691f98b0863a2aa8c95ad11b5a700fe",
+    "Tools/DeviceSmoke/Info.plist": "ff2528af0c2c136ff0a41eea905171105923e29119c3e0addc1fb74e969d949a",
+    "Tools/DeviceSmoke/peer.py": "db7b3a4e78e07a402bf094b6af98b928b951b080e4ed5f009515bbe6af550c27",
+    "Tools/DeviceSmoke/generate.rb": "a47d1e01e4ab160396b6eec422655a26adbbdebc5284f7b7a0cc9c2bce833148",
+    "Tools/GoFixtures/devicesmoke/main.go": "ce0c13a04476f2ccf3296e421db4ee5d4005c982f8b6d48b9a821ca055718bfe",
+    "Tools/GoFixtures/devicesmoke/main_test.go": "d7266a1fbc61cc0e40415955d2c25850306927030fd52a07c42ea29fdc732370"
+  },
+  "unsignedAndSignedBuild": "Current Xcode 27.1 / Swift 6.4, Swift6 strict concurrency, App deployment16",
+  "signingScope": "User expressly authorized test-only provisioning updates; existing signing certificate used; provider selected a valid wildcard development profile, actual signed ID and Keychain group are exact to random isolated test App; no device registration flag",
+  "notProven": [
+    "iOS16 runtime execution",
+    "actual Swift6.1 compiler; current Xcode accepted per user decision",
+    "all optional algorithms on physical device; these retain host Go interop and iOS build evidence"
+  ],
+  "cleanupEarlierOwnedPrototype": {
+    "uninstalled": true,
+    "evidence": ".tools/device-smoke-old-prototype-uninstall.json",
+    "sha256": "8cf27d802a1f15b56244ac03c12ade86c361d05e504788e3bc25b43026731dca"
+  }
+}

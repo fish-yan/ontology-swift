@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "checkedOn": "2026-10-27",
+  "status": "iOS16-runtime-acceptance-not-achieved",
+  "compilerDecision": "User explicitly selected current Xcode bundled Swift toolchain; do not require installing an older Xcode for compilation acceptance",
+  "currentCompiler": "Xcode 27.1 / Swift 6.4",
+  "sdkMinimumDeploymentTarget": "iOS16; unchanged",
+  "officialSupport": {
+    "url": "https://developer.apple.com/xcode/system-requirements/",
+    "row": "Xcode 27.1",
+    "deploymentTargets": "iOS 15–27",
+    "deviceSupport": "iOS 17 or later",
+    "simulator": "iOS 17 or later",
+    "verifiedUsing": "Official Apple support table via web tool; deployment column is distinct from device/simulator support"
+  },
+  "installedRuntimes": {
+    "evidence": ".tools/device-smoke-sim-runtimes.json",
+    "sha256": "8691631d523505442a40ad9df92175ca2993beee21898afa485dbff44163d8af",
+    "versions": [
+      "27.0",
+      "27.1"
+    ]
+  },
+  "meaning": "Current generic iOS16 builds and iOS27 runtime results do not establish actual iOS16 execution. A compatible test environment is still required; no unsupported patch or minimum-version increase is used."
+}
