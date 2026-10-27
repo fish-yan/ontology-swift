@@ -516,3 +516,13 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 日志 `.tools/stage8-keys-gate.log`、`.tools/stage8-keys-full-root.log`、`.tools/stage8-keys-full-extra.log`、`.tools/stage8-keys-ios-build.log`；新鲜结果 `.tools/credential-keys.dCTvaA/`，持久证据 `validation/stage8-keys.json`。本轮 Swift 查询使用可控 NodeQueryClient；没有将 Go 的实际本地 HTTP 运行冒充 Swift Foundation 端到端测试。
 - 新增六项声明映射，阶段 8 为 44/63，累计 730/770，原 46 个 Go 测试条目保留；CI 加入密钥增量及证据上传，YAML 语法检查通过，远端未运行。扩展包只在 test target 增加 OntContracts/OntCredentials 依赖，生产依赖方向不变。
 - 阶段 8 尚未验收：请求签名、VC/VP 签发与验签、状态查询/提交/撤销/删除、SDK 合约配置和完整阶段门禁仍待完成。凭证 iOS 宿主执行、Swift 6.1 配套环境、iOS 16、真机、真实节点及阶段 9/最终发布要求均保留。
+
+## 阶段 8 请求/VC/VP 消息签发与签名验证增量（2026-10-27）
+
+- 密钥增量提交为 `fe8c8d1`；当前新增 CredentialService、五种消息创建器和四项签名验证。TransactionSigner 无须导出私钥；时钟/UUID 生成器可注入。创建仅签消息，不广播；默认密钥查询仅 ONT ID 预执行。目录选中的公钥保留配置的 provider，补齐 opaque signer 暴露普通 P256 公钥但需要额外摘要验证的情况。
+- `bash Tools/verify-credential-signing.sh` 退出 0：主包 6 项、扩展 2 项专项测试通过。固定文件含 286 份真实 Go 导出数据，覆盖七类标准 key 的 56 组已有签名方案与五种创建器；导出是显式一次操作，正常门禁不重新生成 Go 签名。subject 复用上游 RelationshipCredential，使用公开的固定测试私钥/公钥，不读取用户密钥或资产。
+- Swift 对 286 份固定数据验证策略，并重放 Go 原始时间/UUID/字段产生 280 份新签名：Go 实际验证 165 native + 115 extra，新签前像逐字节一致（JWT subject ID/默认 VP 类型修正明确记录）。非多 proof VP 还调用原 SDK 验证；56 个多 proof VP 使用 Go 创建器的 singleton helper/crypto 核对，不谎称原坏 helper 接受。
+- 固定负向数据证明 Go 忽略请求 verificationMethod、proof type、JWT alg/typ 时可接受已重签的不匹配标签，Swift 拒绝；多 proof VP 则修复 Go 原 helper 的错误拒绝。另覆盖已过期 JWT 的纯签名仍有效、创建时拒绝过期日期、输入篡改、未知字段不认证、错误 signer/scheme、取消、资源、结构化身份及嵌套 token 外层/内层验证边界。签名结果不代替日期、白名单、状态和共识。
+- 修改目录 provider 传递后，53 组密钥/白名单增量及全部 159 次查询 bytes 再次通过 Go 反验。主包完整回归报告 232 项：实际通过 223、条件跳过 9（Keychain/HTTP/WebSocket 宿主或 peer 本轮未开启）；OpenSSL 扩展 20 项实际通过、零跳过。当前 Xcode OntSDK generic iOS Simulator 构建成功，自有代码无编译/并发警告，只有既有第三方 BigInt manifest 提示。
+- 日志 `.tools/stage8-signing-gate.log`、`.tools/stage8-keys-after-signing.log`、`.tools/stage8-signing-full-root.log`、`.tools/stage8-signing-full-extra.log`、`.tools/stage8-signing-ios-build.log`；持久证据 `validation/stage8-signing.json`。Go 使用本地 HTTP peer，Swift 使用受控 resolver/NodeQueryClient；本轮没有真实链、Swift Foundation 节点端到端或凭证 iOS 宿主运行证明。
+- 新增十项声明映射，阶段 8 为 54/63，累计 740/770，46 个原 Go 测试条目保留。CI 增加签名门禁及证据上传，YAML 语法检查通过，远端尚未运行。状态生命周期、SDK 配置、完整阶段门禁、最低工具链/系统、真机、真实节点和阶段 9/发布验证均待完成。

@@ -74,6 +74,7 @@ jobs:
           bash Tools/verify-credential-time.sh 2>&1 | tee .tools/stage8-time-ci.log
           bash Tools/verify-credential-conversion.sh 2>&1 | tee .tools/stage8-conversion-ci.log
           bash Tools/verify-credential-keys.sh 2>&1 | tee .tools/stage8-keys-ci.log
+          bash Tools/verify-credential-signing.sh 2>&1 | tee .tools/stage8-signing-ci.log
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,6 +91,8 @@ jobs:
             ont-sdk/.tools/credential-conversion.*/*.log
             ont-sdk/.tools/credential-keys.*/*.json
             ont-sdk/.tools/credential-keys.*/*.log
+            ont-sdk/.tools/credential-signing.*/*.json
+            ont-sdk/.tools/credential-signing.*/*.log
             ont-sdk/.tools/swift-ontid-queries.json
             ont-sdk/.tools/swift-ontid-operations.json
             ont-sdk/.tools/swift-ontid-groups.json

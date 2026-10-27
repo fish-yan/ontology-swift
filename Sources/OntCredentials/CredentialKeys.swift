@@ -105,7 +105,10 @@ public struct CredentialKeyDirectory: Sendable {
         }
         guard let record = matches.first else { throw CredentialKeyError.keyNotFound }
         guard matches.count == 1 else { throw CredentialKeyError.ambiguousPublicKey }
-        return try ResolvedCredentialKey(record: record, publicKey: publicKey, index: record.keyIndex(for: identity))
+        let decoded = try record.publicKey(context: context)
+        guard decoded == publicKey else { throw CredentialKeyError.keyTypeMismatch }
+        return try ResolvedCredentialKey(
+            record: record, publicKey: decoded, index: record.keyIndex(for: identity))
     }
 }
 

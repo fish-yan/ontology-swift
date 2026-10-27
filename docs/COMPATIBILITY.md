@@ -283,3 +283,5 @@ Go helper 遇到缺失 proof/nil 成员会 panic，Swift 抛错；构造前像�
 双向转换已实现；与 Go 相同的字段投影、nonce/aud 覆盖、iat/nbf 优先级及 exp=0 的 1970 年输出保留。对象 id 提取、nil、sub 丢失、输入 proof 修改和 metadata 精度损失已修正；不输出 Go 自身无法按固定四位 UTC layout 解析的年份，未知算法明确拒绝。四个转换方法保留已有 JWS 数据而不签名或验签，转换成功不代表签名继续有效。95 组原 Go/修正参考结果和差异逐项冻结，详见 STAGE8.md 与 credential-conversion.json。
 
 凭证密钥目录依据 ONT ID 的 type 解释 raw 公钥，也接受匹配的 legacy 完整头，修复 Go 直接匹配/反序列化 raw 数据的错误。实际 key index 来自规范 #keys-N，避免撤销过滤后的数组位置偏移；重复 ID、跨身份和歧义公钥明确拒绝。SM2 raw 丢失非默认曲线信息时不猜测，完整头仍支持该信息。nil 列表表示空集合，nil 条目报错；原始响应可通过 ONTIDContract.queryJSON 查看。白名单支持对象 issuer id，拒绝空 ID，保持 Go 字节级相等而不使用 Unicode 规范等价。53 组查询、9 组白名单及各自原 Go 结果见 credential-keys.json；本增量不是凭证签名验证或共识证明。
+
+消息签发/验签现已独立实现：56 种标准 key/scheme 组合重放五个 Go 创建器，280 份新鲜 Swift 签名经 Go 验证。多 proof VP 按创建器 singleton 前像验证，修复原全 proof helper 的不一致；请求绑定准确 verificationMethod，JSON proof/JWT alg 绑定实际 key type，JWT 要求 typ=JWT。alg 沿用 Ontology key-type 标签，真实摘要来自 wire signature 的 scheme，不能当通用 JWA 编码。JWT VP 默认类型及 subject ID 处理已修复；JSON/JWT 创建均拒绝过期日期，纯验签不自动判定日期。认证结果只返回已知字段前像，未知扩展不因保留而被认证；签名、日期、白名单、子凭证与链上状态分别验证。详细固定 Go 接受/拒绝差异与原始/新鲜签名来源见 STAGE8.md。

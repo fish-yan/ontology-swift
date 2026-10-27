@@ -1,6 +1,6 @@
 # 阶段 8：凭证迁移（进行中）
 
-当前完成 JSON/JWT 值模型、签名前像、compact 编码、时间、双向转换、ONT ID 密钥解析及 issuer 白名单增量，尚未验收阶段 8。完整范围仍包括请求签名、VC/VP 签发与验签，以及凭证状态查询、提交、撤销和删除。白名单、密钥查询与时间检查都不等同于凭证验签。
+当前完成 JSON/JWT 模型、编码、时间、转换、密钥/白名单及请求、VC/VP 消息签发与签名验证，尚未验收阶段 8。凭证状态查询、提交、撤销、删除、SDK 配置与完整阶段门禁仍待完成。签名、白名单、时间和状态是分别执行的检查。
 
 ## 已实现 API
 
@@ -60,7 +60,7 @@ bash Tools/verify-credential-codecs.sh
 
 门禁重新调用固定 Go 模型/前像生成器比对已提交 fixtures，运行 8 项 Swift 编码测试到独立临时目录，再让 Go 实际解析并核对新鲜 Swift 输出；格式检查及 AST 清单再生成必须通过。该命令是阶段 8 增量，不替代阶段 0–7 完整回归或最终阶段 8 验收。
 
-44/63 项阶段 8 声明已有实现与测试映射；密钥集合、三个查询及两个白名单方法已映射，Credential 签发/验签服务、状态生命周期及 SDK 合约配置仍 pending。全库累计 730/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
+54/63 项阶段 8 声明已有实现与测试映射；CredentialService、五项创建器与四项验签入口已加入。状态生命周期及 SDK 合约配置仍 pending。全库累计 740/770，原 46 个 Go 测试记录保留。具体映射见 `credential-coverage.json` 和 `go-api.json`。
 
 ## 时间校验
 
@@ -81,7 +81,7 @@ try jwt.validateIssuance(at: nowUnixSeconds)
 
 ## 待实现的 Go 差异审计
 
-转换中的 getOntId 对象/nil、proof 别名修改及空到期时间已按下节处理；密钥头/实际索引及白名单差异见末节。仍需在相应功能落地时补齐固定测试：JWT presentation 创建器默认类型、签名方案与 proof/JWT 标签和实际密钥的完整绑定、状态合约信任范围。密钥解码的 type 检查不等于已完成凭证验签。
+转换、密钥/实际索引、白名单、默认 VP 类型及验签标签绑定差异已分别落实为后续各节的固定测试。剩余状态合约信任范围随状态生命周期实现和验收补齐，不将签名验证冒充合约状态通过。
 
 当前工具链的主机测试、iOS 目标构建与最终发布验证分别记录于 `VALIDATION.md`。本增量尚无凭证 iOS 宿主测试、Swift 6.1 配套环境、iOS 16 实际运行、真机或真实节点证明。
 
@@ -94,7 +94,7 @@ let jwtPresentation = try presentation.convertedToJWT(using: selectedProof)
 let jsonPresentation = try jwtPresentation.convertedToJSONPresentation()
 ```
 
-对应 Go 四个 JsonCred2JWT / JsonPresentation2JWT / JWTCred2Json / JWTPresentation2Json 方法。全部为同步 throws，不修改原对象，不调用 signer。JSON→JWT 要求已有非空 jws，沿用 Go 的交换约束；普通只有 hex 的 JSON 签名不能凭空变成 JWS。保留下来的 JWS 只是数据，转换可能改变前像，**不能将转换成功视为签名仍有效**；签发/验签服务仍待实现。
+对应 Go 四个 JsonCred2JWT / JsonPresentation2JWT / JWTCred2Json / JWTPresentation2Json 方法。全部为同步 throws，不修改原对象，不调用 signer。JSON→JWT 要求已有非空 jws，沿用 Go 的交换约束；普通只有 hex 的 JSON 签名不能凭空变成 JWS。保留下来的 JWS 只是数据，转换可能改变前像，**不能将转换成功视为签名仍有效**；消息签发/验签服务现已由末节补齐，转换本身仍不验签。
 
 | 行为 | Swift 规则及 Go 差异 |
 | --- | --- |
@@ -116,7 +116,7 @@ Go 修正参考不是将 Swift 结果写回 fixture：它最小适配身份提�
 bash Tools/verify-credential-conversion.sh
 ```
 
-该增量实际运行 4 项转换测试，包括嵌套 VP、明确选取一个 proof、输入不变、扩展字段、大整数、可选日期、错误类型与资源限制。门禁不是阶段 8 完整验收，凭证 iOS 宿主执行、签发/验签和状态生命周期仍待完成。
+该增量实际运行 4 项转换测试，包括嵌套 VP、明确选取一个 proof、输入不变、扩展字段、大整数、可选日期、错误类型与资源限制。门禁不是阶段 8 完整验收，凭证 iOS 宿主执行和状态生命周期仍待完成；消息签发/验签见末节。
 
 ## ONT ID 密钥解析与 issuer 白名单
 
@@ -139,7 +139,7 @@ P224/SM2 查询后解码时向 directory 显式传入 `CryptoContext(additionalP
 
 SM2 raw 节点格式只给出 SM2 标签，不能表达非默认曲线的全部信息；它按标准 SM2 曲线解释，不猜测其他曲线。已有完整算法/曲线头的 legacy resolver 仍能保留非默认曲线，例如 fixture 中的 SM2-P256；这不限制 OntCrypto 已有的完整算法矩阵。
 
-`records` 返回普通 Swift 数组，Go null/nil 集合表示为空数组；nil 数组成员明确报错。需要查看原始 null 或非法记录时可使用 `ONTIDContract.queryJSON`，无需把原始响应冒充有效密钥目录。record 保留 controller、未来扩展字段和原始 hex；`protocolEncoded()` 仍投影 Go PublicKey 的三个已知字段。解码后的 key 为带原 provider context 的类型，后续无需强制导出私钥。
+`records` 返回普通 Swift 数组，Go null/nil 集合表示为空数组；nil 数组成员明确报错。需要查看原始 null 或非法记录时可使用 `ONTIDContract.queryJSON`，无需把原始响应冒充有效密钥目录。record 保留 controller、未来扩展字段和原始 hex；`protocolEncoded()` 仍投影 Go PublicKey 的三个已知字段。解码后的 key 为带目录明确配置的 provider context 的类型，后续无需强制导出私钥。
 
 白名单检查只接受非空 issuer：支持字符串及对象 id，修复 Go 对对象 issuer 不匹配的遗漏和空 ID 可白名单化的问题。按 UTF-8 字节比较，不用 Swift String 的 Unicode 规范等价把未列出的身份判为可信。JWT 校验 payload.iss；缺少 typed payload 抛错。白名单不校验签名、有效期或状态。
 
@@ -149,4 +149,51 @@ bash Tools/verify-credential-keys.sh
 
 `credential-keys.json` 含 53 组查询及 9 组白名单：复用冻结 cryptography.json 的公开公钥数据，附加节点 raw 形状、间断索引、未知/冲突类型、非法列表、UTF-8、资源与取消边界；没有新签名或私钥生成。Go 三项公开密钥接口实际连接本地 httptest，捕获预执行交易并仅将随机 nonce 规范化为 77。原 Go 与修正结果分别保存。46 组 native、7 组 OpenSSL 结果由 Swift 生成后交给 Go 实际检查，包括全部 159 次查询的交易字节；2 个包的 fixture 必须逐字节一致。
 
-主包新增 4 项测试，扩展包新增 1 项；其中 9 组白名单原 Go 方法也被直接调用，Swift 检查对象/空 ID 的明确修正。全部数据均非真实链上身份或认证证明。阶段 8 完整签发/验签、状态流程和模拟器宿主执行仍 pending。
+该密钥增量主包新增 4 项、扩展包新增 1 项测试；9 组白名单原 Go 方法也直接调用，Swift 检查对象/空 ID 的明确修正。数据均非真实链上身份或共识证明。消息签发/验签已由下节补齐，状态流程与凭证模拟器宿主执行仍 pending。
+
+## 请求、VC/VP 签发及签名验证
+
+```swift
+let service = try CredentialService(node: sdk.node, recordContract: recordContract)
+let credential = try await service.createCredential(
+    subject: subject, issuer: .string(issuerID), signer: signer,
+    options: CredentialIssuanceOptions(expiration: expirationUnixSeconds))
+let signature = try await service.verifyIssuerSignature(credential)
+try credential.validateIssuer(allowed: trustedIssuers)
+try credential.validateIssuance(at: nowUnixSeconds)
+try credential.validateExpiration(at: nowUnixSeconds)
+```
+
+`recordContract` 是明确的 Address；状态查询/校验接口本增量尚未实现。该代码只能组合签名、白名单和日期，不代表完整凭证可信。P224/SM2 或补充摘要通过构造器的 CryptoContext/已配置目录显式注入；普通 P256 仍由 CryptoKit 优先处理。
+
+| Go 接口 | Swift |
+| --- | --- |
+| GenSignReq / VerifySignReq | createSigningRequest / verifySigningRequest |
+| CreateCredential / VerifyIssuerSignature | createCredential / verifyIssuerSignature |
+| CreatePresentation / VerifyPresentationProof | createPresentation / verifyPresentationProof(_:at:) |
+| CreateJWTCredential / CreateJWTPresentation | createJWTCredential / createJWTPresentation |
+| VerifyJWTIssuerSignature | verifyJWTSignature（也适用于外层 JWT VP） |
+
+全部创建和验证为 async throws，状态不可变。TransactionSigner 仅暴露公钥、方案和签名；SDK 不要求导出私钥。每次签名前固定公钥/方案/目录记录，签名后检查方案一致及实际验签，拒绝换 key、谎报 scheme、无效签名或取消后的结果。目录返回的 key 保留目录配置的 provider，用于硬件/外部 signer 返回普通 P256 公钥但签名使用 RIPEMD160 等补充方案的情况。
+
+默认时钟读取整 Unix 秒，默认 ID 为小写 UUID v4 的 urn:uuid:；两者可用 Sendable 协议注入，便于重放 Go 的原始创建数据。一次调用固定时间快照。JSON 与 JWT 创建器都拒绝已过期 expiration，修复 Go JWT 创建器遗漏此检查的差异；过期凭证的纯签名验证仍可通过，必须另调用日期检查。
+
+JSON VP 使用 `[CredentialPresentationSigner]` 同时绑定 identity/signer/challenge/domain，替代 Go 四个平行数组；每项按创建器的单 proof 前像签名。验证同样选取单 proof，修复 Go 全部 proof helper 导致多 proof 失败的错误。空 signer 数组保留 Go 的无 proof 数据构造能力，不能通过验证索引 0；nil 嵌套 VC 由类型边界排除。JWT VP 默认 type 修正为 VerifiablePresentation；创建时只检查子 token 结构，外层签名不代替每个子凭证的验签。
+
+验签绑定 proof type 或 header.alg 到目录的实际 key type，并要求 JWT typ=JWT；请求签名也精确绑定 verificationMethod，修复 Go 扫描任意 key 却忽略该字段的问题。Ontology 的 alg 是 legacy key-type 标签，真实摘要/签名方案在 Ontology 签名序列化中，不能按通用 JWA 格式解释或强制改成单一摘要。返回的 CredentialSignatureVerification 明确包含实际 signatureScheme，调用方可追加方案白名单。
+
+返回值只认证 `authenticatedJSON`：JSON 是去除当前 proof.hex 后的已知字段前像，VP 只包含所选单 proof；JWT 是已知 header/payload，不包括 jws。原始模型保留的未知 root/proof/header 扩展不会因此变成受认证字段。原对象不修改；签名通过也不表示 issuer 已列白名单、日期有效、子凭证可信、状态有效或节点达成共识。
+
+### 固定签名与 Go 双向验证
+
+`credential-signing.json` 包含真实 Go 五项创建器导出的 286 份数据：280 份是七类标准 key、56 种既有 scheme 组合与五种创建器的完整交叉；另 6 份覆盖错误标签/verificationMethod、单 proof VP 和已过期 JWT。56 组合来自 cryptography.json，正常门禁会核对组合和五种创建器没有遗漏。非默认曲线的底层 crypto 范围及 raw 节点信息缺失边界继续见前文和阶段 2，不将此标准 key 矩阵冒充所有可能的自定义 resolver 输入。
+
+subject 复用上游 RelationshipCredential 样例；签名、UUID 和时间为实际 Go 导出值。只有显式 `-output` 会生成 Go 随机签名；`-verify` 从固定文件读取，实际调用 Go 验证接口，不重新签名。原 Go 验签结果保留：56 个多 proof VP 被原错误 helper 拒绝，4 个已重签的错误标签/请求 key ID 被原 Go 接受，Swift 分别修复。
+
+Swift 重放原 Go 时间/UUID，使用不提供私钥导出方法的 actor signer 新签 280 份；字段前像逐字节对照 Go。JWT subject ID 提升和 VP 默认类型修正单独记录在 Go 参考前像中。Go 成熟 crypto 验证全部新签名，非多 proof VP 还实际调用原 SDK 验证；多 proof VP 使用 Go 创建器对应的单 proof helper/crypto 验证，不宣称原坏 helper 接受。
+
+```sh
+bash Tools/verify-credential-signing.sh
+```
+
+主包 6 项、扩展 2 项专项测试覆盖双向签名、篡改、未认证扩展、错误 signer、公钥 provider、过期创建、取消、资源、结构化身份、嵌套 token，以及默认目录仅做 ONT ID 预执行。主包/扩展 fixture 和共享测试向量代码必须相同。Go HTTP peer 只在本机模拟查询，Swift 使用可注入 resolver/NodeQueryClient，不访问真实链或用户钱包。完整阶段 8 门禁、凭证 iOS 宿主运行、状态生命周期及最终发布环境检查仍 pending。

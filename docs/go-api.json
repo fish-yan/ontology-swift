@@ -3317,7 +3317,9 @@
     "kind": "type",
     "name": "Credential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3395,7 +3397,9 @@
     "kind": "function",
     "name": "Credential.GenSignReq",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.createSigningRequest",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3403,7 +3407,9 @@
     "kind": "function",
     "name": "Credential.VerifySignReq",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.verifySigningRequest",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3411,7 +3417,9 @@
     "kind": "function",
     "name": "Credential.CreateCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.createCredential",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3495,7 +3503,9 @@
     "kind": "function",
     "name": "Credential.VerifyIssuerSignature",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.verifyIssuerSignature",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3511,7 +3521,9 @@
     "kind": "function",
     "name": "Credential.CreatePresentation",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.createPresentation",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3519,7 +3531,9 @@
     "kind": "function",
     "name": "Credential.VerifyPresentationProof",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.verifyPresentationProof(_:at:)",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred.go",
@@ -3693,7 +3707,9 @@
     "kind": "function",
     "name": "Credential.CreateJWTCredential",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.createJWTCredential",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred_jwt.go",
@@ -3731,7 +3747,9 @@
     "kind": "function",
     "name": "Credential.VerifyJWTIssuerSignature",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.verifyJWTSignature",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred_jwt.go",
@@ -3763,7 +3781,9 @@
     "kind": "function",
     "name": "Credential.CreateJWTPresentation",
     "stage": 8,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "CredentialService.createJWTPresentation",
+    "test": "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceExtraSignaturesAndCreationMatchGoAcrossAllSupportedSchemes; credentialServiceDefaultDirectoryUsesOnlyONTIDPreExecution; credentialServiceBindsOpaqueSignerKeySchemeAndCancellation; credentialServiceRejectsTamperingAndExcludesUnknownFieldsFromAuthentication"
   },
   {
     "file": "cred_jwt.go",
