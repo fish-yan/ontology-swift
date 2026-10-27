@@ -303,3 +303,18 @@ private actor SocketOpeningGate: WebSocketConnector {
     try await socketEventually { await peer.closeCount == 1 }
     #expect(released == nil)
 }
+
+@Test(.timeLimit(.minutes(1))) func webSocketSDKFactoryConstructsDefaultClientWithoutNetworkSideEffects() async throws {
+    let peer = SocketTestPeer { socketReply($0, result: .string("factory")) }
+    let sdk = try OntologySDK(webSocketEndpoint: socketEndpoint(), connector: peer)
+    let session = try #require(sdk.webSocketClient)
+    #expect(await session.state == .disconnected)
+    #expect(await session.heartbeatEnabled)
+    #expect(await session.reconnectPolicy == .standard)
+    #expect(await peer.messages.isEmpty)
+    try await session.connect()
+    #expect(try await sdk.node.version() == "factory")
+    #expect(sdk.using(sdk.node).webSocketClient === session)
+    await session.close()
+    #expect(await session.state == .closed)
+}

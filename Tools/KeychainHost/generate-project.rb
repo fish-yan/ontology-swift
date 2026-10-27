@@ -53,6 +53,17 @@ if ENV['ONT_STAGE6_HOSTED'] == '1'
   tests.add_file_references(names.map { |name| sources.new_file(File.join(root, "Tests/OntMigrationTests/#{name}.swift")) })
 end
 
+if ENV['ONT_STAGE7_HOSTED'] == '1'
+  raise 'Phase 7 includes prior hosted phases' unless ENV['ONT_STAGE6_HOSTED'] == '1'
+  files = Dir.glob(File.join(root, 'Tests/OntMigrationTests/WebSocket*.swift')).sort
+  required = %w[WebSocketTestSupport WebSocketSessionTests WebSocketEventTests WebSocketSubscriptionTests WebSocketMaintenanceTests WebSocketLoopbackTests WebSocketProtocolTests WebSocketPushVectorTests]
+  found = files.map { |path| File.basename(path, '.swift') }
+  raise 'Missing phase 7 test sources' unless (required - found).empty?
+  tests.add_file_references(files.map { |path| sources.new_file(path) })
+  url = URI.parse(ENV.fetch('ONT_WEBSOCKET_LOOPBACK_URL'))
+  raise 'Hosted WebSocket tests require the owned peer' unless url.scheme == 'ws' && url.host == '127.0.0.1' && url.port > 0
+end
+
 package = project.new(Xcodeproj::Project::Object::XCLocalSwiftPackageReference)
 package.relative_path = '../..'
 project.root_object.package_references << package
@@ -104,6 +115,9 @@ scheme.test_action.should_use_launch_scheme_args_env = false
 test_environment = [{ :key => 'ONT_KEYCHAIN_INTEGRATION', :value => '1', :enabled => true }]
 if ENV['ONT_STAGE5_HOSTED'] == '1'
   test_environment << { :key => 'ONT_HTTP_TEST_URL', :value => ENV.fetch('ONT_HTTP_TEST_URL'), :enabled => true }
+end
+if ENV['ONT_STAGE7_HOSTED'] == '1'
+  test_environment << { :key => 'ONT_WEBSOCKET_LOOPBACK_URL', :value => ENV.fetch('ONT_WEBSOCKET_LOOPBACK_URL'), :enabled => true }
 end
 scheme.test_action.environment_variables = Xcodeproj::XCScheme::EnvironmentVariables.new(test_environment)
 scheme.save_as(project.path, 'KeychainHost', true)

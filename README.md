@@ -2,9 +2,9 @@
 
 Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言模式。
 
-阶段 0–6 已通过当前 Xcode 下的本机验收。已实现核心编解码、全部加密方案、Keychain 钱包、交易/脚本与签名；阶段 5 已提供 RPC/REST、节点查询、预执行/广播、出块等待、NeoVM/WASM、ONT/ONG V1/V2、OEP4，以及不可变 `OntologySDK` 聚合入口。
+阶段 0–7 已通过当前 Xcode 下的本机验收。已实现核心编解码、全部加密方案、Keychain 钱包、交易/脚本与签名；阶段 5 已提供 RPC/REST、节点查询、预执行/广播、出块等待、NeoVM/WASM、ONT/ONG V1/V2、OEP4，以及不可变 `OntologySDK` 聚合入口。
 
-阶段 6 的 136 项公开声明已闭合，完整本机验收及 78 项真实 iOS 宿主测试通过，阶段 6 验收时接口映射为 603/770。目前阶段 7 请求/传输、订阅、事件、心跳和自动重连增量新增 68 项，累计 671/770；剩余公共类型/回调映射及完整门禁仍待审计，阶段 7 尚未验收。凭证及 Layer2 继续按原计划迁移。最低工具链/运行时、真机和真实节点发布验证仍待完成，当前不能视作已发布的完整 SDK。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)。
+阶段 6 的 136 项公开声明已闭合，完整本机验收及 78 项真实 iOS 宿主测试通过，阶段 6 验收时接口映射为 603/770。阶段 7 现已完整本机验收：83 项映射闭合、62 项主机及 140 项真实 iOS 宿主测试通过，累计 686/770。凭证及 Layer2 继续按原计划迁移。最低工具链/运行时、真机和真实节点发布验证仍待完成，当前不能视作已发布的完整 SDK。用法见 [SDK 示例](docs/SDK-EXAMPLES.md)。
 
 ## 包
 
@@ -18,7 +18,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 
 ```sh
 swift test
-bash Tools/verify-stage6.sh SIMULATOR_UDID
+bash Tools/verify-stage7.sh SIMULATOR_UDID
 ```
 
 完整互通验证需要 Go 1.23+，以及同级的锁定 `ontology-go-sdk` 源码。工具优先使用 `.tools/go/bin/go`，否则使用 PATH 中的 Go。工具链和下载缓存不纳入版本控制。
@@ -27,7 +27,7 @@ bash Tools/verify-stage6.sh SIMULATOR_UDID
 
 阶段 6 完整门禁和验证边界见 [STAGE6-AUDIT.md](docs/STAGE6-AUDIT.md)；快速增量可运行 `bash Tools/verify-stage6-increments.sh`，不能以它替代完整阶段验收。
 
-WebSocket 请求/订阅/事件增量使用 `bash Tools/verify-websocket-requests.sh` 验证；范围与待办见 [STAGE7.md](docs/STAGE7.md)，该命令不代表完整阶段 7 验收。
+WebSocket 完整门禁与证据见 [STAGE7-AUDIT.md](docs/STAGE7-AUDIT.md)，API 用法见 [STAGE7.md](docs/STAGE7.md)；`bash Tools/verify-websocket-requests.sh` 仅验证增量，不能代替完整验收。
 
 状态与完整阶段计划见 [docs/MIGRATION.md](docs/MIGRATION.md)；来源和边界见 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md)。
 

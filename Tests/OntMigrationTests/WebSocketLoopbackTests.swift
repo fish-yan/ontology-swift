@@ -138,3 +138,46 @@ func webSocketFoundationIdleTimeoutDisconnectsSilentServer() async throws {
     await session.close()
     try await socketEventually { await clock.pending == 0 }
 }
+
+@Test(.enabled(if: socketLoopbackURL != nil), .timeLimit(.minutes(1)))
+func webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic() async throws {
+    let url = try #require(socketLoopbackURL)
+    let endpoint = try #require(URL(string: url))
+    let connector = try URLSessionWebSocketConnector()
+    let connection = try await connector.connect(to: endpoint, maximumMessageBytes: 4096)
+    #expect(await connection.isConnected)
+    for index in 0..<8 {
+        let request = try WebSocketRequest(id: String(index), action: WebSocketMethod.version.rawValue)
+        try await connection.send(request.encoded())
+        let response = try WebSocketResponse(json: await connection.receive())
+        #expect(response.id == String(index))
+        #expect(response.result?.objectValue?["integer"] == .number(try JSONNumber("9007199254740993")))
+    }
+    // Invalid local input does not tear down a usable transport.
+    await #expect(throws: EncodingError.invalidUTF8) { try await connection.send(Data([0xff])) }
+    #expect(await connection.isConnected)
+    try await connection.send(WebSocketRequest(id: "close", action: "testClose").encoded())
+    await #expect(throws: (any Error).self) { try await connection.receive() }
+    #expect(await connection.isConnected == false)
+    await connection.close()
+    await connection.close()
+    await #expect(throws: WebSocketError.closed) { try await connection.send(Data("{}".utf8)) }
+    await #expect(throws: WebSocketError.closed) { try await connection.receive() }
+}
+
+@Test(.enabled(if: socketLoopbackURL != nil), .timeLimit(.minutes(1)))
+func webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe() async throws {
+    let url = try #require(socketLoopbackURL)
+    let endpoint = try #require(URL(string: url))
+    let connection = try await URLSessionWebSocketConnector().connect(to: endpoint, maximumMessageBytes: 4096)
+    let receiving = Task { try await connection.receive() }
+    // A normal round trip proves that receive is active before cancelling the next read.
+    try await connection.send(WebSocketRequest(id: "ready", action: "getversion").encoded())
+    #expect(try WebSocketResponse(json: await receiving.value).id == "ready")
+    let cancelled = Task { try await connection.receive() }
+    cancelled.cancel()
+    _ = try? await cancelled.value
+    // Pre-cancelled calls need not start I/O; an explicit close always ends ownership.
+    await connection.close()
+    #expect(await connection.isConnected == false)
+}

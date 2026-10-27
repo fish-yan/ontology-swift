@@ -1,6 +1,6 @@
 # 阶段 7：WebSocket
 
-状态：请求、底层传输、在线订阅、手动重连的快照恢复、类型化事件及生命周期流已实现。心跳、空闲监测及自动重连调度已实现；剩余公共类型/回调映射审计和完整阶段门禁仍待完成，阶段 7 尚未验收。
+状态：当前 Xcode 本机完整验收通过，83/83 项声明及相关字段已映射；完整前置回归、62 项主机测试及 140 项 iOS App 宿主测试通过。范围、原始证据与发布边界见 STAGE7-AUDIT.md。
 
 ## 当前实现
 
@@ -38,13 +38,13 @@ await session.close()
 bash Tools/verify-websocket-requests.sh
 ```
 
-脚本仅监听 `127.0.0.1` 的临时端口，使用 Go Gorilla 服务测试 Foundation 的真实握手、收发、拒绝跳转、拒绝握手、超长数据、非法消息和远端关闭；保存每次独立日志并退出时关闭自己启动的服务。测试包含 64 个并发请求的反序响应、串行写、超时、取消、关闭、容量限制、握手中断及无请求时对象释放。无环境变量时五项真实传输测试禁用；该脚本显式开启，要求实际运行。
+脚本仅监听 `127.0.0.1` 的临时端口，使用 Go Gorilla 服务测试 Foundation 的真实握手、收发、拒绝跳转、拒绝握手、超长数据、非法消息和远端关闭；保存每次独立日志并退出时关闭自己启动的服务。测试包含 64 个并发请求的反序响应、串行写、超时、取消、关闭、容量限制、握手中断及无请求时对象释放。无环境变量时七项真实传输测试禁用；该脚本显式开启，要求实际运行。
 
 数据分类、来源索引及不存在直接上游 WebSocket 测试的说明见 `websocket-fixture-provenance.json`；不将派生数据标为原始 Go 测试固定数据。
 
 新增 `websocket-push.json` 复用冻结 `core.json` 数据，由 Go 实际执行 WSClient 使用的四类 utils 解析器，提供 25 组有效/非法推送向量。Swift 的类型化字段摘要和无损原始 JSON 再由 Go 反验；JSON 区块是修复 Go 缺失分发的显式新增场景。
 
-当前共 58 项 WebSocket 测试，全部在回环开启时实际执行，包含 5 项 Foundation 真连接测试。这不是完整阶段 7 门禁，也不代替阶段 0–6 完整门禁、模拟器 App 运行或发布环境检查。
+当前共 62 项 WebSocket 测试，全部在回环开启时实际执行，包含 7 项 Foundation 真连接测试。这不是完整阶段 7 门禁，也不代替阶段 0–6 完整门禁、模拟器 App 运行或发布环境检查。
 
 ## 已确认的 Go 差异
 
@@ -105,10 +105,12 @@ try await session.connect()
 await session.close()
 ```
 
-## 进入验收前仍需完成
+## 完整门禁与后续阶段
 
-1. 对底层 WebSocket 公共类型/构造器和生命周期回调替代接口进行完整映射审计；剩余 15 项声明不提前标记完成。
-2. 整合完整阶段 0–6 前置回归、iOS 宿主运行与维护测试，形成正式阶段 7 门禁和验收记录。
-3. 完整阶段 7 验收后进入凭证阶段 8 和 Layer2 阶段 9，保留最低环境、真机及最终发布要求。
+`bash Tools/verify-stage7.sh SIMULATOR_UDID` 顺序执行完整阶段 0–6、WebSocket 主机/Go 反验和 140 项 App 宿主测试；要求原始结果、源码快照、UDID 与权限全部匹配。本机已通过，原始记录见 `validation/stage7-local-acceptance.json`。
 
-历史增量提交为 `0b14fbd`（请求）和 `d7908a8`（订阅/事件）。本次心跳与自动重连证据见 `validation/stage7-maintenance-increment.json`；覆盖为 68/83，累计 671/770，尚未完成完整阶段验收。
+底层 `WebSocketConnection.isConnected` 支持独立查询状态，transport 错误在返回前关闭并更新状态。`OntologySDK(webSocketEndpoint:)` 提供默认维护策略的聚合构造入口；高级配置可自行创建 session 并传给 NodeClient。完整构造器、类型、回调及 exported fields 适配见 `stage7-api-responsibilities.json`。应用持有自己的处理闭包/消费者任务，不通过 SDK getter 取回可变回调；SDK 不复现 Go 默认回调的 stdout 输出。
+
+现在允许进入凭证阶段 8，随后继续 Layer2 阶段 9；最低环境、真机及最终发布要求保持不变。
+
+历史增量提交为 `0b14fbd`（请求）和 `d7908a8`（订阅/事件）。心跳与自动重连增量证据见 `validation/stage7-maintenance-increment.json`；最终完整验收见 `validation/stage7-local-acceptance.json`，覆盖为 83/83，累计 686/770。

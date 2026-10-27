@@ -35,6 +35,19 @@ public struct OntologySDK: Sendable {
             wallets: wallets, parameterLimits: parameterLimits)
     }
 
+    public init(
+        webSocketEndpoint: URL, connector: (any WebSocketConnector)? = nil, limits: WebSocketLimits? = nil,
+        wallets: WalletRepository? = nil, parameterLimits: ContractParameterLimits? = nil,
+        context: CryptoContext = CryptoContext()
+    ) throws {
+        try self.init(
+            node: NodeClient(
+                backend: WebSocketSession(
+                    endpoint: webSocketEndpoint, connector: connector, limits: limits, context: context),
+                context: context),
+            wallets: wallets, parameterLimits: parameterLimits)
+    }
+
     public var rpcClient: RPCClient? { node.backend as? RPCClient }
     public var restClient: RESTClient? { node.backend as? RESTClient }
     public var webSocketClient: WebSocketSession? { node.backend as? WebSocketSession }

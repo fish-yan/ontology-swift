@@ -1241,7 +1241,9 @@
     "kind": "function",
     "name": "ClientMgr.NewWebSocketClient",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "OntologySDK.init(webSocketEndpoint:connector:limits:wallets:parameterLimits:context:)",
+    "test": "webSocketSDKFactoryConstructsDefaultClientWithoutNetworkSideEffects"
   },
   {
     "file": "client/client.go",
@@ -2659,7 +2661,9 @@
     "kind": "type",
     "name": "WSClient",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession actor / initializer, composed through NodeClient",
+    "test": "webSocketDefaultMaintenanceDoesNotConnectDuringConstruction; webSocketAutomaticReconnectRestoresSubscriptionsButNeverResendsTransaction; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
   },
   {
     "file": "client/ws.go",
@@ -2667,7 +2671,9 @@
     "kind": "function",
     "name": "NewWSClient",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession actor / initializer, composed through NodeClient",
+    "test": "webSocketDefaultMaintenanceDoesNotConnectDuringConstruction; webSocketAutomaticReconnectRestoresSubscriptionsButNeverResendsTransaction; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
   },
   {
     "file": "client/ws.go",
@@ -2745,7 +2751,9 @@
     "kind": "function",
     "name": "WSClient.GetOnConnect",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+    "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
   },
   {
     "file": "client/ws.go",
@@ -2753,7 +2761,9 @@
     "kind": "function",
     "name": "WSClient.SetOnConnect",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+    "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
   },
   {
     "file": "client/ws.go",
@@ -2761,7 +2771,9 @@
     "kind": "function",
     "name": "WSClient.GetOnClose",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+    "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
   },
   {
     "file": "client/ws.go",
@@ -2769,7 +2781,9 @@
     "kind": "function",
     "name": "WSClient.SetOnClose",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+    "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
   },
   {
     "file": "client/ws.go",
@@ -2777,7 +2791,9 @@
     "kind": "function",
     "name": "WSClient.GetOnError",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+    "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
   },
   {
     "file": "client/ws.go",
@@ -2785,7 +2801,9 @@
     "kind": "function",
     "name": "WSClient.SetOnError",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+    "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
   },
   {
     "file": "client/ws.go",
@@ -6949,7 +6967,9 @@
     "kind": "type",
     "name": "WebSocketClient",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketConnector / WebSocketConnection",
+    "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
   },
   {
     "file": "utils/websocket.go",
@@ -6957,7 +6977,9 @@
     "kind": "function",
     "name": "NewWebSocketClient",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "URLSessionWebSocketConnector.init(connectionTimeout:)",
+    "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
   },
   {
     "file": "utils/websocket.go",
@@ -6965,7 +6987,9 @@
     "kind": "function",
     "name": "WebSocketClient.Connect",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketConnector.connect(to:maximumMessageBytes:)",
+    "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
   },
   {
     "file": "utils/websocket.go",
@@ -6973,7 +6997,9 @@
     "kind": "function",
     "name": "WebSocketClient.Send",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketConnection.send(_:)",
+    "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
   },
   {
     "file": "utils/websocket.go",
@@ -6981,7 +7007,9 @@
     "kind": "function",
     "name": "WebSocketClient.Status",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketConnection.isConnected",
+    "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
   },
   {
     "file": "utils/websocket.go",
@@ -6989,7 +7017,9 @@
     "kind": "function",
     "name": "WebSocketClient.Close",
     "stage": 7,
-    "status": "pending"
+    "status": "implemented",
+    "swiftAPI": "WebSocketConnection.close()",
+    "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
   },
   {
     "file": "wallet.go",

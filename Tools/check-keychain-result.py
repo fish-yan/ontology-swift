@@ -15,6 +15,7 @@ parser.add_argument("--udid", required=True)
 parser.add_argument("--stage4", action="store_true")
 parser.add_argument("--stage5", action="store_true")
 parser.add_argument("--stage6", action="store_true")
+parser.add_argument("--stage7", action="store_true")
 arguments = parser.parse_args()
 
 
@@ -79,6 +80,17 @@ if arguments.stage6:
         stage6.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", (source_root / (name + ".swift")).read_text(), re.S))
     assert len(stage6) == 23, stage6
     required.update(name + "()" for name in stage6)
+if arguments.stage7:
+    assert arguments.stage6 and arguments.stage5 and arguments.stage4
+    source_root = Path(__file__).resolve().parent.parent / "Tests/OntMigrationTests"
+    stage7 = set()
+    for source in source_root.glob("WebSocket*Tests.swift"):
+        stage7.update(re.findall(r"@Test\b(?:(?!@Test).)*?\bfunc\s+(\w+)\s*\(", source.read_text(), re.S))
+    assert len(stage7) == 62, stage7
+    assert len([name for name in stage7 if name.startswith('webSocketFoundation')]) == 7
+    required.update(name + "()" for name in stage7)
+    assert len(required) == 140 and set(actual) == required
+    assert summary['passedTests'] == 140
 assert all(actual.get(name) == "Passed" for name in required), actual
 
 # Simulator permissions live in the executable's Mach-O section, while

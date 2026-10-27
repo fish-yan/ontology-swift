@@ -45,15 +45,24 @@ python3 - "$run/swift-tests.log" <<'PY'
 from pathlib import Path
 import re
 import sys
+import json
 
 log = Path(sys.argv[1]).read_text()
 expected = set()
 for source in Path('Tests/OntMigrationTests').glob('WebSocket*Tests.swift'):
     expected.update(re.findall(r'func (webSocket\w+)\(', source.read_text()))
-assert len(expected) >= 58, 'Missing WebSocket test cases'
-assert len([name for name in expected if name.startswith('webSocketFoundation')]) >= 5, 'Missing real transport tests'
+assert len(expected) >= 62, 'Missing WebSocket test cases'
+assert len([name for name in expected if name.startswith('webSocketFoundation')]) >= 7, 'Missing real transport tests'
 passed = set(re.findall(r'Test (webSocket\w+)\(\) passed after', log))
 assert expected <= passed, f'WebSocket tests absent/disabled/failed: {expected - passed}'
+result = {
+    'status': 'WebSocket increments passed; full phase gate required separately',
+    'run': str(Path(sys.argv[1]).parent.resolve()), 'actuallyPassed': sorted(expected),
+    'foundationActuallyPassed': sorted(name for name in expected if name.startswith('webSocketFoundation')),
+    'reportedTests': int(re.findall(r'Test run with (\d+) tests', log)[-1]),
+    'skippedTests': re.findall(r'Test (\w+)\(\) skipped\.', log),
+}
+Path('.tools/websocket-increments-verified.json').write_text(json.dumps(result, indent=2)+'\n')
 print(f'All {len(expected)} WebSocket tests actually executed and passed, including Foundation loopback tests')
 PY
 tail -1 "$run/go-verify.log"

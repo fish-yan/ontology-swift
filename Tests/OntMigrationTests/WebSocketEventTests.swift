@@ -165,3 +165,45 @@ func socketPush(_ action: WebSocketPushAction, result: JSONValue) -> JSONValue {
                 ])))
     }
 }
+
+@Test(.timeLimit(.minutes(1))) func webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently()
+    async throws
+{
+    let peer = SocketTestPeer()
+    let session = try WebSocketSession(
+        endpoint: socketEndpoint(), connector: peer, heartbeatEnabled: false, reconnectPolicy: nil)
+    let first = try await session.lifecycleEvents()
+    let second = try await session.lifecycleEvents()
+    var firstIterator = first.makeAsyncIterator()
+    var secondIterator = second.makeAsyncIterator()
+    if case .stateChanged(.disconnected) = try await firstIterator.next() {
+    } else {
+        Issue.record("Missing first initial state")
+    }
+    if case .stateChanged(.disconnected) = try await secondIterator.next() {
+    } else {
+        Issue.record("Missing second initial state")
+    }
+    let cancelled = Task { try await firstIterator.next() }
+    cancelled.cancel()
+    _ = try? await cancelled.value
+    try await socketEventually { await session.lifecycleObserverCount == 1 }
+    try await session.connect()
+    if case .stateChanged(.connecting) = try await secondIterator.next() {
+    } else {
+        Issue.record("Missing connecting event")
+    }
+    if case .stateChanged(.connected) = try await secondIterator.next() {
+    } else {
+        Issue.record("Missing connect event")
+    }
+    try await peer.inject(.object(["Action": .string("unknown"), "Result": .null]))
+    if case .failure(let error) = try await secondIterator.next() {
+        #expect(error as? WebSocketError == .unknownPushAction("unknown"))
+    } else {
+        Issue.record("Missing error callback replacement")
+    }
+    await session.close()
+    if case .stateChanged(.closed) = try await secondIterator.next() {} else { Issue.record("Missing close event") }
+    #expect(try await secondIterator.next() == nil)
+}

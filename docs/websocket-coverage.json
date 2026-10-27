@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 7,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "requests, typed events, transactional subscriptions, heartbeat/idle monitoring and automatic reconnect implemented; remaining public type/callback audit and full phase 7 acceptance pending",
+  "status": "83/83 public declarations mapped after constructor, raw transport/status and callback-adapter audit; full phase 7 acceptance remains pending until complete gate succeeds",
   "implementedSDKAPIs": [
     {
       "file": "client/client.go",
@@ -411,6 +411,96 @@
       "name": "WSClient.SetHeartbeatTimeout",
       "swift": "WebSocketSession.setHeartbeatTimeout(_:)",
       "test": "webSocketHeartbeatSettersRescheduleActiveTimerAndRejectInvalidValues; webSocketHeartbeatUsesNormalSerializedWireAndResetsOnReplies; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
+    },
+    {
+      "file": "client/client.go",
+      "name": "ClientMgr.NewWebSocketClient",
+      "swift": "OntologySDK.init(webSocketEndpoint:connector:limits:wallets:parameterLimits:context:)",
+      "test": "webSocketSDKFactoryConstructsDefaultClientWithoutNetworkSideEffects"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient",
+      "swift": "WebSocketSession actor / initializer, composed through NodeClient",
+      "test": "webSocketDefaultMaintenanceDoesNotConnectDuringConstruction; webSocketAutomaticReconnectRestoresSubscriptionsButNeverResendsTransaction; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "NewWSClient",
+      "swift": "WebSocketSession actor / initializer, composed through NodeClient",
+      "test": "webSocketDefaultMaintenanceDoesNotConnectDuringConstruction; webSocketAutomaticReconnectRestoresSubscriptionsButNeverResendsTransaction; webSocketFoundationHeartbeatsAndAutomaticRecoveryUseActualTransport"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.GetOnConnect",
+      "swift": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+      "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.SetOnConnect",
+      "swift": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+      "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.GetOnClose",
+      "swift": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+      "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.SetOnClose",
+      "swift": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+      "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.GetOnError",
+      "swift": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+      "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
+    },
+    {
+      "file": "client/ws.go",
+      "name": "WSClient.SetOnError",
+      "swift": "WebSocketSession.lifecycleEvents(bufferCapacity:) with caller-owned/cancellable handler task; mutable callback getter intentionally replaced",
+      "test": "webSocketLifecycleObserversRegisterCancelAndReceiveErrorsIndependently; webSocketInvalidPushIsReportedWithoutDisconnectingOrPoisoningEvents"
+    },
+    {
+      "file": "utils/websocket.go",
+      "name": "WebSocketClient",
+      "swift": "WebSocketConnector / WebSocketConnection",
+      "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
+    },
+    {
+      "file": "utils/websocket.go",
+      "name": "NewWebSocketClient",
+      "swift": "URLSessionWebSocketConnector.init(connectionTimeout:)",
+      "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
+    },
+    {
+      "file": "utils/websocket.go",
+      "name": "WebSocketClient.Connect",
+      "swift": "WebSocketConnector.connect(to:maximumMessageBytes:)",
+      "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
+    },
+    {
+      "file": "utils/websocket.go",
+      "name": "WebSocketClient.Send",
+      "swift": "WebSocketConnection.send(_:)",
+      "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
+    },
+    {
+      "file": "utils/websocket.go",
+      "name": "WebSocketClient.Status",
+      "swift": "WebSocketConnection.isConnected",
+      "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
+    },
+    {
+      "file": "utils/websocket.go",
+      "name": "WebSocketClient.Close",
+      "swift": "WebSocketConnection.close()",
+      "test": "webSocketFoundationLowLevelConnectionStatusSendReceiveAndCloseArePublic; webSocketFoundationLowLevelCancelledCallAndExplicitCloseAreSafe"
     }
   ]
 }

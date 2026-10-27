@@ -466,3 +466,14 @@ native 门禁：`bash Tools/verify-crypto-native.sh`；记录 `.tools/stage2-nat
 - 新增 Go 实际 `SetHeartbeatInterval(1)` 定时器触发的心跳采样，冻结请求为 28 类；没有重新生成签名。Go 反验 Swift 的 19 组响应、10 组过滤状态、28 类请求和 25 组推送分类/字段结果继续通过；42 个 Go 协议与事件常量保持一致。
 - iOS Simulator generic 构建成功，日志 `.tools/stage7-maintenance-ios-build.log`；严格 Swift format lint 通过，自有 Swift 编译/并发无警告。该构建不是 App 运行，尚未重跑阶段 0–6 完整 Go 门禁、iOS 宿主或扩展包验证。
 - 新增 4 项心跳 getter/setter 映射，阶段 7 为 68/83，累计 671/770，46 个原 Go 测试条目保留。持久证据见 `validation/stage7-maintenance-increment.json`；剩余公共类型/回调映射、完整阶段 7 验收、阶段 8/9 和最终发布环境要求均保留。
+
+
+## 阶段 7 当前工具链完整本机验收（2026-10-27）
+
+- `bash Tools/verify-stage7.sh 04E8D21D-58EC-46F3-BA72-8E21F9369927` 退出 0，最终日志 `.tools/stage7-acceptance.log`、`.tools/stage7-gate.SejXIC/`。包含完整阶段 0–6 的 Go 双向互通、全部密码学/钱包/交易/合约回归、主包/扩展及 iOS 构建。
+- WebSocket 主机 62 项实际通过，包含 7 项真实 Foundation 网络测试；Go 反验 19 组响应、10 组过滤状态、28 类请求及 25 组推送结果。旧签名 fixtures 未重生成。
+- iPhone Duo / iOS 27.1 App 宿主实际 140 项通过（原有 78 + 本阶段 62），零失败/跳过/预期失败/运行警告。xcresult `.tools/keychain-host.eOqply/Result.xcresult`、实际 entitlements 与仅本机 ATS 再次核对通过；目标模拟器恢复 Shutdown，测试 peer 均退出。
+- 阶段 7 声明 83/83 闭合，累计 686/770，原 46 个 Go 测试记录保留。开始/结束源码快照一致，错误 UDID 的检查实际拒绝且未写出通过文件。持久记录 `validation/stage7-local-acceptance.json`，逐项审计见 STAGE7-AUDIT.md。
+- 第一轮因宿主生成器错误地要求至少 9 个阶段测试文件（实际必要文件为 8 个）在运行 App 前停止，未生成通过记录。修复为明确清单后完整重跑，未减少 62/140 项要求。
+- 自有 Swift 编译/并发无警告。第三方 BigInt manifest 和 Xcode AppIntents metadata 提示保留为独立边界；CI 已切换至阶段 0–7 完整门禁，远端尚未运行。
+- 允许进入阶段 8。Swift 6.1 配套环境、iOS 16 实际运行、真机、真实节点/资产/共识与最终发布检查继续待完成；凭证和 Layer2 保留全部原定范围，整体迁移尚未完成。

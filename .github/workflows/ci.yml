@@ -54,7 +54,7 @@ jobs:
           with open(os.environ['GITHUB_OUTPUT'],'a') as output:
               output.write('udid='+selected+'\n')
           PYTHON
-      - name: Complete stages 0–6 compatibility gate
+      - name: Complete stages 0–7 compatibility gate
         working-directory: ont-sdk
         env:
           ONT_HTTP_PROTOCOL_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-protocol.json
@@ -65,7 +65,7 @@ jobs:
           ONT_NODE_CLIENT_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-node-client.json
           ONT_HTTP_WIRE_RECORDS: ${{ github.workspace }}/ont-sdk/.tools/swift-http-wire.json
           ONT_TEST_SIMULATOR_UDID: ${{ steps.simulator.outputs.udid }}
-        run: bash Tools/verify-stage6.sh "$ONT_TEST_SIMULATOR_UDID"
+        run: bash Tools/verify-stage7.sh "$ONT_TEST_SIMULATOR_UDID"
       - name: Test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -82,6 +82,14 @@ jobs:
             ont-sdk/.tools/swift-native-administration.json
             ont-sdk/.tools/swift-base64.json
             ont-sdk/.tools/stage6-local-verified.json
+            ont-sdk/.tools/stage7-local-verified.json
+            ont-sdk/.tools/websocket-increments-verified.json
+            ont-sdk/.tools/stage7-gate.*/start.json
+            ont-sdk/.tools/stage7-gate.*/*.log
+            ont-sdk/.tools/stage7-gate.*/host-rechecked.json
+            ont-sdk/.tools/websocket-requests.*/swift-*.json
+            ont-sdk/.tools/websocket-requests.*/*.log
+            ont-sdk/.tools/keychain-host.*/ws-server.log
             ont-sdk/.tools/swift-http-protocol.json
             ont-sdk/.tools/swift-oep4.json
             ont-sdk/.tools/swift-native-tokens.json

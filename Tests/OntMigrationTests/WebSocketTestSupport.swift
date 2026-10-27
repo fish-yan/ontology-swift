@@ -9,6 +9,7 @@ actor SocketTestPeer: WebSocketConnection, WebSocketConnector {
     private(set) var maximumConcurrentWrites = 0
     private var activeWrites = 0
     private var closed = false
+    var isConnected: Bool { !closed }
     private var incoming: [Data] = []
     private var receiver: (UUID, CheckedContinuation<Data, any Error>)?
     private var sendWaiters: [UUID: CheckedContinuation<Void, any Error>] = [:]

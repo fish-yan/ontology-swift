@@ -1,6 +1,6 @@
 # SDK 当前能力示例
 
-以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输、订阅与事件见 STAGE7.md；心跳和自动重连已实现，完整阶段验收、凭证与 Layer2 仍按原计划推进。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
+以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输、订阅与事件见 STAGE7.md；WebSocket 阶段已完整本机验收，凭证与 Layer2 仍按原计划推进。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
 
 ## 选择节点并构造预执行
 
@@ -66,3 +66,24 @@ let anotherSDK = sdk.using(restNode)
 ## 验证范围
 
 SDKTests 仅 import OntSDK，验证上述组合的构造、预执行/广播路径、RPC/REST 选择、参数限制、签名域及共享钱包 actor。真实 Keychain 的阶段 3/4 证据单独记录；SDK 聚合测试使用可控存储，不冒充本轮新增真机/Keychain 运行结果。完整状态见 VALIDATION.md 和 STAGE5.md。
+
+
+## WebSocket 聚合入口
+
+```swift
+func webSocketHeight(endpoint: URL) async throws -> UInt32 {
+    let sdk = try OntologySDK(webSocketEndpoint: endpoint)
+    guard let session = sdk.webSocketClient else { throw WebSocketError.notConnected }
+    do {
+        try await session.connect()
+        let height = try await sdk.node.currentBlockHeight()
+        await session.close()
+        return height
+    } catch {
+        await session.close()
+        throw error
+    }
+}
+```
+
+默认心跳/重连行为、独立生命周期和事件流见 STAGE7.md。关闭是终态，构造和查询不隐式广播。需要多个网络 backend 时保留不同 SDK/session 引用或使用不可变 `using(_:)`，避免共享可变默认客户端。
