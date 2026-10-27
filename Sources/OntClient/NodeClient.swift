@@ -113,8 +113,17 @@ public struct NodeClient: Sendable {
     }
     public func preExecute(_ document: TransactionDocument) async throws -> PreExecutionResult {
         try checkEthereumChain(document.ethereum)
+        return try await preExecute(serialized: document.serialized)
+    }
+    /// A validated signed transaction retains its provider and domain guarantees;
+    /// submitting it does not require decoding keys through a second context.
+    public func preExecute(_ transaction: SignedTransaction) async throws -> PreExecutionResult {
+        guard transaction.domain == signingDomain else { throw NodeClientError.incompatibleSigningDomain }
+        return try await preExecute(serialized: transaction.serialized)
+    }
+    private func preExecute(serialized: Data) async throws -> PreExecutionResult {
         try Task.checkCancellation()
-        let result = try await backend.submit(serializedTransaction: document.serialized, preExecute: true)
+        let result = try await backend.submit(serializedTransaction: serialized, preExecute: true)
         try Task.checkCancellation()
         return try PreExecutionResult(jsonValue: result)
     }

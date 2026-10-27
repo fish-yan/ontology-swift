@@ -73,6 +73,9 @@ public struct OntologySDK: Sendable {
     public func preExecute(_ transaction: TransactionDocument) async throws -> PreExecutionResult {
         try await node.preExecute(transaction)
     }
+    public func preExecute(_ transaction: SignedTransaction) async throws -> PreExecutionResult {
+        try await node.preExecute(transaction)
+    }
     public func waitForBlocks(_ options: BlockWaitOptions, clock: any NodeClock = ContinuousNodeClock()) async throws
         -> UInt32
     {

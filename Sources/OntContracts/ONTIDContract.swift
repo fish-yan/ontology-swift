@@ -37,6 +37,7 @@ public enum ONTIDError: Error, Sendable, Equatable {
     case executionFailed(state: UInt8)
     case missingResult
     case invalidGroupIdentity
+    case requiresSingleSigner
 }
 
 /// Native ONT ID operations. Returned bytes are not a proof of identity

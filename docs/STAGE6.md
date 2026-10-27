@@ -1,6 +1,6 @@
 # 阶段 6：ONT ID 与原生扩展
 
-状态：进行中。已完成九类只读查询、十一种基础写入和十二种控制者/恢复组交易布局，不能据此验收整个阶段。
+状态：进行中。已完成 ONT ID 的全部 85 个合约方法映射（查询、37 种交易布局及两类权限预执行），不能据此验收整个阶段。
 
 ## 已实现的查询增量
 
@@ -36,9 +36,9 @@ let state = try await sdk.ontID.keyState(identity: identityBytes, index: 1)
 
 ## 覆盖与待完成项
 
-首次查询增量新增九个查询和两个协议常量的映射，累计 478/770；随后基础写入增量新增 23 项，基础写入时累计 501/770；控制者/恢复组增量再增加 25 项，当前累计 526/770，阶段 6 为 59/136。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
+首次查询增量新增九个查询和两个协议常量的映射，累计 478/770；随后基础写入增量新增 23 项，基础写入时累计 501/770；控制者/恢复组增量再增加 25 项，组增量时累计 526/770；认证/服务/权限预执行增量再增加 31 项，当前累计 557/770，阶段 6 为 90/136。Go AST 清单的全部 770 项身份与 46 个原测试条目保留；本增量没有执行原 TestOntId 的节点写入流程。
 
-DDO 文档/Owner 模型、身份权限验证预执行、认证密钥、服务/上下文写入、Auth、GlobalParams、Governance 和阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
+DDO 文档/Owner 模型与状态常量、Auth、GlobalParams、Governance 和阶段 6 完整验收仍待完成。`OntId` 聚合声明保持 pending，直到其全部职责完成；阶段 7–9 不提前开始。
 
 ## 基础写入增量
 
@@ -94,3 +94,31 @@ SDK 的 `NewRemoveKeyByControllerTransaction` 将 `publicKeyIndex` 定义为未�
 更新后的 `bash Tools/verify-ontid-operations.sh` 运行全部九项 ONT ID 测试，复核 243 组查询、132 组基础交易、144 组组交易及 16 组独立编码向量。Go 本轮验证 276 笔 Swift 新交易共 522 个见证签名，其中新增组交易 144 笔、324 个签名。多账户、独立付款人、重复账户和 Layer2 域全部通过。篡改组交易中的一个签名字节时 Go 正确拒绝。
 
 当前 Xcode 27.1 / Swift 6.4 的 iOS generic Simulator 构建、全部自有 Swift 格式检查和独立 AST 清单重建通过。所有既有接口映射、770 个原声明身份及 46 个原测试条目保留。没有实际运行链上控制者/恢复权限检查、阶段 6 iOS 宿主、真机、iOS 16、Swift 6.1、远端 CI 或完整阶段 0–5 门禁；阶段 6 保持未验收。
+
+## 认证、服务、上下文与权限预执行增量
+
+新增 `ONTIDAuthorization` 区分索引、控制者 participants、恢复组 participants。`ONTIDOperation.addAuthenticationKey` 的新密钥与控制者是嵌套结构体；`setAuthenticationKey` 和 `removeAuthenticationKey` 使用目标索引，随后编码授权参数。三种操作各有三种授权布局，另加服务增删改、上下文增删，共十四种 native 布局。
+
+`ONTIDService` 保留原始 ID、type、endpoint 字节；上下文是有序 `[Data]`，不自动去重或当 URL 规范化。`ontid-services.json` 复用锁定 core `CaseAuthentication` 的 1/1 索引、`CaseService` 的 someService/sss/http;;s;s;s;;s 和 `CaseContext` 含重复项的原 URL 列表；身份改用固定 CreateID 输入，账户继续用公开测试密钥。新增空/二进制数据、UInt32/UInt64 两端、重复参与者、独立付款人和 Layer2 域。168 组交易由实际 Go 公共构造器导出，以下方法名修复除外。
+
+### 修复 SetAuthKey 的方法名
+
+三个 Go NewSetAuthKey...Transaction 方法使用 addNewAuthKey... 方法名，但核心合约 init.go 分别注册 setAuthKey、setAuthKeyByController、setAuthKeyByRecovery，authentication.go 使用对应索引参数解码。Swift 明确使用 setAuthKey...；36 组 fixture 同时保留原始错误前像和由 Go 公开 native 构造器生成的修正前像。原包装器输出不作为正确协议期待。
+
+### 权限预执行
+
+`ONTIDVerification.signature(identity:keyIndex:)` 保留 UInt64 索引，并要求恰好一个 signer；`.controller(identity:participants:)` 允许多个账户或显式空签名数组，与 Go 一致。`verificationDraft` 只构造零 Gas 草稿；异步 `verify` 签名后提交 preExecute=true，不广播。与 Go ResultItem.ToBool 一致，仅标量 `01` 为 true，任意其他标量（包括非 Hex 文本）为 false；数组返回类型错误。Swift 拒绝 VM fault 和缺失 Result，保留之前查询路径的修正规则。
+
+126 组权限预执行向量覆盖三类输入 × 单账户/多账户/无签名控制者 × 两个签名域 × 七种响应。Go 接受 72 组，其中 18 组忽略 VM fault；缺失结果触发 18 次 panic。Swift 接受 54 组并明确拒绝 fault/缺失结果，不复制 panic。
+
+显式 `ontidservices -output` 本次对本地 httptest 采样了三个实际 Go SDK 请求：VerifySignature、带账户 VerifyController、无账户 VerifyController。fixture 冻结它们的原始 nonce、字节和签名。正常 `-verify` 只重建其前像并验证已有签名，不再调用 Go 签名包装器；Swift 验证这三份真实 Go 请求，其中两份签名请求含三个见证。其他确定性权限前像通过 Go 公开 native 构造器生成，响应期待由实际 Go PreExecResult/ToBool 得到，来源与采样数据分开标明。
+
+新增 `NodeClient.preExecute(SignedTransaction)` 及 SDK 代理。签名域先检查，通过后直接提交已验证字节；不通过默认 CryptoContext 再次解析密钥。扩展包专项测试实际签署 P224、SM2 交易，并由不配置扩展 provider 的节点客户端只读提交；已有签名的 provider 保证不丢失。跨域请求在网络调用前拒绝。
+
+### 本轮验证边界
+
+合并门禁运行 16 项主包测试（12 项 ONT ID 加 4 项节点回归）和 1 项扩展专项测试，均通过且无跳过。Go 复核 243 组原查询、132 组基础交易、144 组组交易、168 组认证/服务交易、126 组权限预执行及 16 组独立编码向量。共核对 570 个新的交易/预执行请求，其中 528 个含签名、42 个为无签名控制者预执行；验证 Swift 生成的 1,026 个见证签名。被篡改的认证签名按预期被 Go 拒绝。
+
+草稿、解析文档及已签名预执行三条路径均补充了发出后取消、丢弃迟到响应且不重试的回归。当前 Xcode 27.1 / Swift 6.4 上主包和扩展包的 generic iOS Simulator 构建通过，自有 Swift 格式检查通过；第三方 BigInt manifest 的旧 watchOS 声明告警不计作自有代码告警。全部原声明、已实现映射和 46 个原测试条目保留。OntId 类型及全部 85 个合约方法已映射，原阶段 5 延后的 NativeContract.OntId 聚合能力据此更新为 implemented；DDO 独立模型和管理合约仍未完成，因此整个阶段 6 继续 pending。
+
+本轮不声称完成链上身份权限执行、阶段 6 iOS 宿主运行、真机、iOS 16、Swift 6.1、远端 CI 或完整阶段 0–5 验收。验证日志和源文件哈希见 validation/stage6-ontid-services.json。

@@ -1,0 +1,61 @@
+{
+  "status": "all ONT ID contract methods mapped; whole phase 6 incomplete",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "toolchain": {
+    "xcode": "27.1 (27A9275)",
+    "swift": "6.4 (swiftlang-6.4.0.34.1)"
+  },
+  "checks": {
+    "rootTests": 16,
+    "extraSignedPreExecutionTests": 1,
+    "ontIDContractMethods": 85,
+    "queryVectors": 243,
+    "basicTransactionVectors": 132,
+    "groupTransactionVectors": 144,
+    "serviceTransactionVectors": 168,
+    "verificationVectors": 126,
+    "standaloneEncodingVectors": 16,
+    "actualGoVerificationSamples": 3,
+    "freshSwiftWitnessSignaturesVerifiedByGo": 1026,
+    "setAuthKeyMethodCorrectionsRecorded": 36,
+    "genericIOSSimulatorMainBuild": "passed",
+    "genericIOSSimulatorExtraBuild": "passed",
+    "tamperedAuthenticationSignatureRejected": "passed",
+    "mappedDeclarations": 557,
+    "phase6Mapped": 90,
+    "phase6Total": 136,
+    "swiftFormat": "passed",
+    "latePreExecutionCancellationVariants": 3
+  },
+  "notRun": [
+    "full stage 0-5 gate this increment",
+    "whole phase 6 acceptance",
+    "phase 6 hosted iOS runtime",
+    "iOS 16 runtime",
+    "physical device",
+    "Swift 6.1",
+    "remote CI",
+    "actual blockchain node or identity authorization"
+  ],
+  "logs": [
+    ".tools/stage6-ontid-services-verified.log",
+    ".tools/stage6-ontid-services-negative.log",
+    ".tools/stage6-ontid-services-ios-build.log",
+    ".tools/stage6-signed-preexec-extra-ios-build.log"
+  ],
+  "sourceSHA256": {
+    "Sources/OntClient/NodeClient.swift": "6d0f853843b16509f868f2d69c2388d79ec23bd28f0c26cc9f4b00538b761520",
+    "Sources/OntSDK/OntologySDK.swift": "30b3616f8ad478923a4240cdb22bd68f5ab389607f67ac9847498d3809f2b319",
+    "Sources/OntContracts/ONTIDAuthentication.swift": "e2c4f9a4803e359a09ab5586a1478478c7f3e90f6a0a4065d5d672b0837affb2",
+    "Sources/OntContracts/ONTIDOperation.swift": "4412cd24bbfb6c35859fd4faf295a247876c647967f0ea7e983e3aab8da7ee01",
+    "Sources/OntContracts/ONTIDContract.swift": "37f371f3fdc035aa9300cd7cb2918beef0588112caa0e6a53e4b5fdc553032f7",
+    "Tests/OntMigrationTests/ONTIDServiceTests.swift": "ed8261a797861ee51835053d4bc1760653b067d028df087741ae242e3daaff89",
+    "Tests/OntMigrationTests/Fixtures/ontid-services.json": "4df5d50dc6b76c68528ca131be0a01cc7abc2f5be09fb25f71fc62d62ef95590",
+    "Packages/ont-crypto-extra/Tests/OntCryptoExtraTests/SignedPreExecutionTests.swift": "1f63239a60412b972176dedf98c886f9e940c1ec81fe6f0dba8bc9b026aa5a15",
+    "Tools/GoFixtures/ontidservices/main.go": "0dbad7ecb74729326bdacdcaf54c7f8f6a06315d27fd49602def0bb11776c7e3",
+    "Tools/verify-ontid-operations.sh": "74346d00de27651f6d272eb5df2abec3f39722cf4aae3861dd603c4f94f9728b",
+    "docs/identity-contract-coverage.json": "083c966cac437f9c0a1964cee83fd82edbb4e618429e0ab2e47753b586231cc8",
+    "docs/stage5-api-responsibilities.json": "3b6cb27540ad146afbafe4481bda209fad858ab5751382b1aac172fcd5dc9ff4",
+    "Tests/OntMigrationTests/NodeClientTests.swift": "955321daae5306cc0af4ad58e823ef7c3f3770fe0ea8414eaa8e9209a83f84bf"
+  }
+}

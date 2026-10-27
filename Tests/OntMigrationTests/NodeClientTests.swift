@@ -183,6 +183,25 @@ private actor LateNode: NodeQueryClient {
     }
     #expect(await otherBackend.calls == 1)
 
+    let account = try Account(privateKeyBytes: Data(repeating: 0, count: 31) + Data([1]))
+    let signed = try await draft.signAll(using: [account])
+    for variant in 0...2 {
+        let late = LateNode()
+        let node = try NodeClient(backend: late)
+        let preExecution = Task {
+            switch variant {
+            case 0: return try await node.preExecute(draft)
+            case 1: return try await node.preExecute(TransactionDocument(draft: draft))
+            default: return try await node.preExecute(signed)
+            }
+        }
+        await late.waitUntilStarted()
+        preExecution.cancel()
+        await late.finish(.null)
+        await #expect(throws: CancellationError.self) { try await preExecution.value }
+        #expect(await late.calls == 1)
+    }
+
     let untouched = ScriptedNode(values: [.string("v1")])
     let cancelled = Task {
         withUnsafeCurrentTask { $0?.cancel() }

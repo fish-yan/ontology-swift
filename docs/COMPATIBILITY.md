@@ -239,3 +239,9 @@ Go 的 ONT ID 查询忽略预执行 State，并在缺少 Result 时可能 panic�
 Go NewRemoveKeyByControllerTransaction 的未导出 publicKeyIndex 被构造器忽略，原始交易缺少合约必需的索引。Swift 使用 UInt32 明确编码该参数；相关 fixture 同时冻结原错误字节及依据 core ABI 通过 Go 公开 native 构造器生成的修正前像，详见 [STAGE6.md](STAGE6.md)。
 
 Group 序列化保留 Go 数字 Base58 身份验证行为（前导零数字及不强制版本字节），而钱包 IdentityID 继续严格校验；Participant 则直接保留原始字节。组深度、阈值和成员授权是否满足合约要求仍由链检查，编码成功不代表权限验证通过。
+
+## 认证密钥方法名与已签名权限预执行
+
+Go 的三个 NewSetAuthKey...Transaction 构造器调用 addNewAuthKey...，与核心合约注册的方法不符。Swift 使用 setAuthKey...；36 组原始错误交易与修正后协议前像同时冻结，详见 [STAGE6.md](STAGE6.md)。
+
+权限验证使用 preExecute=true，不广播；只读返回值仍受所选节点影响。ToBool 保留仅标量 01 为 true 的 Go 规则，但 VM fault/缺失结果明确抛错。已验证 SignedTransaction 直接提交并检查签名域，避免用另一套 CryptoContext 重解密钥；P224/SM2 专项测试通过。

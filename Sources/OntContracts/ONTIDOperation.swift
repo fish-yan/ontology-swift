@@ -61,8 +61,50 @@ public enum ONTIDOperation: Sendable, Equatable {
     case addAttributesByController(identity: Data, attributes: [ONTIDAttribute], participants: [ONTIDParticipant])
     case removeAttributeByController(identity: Data, key: Data, participants: [ONTIDParticipant])
 
+    case addAuthenticationKey(identity: Data, publicKey: Data, controller: Data, authorization: ONTIDAuthorization)
+    case setAuthenticationKey(identity: Data, index: UInt32, authorization: ONTIDAuthorization)
+    case removeAuthenticationKey(identity: Data, index: UInt32, authorization: ONTIDAuthorization)
+    case addService(identity: Data, service: ONTIDService, index: UInt32)
+    case updateService(identity: Data, service: ONTIDService, index: UInt32)
+    case removeService(identity: Data, id: Data, index: UInt32)
+    case addContexts(identity: Data, contexts: [Data], index: UInt32)
+    case removeContexts(identity: Data, contexts: [Data], index: UInt32)
+
     func invocation(limits: ContractParameterLimits?) throws -> (method: String, fields: [NeoVMParameter]) {
         switch self {
+        case .addAuthenticationKey(let identity, let key, let controller, let authorization):
+            return (
+                "addNewAuthKey" + authorization.methodSuffix,
+                [
+                    .bytes(identity), .structure([.bytes(key), .bytes(controller)]),
+                    try authorization.parameter(limits: limits),
+                ]
+            )
+        case .setAuthenticationKey(let identity, let index, let authorization):
+            return (
+                "setAuthKey" + authorization.methodSuffix,
+                [.bytes(identity), .integer(BigInt(index)), try authorization.parameter(limits: limits)]
+            )
+        case .removeAuthenticationKey(let identity, let index, let authorization):
+            return (
+                "removeAuthKey" + authorization.methodSuffix,
+                [.bytes(identity), .integer(BigInt(index)), try authorization.parameter(limits: limits)]
+            )
+        case .addService(let identity, let service, let index):
+            return ("addService", [.bytes(identity)] + service.parameters + [.integer(BigInt(index))])
+        case .updateService(let identity, let service, let index):
+            return ("updateService", [.bytes(identity)] + service.parameters + [.integer(BigInt(index))])
+        case .removeService(let identity, let id, let index):
+            return ("removeService", [.bytes(identity), .bytes(id), .integer(BigInt(index))])
+        case .addContexts(let identity, let contexts, let index):
+            return (
+                "addContext", [.bytes(identity), .array(contexts.map(NeoVMParameter.bytes)), .integer(BigInt(index))]
+            )
+        case .removeContexts(let identity, let contexts, let index):
+            return (
+                "removeContext",
+                [.bytes(identity), .array(contexts.map(NeoVMParameter.bytes)), .integer(BigInt(index))]
+            )
         case .registerWithController(let identity, let group, let participants):
             return (
                 "regIDWithController",

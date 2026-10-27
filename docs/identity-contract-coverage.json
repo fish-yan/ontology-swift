@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "stage": 6,
   "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
-  "status": "partial phase 6: queries, basic operations, nested controller/recovery groups and twelve group operations; authentication, services, DDO models and administrative contracts pending",
+  "status": "partial phase 6: all ONT ID contract methods mapped; standalone DDO models, Auth, GlobalParams and Governance pending; whole phase not yet accepted",
   "implementedSDKAPIs": [
     {
       "file": "native_contract.go",
@@ -357,6 +357,192 @@
       "name": "OntId.RemoveAttributesByController",
       "swift": "ONTIDContract.invoke(ONTIDOperation.removeAttributeByController, signers:, payer:)",
       "test": "ontIDGroupAndParticipantEncodingsMatchOriginalAndBoundaryGoVectors; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures; ontIDGroupsRejectInvalidMembersAndRespectAllResourceLimitsBeforeBroadcast"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddNewAuthKeyTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addAuthenticationKey, index authorization)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddNewAuthKey",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addAuthenticationKey, index authorization, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddNewAuthKeyByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addAuthenticationKey, controller authorization)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddNewAuthKeyByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addAuthenticationKey, controller authorization, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddNewAuthKeyByRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addAuthenticationKey, recovery authorization)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddNewAuthKeyByRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addAuthenticationKey, recovery authorization, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewSetAuthKeyTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.setAuthenticationKey, index authorization (corrected setAuthKey method))",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.SetAuthKey",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.setAuthenticationKey, index authorization (corrected setAuthKey method), signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewSetAuthKeyByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.setAuthenticationKey, controller authorization (corrected setAuthKeyByController method))",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.SetAuthKeyByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.setAuthenticationKey, controller authorization (corrected setAuthKeyByController method), signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewSetAuthKeyByRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.setAuthenticationKey, recovery authorization (corrected setAuthKeyByRecovery method))",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.SetAuthKeyByRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.setAuthenticationKey, recovery authorization (corrected setAuthKeyByRecovery method), signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveAuthKeyTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeAuthenticationKey, index authorization)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveAuthKey",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeAuthenticationKey, index authorization, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveAuthKeyByControllerTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeAuthenticationKey, controller authorization)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveAuthKeyByController",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeAuthenticationKey, controller authorization, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveAuthKeyByRecoveryTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeAuthenticationKey, recovery authorization)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveAuthKeyByRecovery",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeAuthenticationKey, recovery authorization, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddServiceTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addService)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddService",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addService, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewUpdateServiceTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.updateService)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.UpdateService",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.updateService, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveServiceTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeService)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveService",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeService, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewAddContextTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.addContexts)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.AddContext",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.addContexts, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.NewRemoveContextTransaction",
+      "swift": "ONTIDContract.transactionDraft(for: ONTIDOperation.removeContexts)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.RemoveContext",
+      "swift": "ONTIDContract.invoke(ONTIDOperation.removeContexts, signers:, payer:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.VerifySignature",
+      "swift": "ONTIDContract.verify(ONTIDVerification.signature, signers:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId.VerifyController",
+      "swift": "ONTIDContract.verify(ONTIDVerification.controller, signers:)",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys"
+    },
+    {
+      "file": "native_contract.go",
+      "name": "OntId",
+      "swift": "ONTIDContract / NativeContract.ontID / OntologySDK.ontID; all 85 Go methods mapped",
+      "test": "ontIDAuthenticationServicesContextsAndVerificationMatchGo; ontIDVerificationAcceptsFrozenActualGoSDKRequests; ontIDVerificationRejectsWrongSignerSetsDomainCancellationAndVMFaults; signedPreExecutionPreservesP224AndSM2ProvidersWithoutRedecodingKeys; ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes; ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains; ontIDGroupOperationsMatchGoAndVerifyMultipleAccountSignatures"
     }
   ]
 }
