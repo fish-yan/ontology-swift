@@ -1,0 +1,3466 @@
+{
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "note": "AST inventory only. Original Go tests and package init are NOT executed. Calls/literals/loop bounds are evidence to review, not assertions that all scenarios or public fields have equivalent Swift behavior.",
+  "tests": [
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestNeoVMContract_DeployNeoVMSmartContract",
+      "line": 37,
+      "sourceSHA256": "e00376212473edca0b68944d8b7a5be12f5fe956d0641aa64564da880955d8bf",
+      "statements": 4,
+      "calls": [
+        "Init",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.NeoVM.DeployNeoVMSmartContract"
+      ],
+      "stringLiterals": [
+        "\"cred\"",
+        "\"1.0\"",
+        "\"auth\"",
+        "\"\"",
+        "\"\"",
+        "\"txHash:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestJWTCredential",
+      "line": 44,
+      "sourceSHA256": "e00376212473edca0b68944d8b7a5be12f5fe956d0641aa64564da880955d8bf",
+      "statements": 81,
+      "calls": [
+        "DeserializeJWT",
+        "Init",
+        "RelationshipCredential",
+        "assert.Nil",
+        "common.AddressFromHexString",
+        "contractAddr.ToHexString",
+        "fmt.Println",
+        "json.Marshal",
+        "string",
+        "t.Errorf",
+        "testOntSdk.Credential.CommitCredential",
+        "testOntSdk.Credential.CreateJWTCredential",
+        "testOntSdk.Credential.CreateJWTPresentation",
+        "testOntSdk.Credential.GenSignReq",
+        "testOntSdk.Credential.JWTCred2Json",
+        "testOntSdk.Credential.JWTPresentation2Json",
+        "testOntSdk.Credential.JsonCred2JWT",
+        "testOntSdk.Credential.JsonPresentation2JWT",
+        "testOntSdk.Credential.RemoveJWTCredential",
+        "testOntSdk.Credential.RevokeJWTCredentialByHolder",
+        "testOntSdk.Credential.VerifyJWTCredibleOntId",
+        "testOntSdk.Credential.VerifyJWTExpirationDate",
+        "testOntSdk.Credential.VerifyJWTIssuanceDate",
+        "testOntSdk.Credential.VerifyJWTIssuerSignature",
+        "testOntSdk.Credential.VerifyJWTStatus",
+        "testOntSdk.Credential.VerifySignReq",
+        "testOntSdk.Native.OntId.RegIDWithPublicKey",
+        "testOntSdk.SetCredContractAddress",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.NewDefaultSettingIdentity",
+        "time.Now",
+        "time.Now().UTC",
+        "time.Now().UTC().Unix",
+        "txHash.ToHexString",
+        "utils.GetContractAddress"
+      ],
+      "stringLiterals": [
+        "\"TestJWTCredential NewDefaultSettingIdentity error:%s\"",
+        "\"TestJWTCredential NewDefaultSettingIdentity error:%s\"",
+        "\"TestJWTCredential RegIDWithPublicKey error:%s\"",
+        "\"TestJWTCredential RegIDWithPublicKey error:%s\"",
+        "\"did:example:ebfeb1f712ebc6f1c276e12ec21\"",
+        "\"Jayden Doe\"",
+        "\"did:example:c276e12ec21ebfeb1f712ebc6f1\"",
+        "\"did:example:c276e12ec21ebfeb1f712ebc6f1\"",
+        "\"Morgan Doe\"",
+        "\"did:example:ebfeb1f712ebc6f1c276e12ec21\"",
+        "\"TestJWTCredential testOntSdk.Credential.GenSignReq error:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifySignReq error:%s\"",
+        "\"context1\"",
+        "\"context2\"",
+        "\"RelationshipCredential\"",
+        "\"\"",
+        "\"\"",
+        "\"TestJWTCredential testOntSdk.Credential.CreateCredential error:%s\"",
+        "\"JWTcredential is: \"",
+        "\"TestJWTCredential DeserializeJWT error:%s\"",
+        "\"TestJWTCredential common.AddressFromHexString:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.CommitCredential error:%s\"",
+        "\"txHash 1 is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifyCredibleOntId error:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifyJWTIssuanceDate error:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifyJWTExpirationDate error:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifyIssuerSignature credential error:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifyStatus error:%s\"",
+        "\"\"",
+        "\"\"",
+        "\"TestJWTCredential testOntSdk.Credential.CreatePresentation error:%s\"",
+        "\"JWTPresentation is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.VerifyIssuerSignature presentation error:%s\"",
+        "\"TestJWTCredential testOntSdk.Credential.JWTCred2Json error:%s\"",
+        "\"TestJWTCredential json.Marshal credential error:%s\"",
+        "\"credential is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.JWTPresentation2Json error:%s\"",
+        "\"TestJWTCredential json.Marshal presentation error:%s\"",
+        "\"presentation is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.JsonCred2JWT error:%s\"",
+        "\"JWTcredential2 is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.JsonCred2JWT error:%s\"",
+        "\"JWTPresentation2 is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.JWTCred2Json error:%s\"",
+        "\"TestJWTCredential json.Marshal credential error:%s\"",
+        "\"credential2 is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.JWTPresentation2Json error:%s\"",
+        "\"TestJWTCredential json.Marshal presentation error:%s\"",
+        "\"presentation2 is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.RevokeCredentialByHolder error:%s\"",
+        "\"txHash 2 is: \"",
+        "\"TestJWTCredential testOntSdk.Credential.RevokeCredentialByHolder error:%s\"",
+        "\"txHash 3 is: \""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "cred_test.go",
+      "name": "TestCredential",
+      "line": 41,
+      "sourceSHA256": "8d6932bc100e7a5a5ec1e9056434d317fb6f3b8ea4c15228a4808c56607693a8",
+      "statements": 56,
+      "calls": [
+        "Init",
+        "RelationshipCredential",
+        "assert.Nil",
+        "common.AddressFromHexString",
+        "contractAddr.ToHexString",
+        "fmt.Println",
+        "json.Marshal",
+        "string",
+        "t.Errorf",
+        "testOntSdk.Credential.CommitCredential",
+        "testOntSdk.Credential.CreateCredential",
+        "testOntSdk.Credential.CreatePresentation",
+        "testOntSdk.Credential.GenSignReq",
+        "testOntSdk.Credential.RemoveCredential",
+        "testOntSdk.Credential.RevokeCredentialByHolder",
+        "testOntSdk.Credential.VerifyCredibleOntId",
+        "testOntSdk.Credential.VerifyExpirationDate",
+        "testOntSdk.Credential.VerifyIssuanceDate",
+        "testOntSdk.Credential.VerifyIssuerSignature",
+        "testOntSdk.Credential.VerifyPresentationProof",
+        "testOntSdk.Credential.VerifySignReq",
+        "testOntSdk.Credential.VerifyStatus",
+        "testOntSdk.Native.OntId.RegIDWithPublicKey",
+        "testOntSdk.SetCredContractAddress",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.NewDefaultSettingIdentity",
+        "time.Now",
+        "time.Now().UTC",
+        "time.Now().UTC().Unix",
+        "txHash.ToHexString",
+        "utils.GetContractAddress"
+      ],
+      "stringLiterals": [
+        "\"TestCredential NewDefaultSettingIdentity error:%s\"",
+        "\"TestCredential NewDefaultSettingIdentity error:%s\"",
+        "\"TestCredential RegIDWithPublicKey error:%s\"",
+        "\"TestCredential RegIDWithPublicKey error:%s\"",
+        "\"did:example:ebfeb1f712ebc6f1c276e12ec21\"",
+        "\"Jayden Doe\"",
+        "\"did:example:c276e12ec21ebfeb1f712ebc6f1\"",
+        "\"did:example:c276e12ec21ebfeb1f712ebc6f1\"",
+        "\"Morgan Doe\"",
+        "\"did:example:ebfeb1f712ebc6f1c276e12ec21\"",
+        "\"TestCredential testOntSdk.Credential.GenSignReq error:%s\"",
+        "\"TestCredential testOntSdk.Credential.VerifySignReq error:%s\"",
+        "\"context1\"",
+        "\"context2\"",
+        "\"RelationshipCredential\"",
+        "\"\"",
+        "\"\"",
+        "\"TestCredential testOntSdk.Credential.CreateCredential error:%s\"",
+        "\"TestCredential json.Marshal credential error:%s\"",
+        "\"credential is: \"",
+        "\"TestCredential common.AddressFromHexString:%s\"",
+        "\"TestCredential testOntSdk.Credential.CommitCredential error:%s\"",
+        "\"txHash 1 is: \"",
+        "\"TestCredential testOntSdk.Credential.VerifyCredibleOntId error:%s\"",
+        "\"TestCredential testOntSdk.Credential.VerifyIssuanceDate error:%s\"",
+        "\"TestCredential testOntSdk.Credential.VerifyExpirationDate error:%s\"",
+        "\"TestCredential testOntSdk.Credential.VerifyIssuerSignature error:%s\"",
+        "\"TestCredential testOntSdk.Credential.VerifyStatus error:%s\"",
+        "\"\"",
+        "\"\"",
+        "\"TestCredential testOntSdk.Credential.CreatePresentation error:%s\"",
+        "\"TestCredential json.Marshal presentation error:%s\"",
+        "\"presentation is: \"",
+        "\"TestCredential testOntSdk.Credential.VerifyPresentationProof error:%s\"",
+        "\"TestCredential testOntSdk.Credential.RevokeCredentialByHolder error:%s\"",
+        "\"txHash 2 is: \"",
+        "\"TestCredential testOntSdk.Credential.RevokeCredentialByHolder error:%s\"",
+        "\"txHash 3 is: \""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestSetTransactionSigners",
+      "line": 32,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "statements": 13,
+      "calls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "sdk.SetPayer",
+        "sdk.SetSignerAddresses",
+        "tx.IntoImmutable"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestSignWithPayerPopulatesExtraSigners",
+      "line": 51,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "statements": 12,
+      "calls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Len",
+        "assert.Nil",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "sdk.SignAllToTransaction",
+        "tx.IntoImmutable",
+        "validation.VerifyTransaction"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestSignToTransactionRejectsUndeclaredSignerAfterSigning",
+      "line": 68,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "statements": 8,
+      "calls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Nil",
+        "assert.NotNil",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "sdk.SetPayer",
+        "sdk.SignToTransaction"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestMultiSignTransactionKeepsExtraSignersEmpty",
+      "line": 81,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "statements": 15,
+      "calls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Empty",
+        "assert.Equal",
+        "assert.Nil",
+        "sdk.MultiSignToTransaction",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "tx.IntoImmutable",
+        "types.AddressFromMultiPubKeys",
+        "validation.VerifyTransaction"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "native_contract_test.go",
+      "name": "TestOntId",
+      "line": 26,
+      "sourceSHA256": "6013c936047fbfe9ab6412affc47b38cc45d305101a4927d2e5736d4b9e45d62",
+      "statements": 17,
+      "calls": [
+        "?",
+        "Init",
+        "fmt.Printf",
+        "string",
+        "t.Errorf",
+        "testOntSdk.Native.OntId.AddAttributesByIndex",
+        "testOntSdk.Native.OntId.GetAttributeByKey",
+        "testOntSdk.Native.OntId.GetDocumentJson",
+        "testOntSdk.Native.OntId.RegIDWithPublicKey",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.NewDefaultSettingIdentity"
+      ],
+      "stringLiterals": [
+        "\"TestOntId NewDefaultSettingIdentity error:%s\"",
+        "\"TestOntId RegIDWithPublicKey error:%s\"",
+        "\"1\"",
+        "\"2\"",
+        "\"3\"",
+        "\"TestOntId AddAttributesByIndex error:%s\"",
+        "\"1\"",
+        "\"TestOntId GetAttributeByKey error:%s\"",
+        "\"TestOntId GetAttributeByKey:%+v\\n\"",
+        "\"TestOntId GetDocumentJson error:%s\"",
+        "\"TestOntId GetDocumentJson:%+v\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "oep4/oep4_test.go",
+      "name": "TestOep4",
+      "line": 35,
+      "sourceSHA256": "64ea324891d5bfc7efcfeb41a0e12b9ce502b8321ab8382d4b6dfcc637fd0b6d",
+      "statements": 56,
+      "calls": [
+        "?",
+        "NewOep4",
+        "acc.Address.ToBase58",
+        "approveTx.ToHexString",
+        "big.NewInt",
+        "evt.String",
+        "fmt.Println",
+        "multiSignAddr.ToBase58",
+        "multiSignApproveTx.ToHexString",
+        "multiSignTransferFromTx.ToHexString",
+        "oep4.Approve",
+        "oep4.BalanceOf",
+        "oep4.Decimals",
+        "oep4.FetchBlockTransferEvent",
+        "oep4.FetchTxTransferEvent",
+        "oep4.MultiSignApprove",
+        "oep4.MultiSignTransfer",
+        "oep4.MultiSignTransferFrom",
+        "oep4.Name",
+        "oep4.Symbol",
+        "oep4.TotalSupply",
+        "oep4.Transfer",
+        "oep4.TransferFrom",
+        "ontSdk.NewRpcClient",
+        "ontSdk.NewRpcClient().SetAddress",
+        "ontSdk.OpenWallet",
+        "ontSdk.WaitForGenerateBlock",
+        "ontology_go_sdk.NewOntologySdk",
+        "t.Fatal",
+        "t.Logf",
+        "transferFromTx.ToHexString",
+        "transferMultiSignTx.ToHexString",
+        "transferTx.ToHexString",
+        "types.AddressFromMultiPubKeys",
+        "uint32",
+        "uint64",
+        "utils.AddressFromHexString",
+        "wallet.GetAccountByIndex",
+        "wallet.GetAccountCount",
+        "wallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"http://polaris2.ont.io:20336\"",
+        "\"../../wallet.json\"",
+        "\"OpenWallet error:\"",
+        "\"account not enough\"",
+        "\"passwordtest\"",
+        "\"name %s, symbol %s, decimals %d, totalSupply %d, balanceOf %s is %d\"",
+        "\"passwordtest\"",
+        "\"transferTx %s: from %s to multi-sign addr %s, amount %d\"",
+        "\"transferMultiSignTx %s: from %s to multi-sign addr %s, amount %d\"",
+        "\"approveTx %s: owner %s approve to multi-sign spender addr %s, amount %d\"",
+        "\"multiSignTransferFromTx %s: owner %s, multi-sign spender addr %s, to %s, amount %d\"",
+        "\"multiSignApproveTx %s: multi-sign owner %s approve to spender addr %s, amount %d\"",
+        "\"transferFromTx %s: multi-sign owner %s, spender addr %s, to %s, amount %d\"",
+        "\"tx %s transfer event: %s\"",
+        "\"block %d transfer event: %s\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "oep4/oep4_test.go",
+      "name": "TestOep4_FetchTxTransferEvent",
+      "line": 151,
+      "sourceSHA256": "64ea324891d5bfc7efcfeb41a0e12b9ce502b8321ab8382d4b6dfcc637fd0b6d",
+      "statements": 10,
+      "calls": [
+        "NewOep4",
+        "addr.ToBase58",
+        "common.AddressParseFromBytes",
+        "common.HexToBytes",
+        "fmt.Println",
+        "oep4.FetchTxTransferEvent",
+        "ontSdk.NewRpcClient",
+        "ontSdk.NewRpcClient().SetAddress",
+        "ontology_go_sdk.NewOntologySdk",
+        "t.Fatal",
+        "utils.AddressFromHexString"
+      ],
+      "stringLiterals": [
+        "\"83c12e967885ba0a1285a0c628acbfb1185af8bc\"",
+        "\"http://polaris2.ont.io:20336\"",
+        "\"8074fabad95400c6705478593f2b2fce865aa356c166e63214d8a9af036ee739\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntId_NewRegIDWithAttributesTransaction",
+      "line": 67,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 1,
+      "calls": [
+        "NewOntologySdk"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParseNativeTxPayload",
+      "line": 70,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 12,
+      "calls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "append",
+        "assert.Nil",
+        "common.HexToBytes",
+        "make",
+        "testOntSdk.Native.Ont.NewMultiTransferTransaction",
+        "testOntSdk.Native.Ont.NewTransferFromTransaction",
+        "uint64"
+      ],
+      "stringLiterals": [
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf\""
+      ],
+      "loopConditions": [
+        "i \u003c 1"
+      ]
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParsePayload",
+      "line": 91,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 6,
+      "calls": [
+        "NewOntologySdk",
+        "ParsePayload",
+        "assert.Nil",
+        "common.HexToBytes"
+      ],
+      "stringLiterals": [
+        "\"00c66b1421ab6ece5c9e44fa5e35261ef42cc6bc31d98e9c6a7cc814c1d2d106f9d2276b383958973b9fca8e4f48cc966a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParsePayloadRandom",
+      "line": 101,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 7,
+      "calls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "ParsePayload",
+        "assert.Equal",
+        "assert.Nil",
+        "common.HexToBytes",
+        "fmt.Println",
+        "rand.Intn",
+        "rand.Seed",
+        "time.Now",
+        "time.Now().UnixNano",
+        "uint64",
+        "utils.BuildNativeInvokeCode"
+      ],
+      "stringLiterals": [
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf\"",
+        "\"transfer\"",
+        "\"param\"",
+        "\"amount:\"",
+        "\"param\"",
+        "\"param\"",
+        "\"transferFrom\"",
+        "\"param\"",
+        "\"amount:\"",
+        "\"param\"",
+        "\"param\""
+      ],
+      "loopConditions": [
+        "i \u003c 1000000"
+      ]
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParsePayloadRandomMulti",
+      "line": 148,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 7,
+      "calls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "ParsePayload",
+        "append",
+        "assert.Equal",
+        "assert.Nil",
+        "common.HexToBytes",
+        "common.ToHexString",
+        "fmt.Println",
+        "make",
+        "rand.Intn",
+        "rand.Seed",
+        "time.Now",
+        "time.Now().UnixNano",
+        "uint64",
+        "utils.BuildNativeInvokeCode"
+      ],
+      "stringLiterals": [
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf\"",
+        "\"transfer\"",
+        "\"param\"",
+        "\"param\"",
+        "\"invokeCode:\"",
+        "\"param\""
+      ],
+      "loopConditions": [
+        "i \u003c 100000",
+        "i \u003c paramLen",
+        "i \u003c paramLen"
+      ]
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_TrabsferFrom",
+      "line": 187,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 17,
+      "calls": [
+        "NewOntologySdk",
+        "ParsePayload",
+        "assert.Nil",
+        "common.HexToBytes",
+        "fmt.Println"
+      ],
+      "stringLiterals": [
+        "\"00c66b1421ab6ece5c9e44fa5e35261ef42cc6bc31d98e9c6a7cc814c1d2d106f9d2276b383958973b9fca8e4f48cc966a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65\"",
+        "\"res:\"",
+        "\"00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc801646a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65\"",
+        "\"00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc80400ca9a3b6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65\"",
+        "\"00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc801646a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65\"",
+        "\"00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc85a6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65\"",
+        "\"00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65\"",
+        "\"res:\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_ParseNativeTxPayload2",
+      "line": 222,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 27,
+      "calls": [
+        "NewAccountFromPrivateKey",
+        "ParsePayload",
+        "acc.Address.ToBase58",
+        "acc2.Address.ToBase58",
+        "assert.Equal",
+        "assert.Nil",
+        "assert.True",
+        "common.HexToBytes",
+        "fmt.Println",
+        "testOntSdk.Native.Ont.NewTransferFromTransaction",
+        "txFrom.IntoImmutable",
+        "uint64"
+      ],
+      "stringLiterals": [
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf\"",
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb8cf\"",
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb9cf\"",
+        "\"param\"",
+        "\"transferFrom\"",
+        "\"functionName\"",
+        "\"res:\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_ParseNativeTxPayload",
+      "line": 255,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 44,
+      "calls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "ParseNativeTxPayload",
+        "acc.Address.ToBase58",
+        "acc.Address.ToHexString",
+        "acc2.Address.ToBase58",
+        "assert.Equal",
+        "assert.Nil",
+        "common.HexToBytes",
+        "common.ToArrayReverse",
+        "common.ToHexString",
+        "fmt.Println",
+        "ongTransfer.IntoImmutable",
+        "ongTx.ToArray",
+        "testOntSdk.Native.Ong.NewTransferTransaction",
+        "testOntSdk.Native.Ont.NewTransferFromTransaction",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "transferFrom.IntoImmutable",
+        "transferFrom2.ToArray",
+        "tx.IntoImmutable",
+        "tx2.ToArray",
+        "uint64"
+      ],
+      "stringLiterals": [
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb7cf\"",
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb8cf\"",
+        "\"75de8489fcb2dcaf2ef3cd607feffde18789de7da129b5e97c81e001793cb9cf\"",
+        "\"acc:\"",
+        "\"res:\"",
+        "\"param\"",
+        "\"transfer\"",
+        "\"functionName\"",
+        "\"res:\"",
+        "\"param\"",
+        "\"res:\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_GenerateMnemonicCodesStr2",
+      "line": 311,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 3,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "make",
+        "panic",
+        "testOntSdk.GenerateMnemonicCodesStr"
+      ],
+      "stringLiterals": [
+        "\"there is the same mnemonicStr \""
+      ],
+      "loopConditions": [
+        "i \u003c 100000"
+      ]
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_GenerateMnemonicCodesStr",
+      "line": 325,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 2,
+      "calls": [
+        "?",
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "assert.True",
+        "res.Error",
+        "signature.Sign",
+        "signature.Verify",
+        "testOntSdk.GenerateMnemonicCodesStr",
+        "testOntSdk.GetPrivateKeyFromMnemonicCodesStrBip44",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "testOntSdk.SignToTransaction",
+        "tx.IntoImmutable",
+        "validation.VerifyTransaction"
+      ],
+      "stringLiterals": [
+        "\"test\"",
+        "\"test\"",
+        "\"not an error\""
+      ],
+      "loopConditions": [
+        "i \u003c 1000"
+      ]
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestGenerateMemory",
+      "line": 348,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 6,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "bip39.NewEntropy",
+        "bip39.NewMnemonic",
+        "common.ToHexString",
+        "len",
+        "testOntSdk.GetPrivateKeyFromMnemonicCodesStrBip44",
+        "uint32"
+      ],
+      "stringLiterals": [
+        "\"915f5df65c75afe3293ed613970a1661b0b28d0cb711f21c489d8785977df0cd\"",
+        "\"dbf1090889ba8b19aa01fa31c8b1ce29828bd2fa664afd95cc62e6055b74e112\"",
+        "\"1487a8e53e4f4e2e1991781bcd14b3d334d3b2965cb48c976b234da29d7cf242\"",
+        "\"79f85da015f079469c6e04aa0fc23523187d0f72c29450073d858ddeed272617\"",
+        "\"ecology cricket napkin scrap board purpose picnic toe bean heart coast retire\""
+      ],
+      "loopConditions": [
+        "i \u003c len(expectedPrivateKey)"
+      ]
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_CreateWallet",
+      "line": 362,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 7,
+      "calls": [
+        "assert.Nil",
+        "testOntSdk.CreateWallet",
+        "wal.NewDefaultSettingAccount",
+        "wal.Save"
+      ],
+      "stringLiterals": [
+        "\"./wallet2.dat\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestNewOntologySdk",
+      "line": 374,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 6,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "fmt.Println",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.ParseNativeTransferEvent",
+        "uint64"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"transfer\"",
+        "\"Abc3UVbyL1kxd9sK6N9hzAT2u91ftbpoXT\"",
+        "\"AFmseVrdL9f9oyCzZefL9tG6UbviEH9ugK\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_GetTxData",
+      "line": 386,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 11,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "common.NewZeroCopySink",
+        "hex.EncodeToString",
+        "sink.Bytes",
+        "testOntSdk.GetMutableTx",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.SignToTransaction",
+        "testWallet.GetAccountByAddress",
+        "tx.IntoImmutable",
+        "tx2.Serialization"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AXdmdzbyf3WZKQzRtrNQwAR91ZxMUfhXkt\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_VerifyLayer2StoreProof",
+      "line": 400,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 8,
+      "calls": [
+        "NewLayer2Sdk",
+        "assert.Equal",
+        "hex.DecodeString",
+        "testLayer2Sdk.VerifyLayer2StoreProof"
+      ],
+      "stringLiterals": [
+        "\"050946e00bcd8be898e60b79ace69e082732bc807668656c6c6f\"",
+        "\"001174686973206973206578616d706c652058\"",
+        "\"050000000513000000000000002a0000000000000020a8e6e09eaaffc9224e77d77da73bf3de391822f10a5e891a33432313cb31728800040a000000000000002a0000000000000020e89e44cb23ceaa71640cdcef34b147d70b22b07ae6464ef95b39b1853651b35300030500000000000000260000000000000020d5779fd4f428a09cdcf3be8b31cb3e5e16f4c21ada3c1541a22c4272256f2fe300020300000000000000260000000000000020b8cfb72dbafa6db660df5aaa5713a94cd8e6399aa36026dc052534812a4893d70001020000000000000026000000000000002083a7e854f781894fae08eb636cdb932ff799237e52f0039b714ae50aeb896fc10000000000010000001a050946e00bcd8be898e60b79ace69e082732bc807668656c6c6f20aa4a40856844e60c5c80b5b30041c3ec7cd0d17a6e34933be621cb546c70ca362600000000000000\"",
+        "\"5d1cce9f5f8e12185a3482d35aec21b34d6e4c0112aff75adf0bc435c9f9e97d\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOnt_Transfer",
+      "line": 456,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 14,
+      "calls": [
+        "Init",
+        "NewOntologySdk",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.GetSmartContractEvent",
+        "testOntSdk.Native.Ont.Transfer",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.WaitForGenerateBlock",
+        "txHash.ToHexString"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"NewTransferTransaction error:%s\"",
+        "\"GetSmartContractEvent error:%s\"",
+        "\"TxHash:%s\\n\"",
+        "\"State:%d\\n\"",
+        "\"GasConsume:%d\\n\"",
+        "\"ContractAddress:%s\\n\"",
+        "\"States:%+v\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOng_WithDrawONG",
+      "line": 482,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 7,
+      "calls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testDefAcc.Address.ToBase58",
+        "testOntSdk.Native.Ong.UnboundONG",
+        "testOntSdk.Native.Ong.WithdrawONG"
+      ],
+      "stringLiterals": [
+        "\"UnboundONG error:%s\"",
+        "\"Address:%s UnboundONG:%d\\n\"",
+        "\"WithDrawONG error:%s\"",
+        "\"Address:%s WithDrawONG amount:%d success\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestGlobalParam_GetGlobalParams",
+      "line": 498,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 6,
+      "calls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.Native.GlobalParams.GetGlobalParams"
+      ],
+      "stringLiterals": [
+        "\"gasPrice\"",
+        "\"GetGlobalParams:%+v error:%s\"",
+        "\"Params:%s Value:%v\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestGlobalParam_SetGlobalParams",
+      "line": 510,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 15,
+      "calls": [
+        "Init",
+        "fmt.Printf",
+        "strconv.Atoi",
+        "strconv.Itoa",
+        "t.Errorf",
+        "testOntSdk.Native.GlobalParams.GetGlobalParams",
+        "testOntSdk.Native.GlobalParams.SetGlobalParams",
+        "testOntSdk.WaitForGenerateBlock"
+      ],
+      "stringLiterals": [
+        "\"gasPrice\"",
+        "\"GetGlobalParams error:%s\"",
+        "\"Get prama value error:%s\"",
+        "\"SetGlobalParams error:%s\"",
+        "\"GetGlobalParams error:%s\"",
+        "\"Get prama value error:%s\"",
+        "\"After set params gasPrice:%d\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestWsScribeEvent",
+      "line": 543,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 9,
+      "calls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.ClientMgr.GetWebSocketClient",
+        "time.NewTimer",
+        "wsClient.GetActionCh",
+        "wsClient.SubscribeEvent",
+        "wsClient.UnsubscribeTxHash"
+      ],
+      "stringLiterals": [
+        "\"SubscribeTxHash error:%s\"",
+        "\"Action:%s\\n\"",
+        "\"Result:%s\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestWsTransfer",
+      "line": 567,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "statements": 13,
+      "calls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.ClientMgr.GetWebSocketClient",
+        "testOntSdk.ClientMgr.SetDefaultClient",
+        "testOntSdk.GetSmartContractEvent",
+        "testOntSdk.Native.Ont.Transfer",
+        "testOntSdk.WaitForGenerateBlock",
+        "txHash.ToHexString"
+      ],
+      "stringLiterals": [
+        "\"NewTransferTransaction error:%s\"",
+        "\"GetSmartContractEvent error:%s\"",
+        "\"TxHash:%s\\n\"",
+        "\"State:%d\\n\"",
+        "\"GasConsume:%d\\n\"",
+        "\"ContractAddress:%s\\n\"",
+        "\"States:%+v\\n\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_BalanceV2",
+      "line": 30,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 8,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.Native.Ont.BalanceOfV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"balance:%d\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_BalanceV2",
+      "line": 41,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 8,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.Native.Ong.BalanceOfV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"balance:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_DecimalsV2",
+      "line": 52,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 5,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "int",
+        "testOntSdk.Native.Ont.DecimalsV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_DecimalsV2",
+      "line": 60,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 5,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "int",
+        "testOntSdk.Native.Ong.DecimalsV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_TotalSupplyV2",
+      "line": 68,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 5,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "new",
+        "new().SetInt64",
+        "testOntSdk.Native.Ont.TotalSupplyV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "stringLiterals": [],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_TotalSupplyV2",
+      "line": 76,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 6,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "bytesReverse",
+        "common.BigIntToNeoBytes",
+        "constants.ONG_TOTAL_SUPPLY_V2.BigInt",
+        "res.Bytes",
+        "t.Logf",
+        "testOntSdk.Native.Ong.TotalSupplyV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "stringLiterals": [
+        "\"rest:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_UnboundONGV2",
+      "line": 92,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 8,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.Native.Ong.UnboundONGV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"res:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_TransferV2",
+      "line": 103,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 10,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "new",
+        "new().SetInt64",
+        "t.Logf",
+        "testOntSdk.Native.Ont.TransferV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount",
+        "txHash.ToHexString"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"hash:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_TransferV2",
+      "line": 117,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 15,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "new",
+        "new().SetInt64",
+        "t.Logf",
+        "testOntSdk.GetSmartContractEvent",
+        "testOntSdk.Native.Ong.TransferV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.ParseNativeTransferEventV2",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.GetDefaultAccount",
+        "txHash.ToHexString"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"hash:%v\"",
+        "\"transfer:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_Transfer",
+      "line": 139,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 10,
+      "calls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "new",
+        "new().SetInt64",
+        "t.Logf",
+        "testOntSdk.Native.Ong.TransferV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount",
+        "txHash.ToHexString"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"hash:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferTransactionV2",
+      "line": 152,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 14,
+      "calls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ont.NewTransferTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"res:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferTransaction",
+      "line": 169,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 14,
+      "calls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayload",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"res:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_NewTransferTransactionV2",
+      "line": 186,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 14,
+      "calls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ongTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ong.NewTransferTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"res:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferFromTransactionV2",
+      "line": 203,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 14,
+      "calls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ont.NewTransferFromTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"res:%v\""
+      ],
+      "loopConditions": []
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_NewTransferFromTransactionV2",
+      "line": 220,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "statements": 14,
+      "calls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ong.NewTransferFromTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "stringLiterals": [
+        "\"./wallet.dat\"",
+        "\"AWRBh9yYVzYHAfAb3tuWtdKjwGxNubimPo\"",
+        "\"res:%v\""
+      ],
+      "loopConditions": []
+    }
+  ],
+  "publicFields": [
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "keypair.ProtectedKey",
+      "line": 128,
+      "type": "keypair.ProtectedKey",
+      "embedded": true
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "Label",
+      "line": 130,
+      "type": "string",
+      "jsonTag": "`json:\"label\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "PubKey",
+      "line": 131,
+      "type": "string",
+      "jsonTag": "`json:\"publicKey\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "SigSch",
+      "line": 132,
+      "type": "string",
+      "jsonTag": "`json:\"signatureScheme\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "IsDefault",
+      "line": 133,
+      "type": "bool",
+      "jsonTag": "`json:\"isDefault\"`",
+      "embedded": false
+    },
+    {
+      "file": "account.go",
+      "owner": "AccountData",
+      "name": "Lock",
+      "line": 134,
+      "type": "bool",
+      "jsonTag": "`json:\"lock\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/client.go",
+      "owner": "CrossStatesLeafHashes",
+      "name": "Height",
+      "line": 295,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "client/client.go",
+      "owner": "CrossStatesLeafHashes",
+      "name": "Hashes",
+      "line": 296,
+      "type": "[]string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcRequest",
+      "name": "Version",
+      "line": 85,
+      "type": "string",
+      "jsonTag": "`json:\"jsonrpc\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcRequest",
+      "name": "Id",
+      "line": 86,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcRequest",
+      "name": "Method",
+      "line": 87,
+      "type": "string",
+      "jsonTag": "`json:\"method\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcRequest",
+      "name": "Params",
+      "line": 88,
+      "type": "[]interface{}",
+      "jsonTag": "`json:\"params\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcResponse",
+      "name": "Id",
+      "line": 93,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcResponse",
+      "name": "Error",
+      "line": 94,
+      "type": "int64",
+      "jsonTag": "`json:\"error\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcResponse",
+      "name": "Desc",
+      "line": 95,
+      "type": "string",
+      "jsonTag": "`json:\"desc\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "JsonRpcResponse",
+      "name": "Result",
+      "line": 96,
+      "type": "json.RawMessage",
+      "jsonTag": "`json:\"result\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulReq",
+      "name": "Action",
+      "line": 133,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulReq",
+      "name": "Version",
+      "line": 134,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulReq",
+      "name": "Type",
+      "line": 135,
+      "type": "int",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulReq",
+      "name": "Data",
+      "line": 136,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulResp",
+      "name": "Action",
+      "line": 140,
+      "type": "string",
+      "jsonTag": "`json:\"action\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulResp",
+      "name": "Result",
+      "line": 141,
+      "type": "json.RawMessage",
+      "jsonTag": "`json:\"result\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulResp",
+      "name": "Error",
+      "line": 142,
+      "type": "int64",
+      "jsonTag": "`json:\"error\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulResp",
+      "name": "Desc",
+      "line": 143,
+      "type": "string",
+      "jsonTag": "`json:\"desc\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "RestfulResp",
+      "name": "Version",
+      "line": 144,
+      "type": "string",
+      "jsonTag": "`json:\"version\"`",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSRequest",
+      "name": "Id",
+      "line": 200,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSRequest",
+      "name": "Params",
+      "line": 201,
+      "type": "map[string]interface{}",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSRequest",
+      "name": "ResCh",
+      "line": 202,
+      "type": "chan *WSResponse",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSResponse",
+      "name": "Id",
+      "line": 206,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSResponse",
+      "name": "Action",
+      "line": 207,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSResponse",
+      "name": "Result",
+      "line": 208,
+      "type": "json.RawMessage",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSResponse",
+      "name": "Error",
+      "line": 209,
+      "type": "int",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSResponse",
+      "name": "Desc",
+      "line": 210,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSResponse",
+      "name": "Version",
+      "line": 211,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSAction",
+      "name": "Action",
+      "line": 215,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "client/define.go",
+      "owner": "WSAction",
+      "name": "Result",
+      "line": 216,
+      "type": "interface{}",
+      "embedded": false
+    },
+    {
+      "file": "client/ws.go",
+      "owner": "WSSubscribeStatus",
+      "name": "ContractsFilter",
+      "line": 36,
+      "type": "[]string",
+      "embedded": false
+    },
+    {
+      "file": "client/ws.go",
+      "owner": "WSSubscribeStatus",
+      "name": "SubscribeEvent",
+      "line": 37,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "client/ws.go",
+      "owner": "WSSubscribeStatus",
+      "name": "SubscribeJsonBlock",
+      "line": 38,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "client/ws.go",
+      "owner": "WSSubscribeStatus",
+      "name": "SubscribeRawBlock",
+      "line": 39,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "client/ws.go",
+      "owner": "WSSubscribeStatus",
+      "name": "SubscribeBlockTxHashes",
+      "line": 40,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfo",
+      "name": "From",
+      "line": 43,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfo",
+      "name": "To",
+      "line": 44,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfo",
+      "name": "Value",
+      "line": 45,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfoV2",
+      "name": "From",
+      "line": 49,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfoV2",
+      "name": "To",
+      "line": 50,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "StateInfoV2",
+      "name": "Value",
+      "line": 51,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "Sender",
+      "line": 54,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "From",
+      "line": 55,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "To",
+      "line": 56,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfo",
+      "name": "Value",
+      "line": 57,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "Sender",
+      "line": 61,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "From",
+      "line": 62,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "To",
+      "line": 63,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromInfoV2",
+      "name": "Value",
+      "line": 64,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "PreExecResult",
+      "name": "State",
+      "line": 68,
+      "type": "byte",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "PreExecResult",
+      "name": "Gas",
+      "line": 69,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "PreExecResult",
+      "name": "Result",
+      "line": 70,
+      "type": "*ResultItem",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "TxHash",
+      "line": 182,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "State",
+      "line": 183,
+      "type": "byte",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "GasConsumed",
+      "line": 184,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContactEvent",
+      "name": "Notify",
+      "line": 185,
+      "type": "[]*NotifyEventInfo",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "NotifyEventInfo",
+      "name": "ContractAddress",
+      "line": 189,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "NotifyEventInfo",
+      "name": "States",
+      "line": 190,
+      "type": "interface{}",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContractEventLog",
+      "name": "TxHash",
+      "line": 251,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContractEventLog",
+      "name": "ContractAddress",
+      "line": 252,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "SmartContractEventLog",
+      "name": "Message",
+      "line": 253,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "Type",
+      "line": 258,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "TransactionsRoot",
+      "line": 259,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "BlockHeight",
+      "line": 260,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "CurBlockRoot",
+      "line": 261,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "CurBlockHeight",
+      "line": 262,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MerkleProof",
+      "name": "TargetHashes",
+      "line": 263,
+      "type": "[]string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashes",
+      "name": "Hash",
+      "line": 267,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashes",
+      "name": "Height",
+      "line": 268,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashes",
+      "name": "Transactions",
+      "line": 269,
+      "type": "[]common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashesStr",
+      "name": "Hash",
+      "line": 273,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashesStr",
+      "name": "Height",
+      "line": 274,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "BlockTxHashesStr",
+      "name": "Transactions",
+      "line": 275,
+      "type": "[]string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxState",
+      "name": "State",
+      "line": 279,
+      "type": "[]*MemPoolTxStateItem",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxStateItem",
+      "name": "Height",
+      "line": 283,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxStateItem",
+      "name": "Type",
+      "line": 284,
+      "type": "int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxStateItem",
+      "name": "ErrCode",
+      "line": 285,
+      "type": "int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxCount",
+      "name": "Verified",
+      "line": 289,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "MemPoolTxCount",
+      "name": "Verifing",
+      "line": 290,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "GlobalParam",
+      "name": "Key",
+      "line": 294,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "GlobalParam",
+      "name": "Value",
+      "line": 295,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Type",
+      "line": 299,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Value",
+      "line": 300,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Proof",
+      "line": 301,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "Layer2StoreProof",
+      "name": "Height",
+      "line": 302,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferState",
+      "name": "From",
+      "line": 306,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferState",
+      "name": "To",
+      "line": 307,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferState",
+      "name": "Value",
+      "line": 308,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFrom",
+      "name": "Sender",
+      "line": 312,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFrom",
+      "name": "TransferState",
+      "line": 313,
+      "type": "TransferState",
+      "embedded": true
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferStateV2",
+      "name": "From",
+      "line": 317,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferStateV2",
+      "name": "To",
+      "line": 318,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferStateV2",
+      "name": "Value",
+      "line": 319,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromStateV2",
+      "name": "Sender",
+      "line": 323,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "common/define.go",
+      "owner": "TransferFromStateV2",
+      "name": "TransferStateV2",
+      "line": 324,
+      "type": "TransferStateV2",
+      "embedded": true
+    },
+    {
+      "file": "cred.go",
+      "owner": "Request",
+      "name": "CredentialSubject",
+      "line": 54,
+      "type": "interface{}",
+      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Request",
+      "name": "OntId",
+      "line": 55,
+      "type": "string",
+      "jsonTag": "`json:\"ontId,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Request",
+      "name": "Proof",
+      "line": 56,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "CredentialStatus",
+      "name": "Id",
+      "line": 60,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "CredentialStatus",
+      "name": "Type",
+      "line": 61,
+      "type": "CredentialStatusType",
+      "jsonTag": "`json:\"type\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Type",
+      "line": 65,
+      "type": "string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Created",
+      "line": 66,
+      "type": "string",
+      "jsonTag": "`json:\"created,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Challenge",
+      "line": 67,
+      "type": "string",
+      "jsonTag": "`json:\"challenge,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Domain",
+      "line": 68,
+      "type": "interface{}",
+      "jsonTag": "`json:\"domain,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "ProofPurpose",
+      "line": 69,
+      "type": "ProofPurpose",
+      "jsonTag": "`json:\"proofPurpose,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "VerificationMethod",
+      "line": 70,
+      "type": "string",
+      "jsonTag": "`json:\"verificationMethod,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Hex",
+      "line": 71,
+      "type": "string",
+      "jsonTag": "`json:\"hex,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "Proof",
+      "name": "Jws",
+      "line": 72,
+      "type": "string",
+      "jsonTag": "`json:\"jws,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Context",
+      "line": 76,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Id",
+      "line": 77,
+      "type": "string",
+      "jsonTag": "`json:\"id,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Type",
+      "line": 78,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Issuer",
+      "line": 79,
+      "type": "interface{}",
+      "jsonTag": "`json:\"issuer,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "IssuanceDate",
+      "line": 80,
+      "type": "string",
+      "jsonTag": "`json:\"issuanceDate,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "ExpirationDate",
+      "line": 81,
+      "type": "string",
+      "jsonTag": "`json:\"expirationDate,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "CredentialSubject",
+      "line": 82,
+      "type": "interface{}",
+      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "CredentialStatus",
+      "line": 83,
+      "type": "*CredentialStatus",
+      "jsonTag": "`json:\"credentialStatus,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiableCredential",
+      "name": "Proof",
+      "line": 84,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Context",
+      "line": 88,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Id",
+      "line": 89,
+      "type": "string",
+      "jsonTag": "`json:\"id,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Type",
+      "line": 90,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "VerifiableCredential",
+      "line": 91,
+      "type": "[]*VerifiableCredential",
+      "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Holder",
+      "line": 92,
+      "type": "interface{}",
+      "jsonTag": "`json:\"holder,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "VerifiablePresentation",
+      "name": "Proof",
+      "line": 93,
+      "type": "[]*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "PublicKey",
+      "name": "Id",
+      "line": 99,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "PublicKey",
+      "name": "Type",
+      "line": 100,
+      "type": "string",
+      "jsonTag": "`json:\"type\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "PublicKey",
+      "name": "PublicKeyHex",
+      "line": 101,
+      "type": "string",
+      "jsonTag": "`json:\"publicKeyHex\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred.go",
+      "owner": "OntIdObject",
+      "name": "Id",
+      "line": 593,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VerifiableCredentialJWT",
+      "name": "Header",
+      "line": 60,
+      "type": "Header",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VerifiableCredentialJWT",
+      "name": "Payload",
+      "line": 61,
+      "type": "Payload",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VerifiableCredentialJWT",
+      "name": "Signature",
+      "line": 62,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Header",
+      "name": "Alg",
+      "line": 66,
+      "type": "string",
+      "jsonTag": "`json:\"alg,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Header",
+      "name": "Kid",
+      "line": 67,
+      "type": "string",
+      "jsonTag": "`json:\"kid,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Header",
+      "name": "Typ",
+      "line": 68,
+      "type": "string",
+      "jsonTag": "`json:\"typ,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Context",
+      "line": 72,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Type",
+      "line": 73,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Issuer",
+      "line": 74,
+      "type": "interface{}",
+      "jsonTag": "`json:\"issuer,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "CredentialSubject",
+      "line": 75,
+      "type": "interface{}",
+      "jsonTag": "`json:\"credentialSubject,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "CredentialStatus",
+      "line": 76,
+      "type": "*CredentialStatus",
+      "jsonTag": "`json:\"credentialStatus,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VC",
+      "name": "Proof",
+      "line": 77,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Context",
+      "line": 81,
+      "type": "[]string",
+      "jsonTag": "`json:\"@context,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Type",
+      "line": 82,
+      "type": "[]string",
+      "jsonTag": "`json:\"type,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "VerifiableCredential",
+      "line": 83,
+      "type": "[]string",
+      "jsonTag": "`json:\"verifiableCredential,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Holder",
+      "line": 84,
+      "type": "interface{}",
+      "jsonTag": "`json:\"holder,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "VP",
+      "name": "Proof",
+      "line": 85,
+      "type": "*Proof",
+      "jsonTag": "`json:\"proof,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Iss",
+      "line": 89,
+      "type": "string",
+      "jsonTag": "`json:\"iss,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Sub",
+      "line": 90,
+      "type": "string",
+      "jsonTag": "`json:\"sub,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Aud",
+      "line": 91,
+      "type": "interface{}",
+      "jsonTag": "`json:\"aud,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Exp",
+      "line": 92,
+      "type": "int64",
+      "jsonTag": "`json:\"exp,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Nbf",
+      "line": 93,
+      "type": "int64",
+      "jsonTag": "`json:\"nbf,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Iat",
+      "line": 94,
+      "type": "int64",
+      "jsonTag": "`json:\"iat,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Jti",
+      "line": 95,
+      "type": "string",
+      "jsonTag": "`json:\"jti,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "Nonce",
+      "line": 96,
+      "type": "string",
+      "jsonTag": "`json:\"nonce,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "VC",
+      "line": 97,
+      "type": "*VC",
+      "jsonTag": "`json:\"vc,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "Payload",
+      "name": "VP",
+      "line": 98,
+      "type": "*VP",
+      "jsonTag": "`json:\"vp,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "JWTCredential",
+      "name": "Header",
+      "line": 102,
+      "type": "*Header",
+      "jsonTag": "`json:\"header\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "JWTCredential",
+      "name": "Payload",
+      "line": 103,
+      "type": "*Payload",
+      "jsonTag": "`json:\"payload\"`",
+      "embedded": false
+    },
+    {
+      "file": "cred_jwt.go",
+      "owner": "JWTCredential",
+      "name": "Jws",
+      "line": 104,
+      "type": "string",
+      "jsonTag": "`json:\"jws\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "ID",
+      "line": 42,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "PrivateKey",
+      "line": 43,
+      "type": "keypair.PrivateKey",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "PublicKey",
+      "line": 44,
+      "type": "keypair.PublicKey",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Controller",
+      "name": "SigScheme",
+      "line": 45,
+      "type": "s.SignatureScheme",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "ID",
+      "line": 73,
+      "type": "string",
+      "jsonTag": "`json:\"id\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "Public",
+      "line": 74,
+      "type": "string",
+      "jsonTag": "`json:\"publicKey,omitemtpy\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "SigSch",
+      "line": 75,
+      "type": "string",
+      "jsonTag": "`json:\"signatureScheme\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "ControllerData",
+      "name": "keypair.ProtectedKey",
+      "line": 76,
+      "type": "keypair.ProtectedKey",
+      "embedded": true
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "ID",
+      "line": 186,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "Label",
+      "line": 187,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "Lock",
+      "line": 188,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "IsDefault",
+      "line": 189,
+      "type": "bool",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "Identity",
+      "name": "Extra",
+      "line": 193,
+      "type": "interface{}",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "ID",
+      "line": 366,
+      "type": "string",
+      "jsonTag": "`json:\"ontid\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Label",
+      "line": 367,
+      "type": "string",
+      "jsonTag": "`json:\"label,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Lock",
+      "line": 368,
+      "type": "bool",
+      "jsonTag": "`json:\"lock\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "IsDefault",
+      "line": 369,
+      "type": "bool",
+      "jsonTag": "`json:\"isDefault\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Control",
+      "line": 370,
+      "type": "[]*ControllerData",
+      "jsonTag": "`json:\"controls,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "IdentityData",
+      "name": "Extra",
+      "line": 371,
+      "type": "interface{}",
+      "jsonTag": "`json:\"extra,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "PubKeyId",
+      "line": 445,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "Type",
+      "line": 446,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "Curve",
+      "line": 447,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOOwner",
+      "name": "Value",
+      "line": 448,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOAttribute",
+      "name": "Key",
+      "line": 456,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOAttribute",
+      "name": "ValueType",
+      "line": 457,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDOAttribute",
+      "name": "Value",
+      "line": 458,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "OntId",
+      "line": 462,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "Owners",
+      "line": 463,
+      "type": "[]*DDOOwner",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "Attributes",
+      "line": 464,
+      "type": "[]*DDOAttribute",
+      "embedded": false
+    },
+    {
+      "file": "identity.go",
+      "owner": "DDO",
+      "name": "Recovery",
+      "line": 465,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Ont",
+      "line": 60,
+      "type": "*Ont",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Ong",
+      "line": 61,
+      "type": "*Ong",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "OntId",
+      "line": 62,
+      "type": "*OntId",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "GlobalParams",
+      "line": 63,
+      "type": "*GlobalParam",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Auth",
+      "line": 64,
+      "type": "*Auth",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "NativeContract",
+      "name": "Governance",
+      "line": 65,
+      "type": "*Governance",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "PeerPubkey",
+      "line": 2842,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "Address",
+      "line": 2843,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "PeerCost",
+      "line": 2844,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "native_contract.go",
+      "owner": "SetFeePercentageParam",
+      "name": "StakeCost",
+      "line": 2845,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "oep4/oep4.go",
+      "owner": "Oep4",
+      "name": "ContractAddress",
+      "line": 34,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "State",
+      "name": "From",
+      "line": 28,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "State",
+      "name": "To",
+      "line": 29,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "State",
+      "name": "Amount",
+      "line": 30,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "Name",
+      "line": 34,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "From",
+      "line": 35,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "To",
+      "line": 36,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "oep4/types.go",
+      "owner": "Oep4TransferEvent",
+      "name": "Amount",
+      "line": 37,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "client.ClientMgr",
+      "line": 52,
+      "type": "client.ClientMgr",
+      "embedded": true
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "Native",
+      "line": 53,
+      "type": "*NativeContract",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "NeoVM",
+      "line": 54,
+      "type": "*NeoVMContract",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "WasmVM",
+      "line": 55,
+      "type": "*WasmVMContract",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "Credential",
+      "line": 56,
+      "type": "*Credential",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "OntologySdk",
+      "name": "ChainId",
+      "line": 57,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "Layer2Sdk",
+      "name": "*OntologySdk",
+      "line": 75,
+      "type": "*OntologySdk",
+      "embedded": true
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "Layer2Sdk",
+      "name": "*client.Layer2ClientMgr",
+      "line": 76,
+      "type": "*client.Layer2ClientMgr",
+      "embedded": true
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "FuncName",
+      "line": 810,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "From",
+      "line": 811,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "To",
+      "line": 812,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEvent",
+      "name": "Amount",
+      "line": 813,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "FuncName",
+      "line": 856,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "From",
+      "line": 857,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "To",
+      "line": 858,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "ont_sdk.go",
+      "owner": "TransferEventV2",
+      "name": "Amount",
+      "line": 859,
+      "type": "*big.Int",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2block.go",
+      "owner": "Layer2Block",
+      "name": "Header",
+      "line": 30,
+      "type": "*Layer2Header",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2block.go",
+      "owner": "Layer2Block",
+      "name": "Transactions",
+      "line": 31,
+      "type": "[]*types.Transaction",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Version",
+      "line": 29,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "PrevBlockHash",
+      "line": 30,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "TransactionsRoot",
+      "line": 31,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "BlockRoot",
+      "line": 32,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "StateRoot",
+      "line": 33,
+      "type": "common.Uint256",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Timestamp",
+      "line": 34,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Height",
+      "line": 35,
+      "type": "uint32",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "ConsensusData",
+      "line": 36,
+      "type": "uint64",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "ConsensusPayload",
+      "line": 37,
+      "type": "[]byte",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "NextBookkeeper",
+      "line": 38,
+      "type": "common.Address",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "Bookkeepers",
+      "line": 41,
+      "type": "[]keypair.PublicKey",
+      "embedded": false
+    },
+    {
+      "file": "utils/layer2header.go",
+      "owner": "Layer2Header",
+      "name": "SigData",
+      "line": 42,
+      "type": "[][]byte",
+      "embedded": false
+    },
+    {
+      "file": "utils/websocket.go",
+      "owner": "WebSocketClient",
+      "name": "OnConnect",
+      "line": 33,
+      "type": "func(address string)",
+      "embedded": false
+    },
+    {
+      "file": "utils/websocket.go",
+      "owner": "WebSocketClient",
+      "name": "OnClose",
+      "line": 34,
+      "type": "func(address string)",
+      "embedded": false
+    },
+    {
+      "file": "utils/websocket.go",
+      "owner": "WebSocketClient",
+      "name": "OnError",
+      "line": 35,
+      "type": "func(address string, err error)",
+      "embedded": false
+    },
+    {
+      "file": "utils/websocket.go",
+      "owner": "WebSocketClient",
+      "name": "OnMessage",
+      "line": 36,
+      "type": "func([]byte)",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Name",
+      "line": 42,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Version",
+      "line": 43,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Scrypt",
+      "line": 44,
+      "type": "*keypair.ScryptParam",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "Wallet",
+      "name": "Extra",
+      "line": 45,
+      "type": "string",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Name",
+      "line": 642,
+      "type": "string",
+      "jsonTag": "`json:\"name\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Version",
+      "line": 643,
+      "type": "string",
+      "jsonTag": "`json:\"version\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Scrypt",
+      "line": 644,
+      "type": "*keypair.ScryptParam",
+      "jsonTag": "`json:\"scrypt\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Identities",
+      "line": 645,
+      "type": "[]*IdentityData",
+      "jsonTag": "`json:\"identities,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Accounts",
+      "line": 646,
+      "type": "[]*AccountData",
+      "jsonTag": "`json:\"accounts,omitempty\"`",
+      "embedded": false
+    },
+    {
+      "file": "wallet.go",
+      "owner": "WalletData",
+      "name": "Extra",
+      "line": 647,
+      "type": "string",
+      "jsonTag": "`json:\"extra,omitempty\"`",
+      "embedded": false
+    }
+  ]
+}

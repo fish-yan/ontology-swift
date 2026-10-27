@@ -157,6 +157,39 @@ func originalScript() []byte {
 	}
 	return raw(text)
 }
+func originalTransferScripts() [][]byte {
+	f, e := parser.ParseFile(token.NewFileSet(), "../../../ontology-go-sdk/ont_sdk_test.go", nil, 0)
+	check(e)
+	var scripts [][]byte
+	for _, decl := range f.Decls {
+		fn, ok := decl.(*ast.FuncDecl)
+		if !ok || fn.Name.Name != "TestOntologySdk_TrabsferFrom" {
+			continue
+		}
+		ast.Inspect(fn.Body, func(n ast.Node) bool {
+			a, ok := n.(*ast.AssignStmt)
+			if !ok || len(a.Lhs) != 1 || len(a.Rhs) != 1 {
+				return true
+			}
+			id, ok := a.Lhs[0].(*ast.Ident)
+			if !ok || id.Name != "payloadHex" {
+				return true
+			}
+			lit, ok := a.Rhs[0].(*ast.BasicLit)
+			if !ok {
+				return true
+			}
+			text, e := strconv.Unquote(lit.Value)
+			check(e)
+			scripts = append(scripts, raw(text))
+			return true
+		})
+	}
+	if len(scripts) != 6 {
+		panic("original transfer script literal inventory changed")
+	}
+	return scripts
+}
 func export() fixture {
 	f := fixture{Revision: "7be3a87f67896f1f18a0c404107896d244d00f4a"}
 	client := sdk.NewOntologySdk()
@@ -256,6 +289,19 @@ func export() fixture {
 	im, e := tx.IntoImmutable()
 	check(e)
 	f.Records = append(f.Records, payloadRecord{ID: "original-TestParsePayload", Source: "ont_sdk_test.go TestParsePayload original literal extracted by Go AST", Format: "v1", Script: hx(code), Transaction: hx(im.Raw), SwiftValid: true, Expected: *p, GoResult: p})
+	// Raw original literals include intermediate Java SDK assignments that the
+	// original function overwrites before its final assertion. Exercise each
+	// independently here; do not call the original package init/wallet access.
+	for index, script := range originalTransferScripts() {
+		p, e := parse(script, false)
+		r := payloadRecord{ID: fmt.Sprintf("original-TestOntologySdk_TrabsferFrom-%d", index), Source: "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised", Format: "v1", Script: hx(script), SwiftValid: e == nil, GoResult: p, Expected: parsed{Entries: []entry{}}}
+		if e != nil {
+			r.GoError = e.Error()
+		} else {
+			r.Expected = *p
+		}
+		f.Records = append(f.Records, r)
+	}
 	// Keep exact malformed scripts and actual Go behavior, not just synthetic rejection expectations.
 	base := f.Records[9]
 	mutate := func(id string, script []byte, swiftValid bool) {
@@ -414,6 +460,15 @@ func main() {
 	verify := flag.String("verify", "", "verify fixture")
 	swift := flag.String("verify-swift", "", "verify actual Swift parsed results")
 	flag.Parse()
+	modes := 0
+	for _, mode := range []string{*destination, *verify, *swift} {
+		if mode != "" {
+			modes++
+		}
+	}
+	if modes != 1 {
+		panic("exactly one of -output, -verify or -verify-swift is required")
+	}
 	expected := export()
 	if *destination != "" {
 		b, e := json.MarshalIndent(expected, "", "  ")

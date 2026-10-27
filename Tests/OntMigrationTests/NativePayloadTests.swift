@@ -81,7 +81,7 @@ private struct NativePayloadVectors: Decodable {
 @Test func nativePayloadsAndEventsMatchGoFixtures() throws {
     let (vectors, eventStates) = try NativePayloadVectors.load()
     #expect(vectors.goSDKRevision == "7be3a87f67896f1f18a0c404107896d244d00f4a")
-    #expect(vectors.records.count == 81 && vectors.events.count == 17 && eventStates.count == 17)
+    #expect(vectors.records.count == 87 && vectors.events.count == 17 && eventStates.count == 17)
     var records: [NativePayloadVectors.ParsedOutput] = []
     var events: [NativePayloadVectors.EventOutput] = []
     for vector in vectors.records {
@@ -132,7 +132,7 @@ private struct NativePayloadVectors: Decodable {
                 parsed: .init(from: event.from, to: event.to, amount: String(event.amount), sender: nil))
         )
     }
-    #expect(records.count == 76 && events.count == 7)
+    #expect(records.count == 80 && events.count == 7)
     if let path = ProcessInfo.processInfo.environment["ONT_NATIVE_PAYLOAD_RECORDS"] {
         try JSONEncoder().encode(NativePayloadVectors.Output(records: records, events: events)).write(
             to: URL(fileURLWithPath: path), options: .atomic)

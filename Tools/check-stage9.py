@@ -27,7 +27,7 @@ def digest(path):
 
 def source_hashes():
     paths = set()
-    for folder in ['Sources','Tests/OntMigrationTests','Tools','Packages/ont-crypto-extra/Sources',
+    for folder in ['Examples','Packages/ont-crypto-extra/Examples','Packages/ont-layer2/Examples','Sources','Tests/OntMigrationTests','Tools','Packages/ont-crypto-extra/Sources',
                    'Packages/ont-crypto-extra/Tests','Packages/ont-layer2/Sources',
                    'Packages/ont-layer2/Tests','Packages/ont-layer2/ThirdParty']:
         paths.update(p for p in (root/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts)
@@ -35,7 +35,7 @@ def source_hashes():
     paths.update(root/name for name in ['Package.swift','Package.resolved','.github/workflows/ci.yml',
         'Packages/ont-crypto-extra/Package.swift','Packages/ont-crypto-extra/Package.resolved',
         'Packages/ont-layer2/Package.swift','Packages/ont-layer2/Package.resolved',
-        'docs/go-api.json','docs/go-tests.json','docs/stage9-api-responsibilities.json','NOTICE.md'])
+        'docs/go-api.json','docs/go-tests.json','docs/go-source-audit.json','docs/go-test-scenarios.json','docs/stage9-api-responsibilities.json','NOTICE.md'])
     return {str(p.relative_to(root)):digest(p) for p in sorted(paths)}
 
 
@@ -118,6 +118,16 @@ peer_log=result.parent/'layer2-peer.log'
 peer_records=[json.loads(line.split('LAYER2_REQUEST ',1)[1]) for line in peer_log.read_text().splitlines() if 'LAYER2_REQUEST ' in line]
 assert len(peer_records)==9 and all(r['accepted'] for r in peer_records)
 assert {t:sum(r['transport']==t for r in peer_records) for t in ['rpc','rest','ws']}=={'rpc':3,'rest':3,'ws':3}
+examples=read(root/'.tools/examples-verified.json')
+assert (root/'.tools/examples-verified.json').stat().st_mtime>=start['startedAt']
+assert examples['targets']==['OntExamples','OntCryptoExtraExamples','OntLayer2Examples']
+assert examples['destinations']==['current macOS','arm64-apple-ios16.0-simulator']
+for path,sha in examples['sourceSHA256'].items():assert digest(root/path)==sha,path
+for target in examples['targets']:
+    for suffix in ['', '-iOS']:
+        example_log=Path(examples['run'])/(target+suffix+'.log')
+        assert example_log.stat().st_mtime>=start['startedAt'] and 'Build complete!' in example_log.read_text()
+        assert not re.search(r'/(?:Examples|Sources)/[^\n]*\.swift:\d+(?::\d+)?: warning:',example_log.read_text())
 assert '** BUILD SUCCEEDED **' in (args.gate/'ios-build.log').read_text()
 for log in args.gate.glob('*.log'):
     assert not re.search(r'/ontology-swift/(?:Sources|Tests|Tools/KeychainHost|Packages/(?:ont-layer2|ont-crypto-extra)/(?:Sources|Tests))/[^\n]*\.swift:\d+(?::\d+)?: warning:',log.read_text()),log.name
@@ -128,9 +138,9 @@ record={'stage':9,'status':'current-toolchain stages 0-9 technical gate passed; 
         'goSDKRevision':revision,'declarations':{'allMapped':770,'all':770,'phase9':21,'phase9PublicFields':18,'originalGoTests':46},
         'toolchain':{'swift':subprocess.check_output(['xcrun','swift','--version'],text=True).strip(),'xcode':subprocess.check_output(['xcodebuild','-version'],text=True).strip()},
         'gate':str(args.gate.resolve()),'priorPhase8':prior,'nativeLayer2':native,'nativeLoopback':loopback,'hosted':actual,
-        'hostedLayer2PeerRequests':peer_records,'sourceSHA256':source_hashes(),
+        'hostedLayer2PeerRequests':peer_records,'compiledExamples':examples,'sourceSHA256':source_hashes(),
         'notVerified':['Swift 6.1 paired environment','actual iOS 16 runtime','physical device','actual blockchain node, assets, credential deployment and state-root consensus','remote CI'],
-        'remaining':['final requirement-by-requirement functionality/public-field/original-Go-test scenario audit','compiled complete examples and release distribution audit','all required release environments; full objective remains active']}
+        'remaining':['final requirement-by-requirement functionality/public-field/original-Go-test scenario audit','release distribution audit','all required release environments; full objective remains active']}
 assert args.output is not None
 args.output.write_text(json.dumps(record,indent=2)+'\n')
 print('Stages 0-9 technical gate passed: 770 mappings, 12 actual Layer2 tests, native/hosted loopback, 180 actual hosted tests; final functionality/release audit remains open')

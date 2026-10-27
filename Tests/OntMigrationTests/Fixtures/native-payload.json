@@ -2685,6 +2685,166 @@
       }
     },
     {
+      "id": "original-TestOntologySdk_TrabsferFrom-0",
+      "source": "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised",
+      "format": "v1",
+      "scriptHex": "00c66b1421ab6ece5c9e44fa5e35261ef42cc6bc31d98e9c6a7cc814c1d2d106f9d2276b383958973b9fca8e4f48cc966a7cc80400e1f5056a7cc86c51c1087472616e736665721400000000000000000000000000000000000000020068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AJquKC2qvCLx4pYLxjRkprEMiYXHTutvKC",
+            "to": "AZSicJv4YzjqX9jiPQzEiYZbG7jMKpQ5rW",
+            "amount": "100000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000002",
+        "entries": [
+          {
+            "from": "AJquKC2qvCLx4pYLxjRkprEMiYXHTutvKC",
+            "to": "AZSicJv4YzjqX9jiPQzEiYZbG7jMKpQ5rW",
+            "amount": "100000000"
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-TestOntologySdk_TrabsferFrom-1",
+      "source": "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc801646a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "",
+        "contractWireHex": "",
+        "entries": []
+      },
+      "goError": "unexpected EOF"
+    },
+    {
+      "id": "original-TestOntologySdk_TrabsferFrom-2",
+      "source": "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc8149018fbdfe16d5b1054165ab892b0e040919bd1ca6a7cc8143e7c40c2a2a98e3f95adace19b12ef4a1d7a35066a7cc80400ca9a3b6a7cc86c0c7472616e7366657246726f6d1400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": false,
+      "version": 0,
+      "expected": {
+        "method": "",
+        "contractWireHex": "",
+        "entries": []
+      },
+      "goError": "unexpected EOF"
+    },
+    {
+      "id": "original-TestOntologySdk_TrabsferFrom-3",
+      "source": "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc801646a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "amount": "100"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "amount": "100"
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-TestOntologySdk_TrabsferFrom-4",
+      "source": "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc85a6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "amount": "10"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "amount": "10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "original-TestOntologySdk_TrabsferFrom-5",
+      "source": "ont_sdk_test.go TestOntologySdk_TrabsferFrom raw payloadHex literal from AST; each literal independently exercised",
+      "format": "v1",
+      "scriptHex": "00c66b14d2c124dd088190f709b684e0bc676d70c41b37766a7cc814d2c124dd088190f709b684e0bc676d70c41b37766a7cc80400ca9a3b6a7cc86c51c1087472616e736665721400000000000000000000000000000000000000010068164f6e746f6c6f67792e4e61746976652e496e766f6b65",
+      "transactionHex": "",
+      "swiftTransactionValid": false,
+      "swiftValid": true,
+      "version": 0,
+      "expected": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "amount": "1000000000"
+          }
+        ]
+      },
+      "goResult": {
+        "method": "transfer",
+        "contractWireHex": "0000000000000000000000000000000000000001",
+        "entries": [
+          {
+            "from": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "to": "AazEvfQPcQ2GEFFPLF1ZLwQ7K5jDn81hve",
+            "amount": "1000000000"
+          }
+        ]
+      }
+    },
+    {
       "id": "wrong-struct-opcode",
       "source": "derived malformed script; no VM evaluation",
       "format": "v1",

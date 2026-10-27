@@ -137,3 +137,6 @@ bash Tools/verify-transaction-documents.sh
 职责审计闭合当前阶段 23 项声明，两项钱包纯代理补到已完成的阶段 3，六项服务仍 pending 并归还计划中的阶段 5/8/9；完整 770 项范围及 46 个原 Go 测试没有删除，累计 279 项实现映射。审计见 [STAGE4-AUDIT.md](STAGE4-AUDIT.md)，含来源 SHA256 的历史快照见 validation/stage4-local-acceptance.json，完整日志 `.tools/stage4-acceptance.log`。
 
 本结论接受当前 Xcode 下的本机阶段 4；不声称 Swift 6.1 最低编译器、iOS 16 runtime、真机、共识或节点广播已通过。前述逐增量“尚未验收”段落保留为当时的进展记录，以本统一验收为当前状态。现在可按计划进入阶段 5。
+
+
+最终原始测试数据复核补充：`TestOntologySdk_TrabsferFrom` 的六段 payloadHex 赋值已通过 AST 原样提取，记录实际 Go 对其中两段中间 transferFrom 脚本的 unexpected EOF，其余四段成功；Swift 决定一致。当前 native-payload.json 为 87 个脚本/交易、17 个通知，有效 Swift 输出 80/7；此前 81/17 为阶段 4 历史验收时的数量，不改写该历史记录。此补充未修改生产解析器。

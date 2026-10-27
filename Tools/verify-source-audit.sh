@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$root"
+mkdir -p .tools
+run="$(mktemp -d "$root/.tools/source-audit.XXXXXX")"
+python3 Tools/check-baseline.py
+Tools/go-env.sh run Tools/GoSourceAudit/main.go -source ../ontology-go-sdk -output "$run/go-source-audit.json"
+cmp docs/go-source-audit.json "$run/go-source-audit.json"
+python3 Tools/check-source-audit.py 2>&1 | tee "$run/traceability.log"
+printf 'Source traceability inventory verified; final semantic audit still open; run: %s\n' "$run"

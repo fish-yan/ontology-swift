@@ -1,0 +1,1550 @@
+{
+  "schemaVersion": 1,
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "status": "46 original test scenarios assigned explicit offline evidence and live/stress/storage boundaries; this is not a claim that the original suite ran or that final behavior/public-field audit is complete",
+  "originalTests": [
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestNeoVMContract_DeployNeoVMSmartContract",
+      "line": 37,
+      "sourceSHA256": "e00376212473edca0b68944d8b7a5be12f5fe956d0641aa64564da880955d8bf",
+      "originalCalls": [
+        "Init",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.NeoVM.DeployNeoVMSmartContract"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "deployment",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/vm-contracts.json"
+      ],
+      "swiftTests": [
+        "vmServicesMatchGoConstructorsPreExecutionAndAuthorizedBroadcasts"
+      ],
+      "dataReuse": "Actual Go deployment ABI/metadata and controlled signing/broadcast vectors; the original CredentialCode is not deployed.",
+      "remainingBoundary": "Original deployment on a real non-production chain remains an explicitly enabled integration scenario."
+    },
+    {
+      "file": "cred_jwt_test.go",
+      "name": "TestJWTCredential",
+      "line": 44,
+      "sourceSHA256": "e00376212473edca0b68944d8b7a5be12f5fe956d0641aa64564da880955d8bf",
+      "originalCalls": [
+        "DeserializeJWT",
+        "Init",
+        "RelationshipCredential",
+        "assert.Nil",
+        "common.AddressFromHexString",
+        "contractAddr.ToHexString",
+        "fmt.Println",
+        "json.Marshal",
+        "string",
+        "t.Errorf",
+        "testOntSdk.Credential.CommitCredential",
+        "testOntSdk.Credential.CreateJWTCredential",
+        "testOntSdk.Credential.CreateJWTPresentation",
+        "testOntSdk.Credential.GenSignReq",
+        "testOntSdk.Credential.JWTCred2Json",
+        "testOntSdk.Credential.JWTPresentation2Json",
+        "testOntSdk.Credential.JsonCred2JWT",
+        "testOntSdk.Credential.JsonPresentation2JWT",
+        "testOntSdk.Credential.RemoveJWTCredential",
+        "testOntSdk.Credential.RevokeJWTCredentialByHolder",
+        "testOntSdk.Credential.VerifyJWTCredibleOntId",
+        "testOntSdk.Credential.VerifyJWTExpirationDate",
+        "testOntSdk.Credential.VerifyJWTIssuanceDate",
+        "testOntSdk.Credential.VerifyJWTIssuerSignature",
+        "testOntSdk.Credential.VerifyJWTStatus",
+        "testOntSdk.Credential.VerifySignReq",
+        "testOntSdk.Native.OntId.RegIDWithPublicKey",
+        "testOntSdk.SetCredContractAddress",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.NewDefaultSettingIdentity",
+        "time.Now",
+        "time.Now().UTC",
+        "time.Now().UTC().Unix",
+        "txHash.ToHexString",
+        "utils.GetContractAddress"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "credentials",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json",
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json",
+        "Tests/OntMigrationTests/Fixtures/credential-conversion.json",
+        "Tests/OntMigrationTests/Fixtures/credential-signing.json",
+        "Tests/OntMigrationTests/Fixtures/credential-records.json",
+        "Tests/OntMigrationTests/Fixtures/credential-time.json",
+        "Tests/OntMigrationTests/Fixtures/credential-keys.json"
+      ],
+      "swiftTests": [
+        "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes",
+        "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections",
+        "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers"
+      ],
+      "dataReuse": "Original RelationshipCredential fields, contexts/types and four commented static JSON/JWT samples reused; fixed metadata and actual Go creator signatures exported; lifecycle requests verified locally.",
+      "remainingBoundary": "Original wallet.dat, identity registration, credential contract deployment and on-chain lifecycle are not run. Signature/time/trust/status policies remain separate."
+    },
+    {
+      "file": "cred_test.go",
+      "name": "TestCredential",
+      "line": 41,
+      "sourceSHA256": "8d6932bc100e7a5a5ec1e9056434d317fb6f3b8ea4c15228a4808c56607693a8",
+      "originalCalls": [
+        "Init",
+        "RelationshipCredential",
+        "assert.Nil",
+        "common.AddressFromHexString",
+        "contractAddr.ToHexString",
+        "fmt.Println",
+        "json.Marshal",
+        "string",
+        "t.Errorf",
+        "testOntSdk.Credential.CommitCredential",
+        "testOntSdk.Credential.CreateCredential",
+        "testOntSdk.Credential.CreatePresentation",
+        "testOntSdk.Credential.GenSignReq",
+        "testOntSdk.Credential.RemoveCredential",
+        "testOntSdk.Credential.RevokeCredentialByHolder",
+        "testOntSdk.Credential.VerifyCredibleOntId",
+        "testOntSdk.Credential.VerifyExpirationDate",
+        "testOntSdk.Credential.VerifyIssuanceDate",
+        "testOntSdk.Credential.VerifyIssuerSignature",
+        "testOntSdk.Credential.VerifyPresentationProof",
+        "testOntSdk.Credential.VerifySignReq",
+        "testOntSdk.Credential.VerifyStatus",
+        "testOntSdk.Native.OntId.RegIDWithPublicKey",
+        "testOntSdk.SetCredContractAddress",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.NewDefaultSettingIdentity",
+        "time.Now",
+        "time.Now().UTC",
+        "time.Now().UTC().Unix",
+        "txHash.ToHexString",
+        "utils.GetContractAddress"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "credentials",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/credential-models.json",
+        "Tests/OntMigrationTests/Fixtures/credential-jwt.json",
+        "Tests/OntMigrationTests/Fixtures/credential-conversion.json",
+        "Tests/OntMigrationTests/Fixtures/credential-signing.json",
+        "Tests/OntMigrationTests/Fixtures/credential-records.json",
+        "Tests/OntMigrationTests/Fixtures/credential-time.json",
+        "Tests/OntMigrationTests/Fixtures/credential-keys.json"
+      ],
+      "swiftTests": [
+        "credentialServiceNativeSignaturesAndCreationMatchGoAcrossAllSupportedSchemes",
+        "credentialConversionMatchesPinnedGoAndDocumentedIdentityCorrections",
+        "credentialRecordsDraftLifecycleAndStatusMatchGoWithPinnedContractAndExactIntegers"
+      ],
+      "dataReuse": "Original RelationshipCredential fields, contexts/types and four commented static JSON/JWT samples reused; fixed metadata and actual Go creator signatures exported; lifecycle requests verified locally.",
+      "remainingBoundary": "Original wallet.dat, identity registration, credential contract deployment and on-chain lifecycle are not run. Signature/time/trust/status policies remain separate."
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestSetTransactionSigners",
+      "line": 32,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "originalCalls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "sdk.SetPayer",
+        "sdk.SetSignerAddresses",
+        "tx.IntoImmutable"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "signing",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-draft.json"
+      ],
+      "swiftTests": [
+        "nativeTransactionSigningMatchesFrozenGo",
+        "signerDeclarationsPoliciesAndThresholdGroupsStayDistinct",
+        "externalSignerValidationAndDuplicateCallsNeverRequireKeyExport"
+      ],
+      "dataReuse": "Random original accounts replaced with fixed public test keys; actual Go address declarations and transaction authorization reverse verification retained.",
+      "remainingBoundary": "No live transaction submission or account balance claim."
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestSignWithPayerPopulatesExtraSigners",
+      "line": 51,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "originalCalls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Len",
+        "assert.Nil",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "sdk.SignAllToTransaction",
+        "tx.IntoImmutable",
+        "validation.VerifyTransaction"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "signing",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-draft.json"
+      ],
+      "swiftTests": [
+        "nativeTransactionSigningMatchesFrozenGo",
+        "signerDeclarationsPoliciesAndThresholdGroupsStayDistinct",
+        "externalSignerValidationAndDuplicateCallsNeverRequireKeyExport"
+      ],
+      "dataReuse": "Random original accounts replaced with fixed public test keys; actual Go address declarations and transaction authorization reverse verification retained.",
+      "remainingBoundary": "No live transaction submission or account balance claim."
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestSignToTransactionRejectsUndeclaredSignerAfterSigning",
+      "line": 68,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "originalCalls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Nil",
+        "assert.NotNil",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "sdk.SetPayer",
+        "sdk.SignToTransaction"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "signing",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-draft.json"
+      ],
+      "swiftTests": [
+        "nativeTransactionSigningMatchesFrozenGo",
+        "signerDeclarationsPoliciesAndThresholdGroupsStayDistinct",
+        "externalSignerValidationAndDuplicateCallsNeverRequireKeyExport"
+      ],
+      "dataReuse": "Random original accounts replaced with fixed public test keys; actual Go address declarations and transaction authorization reverse verification retained.",
+      "remainingBoundary": "No live transaction submission or account balance claim."
+    },
+    {
+      "file": "extra_signers_test.go",
+      "name": "TestMultiSignTransactionKeepsExtraSignersEmpty",
+      "line": 81,
+      "sourceSHA256": "10ca52d2494890c84771e3af2d6629e9493781bbcbc0aeb27a48cde3eb1e2261",
+      "originalCalls": [
+        "NewAccount",
+        "NewOntologySdk",
+        "assert.Empty",
+        "assert.Equal",
+        "assert.Nil",
+        "sdk.MultiSignToTransaction",
+        "sdk.Native.Ont.NewTransferTransaction",
+        "tx.IntoImmutable",
+        "types.AddressFromMultiPubKeys",
+        "validation.VerifyTransaction"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "signing",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-draft.json"
+      ],
+      "swiftTests": [
+        "nativeTransactionSigningMatchesFrozenGo",
+        "signerDeclarationsPoliciesAndThresholdGroupsStayDistinct",
+        "externalSignerValidationAndDuplicateCallsNeverRequireKeyExport"
+      ],
+      "dataReuse": "Random original accounts replaced with fixed public test keys; actual Go address declarations and transaction authorization reverse verification retained.",
+      "remainingBoundary": "No live transaction submission or account balance claim."
+    },
+    {
+      "file": "native_contract_test.go",
+      "name": "TestOntId",
+      "line": 26,
+      "sourceSHA256": "6013c936047fbfe9ab6412affc47b38cc45d305101a4927d2e5736d4b9e45d62",
+      "originalCalls": [
+        "?",
+        "Init",
+        "fmt.Printf",
+        "string",
+        "t.Errorf",
+        "testOntSdk.Native.OntId.AddAttributesByIndex",
+        "testOntSdk.Native.OntId.GetAttributeByKey",
+        "testOntSdk.Native.OntId.GetDocumentJson",
+        "testOntSdk.Native.OntId.RegIDWithPublicKey",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.NewDefaultSettingIdentity"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "identity",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/ontid-operations.json",
+        "Tests/OntMigrationTests/Fixtures/ontid-queries.json",
+        "Tests/OntMigrationTests/Fixtures/identity.json"
+      ],
+      "swiftTests": [
+        "ontIDOperationsMatchGoAndFreshSignaturesVerifyInBothDomains",
+        "ontIDQueriesPreserveAllGoWireLayoutsAndResultBytes"
+      ],
+      "dataReuse": "Original attribute key=1/valueType=3/value=2 reused; random identity nonce fixed; real SDK constructors and local query responses exported.",
+      "remainingBoundary": "Identity registration and attribute state transitions on a real node remain separate from encoded transaction verification."
+    },
+    {
+      "file": "oep4/oep4_test.go",
+      "name": "TestOep4",
+      "line": 35,
+      "sourceSHA256": "64ea324891d5bfc7efcfeb41a0e12b9ce502b8321ab8382d4b6dfcc637fd0b6d",
+      "originalCalls": [
+        "?",
+        "NewOep4",
+        "acc.Address.ToBase58",
+        "approveTx.ToHexString",
+        "big.NewInt",
+        "evt.String",
+        "fmt.Println",
+        "multiSignAddr.ToBase58",
+        "multiSignApproveTx.ToHexString",
+        "multiSignTransferFromTx.ToHexString",
+        "oep4.Approve",
+        "oep4.BalanceOf",
+        "oep4.Decimals",
+        "oep4.FetchBlockTransferEvent",
+        "oep4.FetchTxTransferEvent",
+        "oep4.MultiSignApprove",
+        "oep4.MultiSignTransfer",
+        "oep4.MultiSignTransferFrom",
+        "oep4.Name",
+        "oep4.Symbol",
+        "oep4.TotalSupply",
+        "oep4.Transfer",
+        "oep4.TransferFrom",
+        "ontSdk.NewRpcClient",
+        "ontSdk.NewRpcClient().SetAddress",
+        "ontSdk.OpenWallet",
+        "ontSdk.WaitForGenerateBlock",
+        "ontology_go_sdk.NewOntologySdk",
+        "t.Fatal",
+        "t.Logf",
+        "transferFromTx.ToHexString",
+        "transferMultiSignTx.ToHexString",
+        "transferTx.ToHexString",
+        "types.AddressFromMultiPubKeys",
+        "uint32",
+        "uint64",
+        "utils.AddressFromHexString",
+        "wallet.GetAccountByIndex",
+        "wallet.GetAccountCount",
+        "wallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "oep4",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/oep4-contracts.json"
+      ],
+      "swiftTests": [
+        "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics",
+        "oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization"
+      ],
+      "dataReuse": "Actual Go constructors/queries and fixed exported events cover all methods called. Original transaction hash is a live lookup seed; it has no fixed expected event assertion, so no invented historical response is stored.",
+      "remainingBoundary": "Original polaris node, token state, wallet.dat and contract balance/transfer results are not reproduced offline."
+    },
+    {
+      "file": "oep4/oep4_test.go",
+      "name": "TestOep4_FetchTxTransferEvent",
+      "line": 151,
+      "sourceSHA256": "64ea324891d5bfc7efcfeb41a0e12b9ce502b8321ab8382d4b6dfcc637fd0b6d",
+      "originalCalls": [
+        "NewOep4",
+        "addr.ToBase58",
+        "common.AddressParseFromBytes",
+        "common.HexToBytes",
+        "fmt.Println",
+        "oep4.FetchTxTransferEvent",
+        "ontSdk.NewRpcClient",
+        "ontSdk.NewRpcClient().SetAddress",
+        "ontology_go_sdk.NewOntologySdk",
+        "t.Fatal",
+        "utils.AddressFromHexString"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "oep4",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/oep4-contracts.json"
+      ],
+      "swiftTests": [
+        "oep4ServicesMatchGoTransactionsQueriesAndCorrectedEventSemantics",
+        "oep4ErrorsAndMultisignThresholdsNeverDispatchInvalidAuthorization"
+      ],
+      "dataReuse": "Actual Go constructors/queries and fixed exported events cover all methods called. Original transaction hash is a live lookup seed; it has no fixed expected event assertion, so no invented historical response is stored.",
+      "remainingBoundary": "Original polaris node, token state, wallet.dat and contract balance/transfer results are not reproduced offline."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntId_NewRegIDWithAttributesTransaction",
+      "line": 67,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "upstream-constructor-smoke",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json"
+      ],
+      "swiftTests": [
+        "sdkComposesServicesWithoutSideEffectsAndSelectsBackendsExplicitly"
+      ],
+      "dataReuse": "The original function only assigns NewOntologySdk; no registration call or assertion exists in its body.",
+      "remainingBoundary": "Do not present this upstream function as an identity-registration regression test."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParseNativeTxPayload",
+      "line": 70,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "append",
+        "assert.Nil",
+        "common.HexToBytes",
+        "make",
+        "testOntSdk.Native.Ont.NewMultiTransferTransaction",
+        "testOntSdk.Native.Ont.NewTransferFromTransaction",
+        "uint64"
+      ],
+      "originalLoopConditions": [
+        "i < 1"
+      ],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParsePayload",
+      "line": 91,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParsePayload",
+        "assert.Nil",
+        "common.HexToBytes"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParsePayloadRandom",
+      "line": 101,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "ParsePayload",
+        "assert.Equal",
+        "assert.Nil",
+        "common.HexToBytes",
+        "fmt.Println",
+        "rand.Intn",
+        "rand.Seed",
+        "time.Now",
+        "time.Now().UnixNano",
+        "uint64",
+        "utils.BuildNativeInvokeCode"
+      ],
+      "originalLoopConditions": [
+        "i < 1000000"
+      ],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestParsePayloadRandomMulti",
+      "line": 148,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "ParsePayload",
+        "append",
+        "assert.Equal",
+        "assert.Nil",
+        "common.HexToBytes",
+        "common.ToHexString",
+        "fmt.Println",
+        "make",
+        "rand.Intn",
+        "rand.Seed",
+        "time.Now",
+        "time.Now().UnixNano",
+        "uint64",
+        "utils.BuildNativeInvokeCode"
+      ],
+      "originalLoopConditions": [
+        "i < 100000",
+        "i < paramLen",
+        "i < paramLen"
+      ],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_TrabsferFrom",
+      "line": 187,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParsePayload",
+        "assert.Nil",
+        "common.HexToBytes",
+        "fmt.Println"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_ParseNativeTxPayload2",
+      "line": 222,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewAccountFromPrivateKey",
+        "ParsePayload",
+        "acc.Address.ToBase58",
+        "acc2.Address.ToBase58",
+        "assert.Equal",
+        "assert.Nil",
+        "assert.True",
+        "common.HexToBytes",
+        "fmt.Println",
+        "testOntSdk.Native.Ont.NewTransferFromTransaction",
+        "txFrom.IntoImmutable",
+        "uint64"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_ParseNativeTxPayload",
+      "line": 255,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "ParseNativeTxPayload",
+        "acc.Address.ToBase58",
+        "acc.Address.ToHexString",
+        "acc2.Address.ToBase58",
+        "assert.Equal",
+        "assert.Nil",
+        "common.HexToBytes",
+        "common.ToArrayReverse",
+        "common.ToHexString",
+        "fmt.Println",
+        "ongTransfer.IntoImmutable",
+        "ongTx.ToArray",
+        "testOntSdk.Native.Ong.NewTransferTransaction",
+        "testOntSdk.Native.Ont.NewTransferFromTransaction",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "transferFrom.IntoImmutable",
+        "transferFrom2.ToArray",
+        "tx.IntoImmutable",
+        "tx2.ToArray",
+        "uint64"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_GenerateMnemonicCodesStr2",
+      "line": 311,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "make",
+        "panic",
+        "testOntSdk.GenerateMnemonicCodesStr"
+      ],
+      "originalLoopConditions": [
+        "i < 100000"
+      ],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "mnemonic-hd",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/hd.json",
+        "Tests/OntMigrationTests/Fixtures/cryptography.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json"
+      ],
+      "swiftTests": [
+        "mnemonicAndP256HDMatchPinnedGo",
+        "mnemonicGenerationAndStrictValidation",
+        "nativeTransactionSigningMatchesFrozenGo"
+      ],
+      "dataReuse": "Original fixed phrase and four private outputs from TestGenerateMemory reused verbatim; random mnemonic/signature scenarios use fixed Go-exported inputs and expected derivation/verification.",
+      "remainingBoundary": "Original 100000 mnemonic uniqueness and 1000 full random loops are not claimed as executed or as a proof of entropy quality."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_GenerateMnemonicCodesStr",
+      "line": 325,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "?",
+        "NewAccountFromPrivateKey",
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "assert.True",
+        "res.Error",
+        "signature.Sign",
+        "signature.Verify",
+        "testOntSdk.GenerateMnemonicCodesStr",
+        "testOntSdk.GetPrivateKeyFromMnemonicCodesStrBip44",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "testOntSdk.SignToTransaction",
+        "tx.IntoImmutable",
+        "validation.VerifyTransaction"
+      ],
+      "originalLoopConditions": [
+        "i < 1000"
+      ],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "mnemonic-hd",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/hd.json",
+        "Tests/OntMigrationTests/Fixtures/cryptography.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json"
+      ],
+      "swiftTests": [
+        "mnemonicAndP256HDMatchPinnedGo",
+        "mnemonicGenerationAndStrictValidation",
+        "nativeTransactionSigningMatchesFrozenGo"
+      ],
+      "dataReuse": "Original fixed phrase and four private outputs from TestGenerateMemory reused verbatim; random mnemonic/signature scenarios use fixed Go-exported inputs and expected derivation/verification.",
+      "remainingBoundary": "Original 100000 mnemonic uniqueness and 1000 full random loops are not claimed as executed or as a proof of entropy quality."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestGenerateMemory",
+      "line": 348,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "bip39.NewEntropy",
+        "bip39.NewMnemonic",
+        "common.ToHexString",
+        "len",
+        "testOntSdk.GetPrivateKeyFromMnemonicCodesStrBip44",
+        "uint32"
+      ],
+      "originalLoopConditions": [
+        "i < len(expectedPrivateKey)"
+      ],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "mnemonic-hd",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/hd.json",
+        "Tests/OntMigrationTests/Fixtures/cryptography.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-signing.json"
+      ],
+      "swiftTests": [
+        "mnemonicAndP256HDMatchPinnedGo",
+        "mnemonicGenerationAndStrictValidation",
+        "nativeTransactionSigningMatchesFrozenGo"
+      ],
+      "dataReuse": "Original fixed phrase and four private outputs from TestGenerateMemory reused verbatim; random mnemonic/signature scenarios use fixed Go-exported inputs and expected derivation/verification.",
+      "remainingBoundary": "Original 100000 mnemonic uniqueness and 1000 full random loops are not claimed as executed or as a proof of entropy quality."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_CreateWallet",
+      "line": 362,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "assert.Nil",
+        "testOntSdk.CreateWallet",
+        "wal.NewDefaultSettingAccount",
+        "wal.Save"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "wallet",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/wallet.json",
+        "Tests/OntMigrationTests/Fixtures/identity.json",
+        "Tests/OntMigrationTests/Fixtures/accounts.json"
+      ],
+      "swiftTests": [
+        "nativeWalletRoundTripsMatchGo",
+        "walletActorSerializesMutationsAndSharesSessions",
+        "walletFailedWritesAndPasswordsPreserveCommittedSnapshot"
+      ],
+      "dataReuse": "Go JSON/scrypt/key metadata and encrypted round trips reused with fixed fixture inputs. The requested storage replacement is Generic Password Keychain with stable wallet ID.",
+      "remainingBoundary": "No wallet.dat/wallet2.dat creation; storage location and ownership intentionally differ per user instruction. Real simulator Keychain has separate evidence; device remains separate."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestNewOntologySdk",
+      "line": 374,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "fmt.Println",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.ParseNativeTransferEvent",
+        "uint64"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-payload",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-payload.json",
+        "Tests/OntMigrationTests/Fixtures/compatibility.json"
+      ],
+      "swiftTests": [
+        "nativePayloadsAndEventsMatchGoFixtures",
+        "nativePayloadGrammarRejectsTruncationAndUnexpectedInstructions",
+        "nativeTransferEventsRejectAmbiguousNumbersAndEnforceLimits"
+      ],
+      "dataReuse": "Original TestParsePayload literal and all six TrabsferFrom payloadHex assignments extracted from AST; published test keys and TestNewOntologySdk event values reused; fixed/random-derived amount and malformed boundaries exported.",
+      "remainingBoundary": "Finite supported grammar only, no VM execution. Original million/100000 randomized loop counts are not claimed as executed; deterministic vectors replace random data as the migration plan requires."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_GetTxData",
+      "line": 386,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "common.NewZeroCopySink",
+        "hex.EncodeToString",
+        "sink.Bytes",
+        "testOntSdk.GetMutableTx",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.SignToTransaction",
+        "testWallet.GetAccountByAddress",
+        "tx.IntoImmutable",
+        "tx2.Serialization"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "transaction-read",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/transaction-documents.json",
+        "Tests/OntMigrationTests/Fixtures/transaction-draft.json"
+      ],
+      "swiftTests": [
+        "nativeTransactionDocumentsAndBlocksMatchGo",
+        "transactionDocumentEditingDiscardsSignaturesAndRejectsMalformedLayouts"
+      ],
+      "dataReuse": "Frozen signed/unsigned Go transaction bytes, canonicalization and hash expected results reused; fixed keys replace original wallet account lookup.",
+      "remainingBoundary": "Original wallet.dat account is never read."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOntologySdk_VerifyLayer2StoreProof",
+      "line": 400,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "NewLayer2Sdk",
+        "assert.Equal",
+        "hex.DecodeString",
+        "testLayer2Sdk.VerifyLayer2StoreProof"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "layer2-original-proof",
+      "fixtures": [
+        "Packages/ont-layer2/Tests/OntLayer2Tests/Fixtures/layer2-proof.json"
+      ],
+      "swiftTests": [
+        "layer2ProofWireAndMembershipMatchPinnedGoIAVLAcrossMultiLeafPaths"
+      ],
+      "dataReuse": "Four key/value/proof/stateRoot literals extracted verbatim from the original AST; record335 is raw original and 336-338 are derived negatives; actual original SDK verifier invoked.",
+      "remainingBoundary": "Original package test init is not run, because it opens wallet.dat. Trust root is a test vector, not consensus verification."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOnt_Transfer",
+      "line": 456,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "Init",
+        "NewOntologySdk",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.GetSmartContractEvent",
+        "testOntSdk.Native.Ont.Transfer",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.WaitForGenerateBlock",
+        "txHash.ToHexString"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-live-workflow",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/node-client.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures"
+      ],
+      "dataReuse": "Fixed published keys, constructor amounts and actual SDK transaction/query shapes exported; signed transactions reverse verified.",
+      "remainingBoundary": "Original transfer/withdrawal, gas/balance and blockchain event outcomes require opt-in non-production node tests; no production assets."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestOng_WithDrawONG",
+      "line": 482,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testDefAcc.Address.ToBase58",
+        "testOntSdk.Native.Ong.UnboundONG",
+        "testOntSdk.Native.Ong.WithdrawONG"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-live-workflow",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/node-client.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativeServicesValidateBeforeBroadcastAndPreserveNetworkFailures"
+      ],
+      "dataReuse": "Fixed published keys, constructor amounts and actual SDK transaction/query shapes exported; signed transactions reverse verified.",
+      "remainingBoundary": "Original transfer/withdrawal, gas/balance and blockchain event outcomes require opt-in non-production node tests; no production assets."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestGlobalParam_GetGlobalParams",
+      "line": 498,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.Native.GlobalParams.GetGlobalParams"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "global-params",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/global-parameters.json"
+      ],
+      "swiftTests": [
+        "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs",
+        "globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys"
+      ],
+      "dataReuse": "Original parameter methods and fixed map/key/value boundaries exported through actual Go SDK and local responses.",
+      "remainingBoundary": "Original node administrator and committed parameter mutation are not executed."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestGlobalParam_SetGlobalParams",
+      "line": 510,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "Init",
+        "fmt.Printf",
+        "strconv.Atoi",
+        "strconv.Itoa",
+        "t.Errorf",
+        "testOntSdk.Native.GlobalParams.GetGlobalParams",
+        "testOntSdk.Native.GlobalParams.SetGlobalParams",
+        "testOntSdk.WaitForGenerateBlock"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "global-params",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/global-parameters.json"
+      ],
+      "swiftTests": [
+        "globalParameterTransactionsAndQueriesMatchGoIncludingMalformedInputs",
+        "globalParametersPreserveObservedGoMapOrderAndRawUnicodeKeys"
+      ],
+      "dataReuse": "Original parameter methods and fixed map/key/value boundaries exported through actual Go SDK and local responses.",
+      "remainingBoundary": "Original node administrator and committed parameter mutation are not executed."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestWsScribeEvent",
+      "line": 543,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.ClientMgr.GetWebSocketClient",
+        "time.NewTimer",
+        "wsClient.GetActionCh",
+        "wsClient.SubscribeEvent",
+        "wsClient.UnsubscribeTxHash"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "websocket",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json",
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json",
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json"
+      ],
+      "swiftTests": [
+        "webSocketNodeQueryWireParametersMatchGo",
+        "webSocketEventObserversMulticastFilterAndCancelIndependently",
+        "webSocketFoundationTransportUsesRealGoPeer"
+      ],
+      "dataReuse": "Actual SDK WebSocket query/subscribe/send frames and event bytes frozen; Swift actual loopback/stream and explicit transaction tests provide offline counterparts.",
+      "remainingBoundary": "No original wallet.dat, live asset transfer or public-node event subscription is claimed."
+    },
+    {
+      "file": "ont_sdk_test.go",
+      "name": "TestWsTransfer",
+      "line": 567,
+      "sourceSHA256": "452833c9927a90088693ac7b11497778b7ea8ea84f15b6f115bc959a9a9b2175",
+      "originalCalls": [
+        "Init",
+        "fmt.Printf",
+        "t.Errorf",
+        "testOntSdk.ClientMgr.GetWebSocketClient",
+        "testOntSdk.ClientMgr.SetDefaultClient",
+        "testOntSdk.GetSmartContractEvent",
+        "testOntSdk.Native.Ont.Transfer",
+        "testOntSdk.WaitForGenerateBlock",
+        "txHash.ToHexString"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "websocket",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/websocket.json",
+        "Tests/OntMigrationTests/Fixtures/websocket-push.json",
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json"
+      ],
+      "swiftTests": [
+        "webSocketNodeQueryWireParametersMatchGo",
+        "webSocketEventObserversMulticastFilterAndCancelIndependently",
+        "webSocketFoundationTransportUsesRealGoPeer"
+      ],
+      "dataReuse": "Actual SDK WebSocket query/subscribe/send frames and event bytes frozen; Swift actual loopback/stream and explicit transaction tests provide offline counterparts.",
+      "remainingBoundary": "No original wallet.dat, live asset transfer or public-node event subscription is claimed."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_BalanceV2",
+      "line": 30,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.Native.Ont.BalanceOfV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_BalanceV2",
+      "line": 41,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.Native.Ong.BalanceOfV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_DecimalsV2",
+      "line": 52,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "int",
+        "testOntSdk.Native.Ont.DecimalsV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_DecimalsV2",
+      "line": 60,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "int",
+        "testOntSdk.Native.Ong.DecimalsV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_TotalSupplyV2",
+      "line": 68,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "new",
+        "new().SetInt64",
+        "testOntSdk.Native.Ont.TotalSupplyV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_TotalSupplyV2",
+      "line": 76,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Equal",
+        "assert.Nil",
+        "bytesReverse",
+        "common.BigIntToNeoBytes",
+        "constants.ONG_TOTAL_SUPPLY_V2.BigInt",
+        "res.Bytes",
+        "t.Logf",
+        "testOntSdk.Native.Ong.TotalSupplyV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_UnboundONGV2",
+      "line": 92,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "t.Logf",
+        "testOntSdk.Native.Ong.UnboundONGV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_TransferV2",
+      "line": 103,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "new",
+        "new().SetInt64",
+        "t.Logf",
+        "testOntSdk.Native.Ont.TransferV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount",
+        "txHash.ToHexString"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_TransferV2",
+      "line": 117,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "new",
+        "new().SetInt64",
+        "t.Logf",
+        "testOntSdk.GetSmartContractEvent",
+        "testOntSdk.Native.Ong.TransferV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testOntSdk.ParseNativeTransferEventV2",
+        "testOntSdk.WaitForGenerateBlock",
+        "testWallet.GetDefaultAccount",
+        "txHash.ToHexString"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_Transfer",
+      "line": 139,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "new",
+        "new().SetInt64",
+        "t.Logf",
+        "testOntSdk.Native.Ong.TransferV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount",
+        "txHash.ToHexString"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferTransactionV2",
+      "line": 152,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ont.NewTransferTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferTransaction",
+      "line": 169,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayload",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ont.NewTransferTransaction",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_NewTransferTransactionV2",
+      "line": 186,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ongTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ong.NewTransferTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOnt_NewTransferFromTransactionV2",
+      "line": 203,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ont.NewTransferFromTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    },
+    {
+      "file": "ont_sdk_v2_test.go",
+      "name": "TestOng_NewTransferFromTransactionV2",
+      "line": 220,
+      "sourceSHA256": "4953eea401ad8f5474688038fed981e61b9360f494184875dbab76b007b66b33",
+      "originalCalls": [
+        "NewOntologySdk",
+        "ParseNativeTxPayloadV2",
+        "assert.Nil",
+        "common.AddressFromBase58",
+        "mutableTransaction.IntoImmutable",
+        "new",
+        "new().SetInt64",
+        "ontTx.ToArray",
+        "t.Logf",
+        "testOntSdk.Native.Ong.NewTransferFromTransactionV2",
+        "testOntSdk.NewRpcClient",
+        "testOntSdk.NewRpcClient().SetAddress",
+        "testOntSdk.OpenWallet",
+        "testWallet.GetDefaultAccount"
+      ],
+      "originalLoopConditions": [],
+      "originalExecution": "not run: source AST only; original package init opens wallet.dat",
+      "group": "native-v1-v2",
+      "fixtures": [
+        "Tests/OntMigrationTests/Fixtures/native-contracts.json",
+        "Tests/OntMigrationTests/Fixtures/native-payload.json"
+      ],
+      "swiftTests": [
+        "nativeTokenTransactionsMatchGoAcrossBothAssetsAndFormats",
+        "nativeTokenQueriesMatchGoAndRejectFaultsAndLossyIntegers",
+        "nativePayloadsAndEventsMatchGoFixtures"
+      ],
+      "dataReuse": "Original method/asset/version/amount shapes mapped to exact Go exported constructors and query values; UInt64-exceeding values remain integers. Published fixed keys replace wallet account dependency.",
+      "remainingBoundary": "Original chain state, balances, supply, unbound amount and transfer effects are separate live integration results, not inferred from request encoding."
+    }
+  ],
+  "remaining": [
+    "review all 255 public/embedded field adapters",
+    "final requirement-by-requirement evidence audit",
+    "current-source full gate after newly added examples/data",
+    "release environment and distribution checks"
+  ]
+}

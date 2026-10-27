@@ -558,3 +558,14 @@ Layer2 新增 17 项接口映射，21/21 本阶段声明和 18 个区块头/块/
 有效轮次日志 `.tools/stage9-acceptance.log`，目录 `.tools/stage9-gate.ImuVIF`，实际 xcresult `.tools/keychain-host.oF913W/Result.xcresult`，持久记录 `validation/stage9-local-acceptance.json`。开始/结束源码摘要相同、Go 基准干净；180 项无失败、跳过、预期失败或运行时警告。当前 Xcode iOS 模拟器目标构建通过，自有 Swift 无编译/并发警告；模拟器恢复 Shutdown，peer 均退出。
 
 最终一致性/原 Go 场景审计、可编译完整示例、分发、Swift 6.1 配套环境、实际 iOS 16、真机与其他发布验证仍未完成。环境只读检查仅发现 iOS 27.0/27.1 运行时和一台已连接的 iOS 18.6.2 开发者模式真机，不当作运行通过。远端 CI 尚无 Git remote 可执行，整体目标不标记完成。
+
+
+## 最终审计准备与可编译示例（2026-10-27）
+
+三个现有 Package 内各加入一个非发布示例 target，当前 Xcode 的 macOS 与 arm64-apple-ios16.0-simulator 共六次实际构建通过，格式及自有代码无警告。门禁 `.tools/final-examples-gate.log`，具体构建目录与源摘要在 `.tools/examples-verified.json`。没有执行示例网络、钱包或广播操作；不据此声称 iOS 16 运行/Swift 6.1/真机通过。
+
+Go AST 审计列出 46 个原测试及 255 个公开/嵌入字段，docs/go-test-scenarios.json 对 46 项分别记录固定/派生数据、Swift 对应测试和未执行的链上、原钱包、随机循环边界。`verify-source-audit.sh` 校验这三份身份/源哈希/引用以及 770 项 API 均有真实 Swift 测试引用。此为追溯检查，不将字段清单当作 255 项语义已审核，也不声称原 Go 测试包执行。
+
+补齐原 TrabsferFrom 的六个脚本后，87 个 payload/交易和 17 个事件 fixture 通过 3 项实际测试；80 个 payload 与 7 个事件新鲜 Swift 有效输出另由 Go 逐项反验。Go 两个 unexpected EOF 与 Swift 拒绝一致。冻结数据验证和 Swift 反验分别运行，工具已拒绝同时选择多种模式，拒绝反例记录 `.tools/final-native-payload-mode-rejection.log`。
+
+当前新增 targets、共享数据和审计工具会改变源码快照；86d860e 的完整 0–9 通过记录仍只对应其原提交，不能算本次新源码已完整重跑。待 255 项字段/最终要求审计完成后，以最终源码重跑全量门禁。真机、实际 iOS 16、Swift 6.1 与其他发布环境保持未完成。

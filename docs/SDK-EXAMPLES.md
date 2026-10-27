@@ -1,6 +1,6 @@
 # SDK 当前能力示例
 
-以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输、订阅与事件见 STAGE7.md；WebSocket 阶段已完整本机验收，凭证与 Layer2 仍按原计划推进。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
+以下使用已实现的网络和常用合约。ONT ID/管理已在阶段 6 实现。WebSocket 请求/传输、订阅与事件见 STAGE7.md；WebSocket 阶段已完整本机验收，凭证与 Layer2 已有实现，下面的源码入口可实际编译；最终审计仍在进行。示例中的 endpoint、地址、signer 由应用传入，代码不会在初始化 SDK 时自动请求或广播。
 
 ## 选择节点并构造预执行
 
@@ -87,3 +87,22 @@ func webSocketHeight(endpoint: URL) async throws -> UInt32 {
 ```
 
 默认心跳/重连行为、独立生命周期和事件流见 STAGE7.md。关闭是终态，构造和查询不隐式广播。需要多个网络 backend 时保留不同 SDK/session 引用或使用不可变 `using(_:)`，避免共享可变默认客户端。
+
+
+## 已编译源码入口
+
+以下三个非发布 target 位于既有 Package 内，不新增第四个 Package，也不改变主包/扩展依赖方向。它们没有自动运行入口，编译不会打开钱包、请求节点或广播；调用这些示例函数时才执行相应显式操作。
+
+| 源码 | 示例内容 | 编译 target |
+| --- | --- | --- |
+| `../Examples/OntExamples.swift` | Go 兼容加密钱包导出、整数金额 V2 草稿、opaque signer、显式广播、WebSocket 关闭、VC 签发/分项验证、提交草稿、Go HD 路径 | OntExamples |
+| `../Packages/ont-crypto-extra/Examples/OntCryptoExtraExamples.swift` | OpenSSL context 注入、P224/SM2 signer、P256 公开 HD child、凭证扩展 context | OntCryptoExtraExamples |
+| `../Packages/ont-layer2/Examples/OntLayer2Examples.swift` | Layer2 读取、独立根证明验证、签名域 1、显式广播 | OntLayer2Examples |
+
+```sh
+bash Tools/verify-examples.sh
+```
+
+该命令实际构建三个 target 的 macOS 版本和 `arm64-apple-ios16.0-simulator` 版本，保存六份构建日志并检查自有代码无警告。后者使用当前 Xcode SDK，证明 iOS 16 部署目标编译，不是 iOS 16 运行、Swift 6.1 编译器或真机验证。
+
+示例仍要求调用方决定 endpoint、钱包 ID、signer、合约地址、金额和可信根。凭证验签回执只认证 `authenticatedJSON` 的 Go 已知字段投影；状态查询不认证共识。示例返回加密钱包 JSON，调用方自行保存，不自动生成 wallet.dat。

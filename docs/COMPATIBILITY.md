@@ -295,3 +295,6 @@ Go helper 遇到缺失 proof/nil 成员会 panic，Swift 抛错；构造前像�
 ## Layer2 模型与查询
 
 头包含额外 StateRoot，块仍检查交易重复及根；此结构校验不认证共识。Swift 拒绝头/块尾随字节、非法地址 hex/长度和响应歧义字段别名；原 Go 接受或静默处理这些输入，差异保存在 layer2-models.json。GetLayer2StoreKey 的合法输入按地址 wire 顺序逐字节一致。Layer2SDK 用组合保留普通 SDK 服务并固定签名域 1；普通主链 block parser 与 Layer2 parser 入口保持明确。查询不签名/广播，响应 Type/Height/StateRoot 不自动成为信任来源。
+
+
+最终原始脚本复核：原 `TestOntologySdk_TrabsferFrom` 的中间 Java transferFrom 赋值在原函数中被覆盖，没有执行最终 ParsePayload 断言。补充工具对六个字面量逐一调用实际 Go parser，两个返回 unexpected EOF，四个成功；Swift 结果一致。原始数据和 Go 错误保存在 native-payload.json，未通过删除这些输入或更改生产语法获得通过。导出工具现在拒绝混用 -verify / -verify-swift / -output，避免首个模式返回导致误认执行了其他验证。

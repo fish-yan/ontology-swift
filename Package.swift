@@ -55,6 +55,7 @@ let package = Package(
         .target(
             name: "OntSDK",
             dependencies: ["OntCore", "OntCrypto", "OntWallet", "OntClient", "OntContracts", "OntCredentials"]),
+        .target(name: "OntExamples", dependencies: ["OntSDK"], path: "Examples"),
         .testTarget(
             name: "OntMigrationTests",
             dependencies: [

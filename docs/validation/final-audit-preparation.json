@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "status": "final audit preparation increment verified; final semantic/field/release audit still open",
+  "priorTechnicalAcceptanceCommit": "86d860e566f97977246f547658b699c54ee092b4",
+  "goSDKRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+  "compiler": "Current Xcode 27.1 / Swift 6.4; package declarations tools6.1/Swift6/iOS16 unchanged",
+  "compiledExamples": {
+    "status": "three consumer targets compiled; no example executed",
+    "run": "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/examples.jbMHlI",
+    "targets": [
+      "OntExamples",
+      "OntCryptoExtraExamples",
+      "OntLayer2Examples"
+    ],
+    "destinations": [
+      "current macOS",
+      "arm64-apple-ios16.0-simulator"
+    ],
+    "sourceSHA256": {
+      "Examples/OntExamples.swift": "a8b5b6a266cccdddb0ac456997a893ea9e0b73de59f011c2fb10e04bde4c8a1c",
+      "Packages/ont-crypto-extra/Examples/OntCryptoExtraExamples.swift": "dc362c382b0318663e44bea805daa09b67e76d9b80ae79043652747add254d66",
+      "Packages/ont-layer2/Examples/OntLayer2Examples.swift": "92855d4fb2830344e239bc43c09081547fbad48f2520aecd72f9a8c22259f46e"
+    },
+    "scope": "Current Xcode macOS and iOS16 simulator deployment compilation; no actual iOS16 runtime, physical device or Swift6.1 environment claim"
+  },
+  "originalScenarios": 46,
+  "publicFieldInventory": 255,
+  "reviewedPublicFieldAdaptersComplete": false,
+  "payloadCorpus": {
+    "totalPayloads": 87,
+    "totalEvents": 17,
+    "rawOriginalJavaScripts": 6,
+    "originalGoEOFRejections": 2,
+    "freshSwiftPayloadOutputsVerifiedByGo": 80,
+    "freshSwiftEventOutputsVerifiedByGo": 7,
+    "swiftTestsActuallyPassed": 3
+  },
+  "evidence": {
+    "examples": {
+      "path": ".tools/final-examples-gate.log",
+      "sha256": "9c7db1eaa25ce72ecdb878f5fcb7d0c0f494852083b67ef5e7dca4e71705eebe"
+    },
+    "sourceTraceability": {
+      "path": ".tools/final-source-audit-gate.log",
+      "sha256": "5de0947610bd44ade3bf426e0736f0d6233eb7b894d2afa239bea52636da357e"
+    },
+    "payloadTests": {
+      "path": ".tools/final-original-payload-tests.log",
+      "sha256": "e981302c6f77ebadf5ac01ee7321ce819027024ec757597e381044d5ce69ceef"
+    },
+    "goFrozenPayloads": {
+      "path": ".tools/final-original-payload-go-verify.log",
+      "sha256": "715d4e7397e017553f693985b1f5b2d3bda2a0098aed50a6d4633e032b1fde3c"
+    },
+    "goFreshPayloads": {
+      "path": ".tools/final-original-payload-reverse.log",
+      "sha256": "7d6f13826216f1863c1f8255a8ca0925eb1a9d50ec5263549b5c5375930f3247"
+    },
+    "rejectedMixedModes": {
+      "path": ".tools/final-native-payload-mode-rejection.log",
+      "sha256": "db516aee1c14221897aecc0a6597350596cf87630fb408f78e3e856c7caa6a66"
+    }
+  },
+  "sourceSHA256": {
+    "Examples/OntExamples.swift": "a8b5b6a266cccdddb0ac456997a893ea9e0b73de59f011c2fb10e04bde4c8a1c",
+    "Package.swift": "3e344678284b9fb89f24d301bacdc9a310a92dc0eef85c97b9423b9080bfde44",
+    "Packages/ont-crypto-extra/Examples/OntCryptoExtraExamples.swift": "dc362c382b0318663e44bea805daa09b67e76d9b80ae79043652747add254d66",
+    "Packages/ont-crypto-extra/Package.swift": "68dcbe9307fb45b80e6f3e18aea36d21ebb492b91a011bb08618a4d08dd72d8b",
+    "Packages/ont-layer2/Examples/OntLayer2Examples.swift": "92855d4fb2830344e239bc43c09081547fbad48f2520aecd72f9a8c22259f46e",
+    "Packages/ont-layer2/Package.swift": "47bfb978151f9bfa9340e3734961eb87a001e4bb8878b9bc20d2569ec599f66e",
+    "Tests/OntMigrationTests/Fixtures/native-payload.json": "a0d8f5d577b93d9d84280b7eba1f41c1c0ac253922b5e4c6d61ec5b571baa15a",
+    "Tests/OntMigrationTests/NativePayloadTests.swift": "89c751b561276e0a1356e531643fa8cc2bb6450fd0bf31dc1de9ece0e10a11cb",
+    "Tools/GoFixtures/nativepayload/main.go": "9d7f68f6c8be33dc2b1382c058f54c616b7d4c7af728c8f20268e4fa9ab97123",
+    "Tools/GoSourceAudit/main.go": "68f5e938bfc01c3b414ff7ec27265272325ef88224cf3dcc132132d005510552",
+    "Tools/check-source-audit.py": "42295dae063f60f496637997a225781fee9b34ad6ac8a7227a89c572d8884c25",
+    "Tools/check-stage9.py": "b876fec371b3f7316cb7410ac25ea739f4c82d17a153fe0a73455c6ee8485cf1",
+    "Tools/verify-examples.sh": "c1a2744a1bf56567e902f0b938c29ec0fe24dca506785ee3af7ebcc196092ca4",
+    "Tools/verify-source-audit.sh": "0e3d9c76c32b0e36fa20ffb265935a4c2f65bdaceb7e4d23c36ad9add7e44d26",
+    "Tools/verify-stage9.sh": "55e441deabcc8865309c5963ca0a298b96d6f7524a778151891605f2671bba3a",
+    "docs/go-source-audit.json": "ead79edadf68a840a87cdfb2adc33e62b67141f4425230364ab2d47f06e5225c",
+    "docs/go-test-scenarios.json": "e22d7bb40a65257f373b60ed996bcc1c3baf7abd0c0b462c623fd17fc455b29a"
+  },
+  "remaining": [
+    "255 public/embedded field semantic and adapter audit",
+    "final requirement-by-requirement compatibility and distribution audit",
+    "rerun complete current-source stage0-9 after audit changes",
+    "Swift6.1 paired environment",
+    "actual iOS16 runtime",
+    "physical device Keychain/signing/network smoke",
+    "remote CI and explicit release checks"
+  ],
+  "scope": "Six example builds validate current macOS and arm64 iOS16 simulator deployment compilation only. No example executed; original Go test package init/live suite/stress loop counts not executed."
+}

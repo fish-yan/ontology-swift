@@ -21,6 +21,9 @@ let package = Package(
                 .product(name: "OntCrypto", package: "ont-sdk"),
                 .product(name: "OpenSSL", package: "OpenSSL-Package"),
             ]),
+        .target(
+            name: "OntCryptoExtraExamples",
+            dependencies: ["OntCryptoExtra", .product(name: "OntSDK", package: "ont-sdk")], path: "Examples"),
         .testTarget(
             name: "OntCryptoExtraTests",
             dependencies: [
