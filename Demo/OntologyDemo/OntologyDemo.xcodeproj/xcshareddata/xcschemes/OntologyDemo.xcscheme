@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "2CCCB850362723F0E8B9296E"
+               BlueprintIdentifier = "4367FD555737260F75971AF0"
                BuildableName = "OntologyDemo.app"
                BlueprintName = "OntologyDemo"
                ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -28,7 +28,7 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A71BA51E40411C060DFCF288"
+               BlueprintIdentifier = "01B48CF682208473BA4A719B"
                BuildableName = "OntologyDemoTests.xctest"
                BlueprintName = "OntologyDemoTests"
                ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -42,7 +42,7 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B17E9EB1E8C1CB872C554939"
+               BlueprintIdentifier = "4B80EE47E2F7A03FC4E2AD0A"
                BuildableName = "OntologyDemoUITests.xctest"
                BlueprintName = "OntologyDemoUITests"
                ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -58,7 +58,7 @@
       <MacroExpansion>
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2CCCB850362723F0E8B9296E"
+            BlueprintIdentifier = "4367FD555737260F75971AF0"
             BuildableName = "OntologyDemo.app"
             BlueprintName = "OntologyDemo"
             ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -69,7 +69,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "A71BA51E40411C060DFCF288"
+               BlueprintIdentifier = "01B48CF682208473BA4A719B"
                BuildableName = "OntologyDemoTests.xctest"
                BlueprintName = "OntologyDemoTests"
                ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -79,7 +79,7 @@
             skipped = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "B17E9EB1E8C1CB872C554939"
+               BlueprintIdentifier = "4B80EE47E2F7A03FC4E2AD0A"
                BuildableName = "OntologyDemoUITests.xctest"
                BlueprintName = "OntologyDemoUITests"
                ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -103,7 +103,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2CCCB850362723F0E8B9296E"
+            BlueprintIdentifier = "4367FD555737260F75971AF0"
             BuildableName = "OntologyDemo.app"
             BlueprintName = "OntologyDemo"
             ReferencedContainer = "container:OntologyDemo.xcodeproj">
@@ -120,7 +120,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "2CCCB850362723F0E8B9296E"
+            BlueprintIdentifier = "4367FD555737260F75971AF0"
             BuildableName = "OntologyDemo.app"
             BlueprintName = "OntologyDemo"
             ReferencedContainer = "container:OntologyDemo.xcodeproj">

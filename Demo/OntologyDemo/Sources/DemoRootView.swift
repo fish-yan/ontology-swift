@@ -11,6 +11,8 @@ struct DemoRootView: View {
                 .tabItem { Label("钱包", systemImage: "wallet.pass") }
             NavigationStack { DemoTransferView(model: model) }
                 .tabItem { Label("转账", systemImage: "arrow.up.right.circle") }
+            NavigationStack { DemoONTIDView(model: model) }
+                .tabItem { Label("ONT ID", systemImage: "person.text.rectangle") }
             NavigationStack { DemoNodeView(model: model) }
                 .tabItem { Label("节点", systemImage: "network") }
         }

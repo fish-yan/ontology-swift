@@ -7,166 +7,187 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		0B8CD146D342557C80E658B4 /* DemoRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B7C375A30EB2205A6C96C8 /* DemoRootView.swift */; };
-		2F9CE150C5D033C94558075F /* DemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9514DF5412884294B5E722FE /* DemoUITests.swift */; };
-		3DB7AE57EC2DF778663F6835 /* DemoTransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70973D75A64B4A559FA05C18 /* DemoTransferView.swift */; };
-		5F110A0377305904DC881591 /* DemoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C4DAF44CF95F28B07F483CD /* DemoModel.swift */; };
-		808661718169D08B4BE62BD6 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 707E9C3D6DE0B2D7FFA69CDF /* Foundation.framework */; };
-		8E154D0AF683B961E82E51AD /* OntSDK in Frameworks */ = {isa = PBXBuildFile; productRef = B4FEF382E68CC0C7F1E762E7 /* OntSDK */; };
-		A103272AD0F399B9402C7114 /* DemoWalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77052784800BF5FA31B0A6B7 /* DemoWalletService.swift */; };
-		A796DD581EBF066752B80CF6 /* DemoWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99C2E4065C0EF737BCE3B6AD /* DemoWalletView.swift */; };
-		B2DF4C713A58CF046C0561FF /* OntologyDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9919F56E8A19B2C7AD18F822 /* OntologyDemoApp.swift */; };
-		BBDE0E0EF5614C821C459AC3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 707E9C3D6DE0B2D7FFA69CDF /* Foundation.framework */; };
-		C17F2439D7C3D31071BBDB28 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 707E9C3D6DE0B2D7FFA69CDF /* Foundation.framework */; };
-		C1A76C89AAEDC03DB3C353AB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BD021401BB0D6DDB7485562B /* Assets.xcassets */; };
-		C8F2241AE42AE672591C4E0C /* DemoNodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EBCFB142C2D0E20CD69BAB7 /* DemoNodeView.swift */; };
-		F2DE6C310F3543C5FBA3B79F /* DemoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C48C6F7D871901795343ACFC /* DemoTests.swift */; };
-		F637FCA1F22476CEA9A0AB5E /* DemoTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A56E70A4AE904A9771EC487 /* DemoTypes.swift */; };
+		082277DAE992521FECAAA4FE /* DemoTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 768A6EA8601B1545B6B91BA7 /* DemoTypes.swift */; };
+		0CA5A53A5DCAD27B4C541F91 /* DemoWalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8BEB4B7BD3396F4FB4BC167 /* DemoWalletView.swift */; };
+		0EB9928897BD3F6C7FDFAEEE /* OntologyDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6219A4CEBBBA673C15403F3B /* OntologyDemoApp.swift */; };
+		1272FB1774A804273648E0F2 /* DemoRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41BFBEDB44D99D36583A61AD /* DemoRootView.swift */; };
+		26800DFDDBB507903B8BCB03 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4671A2B876403CFC806EEDED /* Assets.xcassets */; };
+		3873C64E05C5936654E53B6E /* DemoWalletService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF085EB3B34B6A24A654000E /* DemoWalletService.swift */; };
+		3AE7A3F6FCC883741AA48409 /* DemoNodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D70DFA775E7FD52C6F288C8 /* DemoNodeView.swift */; };
+		50C037F6B8394BA6BA799CEA /* DemoModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DF2E2AB6CA3977D7CBD4C69 /* DemoModel.swift */; };
+		6B69D6BAA48D3777FD86B51A /* DemoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C335F3F6AF87A7E425A3F090 /* DemoUITests.swift */; };
+		9845DE0E431CDF6CA22C7888 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3ACDEF9EC0388EB947593F52 /* Foundation.framework */; };
+		B597D77562A2030A58DA241A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3ACDEF9EC0388EB947593F52 /* Foundation.framework */; };
+		BDD4B96F53B9334224159F31 /* DemoONTIDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D3D889C269DD4969A23DA3C /* DemoONTIDView.swift */; };
+		C3CDBB3E8AC93459E740E885 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3ACDEF9EC0388EB947593F52 /* Foundation.framework */; };
+		CDD0585B3B874D166915725A /* DemoTransferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A24471AFC8B11175517E53DD /* DemoTransferView.swift */; };
+		E6676F2DF39B3F2FF71BC613 /* DemoTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADEA13C3374AA8DB119E5A96 /* DemoTests.swift */; };
+		E9B06FE45831C976F07DB849 /* OntSDK in Frameworks */ = {isa = PBXBuildFile; productRef = 5EEA6F2585F58C19A38EC86C /* OntSDK */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		AA5E524102CC1A4E08CE975B /* PBXContainerItemProxy */ = {
+		8B4E2620D1E4D7148E7C5FCE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 4BC258F525C5EE5510421A2C /* Project object */;
+			containerPortal = AF4D2690EFAABA0A88C036F0 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 2CCCB850362723F0E8B9296E;
+			remoteGlobalIDString = 4367FD555737260F75971AF0;
 			remoteInfo = OntologyDemo;
 		};
-		F7ECCF1300F8CDDFC4816B84 /* PBXContainerItemProxy */ = {
+		D78CFD4DFD3BAF4B798C363C /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = 4BC258F525C5EE5510421A2C /* Project object */;
+			containerPortal = AF4D2690EFAABA0A88C036F0 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = 2CCCB850362723F0E8B9296E;
+			remoteGlobalIDString = 4367FD555737260F75971AF0;
 			remoteInfo = OntologyDemo;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		0C84A93BC81632E952B5B5E8 /* OntologyDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OntologyDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		3C4DAF44CF95F28B07F483CD /* DemoModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoModel.swift; path = Sources/DemoModel.swift; sourceTree = "<group>"; };
-		4EBCFB142C2D0E20CD69BAB7 /* DemoNodeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoNodeView.swift; path = Sources/DemoNodeView.swift; sourceTree = "<group>"; };
-		4F7A434D9B36FC4A39DE1381 /* OntologyDemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OntologyDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		707E9C3D6DE0B2D7FFA69CDF /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
-		70973D75A64B4A559FA05C18 /* DemoTransferView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoTransferView.swift; path = Sources/DemoTransferView.swift; sourceTree = "<group>"; };
-		77052784800BF5FA31B0A6B7 /* DemoWalletService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoWalletService.swift; path = Sources/DemoWalletService.swift; sourceTree = "<group>"; };
-		8A56E70A4AE904A9771EC487 /* DemoTypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoTypes.swift; path = Sources/DemoTypes.swift; sourceTree = "<group>"; };
-		9514DF5412884294B5E722FE /* DemoUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoUITests.swift; path = UITests/DemoUITests.swift; sourceTree = "<group>"; };
-		9919F56E8A19B2C7AD18F822 /* OntologyDemoApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OntologyDemoApp.swift; path = Sources/OntologyDemoApp.swift; sourceTree = "<group>"; };
-		99C2E4065C0EF737BCE3B6AD /* DemoWalletView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoWalletView.swift; path = Sources/DemoWalletView.swift; sourceTree = "<group>"; };
-		A42EE2116F0C5FC904981E1E /* OntologyDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OntologyDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		B5B7C375A30EB2205A6C96C8 /* DemoRootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoRootView.swift; path = Sources/DemoRootView.swift; sourceTree = "<group>"; };
-		BD021401BB0D6DDB7485562B /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		C48C6F7D871901795343ACFC /* DemoTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoTests.swift; path = Tests/DemoTests.swift; sourceTree = "<group>"; };
+		0D5E1DA04E7CEDBAED312AA3 /* OntologyDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OntologyDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0DF2E2AB6CA3977D7CBD4C69 /* DemoModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoModel.swift; path = Sources/DemoModel.swift; sourceTree = "<group>"; };
+		12ADAE9DEAE96738DBB4F354 /* OntologyDemoTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OntologyDemoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3ACDEF9EC0388EB947593F52 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		41BFBEDB44D99D36583A61AD /* DemoRootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoRootView.swift; path = Sources/DemoRootView.swift; sourceTree = "<group>"; };
+		4671A2B876403CFC806EEDED /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		572B996BF43C2428E046C066 /* OntologyDemoUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OntologyDemoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5D70DFA775E7FD52C6F288C8 /* DemoNodeView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoNodeView.swift; path = Sources/DemoNodeView.swift; sourceTree = "<group>"; };
+		6219A4CEBBBA673C15403F3B /* OntologyDemoApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = OntologyDemoApp.swift; path = Sources/OntologyDemoApp.swift; sourceTree = "<group>"; };
+		768A6EA8601B1545B6B91BA7 /* DemoTypes.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoTypes.swift; path = Sources/DemoTypes.swift; sourceTree = "<group>"; };
+		7D3D889C269DD4969A23DA3C /* DemoONTIDView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoONTIDView.swift; path = Sources/DemoONTIDView.swift; sourceTree = "<group>"; };
+		A24471AFC8B11175517E53DD /* DemoTransferView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoTransferView.swift; path = Sources/DemoTransferView.swift; sourceTree = "<group>"; };
+		ADEA13C3374AA8DB119E5A96 /* DemoTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoTests.swift; path = Tests/DemoTests.swift; sourceTree = "<group>"; };
+		C335F3F6AF87A7E425A3F090 /* DemoUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoUITests.swift; path = UITests/DemoUITests.swift; sourceTree = "<group>"; };
+		EF085EB3B34B6A24A654000E /* DemoWalletService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoWalletService.swift; path = Sources/DemoWalletService.swift; sourceTree = "<group>"; };
+		F8BEB4B7BD3396F4FB4BC167 /* DemoWalletView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DemoWalletView.swift; path = Sources/DemoWalletView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
-		5B5891A647A5A9C2DAE8D258 /* Frameworks */ = {
+		3F256E6881AE88927C701EA7 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BBDE0E0EF5614C821C459AC3 /* Foundation.framework in Frameworks */,
+				B597D77562A2030A58DA241A /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		C7C078D777F951A4DA17E329 /* Frameworks */ = {
+		4C92F727E73D91A48C620E3B /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C17F2439D7C3D31071BBDB28 /* Foundation.framework in Frameworks */,
-				8E154D0AF683B961E82E51AD /* OntSDK in Frameworks */,
+				C3CDBB3E8AC93459E740E885 /* Foundation.framework in Frameworks */,
+				E9B06FE45831C976F07DB849 /* OntSDK in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		EE6ACBA7EE051B8E8450A3FA /* Frameworks */ = {
+		D216744C19F06B42027EA7B9 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				808661718169D08B4BE62BD6 /* Foundation.framework in Frameworks */,
+				9845DE0E431CDF6CA22C7888 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		27E80E692847DCDFD61DFFB2 /* Products */ = {
+		093AC1E5EF61786366DC2D3B /* Sources */ = {
 			isa = PBXGroup;
 			children = (
-				A42EE2116F0C5FC904981E1E /* OntologyDemo.app */,
-				4F7A434D9B36FC4A39DE1381 /* OntologyDemoTests.xctest */,
-				0C84A93BC81632E952B5B5E8 /* OntologyDemoUITests.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		4D6AD4AD9B726DE52B36045F /* Frameworks */ = {
-			isa = PBXGroup;
-			children = (
-				D3CA95880D2EE437FF15233D /* iOS */,
-			);
-			name = Frameworks;
-			sourceTree = "<group>";
-		};
-		674A9DF505BEED0FEBFE7317 = {
-			isa = PBXGroup;
-			children = (
-				27E80E692847DCDFD61DFFB2 /* Products */,
-				4D6AD4AD9B726DE52B36045F /* Frameworks */,
-				8BBF657247B97CBF69A80BEA /* Sources */,
-				ADE604F69879F4EB41396155 /* Tests */,
-				BC24B25A58FA7DF58BE3D010 /* UITests */,
-				BD021401BB0D6DDB7485562B /* Assets.xcassets */,
-			);
-			sourceTree = "<group>";
-		};
-		8BBF657247B97CBF69A80BEA /* Sources */ = {
-			isa = PBXGroup;
-			children = (
-				3C4DAF44CF95F28B07F483CD /* DemoModel.swift */,
-				4EBCFB142C2D0E20CD69BAB7 /* DemoNodeView.swift */,
-				B5B7C375A30EB2205A6C96C8 /* DemoRootView.swift */,
-				70973D75A64B4A559FA05C18 /* DemoTransferView.swift */,
-				8A56E70A4AE904A9771EC487 /* DemoTypes.swift */,
-				77052784800BF5FA31B0A6B7 /* DemoWalletService.swift */,
-				99C2E4065C0EF737BCE3B6AD /* DemoWalletView.swift */,
-				9919F56E8A19B2C7AD18F822 /* OntologyDemoApp.swift */,
+				0DF2E2AB6CA3977D7CBD4C69 /* DemoModel.swift */,
+				5D70DFA775E7FD52C6F288C8 /* DemoNodeView.swift */,
+				7D3D889C269DD4969A23DA3C /* DemoONTIDView.swift */,
+				41BFBEDB44D99D36583A61AD /* DemoRootView.swift */,
+				A24471AFC8B11175517E53DD /* DemoTransferView.swift */,
+				768A6EA8601B1545B6B91BA7 /* DemoTypes.swift */,
+				EF085EB3B34B6A24A654000E /* DemoWalletService.swift */,
+				F8BEB4B7BD3396F4FB4BC167 /* DemoWalletView.swift */,
+				6219A4CEBBBA673C15403F3B /* OntologyDemoApp.swift */,
 			);
 			name = Sources;
 			sourceTree = "<group>";
 		};
-		ADE604F69879F4EB41396155 /* Tests */ = {
+		0E1B5B5820515F0BC3D628F4 /* UITests */ = {
 			isa = PBXGroup;
 			children = (
-				C48C6F7D871901795343ACFC /* DemoTests.swift */,
-			);
-			name = Tests;
-			sourceTree = "<group>";
-		};
-		BC24B25A58FA7DF58BE3D010 /* UITests */ = {
-			isa = PBXGroup;
-			children = (
-				9514DF5412884294B5E722FE /* DemoUITests.swift */,
+				C335F3F6AF87A7E425A3F090 /* DemoUITests.swift */,
 			);
 			name = UITests;
 			sourceTree = "<group>";
 		};
-		D3CA95880D2EE437FF15233D /* iOS */ = {
+		1A0117DC9AA5BC435782868A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				707E9C3D6DE0B2D7FFA69CDF /* Foundation.framework */,
+				0D5E1DA04E7CEDBAED312AA3 /* OntologyDemo.app */,
+				12ADAE9DEAE96738DBB4F354 /* OntologyDemoTests.xctest */,
+				572B996BF43C2428E046C066 /* OntologyDemoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		34639D0010A2312B0564F3C9 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				ADEA13C3374AA8DB119E5A96 /* DemoTests.swift */,
+			);
+			name = Tests;
+			sourceTree = "<group>";
+		};
+		4AD1F578553B334EAD5CCFA8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				8499E82B4815F659FFC3CE17 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8499E82B4815F659FFC3CE17 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				3ACDEF9EC0388EB947593F52 /* Foundation.framework */,
 			);
 			name = iOS;
+			sourceTree = "<group>";
+		};
+		B9DF6E521B89B78F0EC96DD8 = {
+			isa = PBXGroup;
+			children = (
+				1A0117DC9AA5BC435782868A /* Products */,
+				4AD1F578553B334EAD5CCFA8 /* Frameworks */,
+				093AC1E5EF61786366DC2D3B /* Sources */,
+				34639D0010A2312B0564F3C9 /* Tests */,
+				0E1B5B5820515F0BC3D628F4 /* UITests */,
+				4671A2B876403CFC806EEDED /* Assets.xcassets */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		2CCCB850362723F0E8B9296E /* OntologyDemo */ = {
+		01B48CF682208473BA4A719B /* OntologyDemoTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = C3EA71641201471338977AD3 /* Build configuration list for PBXNativeTarget "OntologyDemo" */;
+			buildConfigurationList = 331A8CD9AFE8950E39DE65AF /* Build configuration list for PBXNativeTarget "OntologyDemoTests" */;
 			buildPhases = (
-				AA419E4340044B85C454BFC9 /* Sources */,
-				C7C078D777F951A4DA17E329 /* Frameworks */,
-				DC20EECC6C5E7BC8BCBA3BCD /* Resources */,
+				6CA5BBD0A01317EE1E7549B4 /* Sources */,
+				D216744C19F06B42027EA7B9 /* Frameworks */,
+				2CDA2A1D976B461729ADCC28 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				89D7C7E9D04AD7E77BCF4612 /* PBXTargetDependency */,
+			);
+			name = OntologyDemoTests;
+			productName = OntologyDemoTests;
+			productReference = 12ADAE9DEAE96738DBB4F354 /* OntologyDemoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4367FD555737260F75971AF0 /* OntologyDemo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CFEA9B4B3F85FA6EF20D4BE3 /* Build configuration list for PBXNativeTarget "OntologyDemo" */;
+			buildPhases = (
+				8A66458696625B61762E44FF /* Sources */,
+				4C92F727E73D91A48C620E3B /* Frameworks */,
+				4CA7C55B4637730A35F94494 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -174,66 +195,48 @@
 			);
 			name = OntologyDemo;
 			packageProductDependencies = (
-				B4FEF382E68CC0C7F1E762E7 /* OntSDK */,
+				5EEA6F2585F58C19A38EC86C /* OntSDK */,
 			);
 			productName = OntologyDemo;
-			productReference = A42EE2116F0C5FC904981E1E /* OntologyDemo.app */;
+			productReference = 0D5E1DA04E7CEDBAED312AA3 /* OntologyDemo.app */;
 			productType = "com.apple.product-type.application";
 		};
-		A71BA51E40411C060DFCF288 /* OntologyDemoTests */ = {
+		4B80EE47E2F7A03FC4E2AD0A /* OntologyDemoUITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 9E5E25A12DAE622657F7D15C /* Build configuration list for PBXNativeTarget "OntologyDemoTests" */;
+			buildConfigurationList = 4BEB4EA17398936B87921B0A /* Build configuration list for PBXNativeTarget "OntologyDemoUITests" */;
 			buildPhases = (
-				9C2EC8D4D831E7C9865A5D1E /* Sources */,
-				5B5891A647A5A9C2DAE8D258 /* Frameworks */,
-				7C3574D5DD8C7A187C7CC6AD /* Resources */,
+				57515076C51172D9C6E438AF /* Sources */,
+				3F256E6881AE88927C701EA7 /* Frameworks */,
+				4DBDD4F48ADB1DF6768F9A02 /* Resources */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				1461071761705F1E50071764 /* PBXTargetDependency */,
-			);
-			name = OntologyDemoTests;
-			productName = OntologyDemoTests;
-			productReference = 4F7A434D9B36FC4A39DE1381 /* OntologyDemoTests.xctest */;
-			productType = "com.apple.product-type.bundle.unit-test";
-		};
-		B17E9EB1E8C1CB872C554939 /* OntologyDemoUITests */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B41523DD8EBD980312C0213D /* Build configuration list for PBXNativeTarget "OntologyDemoUITests" */;
-			buildPhases = (
-				189084A746AC4E5EE52461E8 /* Sources */,
-				EE6ACBA7EE051B8E8450A3FA /* Frameworks */,
-				70DE50BC26DE48CCC7E1C969 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				6BA00EC1DC98481B268D51BF /* PBXTargetDependency */,
+				F3F9145F38EB0C7AA654F302 /* PBXTargetDependency */,
 			);
 			name = OntologyDemoUITests;
 			productName = OntologyDemoUITests;
-			productReference = 0C84A93BC81632E952B5B5E8 /* OntologyDemoUITests.xctest */;
+			productReference = 572B996BF43C2428E046C066 /* OntologyDemoUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
-		4BC258F525C5EE5510421A2C /* Project object */ = {
+		AF4D2690EFAABA0A88C036F0 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1500;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
-					A71BA51E40411C060DFCF288 = {
-						TestTargetID = 2CCCB850362723F0E8B9296E;
+					01B48CF682208473BA4A719B = {
+						TestTargetID = 4367FD555737260F75971AF0;
 					};
-					B17E9EB1E8C1CB872C554939 = {
-						TestTargetID = 2CCCB850362723F0E8B9296E;
+					4B80EE47E2F7A03FC4E2AD0A = {
+						TestTargetID = 4367FD555737260F75971AF0;
 					};
 				};
 			};
-			buildConfigurationList = 87473ADE80D8AA0ACB7C955F /* Build configuration list for PBXProject "OntologyDemo" */;
+			buildConfigurationList = 825417CBEEE160A61D181D94 /* Build configuration list for PBXProject "OntologyDemo" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -241,98 +244,99 @@
 				en,
 				Base,
 			);
-			mainGroup = 674A9DF505BEED0FEBFE7317;
+			mainGroup = B9DF6E521B89B78F0EC96DD8;
 			minimizedProjectReferenceProxies = 0;
 			packageReferences = (
-				92497B0C4B700E1184BDE7B8 /* XCLocalSwiftPackageReference ".." */,
+				A69B43F978CC5B33F45B6EFF /* XCLocalSwiftPackageReference ".." */,
 			);
-			productRefGroup = 27E80E692847DCDFD61DFFB2 /* Products */;
+			productRefGroup = 1A0117DC9AA5BC435782868A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				2CCCB850362723F0E8B9296E /* OntologyDemo */,
-				A71BA51E40411C060DFCF288 /* OntologyDemoTests */,
-				B17E9EB1E8C1CB872C554939 /* OntologyDemoUITests */,
+				4367FD555737260F75971AF0 /* OntologyDemo */,
+				01B48CF682208473BA4A719B /* OntologyDemoTests */,
+				4B80EE47E2F7A03FC4E2AD0A /* OntologyDemoUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		70DE50BC26DE48CCC7E1C969 /* Resources */ = {
+		2CDA2A1D976B461729ADCC28 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7C3574D5DD8C7A187C7CC6AD /* Resources */ = {
+		4CA7C55B4637730A35F94494 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				26800DFDDBB507903B8BCB03 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		DC20EECC6C5E7BC8BCBA3BCD /* Resources */ = {
+		4DBDD4F48ADB1DF6768F9A02 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				C1A76C89AAEDC03DB3C353AB /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		189084A746AC4E5EE52461E8 /* Sources */ = {
+		57515076C51172D9C6E438AF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2F9CE150C5D033C94558075F /* DemoUITests.swift in Sources */,
+				6B69D6BAA48D3777FD86B51A /* DemoUITests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		9C2EC8D4D831E7C9865A5D1E /* Sources */ = {
+		6CA5BBD0A01317EE1E7549B4 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F2DE6C310F3543C5FBA3B79F /* DemoTests.swift in Sources */,
+				E6676F2DF39B3F2FF71BC613 /* DemoTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		AA419E4340044B85C454BFC9 /* Sources */ = {
+		8A66458696625B61762E44FF /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5F110A0377305904DC881591 /* DemoModel.swift in Sources */,
-				C8F2241AE42AE672591C4E0C /* DemoNodeView.swift in Sources */,
-				0B8CD146D342557C80E658B4 /* DemoRootView.swift in Sources */,
-				3DB7AE57EC2DF778663F6835 /* DemoTransferView.swift in Sources */,
-				F637FCA1F22476CEA9A0AB5E /* DemoTypes.swift in Sources */,
-				A103272AD0F399B9402C7114 /* DemoWalletService.swift in Sources */,
-				A796DD581EBF066752B80CF6 /* DemoWalletView.swift in Sources */,
-				B2DF4C713A58CF046C0561FF /* OntologyDemoApp.swift in Sources */,
+				50C037F6B8394BA6BA799CEA /* DemoModel.swift in Sources */,
+				3AE7A3F6FCC883741AA48409 /* DemoNodeView.swift in Sources */,
+				BDD4B96F53B9334224159F31 /* DemoONTIDView.swift in Sources */,
+				1272FB1774A804273648E0F2 /* DemoRootView.swift in Sources */,
+				CDD0585B3B874D166915725A /* DemoTransferView.swift in Sources */,
+				082277DAE992521FECAAA4FE /* DemoTypes.swift in Sources */,
+				3873C64E05C5936654E53B6E /* DemoWalletService.swift in Sources */,
+				0CA5A53A5DCAD27B4C541F91 /* DemoWalletView.swift in Sources */,
+				0EB9928897BD3F6C7FDFAEEE /* OntologyDemoApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		1461071761705F1E50071764 /* PBXTargetDependency */ = {
+		89D7C7E9D04AD7E77BCF4612 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = OntologyDemo;
-			target = 2CCCB850362723F0E8B9296E /* OntologyDemo */;
-			targetProxy = F7ECCF1300F8CDDFC4816B84 /* PBXContainerItemProxy */;
+			target = 4367FD555737260F75971AF0 /* OntologyDemo */;
+			targetProxy = D78CFD4DFD3BAF4B798C363C /* PBXContainerItemProxy */;
 		};
-		6BA00EC1DC98481B268D51BF /* PBXTargetDependency */ = {
+		F3F9145F38EB0C7AA654F302 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = OntologyDemo;
-			target = 2CCCB850362723F0E8B9296E /* OntologyDemo */;
-			targetProxy = AA5E524102CC1A4E08CE975B /* PBXContainerItemProxy */;
+			target = 4367FD555737260F75971AF0 /* OntologyDemo */;
+			targetProxy = 8B4E2620D1E4D7148E7C5FCE /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		15F8E45AC4319BD5DC89CD81 /* Release */ = {
+		08CB91388E5BCFD075F89BD6 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -355,80 +359,7 @@
 			};
 			name = Release;
 		};
-		4B4AA484250FAC2552BFD6DC /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Configuration/Simulator.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Configuration/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemo;
-				SDKROOT = iphoneos;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-			};
-			name = Release;
-		};
-		5A4EA97069F88CC9BAC97281 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemotests;
-				SDKROOT = iphoneos;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OntologyDemo.app/OntologyDemo";
-			};
-			name = Debug;
-		};
-		64757FD7675ADC8CF259498D /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Configuration/Simulator.entitlements;
-				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = Configuration/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemo;
-				SDKROOT = iphoneos;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		698560459B23F216A5AA424D /* Debug */ = {
+		0D7E2711CCE490CC214E6C88 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -489,52 +420,33 @@
 			};
 			name = Debug;
 		};
-		6A21495823AAF298213D9036 /* Release */ = {
+		1DC53AD0E71FB88FA25797EE /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Configuration/Simulator.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_TESTABILITY = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Configuration/UITests-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemouitests;
+				INFOPLIST_FILE = Configuration/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemo;
 				SDKROOT = iphoneos;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = NO;
 				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = OntologyDemo;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
-		A67294CCEA12BFF562E09E15 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = "";
-				ENABLE_TESTABILITY = YES;
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Configuration/UITests-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemouitests;
-				SDKROOT = iphoneos;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
-				SWIFT_EMIT_LOC_STRINGS = NO;
-				SWIFT_STRICT_CONCURRENCY = complete;
-				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = OntologyDemo;
-			};
-			name = Debug;
-		};
-		AC84F1CC558D7E4DBB930A7C /* Release */ = {
+		1F772BE6BAA39BDFC93A4CDF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -588,41 +500,133 @@
 			};
 			name = Release;
 		};
+		312AD1676507B3037BD68399 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Configuration/UITests-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemouitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OntologyDemo;
+			};
+			name = Debug;
+		};
+		7EA816C142E2B5908FD697BD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemotests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OntologyDemo.app/OntologyDemo";
+			};
+			name = Debug;
+		};
+		7FEE85F50302D5680003B263 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]" = Configuration/Simulator.entitlements;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Configuration/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemo;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D410F5702962E3932C3CE12A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				"CODE_SIGN_IDENTITY[sdk=iphonesimulator*]" = "-";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_TESTABILITY = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Configuration/UITests-Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				PRODUCT_BUNDLE_IDENTIFIER = org.ontsdk.demo.ontologydemouitests;
+				SDKROOT = iphoneos;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OntologyDemo;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		87473ADE80D8AA0ACB7C955F /* Build configuration list for PBXProject "OntologyDemo" */ = {
+		331A8CD9AFE8950E39DE65AF /* Build configuration list for PBXNativeTarget "OntologyDemoTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				698560459B23F216A5AA424D /* Debug */,
-				AC84F1CC558D7E4DBB930A7C /* Release */,
+				08CB91388E5BCFD075F89BD6 /* Release */,
+				7EA816C142E2B5908FD697BD /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		9E5E25A12DAE622657F7D15C /* Build configuration list for PBXNativeTarget "OntologyDemoTests" */ = {
+		4BEB4EA17398936B87921B0A /* Build configuration list for PBXNativeTarget "OntologyDemoUITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				15F8E45AC4319BD5DC89CD81 /* Release */,
-				5A4EA97069F88CC9BAC97281 /* Debug */,
+				D410F5702962E3932C3CE12A /* Release */,
+				312AD1676507B3037BD68399 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		B41523DD8EBD980312C0213D /* Build configuration list for PBXNativeTarget "OntologyDemoUITests" */ = {
+		825417CBEEE160A61D181D94 /* Build configuration list for PBXProject "OntologyDemo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				6A21495823AAF298213D9036 /* Release */,
-				A67294CCEA12BFF562E09E15 /* Debug */,
+				0D7E2711CCE490CC214E6C88 /* Debug */,
+				1F772BE6BAA39BDFC93A4CDF /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		C3EA71641201471338977AD3 /* Build configuration list for PBXNativeTarget "OntologyDemo" */ = {
+		CFEA9B4B3F85FA6EF20D4BE3 /* Build configuration list for PBXNativeTarget "OntologyDemo" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				4B4AA484250FAC2552BFD6DC /* Release */,
-				64757FD7675ADC8CF259498D /* Debug */,
+				1DC53AD0E71FB88FA25797EE /* Release */,
+				7FEE85F50302D5680003B263 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -630,19 +634,19 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		92497B0C4B700E1184BDE7B8 /* XCLocalSwiftPackageReference ".." */ = {
+		A69B43F978CC5B33F45B6EFF /* XCLocalSwiftPackageReference ".." */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../..;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		B4FEF382E68CC0C7F1E762E7 /* OntSDK */ = {
+		5EEA6F2585F58C19A38EC86C /* OntSDK */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 92497B0C4B700E1184BDE7B8 /* XCLocalSwiftPackageReference ".." */;
+			package = A69B43F978CC5B33F45B6EFF /* XCLocalSwiftPackageReference ".." */;
 			productName = OntSDK;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
-	rootObject = 4BC258F525C5EE5510421A2C /* Project object */;
+	rootObject = AF4D2690EFAABA0A88C036F0 /* Project object */;
 }

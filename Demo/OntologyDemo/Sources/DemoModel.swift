@@ -11,6 +11,14 @@ final class DemoModel: ObservableObject {
             configurationChanged(clearQueries: true)
         }
     }
+    @Published var ontIDText: String {
+        didSet {
+            preferences.set(ontIDText, forKey: "ontID")
+            configurationChanged()
+            ontIDStatus = nil
+        }
+    }
+    @Published private(set) var ontIDStatus: DemoONTIDStatus?
     @Published var asset: DemoAsset = .ong { didSet { configurationChanged() } }
     @Published var recipientText = "" { didSet { configurationChanged() } }
     @Published var amountText = "" { didSet { configurationChanged() } }
@@ -19,7 +27,7 @@ final class DemoModel: ObservableObject {
     @Published private(set) var wallet: DemoWalletInfo?
     @Published private(set) var ontBalance: DemoBalance?
     @Published private(set) var ongBalance: DemoBalance?
-    @Published private(set) var reviewed: DemoReviewedTransfer?
+    @Published private(set) var reviewed: DemoReviewedTransaction?
     @Published private(set) var signed: SignedTransaction?
     @Published private(set) var receipt: DemoBroadcastRecord?
     @Published private(set) var nodeDescription: String?
@@ -38,6 +46,7 @@ final class DemoModel: ObservableObject {
     init(service: DemoWalletService, preferences: UserDefaults, initialEndpoint: String? = nil) {
         self.service = service
         self.preferences = preferences
+        ontIDText = preferences.string(forKey: "ontID") ?? ""
         endpointText = preferences.string(forKey: "rpc") ?? initialEndpoint ?? ""
         if let data = preferences.data(forKey: "broadcast"),
             let saved = try? JSONDecoder().decode(DemoBroadcastRecord.self, from: data)
@@ -56,6 +65,7 @@ final class DemoModel: ObservableObject {
             ontBalance = nil
             ongBalance = nil
             nodeDescription = nil
+            ontIDStatus = nil
         }
         message = nil
         error = nil
@@ -144,6 +154,8 @@ final class DemoModel: ObservableObject {
             try await service.deleteWallet()
             wallet = nil
             endpointText = ""
+            ontIDText = ""
+            preferences.removeObject(forKey: "ontID")
             asset = .ong
             recipientText = ""
             amountText = ""
@@ -183,8 +195,11 @@ final class DemoModel: ObservableObject {
         }
     }
 
-    func prepare() async -> DemoReviewedTransfer? {
+    func prepare() async -> DemoReviewedTransaction? {
         await run("构造交易") {
+            reviewed = nil
+            signed = nil
+            simulation = nil
             guard let wallet else { throw DemoFailure.missingAccount }
             guard wallet.isStored else { throw DemoFailure.unsavedAccount }
             let endpoint = try DemoFailure.endpoint(endpointText)
@@ -209,7 +224,49 @@ final class DemoModel: ObservableObject {
         return reviewed
     }
 
-    func preExecute(_ review: DemoReviewedTransfer) async {
+    func generateONTID() async {
+        await run("生成 ONT ID") {
+            ontIDText = try await service.generateONTID().rawValue
+            message = "标识已在本地生成，尚未注册上链。"
+        }
+    }
+
+    func queryONTID() async {
+        await run("查询 ONT ID 注册状态") {
+            ontIDStatus = nil
+            let identity = try IdentityID(ontIDText)
+            let endpoint = try DemoFailure.endpoint(endpointText)
+            let current = revision
+            let value = try await service.ontIDStatus(identity: identity, endpoint: endpoint)
+            guard current == revision else { throw DemoFailure.changedDraft }
+            ontIDStatus = value
+        }
+    }
+
+    func prepareONTID() async -> DemoReviewedTransaction? {
+        await run("构造 ONT ID 注册交易") {
+            // Starting a failed preparation must not reopen an older draft.
+            reviewed = nil
+            signed = nil
+            simulation = nil
+            guard wallet?.isStored == true else { throw DemoFailure.unsavedAccount }
+            guard ontIDStatus != .registered else { throw DemoFailure.identityAlreadyRegistered }
+            let identity = try IdentityID(ontIDText)
+            let endpoint = try DemoFailure.endpoint(endpointText)
+            guard let price = DemoFailure.unsignedInteger(gasPriceText),
+                let limit = DemoFailure.unsignedInteger(gasLimitText), limit > 0
+            else { throw DemoFailure.invalidGas }
+            let current = revision
+            let value = try await service.prepareONTID(
+                identity: identity, endpoint: endpoint, gasPrice: price, gasLimit: limit)
+            guard current == revision else { throw DemoFailure.changedDraft }
+            reviewed = value
+            message = "注册草稿已固定，尚未签名或广播。"
+        }
+        return reviewed
+    }
+
+    func preExecute(_ review: DemoReviewedTransaction) async {
         await run("预执行") {
             guard reviewed == review else { throw DemoFailure.changedDraft }
             let current = revision
@@ -219,7 +276,7 @@ final class DemoModel: ObservableObject {
         }
     }
 
-    func sign(_ review: DemoReviewedTransfer, password: Data) async {
+    func sign(_ review: DemoReviewedTransaction, password: Data) async {
         await run("签名交易") {
             guard reviewed == review else { throw DemoFailure.changedDraft }
             let current = revision
@@ -232,7 +289,7 @@ final class DemoModel: ObservableObject {
         }
     }
 
-    func canBroadcast(_ review: DemoReviewedTransfer) -> Bool {
+    func canBroadcast(_ review: DemoReviewedTransaction) -> Bool {
         reviewed == review && signed?.draft == review.draft && busy == nil
             && !attemptedHashes.contains(review.draft.hash.hex)
     }
@@ -244,14 +301,15 @@ final class DemoModel: ObservableObject {
         receiptQuery = nil
     }
 
-    func broadcast(_ review: DemoReviewedTransfer) async {
+    func broadcast(_ review: DemoReviewedTransaction) async {
         guard canBroadcast(review), let signed else { return }
         await run("广播交易") {
+            if case .registerONTID = review.purpose { ontIDStatus = nil }
             attemptedHashes.insert(signed.hash.hex)
-            var record = DemoBroadcastRecord(hash: signed.hash.hex, endpoint: review.input.endpoint, outcome: .pending)
+            var record = DemoBroadcastRecord(hash: signed.hash.hex, endpoint: review.endpoint, outcome: .pending)
             try persist(record)
             do {
-                _ = try await service.broadcast(signed, endpoint: review.input.endpoint)
+                _ = try await service.broadcast(signed, endpoint: review.endpoint)
                 record.outcome = .accepted
                 try persist(record)
                 message = record.message
@@ -275,6 +333,7 @@ final class DemoModel: ObservableObject {
             await run("清理本轮测试") {
                 try await service.removeUITestWallet(namespace: namespace)
                 preferences.removeObject(forKey: "rpc")
+                preferences.removeObject(forKey: "ontID")
                 preferences.removeObject(forKey: "broadcast")
                 wallet = nil
                 receipt = nil

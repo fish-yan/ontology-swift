@@ -90,7 +90,7 @@ final class OntologyDemoUITests: XCTestCase {
         tap(app.buttons["transfer.prepare"], app: app)
         reveal(app.staticTexts["review.hash"], app: app)
         XCTAssertTrue(app.staticTexts["review.hash"].waitForExistence(timeout: 20))
-        let hash = app.staticTexts["review.hash"].label
+        var hash = app.staticTexts["review.hash"].label
         var values = try await metrics(base)
         XCTAssertEqual(values["broadcasts"], 0)
         tap(app.buttons["review.preExecute"], app: app)
@@ -141,6 +141,71 @@ final class OntologyDemoUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["receipt.hash"].waitForExistence(timeout: 20))
         XCTAssertEqual(app.staticTexts["receipt.hash"].label, hash)
 
+        app.buttons["ONT ID"].firstMatch.tap()
+        tap(app.buttons["ontid.generate"], app: app)
+        let identityField = app.textFields["ontid.identity"]
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "value BEGINSWITH %@", "did:ont:"), object: identityField)
+            ], timeout: 20)
+        let identity = try XCTUnwrap(identityField.value as? String)
+        tap(app.buttons["ontid.query"], app: app)
+        let identityStatus = app.staticTexts["ontid.status"]
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label CONTAINS %@", "未查到有效注册文档"), object: identityStatus)
+            ], timeout: 30)
+        tap(app.buttons["ontid.prepare"], app: app)
+        XCTAssertTrue(app.staticTexts["review.identity"].waitForExistence(timeout: 20))
+        XCTAssertEqual(app.staticTexts["review.identity"].label, identity)
+        reveal(app.staticTexts["review.hash"], app: app)
+        hash = app.staticTexts["review.hash"].label
+        tap(app.buttons["review.preExecute"], app: app)
+        tap(signingPassword, app: app)
+        signingPassword.typeText("demo-public-test-password")
+        done(app)
+        tap(app.buttons["review.sign"], app: app)
+        XCTAssertTrue(app.staticTexts["review.signed"].waitForExistence(timeout: 150))
+        values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 1)
+        XCTAssertEqual(values["registrations"], 0)
+        attach(app, name: "ontid-signed-not-broadcast")
+        tap(app.buttons["review.broadcast"], app: app)
+        XCTAssertTrue(app.alerts["确认广播这笔交易？"].waitForExistence(timeout: 10))
+        values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 1)
+        app.alerts.buttons["取消"].tap()
+        values = try await metrics(base)
+        XCTAssertEqual(values["registrations"], 0)
+        tap(app.buttons["review.broadcast"], app: app)
+        let (_, registrationArmResponse) = try await URLSession.shared.data(for: arm)
+        XCTAssertEqual((registrationArmResponse as? HTTPURLResponse)?.statusCode, 200)
+        app.alerts.buttons["确认广播"].tap()
+        reveal(receipt, app: app)
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label CONTAINS %@", "节点已接收"), object: receipt)
+            ], timeout: 30)
+        values = try await metrics(base)
+        XCTAssertEqual(values["broadcasts"], 2)
+        XCTAssertEqual(values["registrations"], 1)
+        XCTAssertEqual(values["goVerifiedTransactions"], 2)
+        XCTAssertEqual(values["forbiddenBroadcasts"], 0)
+        tap(app.buttons["receipt.query"].firstMatch, app: app)
+        XCTAssertTrue(app.staticTexts["receipt.queryResult"].waitForExistence(timeout: 30))
+        XCTAssertEqual(app.staticTexts["receipt.hash"].firstMatch.label, hash)
+        tap(app.buttons["review.finish"], app: app)
+        tap(app.buttons["ontid.query"], app: app)
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label == %@", "已查询到有效注册文档"), object: identityStatus)
+            ], timeout: 30)
+        attach(app, name: "ontid-registered-local-peer")
+
         app.buttons["钱包"].firstMatch.tap()
         tap(app.buttons["wallet.delete"], app: app)
         let deletion = app.alerts["确认删除钱包？"]
@@ -170,6 +235,9 @@ final class OntologyDemoUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["wallet.empty"].waitForExistence(timeout: 30))
         XCTAssertTrue(app.buttons["wallet.generate"].isEnabled)
         XCTAssertFalse(app.staticTexts["wallet.address"].exists)
+        app.buttons["ONT ID"].firstMatch.tap()
+        let deletedIdentityValue = app.textFields["ontid.identity"].value as? String
+        XCTAssertTrue(deletedIdentityValue == "" || deletedIdentityValue == "did:ont:…")
         app.buttons["节点"].firstMatch.tap()
         XCTAssertFalse(app.buttons["node.check"].isEnabled)
         let endpointValue = app.textFields["node.endpoint"].value as? String

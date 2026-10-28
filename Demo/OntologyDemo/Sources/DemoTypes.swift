@@ -38,10 +38,32 @@ struct DemoTransferInput: Sendable, Equatable {
     let gasLimit: UInt64
 }
 
-struct DemoReviewedTransfer: Sendable, Equatable, Identifiable {
-    let input: DemoTransferInput
+enum DemoTransactionPurpose: Sendable, Equatable {
+    case transfer(DemoTransferInput)
+    case registerONTID(identity: IdentityID, publicKey: PublicKey)
+}
+
+struct DemoReviewedTransaction: Sendable, Equatable, Identifiable {
+    let purpose: DemoTransactionPurpose
+    let endpoint: URL
     let draft: TransactionDraft
-    var id: String { input.endpoint.absoluteString + draft.hash.hex }
+    var id: String { endpoint.absoluteString + draft.hash.hex }
+    var summary: String {
+        switch purpose {
+        case .transfer(let input): "\(input.asset.rawValue) · \(input.amountInBaseUnits) 最小单位"
+        case .registerONTID(let identity, _): "注册 ONT ID · \(identity.rawValue)"
+        }
+    }
+}
+
+enum DemoONTIDStatus: Sendable, Equatable {
+    case registered, noActiveDocument
+    var message: String {
+        switch self {
+        case .registered: "已查询到有效注册文档"
+        case .noActiveDocument: "未查到有效注册文档（可能未注册或已撤销）"
+        }
+    }
 }
 
 struct DemoBroadcastRecord: Codable, Sendable, Equatable {
@@ -64,12 +86,15 @@ struct DemoBroadcastRecord: Codable, Sendable, Equatable {
 }
 
 enum DemoFailure: LocalizedError, Sendable, Equatable {
+    case identityAlreadyRegistered, invalidIdentityDocument
     case mnemonicUnavailable
     case missingEndpoint, invalidEndpoint, missingAccount, unsavedAccount, emptyPassword
     case invalidAmount, invalidGas, operationInProgress, changedDraft, queryMismatch
 
     var errorDescription: String? {
         switch self {
+        case .identityAlreadyRegistered: "该 ONT ID 已查询到有效注册文档，请勿重复注册。"
+        case .invalidIdentityDocument: "节点返回的 ONT ID 文档不匹配或格式错误，注册状态未知。"
         case .mnemonicUnavailable: "此账户没有助记词备份；旧版随机私钥账户无法反推出助记词。"
         case .missingEndpoint: "请先在节点页填写 RPC 地址。"
         case .invalidEndpoint: "请输入完整的 HTTP 或 HTTPS RPC 地址，不包含登录信息或 fragment。"

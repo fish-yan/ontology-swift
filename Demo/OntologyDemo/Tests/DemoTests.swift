@@ -27,6 +27,12 @@ actor DemoTestTransport: HTTPTransport {
     var submissions = 0
     var failSubmission = false
     var lastQueryEndpoint: URL?
+    private var documentResponse = Data()
+    private var failsDocumentQuery = false
+    func documentResponse(_ bytes: Data, fails: Bool = false) {
+        documentResponse = bytes
+        failsDocumentQuery = fails
+    }
     private var raw: Data?
     private var holdPreExecution = false
     private var suspended = false
@@ -67,9 +73,12 @@ actor DemoTestTransport: HTTPTransport {
                     waiters.removeAll()
                 }
             }
+            let serialized = try Hex.decode(#require(parameters.first?.stringValue))
+            let isDocument = serialized.range(of: Data("getDocumentJson".utf8)) != nil
+            if isDocument && failsDocumentQuery { throw URLError(.timedOut) }
             result = .object([
                 "State": .number(JSONNumber(integer: 1)), "Gas": .number(JSONNumber(integer: 1)),
-                "Result": .string("01"),
+                "Result": .string(isDocument ? Hex.encode(documentResponse) : "01"),
             ])
         case "getrawtransaction":
             lastQueryEndpoint = request.url
@@ -152,7 +161,7 @@ func demoBroadcastIsExplicitOnceAndQueryUsesOriginalEndpoint() async throws {
     #expect(reloaded.receipt?.hash == review.draft.hash.hex)
     reloaded.endpointText = "https://new-node.invalid"
     await reloaded.queryReceipt()
-    #expect(await transport.lastQueryEndpoint == review.input.endpoint)
+    #expect(await transport.lastQueryEndpoint == review.endpoint)
     #expect(reloaded.receiptQuery?.contains("已在节点") == true)
 }
 
@@ -263,6 +272,7 @@ func demoDeleteClearsWalletSettingsAndSigningState() async throws {
     await model.sign(review, password: Data("public-test-password".utf8))
     await model.broadcast(review)
     await model.queryReceipt()
+    await model.generateONTID()
     preferences.set("unrelated-value", forKey: "unrelated")
     try await storage.create(walletID: "other-wallet", snapshot: Data("untouched".utf8))
     await model.deleteWallet()
@@ -270,6 +280,7 @@ func demoDeleteClearsWalletSettingsAndSigningState() async throws {
     #expect(await storage.load(walletID: "other-wallet") == Data("untouched".utf8))
     #expect(preferences.object(forKey: "rpc") == nil)
     #expect(preferences.object(forKey: "broadcast") == nil)
+    #expect(preferences.object(forKey: "ontID") == nil && model.ontIDText.isEmpty && model.ontIDStatus == nil)
     #expect(preferences.string(forKey: "unrelated") == "unrelated-value")
     #expect(model.wallet == nil && model.reviewed == nil && model.signed == nil)
     #expect(model.receipt == nil && model.receiptQuery == nil && model.simulation == nil)
@@ -323,4 +334,82 @@ func demoDeleteAlsoDiscardsPendingAccountAndCorruptSnapshot() async throws {
     #expect(await storage.load(walletID: "primary") == nil)
     await #expect(throws: DemoFailure.missingAccount) { try await service.save(password: Data("password".utf8)) }
     _ = try await service.generate()
+}
+
+@Test @MainActor
+func demoONTIDRegistrationUsesFrozenOwnerAndExplicitBroadcast() async throws {
+    let (model, transport, preferences, service, _) = try await testModel()
+    await model.generateONTID()
+    let identity = try IdentityID(model.ontIDText)
+    let restored = DemoModel(service: service, preferences: preferences)
+    #expect(restored.ontIDText == identity.rawValue)
+    await model.queryONTID()
+    #expect(model.ontIDStatus == .noActiveDocument)
+    let review = try #require(await model.prepareONTID())
+    guard case .registerONTID(let fixed, let publicKey) = review.purpose else {
+        Issue.record("Wrong purpose")
+        return
+    }
+    #expect(fixed == identity && review.draft.payer == model.wallet?.address)
+    #expect(try publicKey.address() == review.draft.payer)
+    #expect(review.draft.extraSigners.isEmpty)
+    await model.sign(review, password: Data("wrong".utf8))
+    #expect(model.signed == nil)
+    await model.sign(review, password: Data("public-test-password".utf8))
+    #expect(model.signed?.draft == review.draft)
+    #expect(await transport.submissions == 0)
+    await model.broadcast(review)
+    await model.broadcast(review)
+    #expect(await transport.submissions == 1)
+    #expect(model.receipt?.outcome == .accepted && model.ontIDStatus == nil)
+    let data = try JSONValue.object(["id": .string(identity.rawValue)]).encoded()
+    await transport.documentResponse(data)
+    await model.queryONTID()
+    #expect(model.ontIDStatus == .registered)
+    #expect(await model.prepareONTID() == nil)
+    #expect(model.error?.contains("勿重复注册") == true && model.signed == nil)
+}
+
+@Test @MainActor
+func demoONTIDChangesInvalidateSignatureAndQueryFailuresRemainUnknown() async throws {
+    let (model, transport, _, _, _) = try await testModel()
+    await model.generateONTID()
+    let changes: [@MainActor () -> Void] = [
+        { model.ontIDText = IdentityID(nonce: Data([1])).rawValue },
+        { model.endpointText = "https://changed.invalid" },
+        { model.gasPriceText = "600" }, { model.gasLimitText = "30000" },
+    ]
+    for change in changes {
+        let review = try #require(await model.prepareONTID())
+        await model.sign(review, password: Data("public-test-password".utf8))
+        change()
+        #expect(model.reviewed == nil && model.signed == nil && !model.canBroadcast(review))
+        await model.broadcast(review)
+    }
+    #expect(await transport.submissions == 0)
+    await transport.documentResponse(Data(), fails: true)
+    await model.queryONTID()
+    #expect(model.ontIDStatus == nil && model.error != nil)
+    await transport.documentResponse(Data("invalid JSON".utf8))
+    await model.queryONTID()
+    #expect(model.ontIDStatus == nil && model.error != nil)
+    await transport.documentResponse(try JSONValue.object(["id": .string("different")]).encoded())
+    await model.queryONTID()
+    #expect(model.ontIDStatus == nil && model.error != nil)
+    model.ontIDText = "did:ont:invalid"
+    #expect(await model.prepareONTID() == nil)
+}
+
+@Test @MainActor
+func demoONTIDLateStatusCannotOverwriteChangedIdentity() async throws {
+    let (model, transport, _, _, _) = try await testModel()
+    await model.generateONTID()
+    await transport.documentResponse(try JSONValue.object(["id": .string(model.ontIDText)]).encoded())
+    await transport.holdNextPreExecution()
+    let query = Task { await model.queryONTID() }
+    await transport.waitUntilSuspended()
+    model.ontIDText = IdentityID(nonce: Data([9])).rawValue
+    await transport.release()
+    await query.value
+    #expect(model.ontIDStatus == nil && model.error?.contains("已改变") == true)
 }

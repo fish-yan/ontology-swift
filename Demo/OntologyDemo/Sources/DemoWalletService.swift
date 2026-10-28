@@ -180,22 +180,50 @@ actor DemoWalletService {
         return (DemoBalance(baseUnits: String(a), decimals: c), DemoBalance(baseUnits: String(b), decimals: d))
     }
 
-    func prepare(input: DemoTransferInput, owner: Address) throws -> DemoReviewedTransfer {
+    func prepare(input: DemoTransferInput, owner: Address) throws -> DemoReviewedTransaction {
         let amount = try JSONNumber(input.amountInBaseUnits).integer()
         let draft = try sdk(at: input.endpoint).nativeToken(input.asset.native).transferDraft(
             from: owner, to: input.recipient, amount: amount,
             gasPrice: input.gasPrice, gasLimit: input.gasLimit
         ).settingSignerAddresses([owner])
-        return DemoReviewedTransfer(input: input, draft: draft)
+        return DemoReviewedTransaction(purpose: .transfer(input), endpoint: input.endpoint, draft: draft)
     }
 
-    func preExecute(_ reviewed: DemoReviewedTransfer) async throws -> UInt64 {
-        let result = try await sdk(at: reviewed.input.endpoint).preExecute(reviewed.draft)
+    func generateONTID() async throws -> IdentityID {
+        try await worker.compute { try IdentityID.generate() }
+    }
+
+    func ontIDStatus(identity: IdentityID, endpoint: URL) async throws -> DemoONTIDStatus {
+        let bytes = try await sdk(at: endpoint).ontID.query(.document(identity: Data(identity.rawValue.utf8)))
+        guard !bytes.isEmpty else { return .noActiveDocument }
+        let json = try JSONValue(json: bytes)
+        guard let fields = json.objectValue, fields["id"]?.stringValue == identity.rawValue else {
+            throw DemoFailure.invalidIdentityDocument
+        }
+        return .registered
+    }
+
+    func prepareONTID(identity: IdentityID, endpoint: URL, gasPrice: UInt64, gasLimit: UInt64) async throws
+        -> DemoReviewedTransaction
+    {
+        let wallet = try await repository.open(walletID: walletID)
+        let document = try await wallet.snapshot()
+        guard let account = document.defaultAccount else { throw DemoFailure.missingAccount }
+        let operation = ONTIDOperation.register(identity: Data(identity.rawValue.utf8), publicKey: account.publicKey)
+        let draft = try sdk(at: endpoint).ontID.transactionDraft(for: operation, gasPrice: gasPrice, gasLimit: gasLimit)
+            .settingPayer(account.address).settingSignerAddresses([account.address])
+        return DemoReviewedTransaction(
+            purpose: .registerONTID(identity: identity, publicKey: account.publicKey),
+            endpoint: endpoint, draft: draft)
+    }
+
+    func preExecute(_ reviewed: DemoReviewedTransaction) async throws -> UInt64 {
+        let result = try await sdk(at: reviewed.endpoint).preExecute(reviewed.draft)
         guard result.state == 1 else { throw NativeTokenError.executionFailed(state: result.state) }
         return result.gas
     }
 
-    func sign(_ reviewed: DemoReviewedTransfer, password: Data) async throws -> SignedTransaction {
+    func sign(_ reviewed: DemoReviewedTransaction, password: Data) async throws -> SignedTransaction {
         guard !password.isEmpty else { throw DemoFailure.emptyPassword }
         let wallet = try await repository.open(walletID: walletID)
         let account = try await wallet.account(address: reviewed.draft.payer, password: password)

@@ -3,7 +3,7 @@ import SwiftUI
 
 struct DemoTransferView: View {
     @ObservedObject var model: DemoModel
-    @State private var presentation: DemoReviewedTransfer?
+    @State private var presentation: DemoReviewedTransaction?
 
     var body: some View {
         Form {
@@ -46,7 +46,7 @@ struct DemoTransferView: View {
 
 struct DemoReviewView: View {
     @ObservedObject var model: DemoModel
-    let review: DemoReviewedTransfer
+    let review: DemoReviewedTransaction
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var password = ""
@@ -60,17 +60,25 @@ struct DemoReviewView: View {
         NavigationStack {
             Form {
                 Section("交易详情") {
-                    row("资产", review.input.asset.rawValue)
-                    row("金额（最小单位）", review.input.amountInBaseUnits)
+                    switch review.purpose {
+                    case .transfer(let input):
+                        row("资产", input.asset.rawValue)
+                        row("金额（最小单位）", input.amountInBaseUnits)
+                        Text("收款地址").foregroundStyle(.secondary)
+                        DemoAddressText(value: input.recipient.base58)
+                    case .registerONTID(let identity, let key):
+                        Text("注册 ONT ID（regIDWithPublicKey）").font(.headline)
+                        DemoAddressText(value: identity.rawValue).accessibilityIdentifier("review.identity")
+                        Text("注册所有者公钥").foregroundStyle(.secondary)
+                        DemoAddressText(value: Hex.encode(key.serialized))
+                    }
                     row("Gas price", String(review.draft.gasPrice))
                     row("Gas limit", String(review.draft.gasLimit))
                     row("Nonce", String(review.draft.nonce))
-                    Text("付款人 / 转出账户").foregroundStyle(.secondary)
+                    Text("付款人 / 签名账户").foregroundStyle(.secondary)
                     DemoAddressText(value: review.draft.payer.base58)
-                    Text("收款地址").foregroundStyle(.secondary)
-                    DemoAddressText(value: review.input.recipient.base58)
                     Text("广播节点").foregroundStyle(.secondary)
-                    Text(review.input.endpoint.absoluteString).font(.footnote).textSelection(.enabled)
+                    Text(review.endpoint.absoluteString).font(.footnote).textSelection(.enabled)
                     Text("交易哈希").foregroundStyle(.secondary)
                     DemoAddressText(value: review.draft.hash.hex).accessibilityIdentifier("review.hash")
                 }
@@ -115,7 +123,7 @@ struct DemoReviewView: View {
                 DemoReceiptSection(model: model)
                 DemoStatusSection(model: model)
                 Section {
-                    Button("返回转账页") { dismiss() }
+                    Button("返回操作页") { dismiss() }
                         .accessibilityIdentifier("review.finish").disabled(model.busy != nil)
                 }
                 if !isCurrent { Section { Text("草稿已失效，请关闭并重新构造。").foregroundStyle(.orange) } }
@@ -134,7 +142,7 @@ struct DemoReviewView: View {
                 Button("确认广播") { Task { await model.broadcast(review) } }
             } message: {
                 Text(
-                    "\(review.input.asset.rawValue) · \(review.input.amountInBaseUnits) 最小单位\n\(review.input.endpoint.absoluteString)\n\(review.draft.hash.hex)"
+                    "\(review.summary)\n\(review.endpoint.absoluteString)\n\(review.draft.hash.hex)"
                 )
             }
             .onChange(of: scenePhase) { if $0 == .background { password = "" } }

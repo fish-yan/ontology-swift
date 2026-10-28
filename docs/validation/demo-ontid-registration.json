@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "ONT ID page, public-key registration and full Demo regression passed",
+  "priorAcceptance": "docs/validation/demo-delete-wallet.json",
+  "project": "Demo/OntologyDemo/OntologyDemo.xcodeproj",
+  "behavior": {
+    "generation": "IdentityID.generate; local only; public candidate persisted as ontID",
+    "status": "getDocumentJson via explicit preexecution; matching id -> active document; empty bytes -> no active document (unregistered or revoked); query/parse errors -> unknown",
+    "registration": "ONTIDOperation.register, regIDWithPublicKey; saved wallet public key owner; same account as payer; no ExtraSigners",
+    "review": "Shared typed transaction purpose for transfer/registration; immutable DID, public key, payer, gas, nonce, endpoint and hash",
+    "signing": "Password-gated Keychain account; no broadcast",
+    "broadcast": "Separate alert confirmation; cancel does not submit; one attempt per hash; public record written before submission; no retries; original endpoint for hash query",
+    "afterBroadcast": "Does not mark registered from accepted hash; explicitly query again",
+    "invalidation": "Changing DID/endpoint/gas clears reviewed draft and signed bytes; node/identity changes clear status; late responses rejected",
+    "deletion": "Deletes public ontID candidate in addition to wallet, rpc and broadcast records"
+  },
+  "tests": {
+    "businessTests": 13,
+    "uiTests": 1,
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "68278608-1973-475B-8ECC-592A9123055B",
+            "deviceName": "iPhone 18 Pro",
+            "modelName": "iPhone 18 Pro",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 14,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "OntologyDemo · Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1793153529.194,
+      "passedTests": 14,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1793153198.619,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - OntologyDemo",
+      "topInsights": [],
+      "totalTestCount": 14
+    },
+    "run": "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.AOz9eG",
+    "newBusinessTests": [
+      "demoONTIDRegistrationUsesFrozenOwnerAndExplicitBroadcast",
+      "demoONTIDChangesInvalidateSignatureAndQueryFailuresRemainUnknown",
+      "demoONTIDLateStatusCannotOverwriteChangedIdentity"
+    ],
+    "uiVerified": [
+      "Existing mnemonic, Keychain, balance and transfer flow",
+      "Generate DID, no-active-document query",
+      "Review registration identity, preexecute, sign with no submission",
+      "Confirmation visible with no submission; cancellation with no registration",
+      "Explicit confirmation sends one registration",
+      "Go validates signed registration, hash query, requery active document",
+      "Cancellation/deletion and relaunch clear wallet, node, candidate and receipt"
+    ],
+    "cleanup": {
+      "removed": true,
+      "namespace": "42b8c2d0-9b31-490d-893a-748b5066d12f"
+    },
+    "originalAndRestoredSimulatorState": "Booted"
+  },
+  "goPeer": {
+    "revision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+    "metrics": {
+      "ontidQueries": 2,
+      "registrations": 1,
+      "registrationPreExecutes": 1,
+      "queries": 14,
+      "balances": 2,
+      "decimals": 2,
+      "preExecutes": 1,
+      "broadcasts": 2,
+      "forbiddenBroadcasts": 0,
+      "goVerifiedTransactions": 2,
+      "hashQueries": 2,
+      "hashes": [
+        "aec0e052381a1f7d8f41a6b650363b4fccde726fcbc42fdcfc0e6f5800b7de40",
+        "a3b0f60fce293ee4bc48c595ebfbfabb645cfad08b82647962f3d4bc3b063b04"
+      ]
+    },
+    "checks": [
+      "Full getDocumentJson script equals Go native constructor",
+      "Full regIDWithPublicKey script equals Go constructor",
+      "Registration public key matches witness and payer address",
+      "Go raw transaction parse and VerifyTransaction for both submissions"
+    ],
+    "boundary": "Loopback-only; never forwards. Registered document map simulates local test state; not blockchain execution."
+  },
+  "deviceRelease": {
+    "result": "BUILD SUCCEEDED",
+    "minimumOSVersion": "16.0",
+    "codeSigningAllowed": false,
+    "ownSwiftCompilerWarnings": 0,
+    "packagingWarning": "Metadata extraction skipped, no AppIntents.framework dependency found"
+  },
+  "sourceIntegrity": {
+    "unchangedShippingSDKFiles": 134,
+    "allRecordedNonMarkdownInputsStillMatch": true,
+    "matchedInputCount": 148,
+    "READMEAndExportedScreenshotsAddedAfterTest": true,
+    "xcodeProjectRegeneratedForNewSourceFile": true
+  },
+  "notClaimed": [
+    "Actual iOS16 runtime",
+    "New physical-device result",
+    "Public-node interoperability or real ONT ID on-chain registration",
+    "Empty document proves identity never registered or can be registered",
+    "Consensus authentication of RPC response"
+  ],
+  "sourceSHA256": {
+    "Demo/OntologyDemo/Assets.xcassets/AccentColor.colorset/Contents.json": "559429a9daf43b7bc096e7139fd4163f15cf73b047959b64022461e60f8dc9ab",
+    "Demo/OntologyDemo/Assets.xcassets/AppIcon.appiconset/AppIcon.png": "b776f75f7cc2af6f5146004c40d22862a6ef079110a4120cc35eccd055b0bf84",
+    "Demo/OntologyDemo/Assets.xcassets/AppIcon.appiconset/Contents.json": "852920cb36e95beb53771138a4b8195a16fcce1cc31250632f246081cc638f9a",
+    "Demo/OntologyDemo/Assets.xcassets/Contents.json": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
+    "Demo/OntologyDemo/Configuration/Info.plist": "8a0c14ac8a78597aff07a6a54c9cc59c3b8a8acb9d74e8683333a3b48950f7c0",
+    "Demo/OntologyDemo/Configuration/Simulator.entitlements": "f923194b12f63c9a2ee7b8fdc2f095e4a2497b40edda4ea3b482baf1ddfabcbb",
+    "Demo/OntologyDemo/Configuration/UITests-Info.plist": "2af827dcff667dee061f42cd004982f021a36f67d89a0be390fa492127a863bc",
+    "Demo/OntologyDemo/OntologyDemo.xcodeproj/project.pbxproj": "f481173b746b98f5ef022225529316c7fa560cd17dabf84a3ab2ec685bddc9a9",
+    "Demo/OntologyDemo/OntologyDemo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "99240d97e233b9c39c81fdcd737e6ca292606f2e0ea4b8d580d6d0494954dc7b",
+    "Demo/OntologyDemo/OntologyDemo.xcodeproj/xcshareddata/xcschemes/OntologyDemo.xcscheme": "4a4421fb73cfd268b5c89f476b388baed3e2bb149d873da6b6fe15af7dc5bc32",
+    "Demo/OntologyDemo/README.md": "1d10a238bccf429c3ad26c74096e8a4c01686ac76b45a6bd4bc19895812015da",
+    "Demo/OntologyDemo/Screenshots/balances.png": "a9ea314f4042f5404708f40ca581aafa1074e9174be074519692f62d4365e02b",
+    "Demo/OntologyDemo/Screenshots/ontid-signed.png": "79ccf1ba79bfea8c8682b0919e577c748480b917248f06c0e49474617e180dfd",
+    "Demo/OntologyDemo/Screenshots/ontid-status.png": "7f7e034022c47160d3dc551b3b245d97a1c81ee6a49f618aa980533ad3827c38",
+    "Demo/OntologyDemo/Screenshots/receipt.png": "e78c6664a7c9c236f73b7a25020aef31f4b1485a604d85f4690c84ddaf4981e8",
+    "Demo/OntologyDemo/Screenshots/signed.png": "59f8e2e13adeb2158a84a317d186e1eb0ae830d151c487ddd2dcae5dde4df740",
+    "Demo/OntologyDemo/Screenshots/wallet.png": "9f2a83ad398992c5fc486dbb6c21cd64cb20027510c311158522e82c371c5fca",
+    "Demo/OntologyDemo/Sources/DemoModel.swift": "e9ee2f94529e975648dd53e0b0052fd907dc00f8f37df1c0d29acebde73b07a7",
+    "Demo/OntologyDemo/Sources/DemoNodeView.swift": "900efbfbacfcd7a85da94021034de1d0c73ec47d92749e5860b168e6b2d8809a",
+    "Demo/OntologyDemo/Sources/DemoONTIDView.swift": "7b7a90bb8959eb4507c04e16cb775b450dd472211b7b824847feb18a77fac2f7",
+    "Demo/OntologyDemo/Sources/DemoRootView.swift": "c48cde36eeccea1ebaa524ec9bda628dc29fe464bc7ccb428aed4cf19daadb87",
+    "Demo/OntologyDemo/Sources/DemoTransferView.swift": "3fcfe3db9e24d189789d2959b9b645ec348e954d9714f64e2b3142435f27fa4c",
+    "Demo/OntologyDemo/Sources/DemoTypes.swift": "8159a6c5b3784ada8f50f74ae0207798eb60b509554f2cbab351dd802ff73eb5",
+    "Demo/OntologyDemo/Sources/DemoWalletService.swift": "ef32b121ec0d46953f5b3ebd49b24137bba33945a57349f9351030890eeb5a13",
+    "Demo/OntologyDemo/Sources/DemoWalletView.swift": "f00d68a3be946c6c36a3d240427cf2009d97fbb625a7eb11342e14a0920a3c3e",
+    "Demo/OntologyDemo/Sources/OntologyDemoApp.swift": "82d43ef369ff5682532351c8a3e8c66df569ac53d4479cda0fff48331e7c79bc",
+    "Demo/OntologyDemo/Tests/DemoTests.swift": "d7c4ca674b4b59c20442e60d4e35a8b9f87623b5a46bcfc04dec5ef3906d5b86",
+    "Demo/OntologyDemo/UITests/DemoUITests.swift": "72f9a78993a3c227ed77986a4f502376116d955507254218dc1f52ce48686f6f",
+    "Demo/OntologyDemo/create-icon.swift": "789a6a56d36e3d56b17b922d03ce62d8fdb4767b3c53f2b1fac61e0a844e4dd4",
+    "Demo/OntologyDemo/generate-project.rb": "5cb9cc8b648f4f19f3786fa607d8f1d4a71565fcc03b007d1f29f184be657a52",
+    "Demo/OntologyDemo/verify.sh": "aaac1b05edb9a22e7360aabdeb60aa5c8ee358f00b95db96809eed822968dde5"
+  },
+  "goPeerSHA256": "3a66c4ab7f70c4cc78bafc3a6369e336ecbb9002d495c66aba4542070f6f2f7b",
+  "evidenceSHA256": {
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.AOz9eG/verified.json": "91177f4fbdf093628f5f69fa7cdf715d2836c99948695dcd12a839731fea5a90",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.AOz9eG/summary.json": "d2e6bca5791b4c7c1d3eb7d7c5f03e9aef85dbc6a52b36b13d989704cdd4aa08",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.AOz9eG/peer-records.json": "ecbabeb93280942f42c6633d597c04a69453ab8b22b535927289923c088f16c9",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.AOz9eG/cleanup.json": "952c52e378bfdeaec80108e0d661f327b4bca07d7856e6c5225b5d411f0a1416",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.AOz9eG/xcodebuild.log": "8f447f4658f1d5129fac6a9b96ecda18760da81edd0944c58e606d2f1e0ee3d0",
+    ".tools/demo-ontid-device-release.log": "5583e1b323834bc5ce50539c2f4951187f5bae630a4f2f5db03a3ecdf5366686",
+    ".tools/demo-ontid-attachments/manifest.json": "a0f7198fd3facee088f258f5e29f0604312325a20de9908ae5f0247c63d58256",
+    ".tools/OntologyDemoDeviceDerivedData/Build/Products/Release-iphoneos/OntologyDemo.app/Info.plist": "f5f45e98c85c24374cc0403954e1178de39e33f3391cfeca140641afecac3348",
+    ".tools/OntologyDemoDeviceDerivedData/Build/Products/Release-iphoneos/OntologyDemo.app/OntologyDemo": "ec1e061cd494625b16ba3dd49de426f5e1884f2c31f4b86b0b7035edba4b3133"
+  }
+}
