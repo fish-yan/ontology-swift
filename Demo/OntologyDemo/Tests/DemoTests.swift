@@ -182,3 +182,70 @@ func demoInFlightPreExecutionCannotRestoreInvalidatedDraft() async throws {
     #expect(model.simulation == nil)
     #expect(model.error?.contains("已改变") == true)
 }
+
+@Test
+func demoMnemonicGeneratedAndImportedRoundTrip() async throws {
+    let storage = DemoMemoryStorage()
+    let configuration = try KeychainWalletConfiguration(service: "unit.mnemonic")
+    let parameters = try ScryptParameters(n: 16, r: 8, p: 1)
+    let service = try DemoWalletService(configuration: configuration, storage: storage, parameters: parameters)
+    let password = Data("public-test-password".utf8)
+    let generated = try await service.generate()
+    _ = try await service.save(password: password)
+    let fresh = try DemoWalletService(configuration: configuration, storage: storage)
+    let phrase = try await fresh.exportMnemonic(password: password)
+    let mnemonic = try Mnemonic(phrase: phrase)
+    let derived = try Account(privateKey: HDPrivateKey.ontology(mnemonic: mnemonic).exportPrivateKey())
+    #expect(derived.address == generated.address)
+    let snapshot = try #require(await storage.load(walletID: "primary"))
+    #expect(!snapshot.contains(Data(phrase.utf8)))
+    await #expect(throws: (any Error).self) { try await fresh.exportMnemonic(password: Data("wrong".utf8)) }
+    #expect(await storage.load(walletID: "primary") == snapshot)
+    await #expect(throws: WalletStorageError.alreadyExists) { try await fresh.importMnemonic(phrase) }
+    #expect(await storage.load(walletID: "primary") == snapshot)
+
+    let other = try DemoWalletService(
+        configuration: configuration, storage: DemoMemoryStorage(), parameters: parameters)
+    let imported = try await other.importMnemonic(" \n" + phrase.replacingOccurrences(of: " ", with: "  ") + "\n")
+    #expect(imported.address == generated.address)
+    await #expect(throws: CryptoError.invalidMnemonic) { try await other.importMnemonic("abandon invalid") }
+    let saved = try await other.save(password: password)
+    #expect(saved.address == generated.address)
+    #expect(try await other.exportMnemonic(password: password) == phrase)
+}
+
+@Test
+func demoLegacyAndTamperedMnemonicFailWithoutChangingWallet() async throws {
+    let storage = DemoMemoryStorage()
+    let configuration = try KeychainWalletConfiguration(service: "unit.legacy")
+    let password = Data("public-test-password".utf8)
+    let parameters = try ScryptParameters(n: 16, r: 8, p: 1)
+    let legacy = try WalletDocument(parameters: parameters).adding(
+        AccountData(protecting: Account.generate(), password: password, parameters: parameters))
+    let envelope = try WalletSnapshotEnvelope(walletID: "primary", wallet: legacy.jsonValue)
+    try await storage.create(walletID: "primary", snapshot: envelope.serialized())
+    let service = try DemoWalletService(configuration: configuration, storage: storage)
+    _ = try await service.restore()
+    await #expect(throws: DemoFailure.mnemonicUnavailable) { try await service.exportMnemonic(password: password) }
+    #expect(await storage.load(walletID: "primary") == (try envelope.serialized()))
+
+    let generatedStorage = DemoMemoryStorage()
+    let generated = try DemoWalletService(
+        configuration: configuration, storage: generatedStorage, parameters: parameters)
+    _ = try await generated.generate()
+    _ = try await generated.save(password: password)
+    let raw = try #require(await generatedStorage.load(walletID: "primary"))
+    let snapshot = try WalletSnapshotEnvelope(serialized: raw)
+    var fields = try #require(snapshot.wallet.objectValue)
+    var metadata = try #require(fields["demoMnemonic"]?.objectValue)
+    let encoded = try #require(metadata["ciphertext"]?.stringValue)
+    var ciphertext = try #require(Data(base64Encoded: encoded))
+    ciphertext[ciphertext.count - 1] ^= 1
+    metadata["ciphertext"] = .string(ciphertext.base64EncodedString())
+    fields["demoMnemonic"] = .object(metadata)
+    let changed = try snapshot.replacingWallet(.object(fields)).serialized()
+    try await generatedStorage.replace(walletID: "primary", snapshot: changed)
+    let reopened = try DemoWalletService(configuration: configuration, storage: generatedStorage)
+    await #expect(throws: (any Error).self) { try await reopened.exportMnemonic(password: password) }
+    #expect(await generatedStorage.load(walletID: "primary") == changed)
+}

@@ -16,7 +16,7 @@ Ontology Go SDK 向 Swift 迁移工程。Swift 6.1+ / iOS 16+，Swift 6 语言�
 
 ## iOS Demo App
 
-[打开 OntologyDemo.xcodeproj](Demo/OntologyDemo/OntologyDemo.xcodeproj)，选择 `OntologyDemo` scheme。最低部署 iOS16，演示账户生成、Keychain 保存/冷启动恢复、ONT/ONG余额、交易审阅、签名与再次确认后单次广播。默认RPC为空；测试只使用本机受控Go服务，不发送真实资产。
+[打开 OntologyDemo.xcodeproj](Demo/OntologyDemo/OntologyDemo.xcodeproj)，选择 `OntologyDemo` scheme。最低部署 iOS16，演示助记词生成/导入/密码验证后导出、Keychain 保存/冷启动恢复、ONT/ONG余额、交易审阅、签名与再次确认后单次广播。默认RPC为空；测试只使用本机受控Go服务，不发送真实资产。
 
 运行、签名配置和测试说明见 [Demo README](Demo/OntologyDemo/README.md)。Demo 只链接 `OntSDK`，保留三个SDK Package的结构，不新增第四个Package。
 

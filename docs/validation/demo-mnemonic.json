@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "Mnemonic import/export and full Demo regression passed",
+  "baseAcceptance": "docs/validation/demo-app.json",
+  "project": "Demo/OntologyDemo/OntologyDemo.xcodeproj",
+  "features": {
+    "generation": "12-word English BIP39 -> P256 account",
+    "import": "12/15/18/21/24 words; canonical whitespace; dictionary and checksum validation; no stored wallet overwrite",
+    "derivation": "P256 m/44'/1024'/0'/0/0; empty BIP39 passphrase",
+    "export": "Password required; decrypt, rederive and compare address; display and optional local-only clipboard expiring in120seconds",
+    "storage": "AES256-GCM ciphertext in demoMnemonic snapshot extension; HKDF-SHA256 key from password-protected account private key with dedicated domain; address AAD; random nonce",
+    "legacy": "Random private-key accounts remain usable; cannot derive mnemonic; explicit error"
+  },
+  "simulator": {
+    "run": ".tools/demo-run.70zDLu",
+    "summary": {
+      "devicesAndConfigurations": [
+        {
+          "device": {
+            "architecture": "arm64",
+            "deviceId": "68278608-1973-475B-8ECC-592A9123055B",
+            "deviceName": "iPhone 18 Pro",
+            "modelName": "iPhone 18 Pro",
+            "osBuildNumber": "24A434",
+            "osVersion": "27.0",
+            "platform": "iOS Simulator"
+          },
+          "expectedFailures": 0,
+          "failedTests": 0,
+          "passedTests": 8,
+          "skippedTests": 0,
+          "testPlanConfiguration": {
+            "configurationId": "1",
+            "configurationName": "Test Scheme Action"
+          }
+        }
+      ],
+      "environmentDescription": "OntologyDemo · Built with macOS 27.0.1",
+      "expectedFailures": 0,
+      "failedTests": 0,
+      "finishTime": 1793148556.649,
+      "passedTests": 8,
+      "result": "Passed",
+      "runtimeWarnings": [],
+      "skippedTests": 0,
+      "startTime": 1793148321.6,
+      "statistics": [],
+      "testFailures": [],
+      "title": "Test - OntologyDemo",
+      "topInsights": [],
+      "totalTestCount": 8
+    },
+    "cleanup": {
+      "namespace": "a1c0fe10-c669-4bc5-ba33-aae627cf5cec",
+      "removed": true
+    },
+    "originalAndRestoredSimulatorState": "Booted",
+    "unitTests": 7,
+    "uiTests": 1,
+    "publicFixture": {
+      "source": "Tests/OntMigrationTests/Fixtures/hd.json",
+      "vectorIndex": 0,
+      "goRevision": "7be3a87f67896f1f18a0c404107896d244d00f4a",
+      "address": "AKnpoVophSQuTrnmS6Rr7Kdz3vGxCrDGSK"
+    },
+    "uiVerified": [
+      "Generate temporary account then import fixed Go mnemonic",
+      "Keychain save using default SDK KDF",
+      "Terminate/relaunch and recover same expected address",
+      "Wrong password does not reveal phrase; correct password yields fixture phrase",
+      "Close and reopen export sheet clears revealed phrase",
+      "Balance, preexecution, password signing, confirmed broadcast and receipt query"
+    ]
+  },
+  "goPeer": {
+    "queries": 9,
+    "balances": 2,
+    "decimals": 2,
+    "preExecutes": 1,
+    "broadcasts": 1,
+    "forbiddenBroadcasts": 0,
+    "goVerifiedTransactions": 1,
+    "hashQueries": 1,
+    "hashes": [
+      "f1a3741226dc04dba4d72a4517a86fea8025d9026aec38379ef486175cf58465"
+    ]
+  },
+  "deviceRelease": {
+    "result": "BUILD SUCCEEDED",
+    "minimumOSVersion": "16.0",
+    "codeSigningAllowed": false,
+    "ownSwiftCompilerWarnings": 0,
+    "packagingWarning": "Metadata extraction skipped, no AppIntents.framework dependency found"
+  },
+  "sourceIntegrity": {
+    "unchangedShippingSDKFiles": 134,
+    "allSuccessfulRunNonMarkdownInputHashesStillMatch": true,
+    "matchedInputCount": 147,
+    "documentationUpdatedAfterTest": true
+  },
+  "historicalFailure": "demo-run.B1yxEl: test compilation failed due to nested #require macro; split expressions then reran complete gate successfully",
+  "notClaimed": [
+    "Actual iOS16 runtime",
+    "New physical device result",
+    "Real blockchain or asset operation",
+    "Screenshots prevented or Swift memory copies fully zeroed",
+    "App background clearing dynamically tested (code implemented; UI tested sheet close/reopen)"
+  ],
+  "sourceSHA256": {
+    "Demo/OntologyDemo/Assets.xcassets/AccentColor.colorset/Contents.json": "559429a9daf43b7bc096e7139fd4163f15cf73b047959b64022461e60f8dc9ab",
+    "Demo/OntologyDemo/Assets.xcassets/AppIcon.appiconset/AppIcon.png": "b776f75f7cc2af6f5146004c40d22862a6ef079110a4120cc35eccd055b0bf84",
+    "Demo/OntologyDemo/Assets.xcassets/AppIcon.appiconset/Contents.json": "852920cb36e95beb53771138a4b8195a16fcce1cc31250632f246081cc638f9a",
+    "Demo/OntologyDemo/Assets.xcassets/Contents.json": "f5fb0e1f3a8142892ed092efb5955c1c2cc537003a89ad7bbdb9dade7fe8985f",
+    "Demo/OntologyDemo/Configuration/Info.plist": "8a0c14ac8a78597aff07a6a54c9cc59c3b8a8acb9d74e8683333a3b48950f7c0",
+    "Demo/OntologyDemo/Configuration/Simulator.entitlements": "f923194b12f63c9a2ee7b8fdc2f095e4a2497b40edda4ea3b482baf1ddfabcbb",
+    "Demo/OntologyDemo/Configuration/UITests-Info.plist": "2af827dcff667dee061f42cd004982f021a36f67d89a0be390fa492127a863bc",
+    "Demo/OntologyDemo/OntologyDemo.xcodeproj/project.pbxproj": "b4cd455ade7323d38b5aefda523a0963343e3ed787e21edddc83a6a4b2773fa9",
+    "Demo/OntologyDemo/OntologyDemo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "99240d97e233b9c39c81fdcd737e6ca292606f2e0ea4b8d580d6d0494954dc7b",
+    "Demo/OntologyDemo/OntologyDemo.xcodeproj/xcshareddata/xcschemes/OntologyDemo.xcscheme": "a5c20a578cb773136660e64d66c6a1700e98200b82d6386d7931f81a6a76bfad",
+    "Demo/OntologyDemo/README.md": "7c3bd65573393d7ed92dc3f5d46d0b3b5e810f1b5af6fea58c029be162de73a7",
+    "Demo/OntologyDemo/Screenshots/balances.png": "a9ea314f4042f5404708f40ca581aafa1074e9174be074519692f62d4365e02b",
+    "Demo/OntologyDemo/Screenshots/receipt.png": "e78c6664a7c9c236f73b7a25020aef31f4b1485a604d85f4690c84ddaf4981e8",
+    "Demo/OntologyDemo/Screenshots/signed.png": "59f8e2e13adeb2158a84a317d186e1eb0ae830d151c487ddd2dcae5dde4df740",
+    "Demo/OntologyDemo/Screenshots/wallet.png": "9f2a83ad398992c5fc486dbb6c21cd64cb20027510c311158522e82c371c5fca",
+    "Demo/OntologyDemo/Sources/DemoModel.swift": "40e32757351830cc866446a0ef67e40d36a248eed7e462f1ea0cc4fb91ec8dfa",
+    "Demo/OntologyDemo/Sources/DemoNodeView.swift": "900efbfbacfcd7a85da94021034de1d0c73ec47d92749e5860b168e6b2d8809a",
+    "Demo/OntologyDemo/Sources/DemoRootView.swift": "bbb9cf2ba5e318e3b4cbdb99780948a245953e476da4b378653cc62bee75781b",
+    "Demo/OntologyDemo/Sources/DemoTransferView.swift": "4daa74c840a1d5706dd776bb97e180aa381c72c9c9a9b9f89a1b1c2b123545e7",
+    "Demo/OntologyDemo/Sources/DemoTypes.swift": "1491f2ab4c2b83b3f133c2e60b4f9860817d93aa46155ad4a90c89098d38ad83",
+    "Demo/OntologyDemo/Sources/DemoWalletService.swift": "1d286b75ec35fac55a4b499003180b30a17613455650bf0575c61ecd9f054c54",
+    "Demo/OntologyDemo/Sources/DemoWalletView.swift": "1c401cf15b814b56cd618cc82f751ba8b05b3bf3578d6a835563c973e8d794a5",
+    "Demo/OntologyDemo/Sources/OntologyDemoApp.swift": "82d43ef369ff5682532351c8a3e8c66df569ac53d4479cda0fff48331e7c79bc",
+    "Demo/OntologyDemo/Tests/DemoTests.swift": "6faa7960efb24db6ec92be2a55067d8c8a192accec77b986b27fc768f613a8a7",
+    "Demo/OntologyDemo/UITests/DemoUITests.swift": "ba587dfa4d87d861009d854f9fb3d75c2275e664ccf5bb9c906d8f7b91e9349f",
+    "Demo/OntologyDemo/create-icon.swift": "789a6a56d36e3d56b17b922d03ce62d8fdb4767b3c53f2b1fac61e0a844e4dd4",
+    "Demo/OntologyDemo/generate-project.rb": "5cb9cc8b648f4f19f3786fa607d8f1d4a71565fcc03b007d1f29f184be657a52",
+    "Demo/OntologyDemo/verify.sh": "b31e31182bc907b2dca331d0c32a30b2556636cfd35eb28ca3d2aae2cde7f056"
+  },
+  "evidenceSHA256": {
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.70zDLu/verified.json": "2568c35b256dd02aa19922ccdab415a0ac507bc6c99e7003e55e4803cea6ec91",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.70zDLu/summary.json": "1772f16f8a90189a9d1cc75c3ae4af0d034855a1662ea562f7d685e1365efd25",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.70zDLu/peer-records.json": "73a81a80f785a939edf5e7b61c448cca71ba693f529e02963219704fdf352271",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.70zDLu/cleanup.json": "62b6ea01c35c8ed4f7f9d4ea37c288b4404dc5c4c3f343d880eb6be79f3b25b6",
+    "/Users/yan/code/SDK/ontology-swift/ontology-swift/.tools/demo-run.70zDLu/xcodebuild.log": "1b38a528c20cd80ca4727e93d3fe784f531e342c6035f18c144ddfd33144c58d",
+    ".tools/demo-mnemonic-device-release.log": "dd68ca56c0f78bd635eb15860da8b4d88b33113be286fafa38db213ff49de6f7",
+    ".tools/OntologyDemoDeviceDerivedData/Build/Products/Release-iphoneos/OntologyDemo.app/Info.plist": "f5f45e98c85c24374cc0403954e1178de39e33f3391cfeca140641afecac3348",
+    ".tools/OntologyDemoDeviceDerivedData/Build/Products/Release-iphoneos/OntologyDemo.app/OntologyDemo": "26a73107517b6aaf7ac22627cf0833e330b317671b265c82edbf5f2c1d7c14aa",
+    "Tests/OntMigrationTests/Fixtures/hd.json": "50067863e3805663233c51717a9bd813071b5938ea3be7f9bca0e32bf72e9dc3"
+  }
+}

@@ -63,12 +63,14 @@ struct DemoBroadcastRecord: Codable, Sendable, Equatable {
     }
 }
 
-enum DemoFailure: LocalizedError, Sendable {
+enum DemoFailure: LocalizedError, Sendable, Equatable {
+    case mnemonicUnavailable
     case missingEndpoint, invalidEndpoint, missingAccount, unsavedAccount, emptyPassword
     case invalidAmount, invalidGas, operationInProgress, changedDraft, queryMismatch
 
     var errorDescription: String? {
         switch self {
+        case .mnemonicUnavailable: "此账户没有助记词备份；旧版随机私钥账户无法反推出助记词。"
         case .missingEndpoint: "请先在节点页填写 RPC 地址。"
         case .invalidEndpoint: "请输入完整的 HTTP 或 HTTPS RPC 地址，不包含登录信息或 fragment。"
         case .missingAccount: "请先创建或恢复账户。"

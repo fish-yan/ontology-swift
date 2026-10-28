@@ -17,7 +17,24 @@ final class OntologyDemoUITests: XCTestCase {
         tap(generate, app: app)
         let address = app.staticTexts["wallet.address"]
         XCTAssertTrue(address.waitForExistence(timeout: 30))
+        // Pinned Go fixture: Tests/OntMigrationTests/Fixtures/hd.json, vector 0.
+        let publicPhrase =
+            "abandon amount liar amount expire adjust cage candy arch gather drum buyer"
+        tap(app.buttons["wallet.importMnemonic"], app: app)
+        let phraseInput = app.secureTextFields["mnemonic.input"]
+        tap(phraseInput, app: app)
+        phraseInput.typeText(publicPhrase)
+        done(app)
+        tap(app.buttons["mnemonic.import"], app: app)
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label CONTAINS %@", "已导入账户"),
+                    object: app.staticTexts["operation.message"])
+            ], timeout: 30)
+        tap(app.buttons["mnemonic.close"], app: app)
         let originalAddress = address.label
+        XCTAssertEqual(originalAddress, "AKnpoVophSQuTrnmS6Rr7Kdz3vGxCrDGSK")
         let password = app.secureTextFields["wallet.password"]
         tap(password, app: app)
         password.typeText("demo-public-test-password")
@@ -32,6 +49,25 @@ final class OntologyDemoUITests: XCTestCase {
         XCTAssertTrue(address.waitForExistence(timeout: 30))
         XCTAssertEqual(address.label, originalAddress)
         XCTAssertEqual(status.label, "已保存至 Keychain")
+        tap(app.buttons["wallet.exportMnemonic"], app: app)
+        let exportPassword = app.secureTextFields["mnemonic.password"]
+        tap(exportPassword, app: app)
+        exportPassword.typeText("wrong")
+        done(app)
+        tap(app.buttons["mnemonic.export"], app: app)
+        XCTAssertTrue(app.staticTexts["error.message"].waitForExistence(timeout: 30))
+        XCTAssertFalse(app.staticTexts["mnemonic.phrase"].exists)
+        tap(exportPassword, app: app)
+        exportPassword.typeText("demo-public-test-password")
+        done(app)
+        tap(app.buttons["mnemonic.export"], app: app)
+        let revealed = app.staticTexts["mnemonic.phrase"]
+        XCTAssertTrue(revealed.waitForExistence(timeout: 150))
+        XCTAssertEqual(revealed.label, publicPhrase)
+        tap(app.buttons["mnemonic.close"], app: app)
+        tap(app.buttons["wallet.exportMnemonic"], app: app)
+        XCTAssertFalse(app.staticTexts["mnemonic.phrase"].exists)
+        tap(app.buttons["mnemonic.close"], app: app)
         tap(app.buttons["wallet.refreshBalances"], app: app)
         let ong = app.staticTexts["balance.ong"]
         await fulfillment(

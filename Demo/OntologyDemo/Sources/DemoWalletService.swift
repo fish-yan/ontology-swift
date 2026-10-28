@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import OntSDK
 
@@ -10,6 +11,7 @@ actor DemoWalletService {
     private let parameters: ScryptParameters
     private let transport: (any HTTPTransport)?
     private var pendingAccount: Account?
+    private var pendingMnemonic: Mnemonic?
     private var isMutating = false
     private let walletID = "primary"
 
@@ -28,6 +30,14 @@ actor DemoWalletService {
     }
 
     func generate() async throws -> DemoWalletInfo {
+        try await create(phrase: nil)
+    }
+
+    func importMnemonic(_ phrase: String) async throws -> DemoWalletInfo {
+        try await create(phrase: phrase)
+    }
+
+    private func create(phrase: String?) async throws -> DemoWalletInfo {
         guard !isMutating else { throw DemoFailure.operationInProgress }
         isMutating = true
         defer { isMutating = false }
@@ -35,8 +45,20 @@ actor DemoWalletService {
             _ = try await repository.open(walletID: walletID)
             throw WalletStorageError.alreadyExists
         } catch WalletStorageError.notFound {}
-        let account = try await worker.compute { try Account.generate() }
+        let (account, mnemonic) = try await worker.compute {
+            let mnemonic: Mnemonic
+            if let phrase {
+                guard phrase.utf8.count <= 1024 else { throw CryptoError.invalidMnemonic }
+                let canonical = phrase.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+                mnemonic = try Mnemonic(phrase: canonical)
+            } else {
+                mnemonic = try Mnemonic.generate()
+            }
+            let key = try HDPrivateKey.ontology(mnemonic: mnemonic).exportPrivateKey()
+            return (try Account(privateKey: key), mnemonic)
+        }
         pendingAccount = account
+        pendingMnemonic = mnemonic
         return DemoWalletInfo(address: account.address, isStored: false)
     }
 
@@ -47,14 +69,31 @@ actor DemoWalletService {
         isMutating = true
         defer { isMutating = false }
         let parameters = parameters
+        let mnemonic = pendingMnemonic
         let document = try await worker.compute {
             let document = try WalletDocument(name: "Ontology Demo", parameters: parameters)
             let encrypted = try AccountData(
                 protecting: account, password: password, label: "Primary", parameters: parameters)
-            return try document.adding(encrypted)
+            let result = try document.adding(encrypted)
+            guard let mnemonic else { return result }
+            // Wrap the mnemonic with a domain-separated key derived from the
+            // password-protected account key; only ciphertext enters the snapshot.
+            let key = Self.mnemonicKey(account)
+            let sealed = try AES.GCM.seal(
+                Data(mnemonic.exportPhrase().utf8), using: key,
+                authenticating: Data(account.address.base58.utf8))
+            guard let combined = sealed.combined else { throw CryptoError.backendFailure }
+            var fields = result.jsonValue.objectValue ?? [:]
+            fields["demoMnemonic"] = .object([
+                "version": .number(JSONNumber(integer: 1)),
+                "path": .string("m/44'/1024'/0'/0/0"),
+                "ciphertext": .string(combined.base64EncodedString()),
+            ])
+            return try WalletDocument(jsonValue: .object(fields))
         }
         _ = try await repository.create(walletID: walletID, document: document)
         pendingAccount = nil
+        pendingMnemonic = nil
         return DemoWalletInfo(address: account.address, isStored: true)
     }
 
@@ -66,7 +105,41 @@ actor DemoWalletService {
         let document = try await wallet.snapshot()
         guard let account = document.defaultAccount else { throw WalletError.accountNotFound }
         pendingAccount = nil
+        pendingMnemonic = nil
         return DemoWalletInfo(address: account.address, isStored: true)
+    }
+
+    private static func mnemonicKey(_ account: Account) -> SymmetricKey {
+        HKDF<SHA256>.deriveKey(
+            inputKeyMaterial: SymmetricKey(data: account.exportPrivateKey().exportRawRepresentation()),
+            salt: Data(account.address.base58.utf8), info: Data("org.ontsdk.demo.mnemonic.v1".utf8),
+            outputByteCount: 32)
+    }
+
+    func exportMnemonic(password: Data) async throws -> String {
+        guard !password.isEmpty else { throw DemoFailure.emptyPassword }
+        let wallet = try await repository.open(walletID: walletID)
+        let document = try await wallet.snapshot()
+        guard let metadata = document.defaultAccount else { throw DemoFailure.missingAccount }
+        let account = try await wallet.account(address: metadata.address, password: password)
+        return try await worker.compute {
+            guard let fields = document.jsonValue.objectValue?["demoMnemonic"]?.objectValue else {
+                throw DemoFailure.mnemonicUnavailable
+            }
+            guard fields["version"] == .number(JSONNumber(integer: 1)),
+                fields["path"]?.stringValue == "m/44'/1024'/0'/0/0",
+                let encoded = fields["ciphertext"]?.stringValue,
+                let combined = Data(base64Encoded: encoded)
+            else { throw CryptoError.invalidAccountMetadata }
+            let bytes = try AES.GCM.open(
+                AES.GCM.SealedBox(combined: combined), using: Self.mnemonicKey(account),
+                authenticating: Data(account.address.base58.utf8))
+            guard let phrase = String(data: bytes, encoding: .utf8) else { throw CryptoError.invalidMnemonic }
+            let mnemonic = try Mnemonic(phrase: phrase)
+            let derived = try Account(privateKey: HDPrivateKey.ontology(mnemonic: mnemonic).exportPrivateKey())
+            guard derived.address == account.address else { throw CryptoError.invalidAccountMetadata }
+            return mnemonic.exportPhrase()
+        }
     }
 
     private func sdk(at endpoint: URL) throws -> OntologySDK {
@@ -136,6 +209,7 @@ actor DemoWalletService {
             }
             do { try await repository.remove(walletID: walletID) } catch WalletStorageError.notFound {}
             pendingAccount = nil
+            pendingMnemonic = nil
         }
     #endif
 

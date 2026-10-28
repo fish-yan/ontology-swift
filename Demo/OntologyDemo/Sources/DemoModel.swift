@@ -72,6 +72,7 @@ final class DemoModel: ObservableObject {
 
     private static func describe(_ error: any Error) -> String {
         switch error {
+        case CryptoError.invalidMnemonic: return "助记词无效，请检查英文单词、数量及校验和。"
         case CryptoError.decryptionFailed: return "密码不正确或加密数据损坏。"
         case WalletStorageError.notFound: return "未找到本 Demo 的钱包，请先创建账户并保存。"
         case WalletStorageError.alreadyExists: return "钱包已存在，请使用恢复功能；现有数据未覆盖。"
@@ -99,6 +100,24 @@ final class DemoModel: ObservableObject {
             wallet = value
             message = "账户已生成，请设置密码并保存。"
         }
+    }
+
+    func importMnemonic(_ phrase: String) async {
+        await run("导入助记词") {
+            let value = try await service.importMnemonic(phrase)
+            configurationChanged(clearQueries: true)
+            wallet = value
+            message = "已导入账户，请设置密码并保存至 Keychain。"
+        }
+    }
+
+    func exportMnemonic(password: Data) async -> String? {
+        var phrase: String?
+        await run("解密助记词") {
+            guard wallet?.isStored == true else { throw DemoFailure.unsavedAccount }
+            phrase = try await service.exportMnemonic(password: password)
+        }
+        return phrase
     }
 
     func save(password: Data) async {
