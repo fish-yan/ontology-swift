@@ -420,7 +420,7 @@ public enum IntegrationLayer2Example {
 
 ## 7. 验证与更多文档
 
-已提供可直接打开的 [iOS Demo App](../Demo/OntologyDemo/OntologyDemo.xcodeproj) 与 [运行说明](../Demo/OntologyDemo/README.md)。它把本文账户、Keychain、余额和交易流程做成可操作的 SwiftUI 界面，并提供英文 BIP39 助记词导入与密码验证后导出，签名与显式广播分别触发，最低部署 iOS16。
+已提供可直接打开的 [iOS Demo App](../Demo/OntologyDemo/OntologyDemo.xcodeproj) 与 [运行说明](../Demo/OntologyDemo/README.md)。它把本文账户、Keychain、余额和交易流程做成可操作的 SwiftUI 界面，并提供英文 BIP39 助记词导入与密码验证后导出，签名与显式广播分别触发，支持确认后删除 Demo 钱包及节点配置、交易记录，最低部署 iOS16。
 
 ```sh
 bash Tools/verify-examples.sh

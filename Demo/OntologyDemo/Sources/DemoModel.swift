@@ -138,6 +138,27 @@ final class DemoModel: ObservableObject {
         }
     }
 
+    func deleteWallet() async {
+        await run("删除钱包") {
+            // Do not discard the UI or public settings if Keychain deletion fails.
+            try await service.deleteWallet()
+            wallet = nil
+            endpointText = ""
+            asset = .ong
+            recipientText = ""
+            amountText = ""
+            gasPriceText = "500"
+            gasLimitText = "20000"
+            preferences.removeObject(forKey: "rpc")
+            preferences.removeObject(forKey: "broadcast")
+            receipt = nil
+            receiptQuery = nil
+            attemptedHashes.removeAll()
+            configurationChanged(clearQueries: true)
+            message = "钱包、节点配置和交易记录已删除，可重新创建或导入账户。"
+        }
+    }
+
     func checkNode() async {
         await run("查询节点") {
             let endpoint = try DemoFailure.endpoint(endpointText)

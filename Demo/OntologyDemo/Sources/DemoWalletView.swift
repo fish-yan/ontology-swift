@@ -6,6 +6,7 @@ struct DemoWalletView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var password = ""
     @State private var mnemonicAction: DemoMnemonicAction?
+    @State private var confirmsDeletion = false
     @FocusState private var passwordFocused: Bool
 
     var body: some View {
@@ -84,10 +85,27 @@ struct DemoWalletView: View {
             } footer: {
                 Text("请先在节点页配置 RPC。余额使用 V1 合约，精度由节点查询，不经过浮点换算。")
             }
+            Section {
+                Button("删除钱包及本地记录", role: .destructive) {
+                    passwordFocused = false
+                    password = ""
+                    confirmsDeletion = true
+                }.accessibilityIdentifier("wallet.delete").disabled(model.busy != nil)
+            } footer: {
+                Text("删除会移除本 Demo 的钱包、节点配置和交易记录。请先备份助记词；此操作无法撤销。")
+            }
             DemoStatusSection(model: model)
         }
         .sheet(item: $mnemonicAction) { action in
             DemoMnemonicView(model: model, action: action)
+        }
+        .alert("确认删除钱包？", isPresented: $confirmsDeletion) {
+            Button("取消", role: .cancel) {}
+            Button("确认删除", role: .destructive) {
+                Task { await model.deleteWallet() }
+            }
+        } message: {
+            Text("将删除本 Demo 的 Keychain 钱包（含加密助记词）、节点配置和交易记录。未备份助记词将无法恢复账户。删除不改变链上资产或交易。")
         }
         .navigationTitle("钱包")
         .demoKeyboardToolbar()

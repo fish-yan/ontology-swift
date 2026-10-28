@@ -83,12 +83,12 @@ xcrun xcresulttool get test-results summary --path "$run/Result.xcresult" > "$ru
 python3 - "$run" "$udid" <<'PY'
 from pathlib import Path
 import hashlib,json,re,sys
-folder=Path(sys.argv[1]);j=json.load(open(folder/'summary.json'));assert j['passedTests']==8 and j['failedTests']==0 and j['skippedTests']==0 and j['expectedFailures']==0 and not j['runtimeWarnings'],j
+folder=Path(sys.argv[1]);j=json.load(open(folder/'summary.json'));assert j['passedTests']==11 and j['failedTests']==0 and j['skippedTests']==0 and j['expectedFailures']==0 and not j['runtimeWarnings'],j
 source=json.load(open(folder/'source.json'));assert all(Path(p).is_file() and hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in source.items())
 m=json.load(open(folder/'peer-records.json'));assert m['broadcasts']==m['goVerifiedTransactions']==1 and m['forbiddenBroadcasts']==0 and m['balances']>=2 and m['decimals']>=2 and m['hashQueries']>=1,m
 assert not re.search(r'/Demo/OntologyDemo/[^\n]*\.swift:\d+(?::\d+)?: warning:',(folder/'xcodebuild.log').read_text())
-(folder/'verified-before-cleanup.json').write_text(json.dumps({'status':'8 actual Demo tests passed; cleanup pending','run':str(folder),'simulator':sys.argv[2],'summary':j,'peer':m,'sourceSHA256':source},indent=2)+'\n')
-print('Demo:7 business tests and1 full UI flow passed; Go verified1 explicit test broadcast,0 premature broadcasts')
+(folder/'verified-before-cleanup.json').write_text(json.dumps({'status':'11 actual Demo tests passed; cleanup pending','run':str(folder),'simulator':sys.argv[2],'summary':j,'peer':m,'sourceSHA256':source},indent=2)+'\n')
+print('Demo:10 business tests and1 full UI flow passed; Go verified1 explicit test broadcast,0 premature broadcasts')
 PY
 cleanup
 trap - EXIT

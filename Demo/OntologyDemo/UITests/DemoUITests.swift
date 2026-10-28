@@ -140,6 +140,44 @@ final class OntologyDemoUITests: XCTestCase {
         reveal(app.staticTexts["receipt.hash"], app: app)
         XCTAssertTrue(app.staticTexts["receipt.hash"].waitForExistence(timeout: 20))
         XCTAssertEqual(app.staticTexts["receipt.hash"].label, hash)
+
+        app.buttons["钱包"].firstMatch.tap()
+        tap(app.buttons["wallet.delete"], app: app)
+        let deletion = app.alerts["确认删除钱包？"]
+        XCTAssertTrue(deletion.waitForExistence(timeout: 10))
+        deletion.buttons["取消"].tap()
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(address.waitForExistence(timeout: 30))
+        XCTAssertEqual(address.label, originalAddress)
+        app.buttons["转账"].firstMatch.tap()
+        reveal(app.staticTexts["receipt.hash"], app: app)
+        XCTAssertEqual(app.staticTexts["receipt.hash"].label, hash)
+        app.buttons["钱包"].firstMatch.tap()
+        tap(app.buttons["wallet.delete"], app: app)
+        XCTAssertTrue(deletion.waitForExistence(timeout: 10))
+        deletion.buttons["确认删除"].tap()
+        await fulfillment(
+            of: [
+                XCTNSPredicateExpectation(
+                    predicate: NSPredicate(format: "label CONTAINS %@", "钱包、节点配置和交易记录已删除"),
+                    object: app.staticTexts["operation.message"])
+            ], timeout: 30)
+        app.terminate()
+        // Do not re-inject the original test endpoint after deleting settings.
+        app.launchEnvironment.removeValue(forKey: "ONT_DEMO_TEST_RPC_URL")
+        app.launch()
+        XCTAssertTrue(app.staticTexts["wallet.empty"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["wallet.generate"].isEnabled)
+        XCTAssertFalse(app.staticTexts["wallet.address"].exists)
+        app.buttons["节点"].firstMatch.tap()
+        XCTAssertFalse(app.buttons["node.check"].isEnabled)
+        let endpointValue = app.textFields["node.endpoint"].value as? String
+        XCTAssertTrue(endpointValue == "" || endpointValue == "HTTPS RPC 地址")
+        app.buttons["转账"].firstMatch.tap()
+        XCTAssertFalse(app.staticTexts["receipt.hash"].exists)
+        XCTAssertFalse(app.buttons["transfer.prepare"].isEnabled)
+        attach(app, name: "deleted-wallet")
     }
 
     @MainActor private func reveal(_ element: XCUIElement, app: XCUIApplication) {

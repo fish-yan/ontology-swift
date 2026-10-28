@@ -5,7 +5,8 @@ import OntSDK
 /// One owner per Keychain service. Plaintext generated accounts live here only
 /// until explicitly saved; decrypted signing accounts never become actor state.
 actor DemoWalletService {
-    private let repository: WalletRepository
+    private var repository: WalletRepository
+    private let storage: any WalletStorage
     private let serviceName: String
     private let worker = WalletWorkQueue(label: "org.ontsdk.demo.crypto")
     private let parameters: ScryptParameters
@@ -19,11 +20,9 @@ actor DemoWalletService {
         configuration: KeychainWalletConfiguration, storage: (any WalletStorage)? = nil,
         parameters: ScryptParameters? = nil, transport: (any HTTPTransport)? = nil
     ) throws {
-        if let storage {
-            repository = WalletRepository(storage: storage)
-        } else {
-            repository = WalletRepository(configuration: configuration)
-        }
+        let storage = storage ?? KeychainWalletStorage(configuration: configuration)
+        self.storage = storage
+        repository = WalletRepository(storage: storage)
         serviceName = configuration.service
         self.parameters = try parameters ?? ScryptParameters()
         self.transport = transport
@@ -107,6 +106,18 @@ actor DemoWalletService {
         pendingAccount = nil
         pendingMnemonic = nil
         return DemoWalletInfo(address: account.address, isStored: true)
+    }
+
+    func deleteWallet() async throws {
+        guard !isMutating else { throw DemoFailure.operationInProgress }
+        isMutating = true
+        defer { isMutating = false }
+        // Delete the precise storage item even if its snapshot cannot be decoded.
+        // Missing data is already deleted; other failures preserve cached state.
+        do { try await storage.remove(walletID: walletID) } catch WalletStorageError.notFound {}
+        repository = WalletRepository(storage: storage)
+        pendingAccount = nil
+        pendingMnemonic = nil
     }
 
     private static func mnemonicKey(_ account: Account) -> SymmetricKey {

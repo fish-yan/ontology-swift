@@ -6,6 +6,8 @@ import Testing
 
 actor DemoMemoryStorage: WalletStorage {
     private var values: [String: Data] = [:]
+    private var rejectsRemoval = false
+    func rejectRemoval() { rejectsRemoval = true }
     func load(walletID: String) -> Data? { values[walletID] }
     func create(walletID: String, snapshot: Data) throws {
         guard values[walletID] == nil else { throw WalletStorageError.alreadyExists }
@@ -15,7 +17,10 @@ actor DemoMemoryStorage: WalletStorage {
         guard values[walletID] != nil else { throw WalletStorageError.notFound }
         values[walletID] = snapshot
     }
-    func remove(walletID: String) { values.removeValue(forKey: walletID) }
+    func remove(walletID: String) throws {
+        if rejectsRemoval { throw WalletStorageError.keychainStatus(-34018) }
+        values.removeValue(forKey: walletID)
+    }
 }
 
 actor DemoTestTransport: HTTPTransport {
@@ -248,4 +253,74 @@ func demoLegacyAndTamperedMnemonicFailWithoutChangingWallet() async throws {
     let reopened = try DemoWalletService(configuration: configuration, storage: generatedStorage)
     await #expect(throws: (any Error).self) { try await reopened.exportMnemonic(password: password) }
     #expect(await generatedStorage.load(walletID: "primary") == changed)
+}
+
+@Test @MainActor
+func demoDeleteClearsWalletSettingsAndSigningState() async throws {
+    let (model, transport, preferences, service, storage) = try await testModel()
+    model.endpointText = "https://unit.invalid"
+    let review = try #require(await model.prepare())
+    await model.sign(review, password: Data("public-test-password".utf8))
+    await model.broadcast(review)
+    await model.queryReceipt()
+    preferences.set("unrelated-value", forKey: "unrelated")
+    try await storage.create(walletID: "other-wallet", snapshot: Data("untouched".utf8))
+    await model.deleteWallet()
+    #expect(await storage.load(walletID: "primary") == nil)
+    #expect(await storage.load(walletID: "other-wallet") == Data("untouched".utf8))
+    #expect(preferences.object(forKey: "rpc") == nil)
+    #expect(preferences.object(forKey: "broadcast") == nil)
+    #expect(preferences.string(forKey: "unrelated") == "unrelated-value")
+    #expect(model.wallet == nil && model.reviewed == nil && model.signed == nil)
+    #expect(model.receipt == nil && model.receiptQuery == nil && model.simulation == nil)
+    #expect(model.ontBalance == nil && model.ongBalance == nil && model.nodeDescription == nil)
+    #expect(model.endpointText.isEmpty && model.recipientText.isEmpty && model.amountText.isEmpty)
+    #expect(!model.canBroadcast(review))
+    await model.broadcast(review)
+    #expect(await transport.submissions == 1)
+    await #expect(throws: WalletStorageError.notFound) { try await service.restore() }
+    let relaunched = DemoModel(service: service, preferences: preferences)
+    await relaunched.restoreAtLaunch()
+    #expect(relaunched.wallet == nil && relaunched.receipt == nil && relaunched.endpointText.isEmpty)
+    // Removing an already absent wallet is safe, and repository cache is reset.
+    await model.deleteWallet()
+    await model.generate()
+    await model.save(password: Data("new-public-password".utf8))
+    #expect(model.wallet?.isStored == true)
+    #expect(await model.exportMnemonic(password: Data("new-public-password".utf8)) != nil)
+}
+
+@Test @MainActor
+func demoDeleteFailurePreservesWalletAndPublicRecords() async throws {
+    let (model, _, preferences, _, storage) = try await testModel()
+    model.endpointText = "https://unit.invalid"
+    let review = try #require(await model.prepare())
+    await model.sign(review, password: Data("public-test-password".utf8))
+    await model.broadcast(review)
+    let wallet = model.wallet
+    let snapshot = await storage.load(walletID: "primary")
+    let rpc = preferences.string(forKey: "rpc")
+    let broadcast = preferences.data(forKey: "broadcast")
+    await storage.rejectRemoval()
+    await model.deleteWallet()
+    #expect(model.error != nil)
+    #expect(model.wallet == wallet && model.reviewed == review && model.signed != nil)
+    #expect(model.receipt?.outcome == .accepted)
+    #expect(await storage.load(walletID: "primary") == snapshot)
+    #expect(preferences.string(forKey: "rpc") == rpc)
+    #expect(preferences.data(forKey: "broadcast") == broadcast)
+    #expect(await model.exportMnemonic(password: Data("public-test-password".utf8)) != nil)
+}
+
+@Test
+func demoDeleteAlsoDiscardsPendingAccountAndCorruptSnapshot() async throws {
+    let storage = DemoMemoryStorage()
+    let service = try DemoWalletService(
+        configuration: KeychainWalletConfiguration(service: "unit.delete"), storage: storage)
+    _ = try await service.generate()
+    try await storage.create(walletID: "primary", snapshot: Data("invalid snapshot".utf8))
+    try await service.deleteWallet()
+    #expect(await storage.load(walletID: "primary") == nil)
+    await #expect(throws: DemoFailure.missingAccount) { try await service.save(password: Data("password".utf8)) }
+    _ = try await service.generate()
 }
