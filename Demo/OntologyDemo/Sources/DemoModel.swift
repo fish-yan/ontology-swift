@@ -24,7 +24,11 @@ final class DemoModel: ObservableObject {
     @Published var amountText = "" { didSet { configurationChanged() } }
     @Published var gasPriceText = "500" { didSet { configurationChanged() } }
     @Published var gasLimitText = "20000" { didSet { configurationChanged() } }
-    @Published private(set) var wallet: DemoWalletInfo?
+    @Published private(set) var wallet: DemoWalletInfo? {
+        didSet {
+            ontIDText = "did:ont:" + (wallet?.address.base58 ?? "")
+        }
+    }
     @Published private(set) var ontBalance: DemoBalance?
     @Published private(set) var ongBalance: DemoBalance?
     @Published private(set) var reviewed: DemoReviewedTransaction?

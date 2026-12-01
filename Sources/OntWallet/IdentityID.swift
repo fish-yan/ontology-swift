@@ -19,7 +19,7 @@ public struct IdentityID: Hashable, Sendable, CustomStringConvertible {
         guard rawValue.hasPrefix("did:ont:") else { throw IdentityIDError.invalidEncoding }
         do {
             let payload = try Base58Check.decode(String(rawValue.dropFirst(8)), maximumCharacters: 35)
-            guard payload.count == 21, payload.first == Self.version else { throw IdentityIDError.invalidEncoding }
+            guard payload.count == 21 else { throw IdentityIDError.invalidEncoding }
         } catch {
             throw IdentityIDError.invalidEncoding
         }
